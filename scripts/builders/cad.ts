@@ -40,10 +40,8 @@ export async function ensureFormcad(version: string, toolsDir: string): Promise<
     const tmp = `${dir}.tmp`;
     rmSync(tmp, { recursive: true, force: true });
     mkdirSync(tmp, { recursive: true });
-    await runCmd(
-      ["npm", "install", "--prefix", tmp, "--no-audit", "--no-fund", "--loglevel=error", `formcad@${version}`],
-      tmp,
-    );
+    writeFileSync(join(tmp, "package.json"), JSON.stringify({ name: "formcad-tool", private: true }) + "\n");
+    await runCmd(["bun", "add", "--cwd", tmp, `formcad@${version}`], tmp);
     rmSync(dir, { recursive: true, force: true });
     renameSync(tmp, dir);
   }
@@ -73,7 +71,7 @@ export async function buildCadArtifacts(options: {
   const cli = await ensureFormcad(version, toolsDir);
   const outputs = RAW_OUTPUTS.flatMap((name) => ["-o", join(outDir, name)]);
   await runCmd(
-    ["node", cli, "build", resolve(sourcePath), "--no-param-check", "--no-trace", ...outputs, "--view", "iso", "--layout", "single"],
+    ["bun", cli, "build", resolve(sourcePath), "--no-param-check", "--no-trace", ...outputs, "--view", "iso", "--layout", "single"],
     outDir,
   );
 

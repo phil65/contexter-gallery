@@ -6,13 +6,13 @@
   "description": "Curated gallery of AI-generated Contexter documents (animations, CAD parts, and more) with interactive viewers and a machine-readable index",
   "license": "MIT",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "bun --bun astro dev",
     "prepare:entries": "bun run scripts/build-entries.ts",
-    "build": "bun run prepare:entries && astro build",
-    "build:site": "astro build",
-    "preview": "astro preview",
+    "build": "bun run prepare:entries && bun --bun astro build",
+    "build:site": "bun --bun astro build",
+    "preview": "bun --bun astro preview",
     "import": "bun run scripts/import.ts",
-    "typecheck": "astro check && tsc --noEmit",
+    "typecheck": "bun --bun astro check && bun --bun tsc --noEmit",
     "test": "bun test"
   },
   "dependencies": {

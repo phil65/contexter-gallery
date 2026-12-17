@@ -8,7 +8,7 @@ A presentation-focused static Astro gallery and machine-readable index (`index.j
 bun install
 bun test
 bun run typecheck
-bun run prepare:entries    # entries/ -> public/built/ + public/index.json (needs node, ffmpeg, playwright chromium)
+bun run prepare:entries    # entries/ -> public/built/ + public/index.json (needs bun, ffmpeg, playwright chromium)
 bun run build              # prepare:entries + astro build -> dist/
 bun run dev                # Astro dev server (run prepare:entries first)
 ```
