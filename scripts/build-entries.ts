@@ -1,0 +1,412 @@
+/**
+ * Incremental entry builder:
+ *   entries/<slug>/  -->  .cache/build/<slug>/  -->  public/built/<slug>/ + public/index.json
+ *
+ * Run with:
+ *   bun run scripts/build-entries.ts [--entries entries] [--out public/built] [--index public/index.json]
+ */
+import { createHash } from "node:crypto";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { availableParallelism } from "node:os";
+import { join, relative, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { parseAnimDetails } from "../src/lib/anim-parse.ts";
+import { parseCadDetails } from "../src/lib/cad-parse.ts";
+import { summarizeMarkdown } from "../src/lib/markdown.ts";
+import {
+  type DownloadAsset,
+  type Entry,
+  ENTRY_TYPE_ORDER,
+  ENTRY_TYPES,
+  type EntryType,
+  type FileAsset,
+  type GalleryEntry,
+  type GalleryIndex,
+  INDEX_FORMAT,
+  loadEntries,
+  type SourceFileAsset,
+  splitGenerator,
+} from "../src/lib/schema.ts";
+import { selectDefaults } from "../src/lib/select.ts";
+import { ANIM_HOMEPAGE, buildAnimArtifacts } from "./builders/anim.ts";
+import { buildCadArtifacts, CAD_HOMEPAGE, ensureFormcad } from "./builders/cad.ts";
+
+/** Bump whenever build output format/quality changes so cached entries rebuild. */
+export const BUILD_VERSION = 1;
+
+const STAMP = "build.json";
+
+interface BuildStamp {
+  hash: string;
+  type: EntryType;
+  generator: string;
+  ms: number;
+  files: string[];
+}
+
+function listFilesRecursive(dir: string, base = dir): string[] {
+  if (!existsSync(dir)) return [];
+  const out: string[] = [];
+  for (const d of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const full = join(dir, d.name);
+    if (d.isDirectory()) out.push(...listFilesRecursive(full, base));
+    else if (d.isFile()) out.push(relative(base, full).replace(/\\/g, "/"));
+  }
+  return out;
+}
+
+function findPrimarySource(entry: Entry): { relPath: string; fullPath: string; allFiles: string[] } {
+  const ext = ENTRY_TYPES[entry.meta.type].extension;
+  const files = listFilesRecursive(entry.sourceDir);
+  const primary = files.find((f) => f.toLowerCase().endsWith(ext));
+  if (!primary) {
+    throw new Error(`${entry.slug}: no ${ext} file found in source/ (found: ${files.join(", ") || "none"})`);
+  }
+  return { relPath: primary, fullPath: join(entry.sourceDir, primary), allFiles: files };
+}
+
+function hashEntry(entry: Entry, sourceFiles: string[]): string {
+  const h = createHash("sha256");
+  h.update(`${entry.meta.type}\0${entry.meta.generator}\0${BUILD_VERSION}\0`);
+  for (const rel of sourceFiles) {
+    h.update(`s:${rel}\0`);
+    h.update(readFileSync(join(entry.sourceDir, rel)));
+  }
+  if (entry.mediaDir) {
+    for (const rel of listFilesRecursive(entry.mediaDir)) {
+      h.update(`m:${rel}\0`);
+      h.update(readFileSync(join(entry.mediaDir, rel)));
+    }
+  }
+  return h.digest("hex").slice(0, 16);
+}
+
+function isCacheFresh(cacheEntryDir: string, hash: string): boolean {
+  try {
+    const stamp = JSON.parse(readFileSync(join(cacheEntryDir, STAMP), "utf8")) as Partial<BuildStamp>;
+    return (
+      stamp.hash === hash &&
+      Array.isArray(stamp.files) &&
+      stamp.files.length > 0 &&
+      stamp.files.every((f) => typeof f === "string" && existsSync(join(cacheEntryDir, f)))
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function pool<T, R>(items: T[], jobs: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(jobs, items.length) }, worker));
+  return results;
+}
+
+function copyTree(srcDir: string, dstDir: string, files: string[]): void {
+  for (const rel of files) {
+    const dst = join(dstDir, rel);
+    mkdirSync(join(dst, ".."), { recursive: true });
+    copyFileSync(join(srcDir, rel), dst);
+  }
+}
+
+function fileAsset(outDir: string, relBase: string, file: string): FileAsset | undefined {
+  const full = join(outDir, file);
+  if (!existsSync(full)) return undefined;
+  return { path: `${relBase}/${file}`, bytes: statSync(full).size };
+}
+
+export async function buildEntries(options: {
+  entriesDir: string;
+  outDir: string;
+  indexPath: string;
+  cacheDir: string;
+  toolsDir: string;
+  vendorDir: string;
+  jobs?: number;
+  log?: (line: string) => void;
+}): Promise<GalleryIndex> {
+  const { entriesDir, outDir, indexPath, cacheDir, toolsDir, vendorDir } = options;
+  const jobs = options.jobs ?? Math.max(1, Math.min(3, availableParallelism()));
+  const log = options.log ?? console.log;
+
+  const entries = loadEntries(entriesDir).filter((e) => !e.meta.hidden);
+  mkdirSync(cacheDir, { recursive: true });
+
+  const planned = entries.map((entry) => {
+    const src = findPrimarySource(entry);
+    const hash = hashEntry(entry, src.allFiles);
+    const cacheEntryDir = join(cacheDir, entry.slug);
+    return {
+      entry,
+      ...src,
+      hash,
+      cacheEntryDir,
+      fresh: isCacheFresh(cacheEntryDir, hash),
+    };
+  });
+
+  // Drop stale cache directories for removed entries
+  const validSlugs = new Set(entries.map((e) => e.slug));
+  for (const name of readdirSync(cacheDir)) {
+    if (!validSlugs.has(name)) rmSync(join(cacheDir, name), { recursive: true, force: true });
+  }
+
+  // Pre-install formcad versions serially so parallel builds never race on npm install
+  const formcadVersions = new Set<string>();
+  for (const p of planned) {
+    if (p.fresh || p.entry.meta.type !== "cad") continue;
+    if (p.entry.mediaDir && existsSync(join(p.entry.mediaDir, "model.glb"))) continue;
+    const { tool, version } = splitGenerator(p.entry.meta.generator);
+    if (tool === "formcad") formcadVersions.add(version);
+  }
+  for (const v of formcadVersions) await ensureFormcad(v, toolsDir);
+
+  await pool(planned, jobs, async (p) => {
+    const slug = p.entry.slug;
+    if (p.fresh) {
+      log(`cached  [${p.entry.meta.type}] ${slug}`);
+      return;
+    }
+    const tmp = `${p.cacheEntryDir}.tmp`;
+    rmSync(tmp, { recursive: true, force: true });
+    mkdirSync(tmp, { recursive: true });
+    const started = performance.now();
+    try {
+      if (p.entry.meta.type === "cad") {
+        const { version } = splitGenerator(p.entry.meta.generator);
+        await buildCadArtifacts({
+          sourcePath: p.fullPath,
+          mediaDir: p.entry.mediaDir,
+          outDir: tmp,
+          version,
+          toolsDir,
+        });
+      } else if (p.entry.meta.type === "anim") {
+        await buildAnimArtifacts({
+          sourcePath: p.fullPath,
+          sourceDir: p.entry.sourceDir,
+          mediaDir: p.entry.mediaDir,
+          vendorDir,
+          outDir: tmp,
+        });
+      }
+      const produced = readdirSync(tmp).filter((f) => f !== STAMP && !f.startsWith("_")).sort();
+      const ms = Math.round(performance.now() - started);
+      const stamp: BuildStamp = {
+        hash: p.hash,
+        type: p.entry.meta.type,
+        generator: p.entry.meta.generator,
+        ms,
+        files: produced,
+      };
+      writeFileSync(join(tmp, STAMP), `${JSON.stringify(stamp, null, 2)}\n`);
+      rmSync(p.cacheEntryDir, { recursive: true, force: true });
+      renameSync(tmp, p.cacheEntryDir);
+      log(`built   [${p.entry.meta.type}] ${slug} in ${(ms / 1000).toFixed(1)} s`);
+    } catch (err) {
+      rmSync(tmp, { recursive: true, force: true });
+      throw err;
+    }
+  });
+
+  // Publish all built artifacts + sources cleanly into `public/built/<slug>/`
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+
+  const selections = selectDefaults(
+    entries.map((e) => ({
+      slug: e.slug,
+      type: e.meta.type,
+      group: e.meta.group,
+      featured: e.meta.featured,
+      score: e.meta.judge?.score,
+    })),
+  );
+
+  const builtEntries: GalleryEntry[] = planned.map((p) => {
+    const { entry } = p;
+    const relBase = `built/${entry.slug}`;
+    const destDir = join(outDir, entry.slug);
+    mkdirSync(destDir, { recursive: true });
+
+    // Copy built media/exports
+    const stamp = JSON.parse(readFileSync(join(p.cacheEntryDir, STAMP), "utf8")) as BuildStamp;
+    for (const file of stamp.files) {
+      copyFileSync(join(p.cacheEntryDir, file), join(destDir, file));
+    }
+
+    // Copy Contexter source files into `built/<slug>/source/`
+    const srcDest = join(destDir, "source");
+    copyTree(entry.sourceDir, srcDest, p.allFiles);
+
+    const sourceFiles: SourceFileAsset[] = p.allFiles.map((name) => ({
+      name,
+      primary: name === p.relPath,
+      path: `${relBase}/source/${name}`,
+      bytes: statSync(join(entry.sourceDir, name)).size,
+    }));
+
+    const thumb = fileAsset(destDir, relBase, "thumb.webp");
+    const still = fileAsset(destDir, relBase, "still.webp");
+    const turntable = fileAsset(destDir, relBase, "turntable.webp");
+    const glb = fileAsset(destDir, relBase, "model.glb");
+    const step = fileAsset(destDir, relBase, "model.step");
+    const threeMf = fileAsset(destDir, relBase, "model.3mf");
+    const player = fileAsset(destDir, relBase, "player.html");
+    const video = fileAsset(destDir, relBase, "preview.mp4");
+
+    const downloads: DownloadAsset[] = [];
+    if (entry.meta.type === "cad") {
+      if (step) downloads.push({ id: "step", label: "STEP", description: "Exact B-Rep for CAD apps", ...step });
+      if (threeMf) downloads.push({ id: "3mf", label: "3MF", description: "Ready for 3D printing slicers", ...threeMf });
+      if (glb) downloads.push({ id: "glb", label: "GLB", description: "3D mesh for viewers and the web", ...glb });
+    } else if (entry.meta.type === "anim") {
+      if (video) downloads.push({ id: "mp4", label: "MP4 Video", description: "Rendered H.264 preview clip", ...video });
+    }
+    const primarySource = sourceFiles.find((f) => f.primary)!;
+    downloads.push({
+      id: "source",
+      label: primarySource.name,
+      description:
+        entry.meta.type === "cad"
+          ? "Parametric formcad recipe (Contexter .cad.json)"
+          : "HyperFrames HTML source (Contexter .anim.html)",
+      path: primarySource.path,
+      bytes: primarySource.bytes,
+    });
+
+    const primaryText = readFileSync(p.fullPath, "utf8");
+    const cad = entry.meta.type === "cad" ? parseCadDetails(primaryText) : undefined;
+    const anim = entry.meta.type === "anim" ? parseAnimDetails(primaryText) : undefined;
+    const sel = selections.get(entry.slug)!;
+
+    return {
+      slug: entry.slug,
+      type: entry.meta.type,
+      name: entry.meta.name,
+      kind: entry.meta.kind,
+      tags: entry.meta.tags,
+      summary: summarizeMarkdown(entry.description),
+      description: entry.description,
+      prompt: entry.meta.prompt ?? null,
+      generator: entry.meta.generator,
+      generatorHomepage: entry.meta.type === "cad" ? CAD_HOMEPAGE : ANIM_HOMEPAGE,
+      license: entry.meta.license,
+      added: entry.meta.added,
+      default: sel.default,
+      selectionReason: sel.reason,
+      score: entry.meta.judge?.score ?? null,
+      group: entry.meta.group ?? null,
+      featured: entry.meta.featured ?? false,
+      rating: entry.meta.rating ?? null,
+      model: entry.meta.source
+        ? { variant: entry.meta.source.variant, agent: entry.meta.source.agent ?? null }
+        : null,
+      source: entry.meta.source ?? null,
+      judge: entry.meta.judge ?? null,
+      checks: entry.meta.checks ?? null,
+      page: `entries/${entry.slug}/`,
+      targetExt: ENTRY_TYPES[entry.meta.type].extension,
+      sourceFiles,
+      media: {
+        ...(thumb ? { thumbnail: thumb } : {}),
+        ...(still ? { still } : {}),
+        ...(turntable
+          ? { hover: { ...turntable, kind: "image" as const } }
+          : video
+            ? { hover: { ...video, kind: "video" as const } }
+            : {}),
+        ...(glb
+          ? { viewer: { ...glb, kind: "glb" as const } }
+          : player
+            ? { viewer: { ...player, kind: "player" as const } }
+            : {}),
+        ...(video ? { video } : {}),
+      },
+      downloads,
+      ...(cad ? { cad } : {}),
+      ...(anim ? { anim } : {}),
+    };
+  });
+
+  // Sort deterministically: featured first, then judge score, then name
+  builtEntries.sort(
+    (a, b) =>
+      Number(b.featured) - Number(a.featured) ||
+      (b.score ?? -1) - (a.score ?? -1) ||
+      a.name.localeCompare(b.name),
+  );
+
+  const typesSummary = Object.fromEntries(
+    ENTRY_TYPE_ORDER.map((t) => [
+      t,
+      {
+        label: ENTRY_TYPES[t].label,
+        plural: ENTRY_TYPES[t].plural,
+        extension: ENTRY_TYPES[t].extension,
+        count: builtEntries.filter((e) => e.type === t).length,
+      },
+    ]),
+  ) as GalleryIndex["types"];
+
+  const index: GalleryIndex = {
+    format: INDEX_FORMAT,
+    generated: new Date().toISOString(),
+    count: builtEntries.length,
+    types: typesSummary,
+    entries: builtEntries,
+  };
+
+  mkdirSync(join(indexPath, ".."), { recursive: true });
+  writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`);
+  log(`wrote ${indexPath} (${index.count} entries: ${ENTRY_TYPE_ORDER.map((t) => `${typesSummary[t].count} ${t}`).join(", ")})`);
+  return index;
+}
+
+if (import.meta.main) {
+  const { values } = parseArgs({
+    options: {
+      entries: { type: "string", default: "entries" },
+      out: { type: "string", default: "public/built" },
+      index: { type: "string", default: "public/index.json" },
+      cache: { type: "string", default: ".cache/build" },
+      tools: { type: "string", default: ".cache/tools" },
+      vendor: { type: "string", default: "public/vendor/animation" },
+      jobs: { type: "string", default: String(Math.max(1, Math.min(3, availableParallelism()))) },
+    },
+  });
+
+  const started = performance.now();
+  try {
+    await buildEntries({
+      entriesDir: resolve(values.entries),
+      outDir: resolve(values.out),
+      indexPath: resolve(values.index),
+      cacheDir: resolve(values.cache),
+      toolsDir: resolve(values.tools),
+      vendorDir: resolve(values.vendor),
+      jobs: Number(values.jobs),
+    });
+    console.log(`done in ${((performance.now() - started) / 1000).toFixed(1)} s`);
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : err);
+    process.exit(1);
+  }
+}

@@ -1,0 +1,356 @@
+/**
+ * Entry format and machine-readable gallery index contract (`public/index.json`).
+ *
+ * Each entry lives in `entries/<slug>/`:
+ *   entry.md      YAML frontmatter + markdown description
+ *   source/       Contexter-ready source file(s) with their real extensions
+ *                 (e.g. `part.cad.json`, or `scene.anim.html` + companion `*.svg`)
+ *   media/        Optional pre-rendered previews (e.g. from eval `post_run`)
+ */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
+
+export const INDEX_FORMAT = 1;
+
+export type EntryType = "cad" | "anim";
+
+export interface EntryTypeSpec {
+  type: EntryType;
+  label: string;
+  plural: string;
+  extension: string;
+  /** Short description shown in filters and READMEs. */
+  tagline: string;
+  /** Contexter VFS destination pattern for copying an entry into `/files/`. */
+  contexterDir: string;
+}
+
+export const ENTRY_TYPES: Record<EntryType, EntryTypeSpec> = {
+  anim: {
+    type: "anim",
+    label: "Animation",
+    plural: "Animations",
+    extension: ".anim.html",
+    tagline: "HyperFrames HTML + anime.js motion compositions",
+    contexterDir: "/files",
+  },
+  cad: {
+    type: "cad",
+    label: "CAD",
+    plural: "CAD Parts",
+    extension: ".cad.json",
+    tagline: "Parametric B-Rep models with STEP, 3MF & GLB exports",
+    contexterDir: "/files",
+  },
+};
+
+export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["anim", "cad"];
+
+export function isEntryType(value: unknown): value is EntryType {
+  return typeof value === "string" && Object.hasOwn(ENTRY_TYPES, value);
+}
+
+/** Where an entry came from: the eval run (or hand-curated origin) that produced it. */
+export interface EntrySource {
+  experiment: string;
+  task: string;
+  server?: string;
+  variant: string;
+  repeat: number;
+  /** The agent and model that made it, e.g. `claude-code sonnet`. */
+  agent?: string;
+}
+
+/** The eval judge's pairwise ranking and optional anchored points. */
+export interface EntryJudge {
+  /** `round(100 * sigmoid(logit))`, 0-100. */
+  score: number;
+  rank?: number;
+  of?: number;
+  points?: number;
+}
+
+export interface EntryMeta {
+  type: EntryType;
+  name: string;
+  kind: string;
+  tags: string[];
+  /** `<tool>@<version>`, e.g. `formcad@0.34.2` or `contexter-motion@0.10.15`. */
+  generator: string;
+  /** The prompt given to the agent (optional, shown on the detail page). */
+  prompt?: string;
+  /** License of the artifact itself; empty until decided. */
+  license: string;
+  /** Date added, `YYYY-MM-DD`. */
+  added: string;
+  /** Near-duplicate group key (same kind of artifact). */
+  group?: string;
+  featured?: boolean;
+  hidden?: boolean;
+  /** Owner rating, 0-100. */
+  rating?: number;
+  source?: EntrySource;
+  judge?: EntryJudge;
+  checks?: { passed: number; total: number };
+}
+
+export interface Entry {
+  slug: string;
+  dir: string;
+  sourceDir: string;
+  mediaDir?: string;
+  meta: EntryMeta;
+  /** Markdown body from `entry.md`. */
+  description: string;
+}
+
+export interface CadParam {
+  name: string;
+  default?: number | string | boolean;
+  min?: number;
+  max?: number;
+  step?: number;
+  integer?: boolean;
+  label?: string;
+  group?: string;
+}
+
+export interface CadDetails {
+  params: CadParam[];
+  components: number;
+  steps: number;
+  hasMotion: boolean;
+}
+
+export interface AnimClipInfo {
+  id: string;
+  label: string;
+  start: number;
+  duration: number;
+  track: number;
+  beat?: string;
+}
+
+export interface AnimVariableInfo {
+  id: string;
+  type: string;
+  label: string;
+  default?: unknown;
+}
+
+export interface AnimDetails {
+  width: number;
+  height: number;
+  duration: number;
+  fps: number;
+  clips: AnimClipInfo[];
+  beats: { name: string; time: number }[];
+  variables: AnimVariableInfo[];
+  svgRefs: string[];
+}
+
+export interface FileAsset {
+  /** Path relative to the site root (no leading slash). */
+  path: string;
+  bytes: number;
+}
+
+export interface SourceFileAsset extends FileAsset {
+  /** Relative path inside the entry's `source/` folder (e.g. `scene.anim.html`, `logo.svg`). */
+  name: string;
+  /** True for the main file of this entry type. */
+  primary: boolean;
+}
+
+export interface DownloadAsset extends FileAsset {
+  id: string;
+  label: string;
+  description: string;
+}
+
+export interface Selection {
+  default: boolean;
+  reason: string;
+}
+
+/** Complete machine-readable record for one built entry in `index.json`. */
+export interface GalleryEntry {
+  slug: string;
+  type: EntryType;
+  name: string;
+  kind: string;
+  tags: string[];
+  summary: string;
+  description: string;
+  prompt: string | null;
+  generator: string;
+  generatorHomepage: string;
+  license: string;
+  added: string;
+  default: boolean;
+  selectionReason: string;
+  score: number | null;
+  group: string | null;
+  featured: boolean;
+  rating: number | null;
+  model: { variant: string; agent: string | null } | null;
+  source: EntrySource | null;
+  judge: EntryJudge | null;
+  checks: { passed: number; total: number } | null;
+  page: string;
+  /** Primary file extension in Contexter (`.cad.json`, `.anim.html`). */
+  targetExt: string;
+  /** Source files ready to copy into Contexter `/files/`. */
+  sourceFiles: SourceFileAsset[];
+  /** Media slots for cards and interactive viewers. */
+  media: {
+    thumbnail?: FileAsset;
+    still?: FileAsset;
+    /** Hover preview: animated WebP for CAD, MP4 for animations. */
+    hover?: FileAsset & { kind: "image" | "video" };
+    /** Interactive viewer asset: GLB for CAD, standalone player HTML for animations. */
+    viewer?: FileAsset & { kind: "glb" | "player" };
+    /** Full rendered video for animations, if available. */
+    video?: FileAsset;
+  };
+  downloads: DownloadAsset[];
+  cad?: CadDetails;
+  anim?: AnimDetails;
+}
+
+export interface GalleryIndex {
+  format: number;
+  generated: string;
+  count: number;
+  types: Record<EntryType, { label: string; plural: string; extension: string; count: number }>;
+  entries: GalleryEntry[];
+}
+
+const FENCE = "---";
+
+export function parseFrontmatter(text: string): { data: Record<string, unknown>; body: string } {
+  const normalized = text.replace(/\r\n/g, "\n");
+  if (!normalized.startsWith(`${FENCE}\n`)) return { data: {}, body: normalized.trim() };
+  const close = /^---[ \t]*$/m;
+  const rest = normalized.slice(FENCE.length + 1);
+  const match = close.exec(rest);
+  if (!match) throw new Error("frontmatter has no closing ---");
+  const yamlText = rest.slice(0, match.index);
+  const data = (parseYaml(yamlText) ?? {}) as Record<string, unknown>;
+  if (typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("frontmatter is not a YAML mapping");
+  }
+  const body = rest.slice(match.index + match[0].length).trim();
+  return { data, body };
+}
+
+export function serializeEntry(meta: EntryMeta, description: string): string {
+  const ordered: Record<string, unknown> = {
+    type: meta.type,
+    name: meta.name,
+    kind: meta.kind,
+    tags: meta.tags,
+    generator: meta.generator,
+    prompt: meta.prompt,
+    license: meta.license,
+    added: meta.added,
+    group: meta.group,
+    featured: meta.featured,
+    hidden: meta.hidden,
+    rating: meta.rating,
+    source: meta.source,
+    judge: meta.judge,
+    checks: meta.checks,
+  };
+  for (const key of Object.keys(ordered)) {
+    if (ordered[key] === undefined || ordered[key] === false) delete ordered[key];
+  }
+  const yamlText = stringifyYaml(ordered, { lineWidth: 100 }).trimEnd();
+  return `${FENCE}\n${yamlText}\n${FENCE}\n\n${description.trim()}\n`;
+}
+
+const str = (v: unknown, fallback = ""): string =>
+  typeof v === "string" ? v : v == null ? fallback : String(v);
+
+export function toMeta(data: Record<string, unknown>, where: string): EntryMeta {
+  if (!isEntryType(data.type)) {
+    throw new Error(`${where}: frontmatter \`type\` must be one of ${ENTRY_TYPE_ORDER.join(", ")} (got "${String(data.type)}")`);
+  }
+  for (const key of ["name", "generator"]) {
+    if (typeof data[key] !== "string" || !data[key]) {
+      throw new Error(`${where}: frontmatter needs \`${key}\``);
+    }
+  }
+  const generator = str(data.generator);
+  if (!/^[a-z0-9][\w.-]*@[\w.+-]+$/i.test(generator)) {
+    throw new Error(`${where}: generator must be <tool>@<version> (got "${generator}")`);
+  }
+  const tags = Array.isArray(data.tags) ? data.tags.map((t) => str(t).trim()).filter(Boolean) : [];
+  const added = data.added instanceof Date ? data.added.toISOString().slice(0, 10) : str(data.added);
+  const rating = data.rating;
+  if (rating !== undefined && rating !== null && (typeof rating !== "number" || rating < 0 || rating > 100)) {
+    throw new Error(`${where}: rating must be a number from 0 to 100`);
+  }
+  const prompt = typeof data.prompt === "string" && data.prompt.trim() ? data.prompt.trim() : undefined;
+  return {
+    type: data.type,
+    name: str(data.name),
+    kind: str(data.kind),
+    tags,
+    generator,
+    ...(prompt ? { prompt } : {}),
+    license: str(data.license),
+    added,
+    ...(data.group ? { group: str(data.group) } : {}),
+    ...(data.featured === true ? { featured: true } : {}),
+    ...(data.hidden === true ? { hidden: true } : {}),
+    ...(typeof rating === "number" ? { rating } : {}),
+    source: data.source as EntrySource | undefined,
+    judge: data.judge as EntryJudge | undefined,
+    checks: data.checks as EntryMeta["checks"],
+  };
+}
+
+export function splitGenerator(generator: string): { tool: string; version: string } {
+  const at = generator.lastIndexOf("@");
+  return { tool: generator.slice(0, at), version: generator.slice(at + 1) };
+}
+
+export function readEntry(entriesDir: string, slug: string): Entry {
+  const dir = join(entriesDir, slug);
+  const { data, body } = parseFrontmatter(readFileSync(join(dir, "entry.md"), "utf8"));
+  const sourceDir = join(dir, "source");
+  const mediaDir = join(dir, "media");
+  return {
+    slug,
+    dir,
+    sourceDir,
+    mediaDir: existsSync(mediaDir) ? mediaDir : undefined,
+    meta: toMeta(data, `${slug}/entry.md`),
+    description: body,
+  };
+}
+
+export function loadEntries(entriesDir: string): Entry[] {
+  if (!existsSync(entriesDir)) return [];
+  return readdirSync(entriesDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(join(entriesDir, d.name, "entry.md")))
+    .map((d) => d.name)
+    .sort()
+    .map((slug) => readEntry(entriesDir, slug));
+}
+
+export function slugify(text: string): string {
+  let slug = text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (slug.length > 60) {
+    const cut = slug.lastIndexOf("-", 60);
+    slug = cut > 0 ? slug.slice(0, cut) : slug.slice(0, 60);
+  }
+  return slug || "entry";
+}

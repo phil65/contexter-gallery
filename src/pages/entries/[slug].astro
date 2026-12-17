@@ -1,0 +1,717 @@
+---
+import SourceExplorer from "../../components/SourceExplorer.astro";
+import AnimViewer from "../../components/viewers/AnimViewer.astro";
+import CadViewer from "../../components/viewers/CadViewer.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { assetUrl, formatDuration, loadEntrySources, loadGalleryIndex, shortModelLabel } from "../../lib/gallery.ts";
+import { formatBytes, renderMarkdown } from "../../lib/markdown.ts";
+import { ENTRY_TYPES, type GalleryEntry } from "../../lib/schema.ts";
+
+export function getStaticPaths() {
+  const index = loadGalleryIndex();
+  return index.entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const homeUrl = base.endsWith("/") ? base : `${base}/`;
+const typeFilterUrl = `${homeUrl}?type=${entry.type}`;
+const typeSpec = ENTRY_TYPES[entry.type];
+const modelLabel = shortModelLabel(entry);
+const descriptionHtml = renderMarkdown(entry.description);
+const sources = loadEntrySources(entry);
+const primarySource = entry.sourceFiles.find((f) => f.primary) ?? entry.sourceFiles[0];
+const primaryDownloadUrl = primarySource ? assetUrl(base, primarySource.path) : null;
+
+const contexterSnippet = primarySource
+  ? entry.sourceFiles.length > 1
+    ? `cp /gallery/${entry.slug}/source/* /files/`
+    : `cp /gallery/${entry.slug}/source/${primarySource.name} /files/${entry.slug}${entry.targetExt}`
+  : "";
+
+const fmtParam = (v: unknown): string => {
+  if (typeof v === "number") return String(Number.isInteger(v) ? v : Number(v.toPrecision(6)));
+  return String(v ?? "");
+};
+---
+
+<BaseLayout
+  title={`${entry.name} · Contexter Gallery`}
+  description={entry.summary}
+  loadModelViewer={entry.type === "cad"}
+>
+  <main class="container detail-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeUrl}>Gallery</a>
+      <span>/</span>
+      <a href={typeFilterUrl}>{typeSpec.plural}</a>
+      <span>/</span>
+      <span class="crumb-current">{entry.name}</span>
+    </nav>
+
+    <header class="detail-header">
+      <div class="detail-header-left">
+        <div class="header-badges">
+          <span class="type-pill" data-type={entry.type}>{typeSpec.label}</span>
+          {entry.featured && <span class="chip chip-gold">★ Featured</span>}
+          {modelLabel && <span class="chip">{modelLabel}</span>}
+          {entry.score !== null && (
+            <span class="chip chip-score">Judge {entry.score}/100</span>
+          )}
+        </div>
+        <h1>{entry.name}</h1>
+        {entry.kind && <p class="detail-kind">{entry.kind}</p>}
+        {
+          entry.tags.length > 0 && (
+            <ul class="tag-list">
+              {entry.tags.map((tag) => (
+                <li>
+                  <a href={`${homeUrl}?q=${encodeURIComponent(tag)}`}>#{tag}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div class="detail-actions">
+        {
+          primaryDownloadUrl && primarySource && (
+            <a class="btn btn-primary" href={primaryDownloadUrl} download={primarySource.name}>
+              ↓ Download {entry.targetExt}
+            </a>
+          )
+        }
+        <button type="button" class="btn" id="copy-contexter-top" data-copy={contexterSnippet}>
+          Copy Contexter path
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-stage">
+      {entry.type === "cad" ? <CadViewer entry={entry} /> : <AnimViewer entry={entry} />}
+    </section>
+
+    <div class="detail-grid">
+      <div class="detail-primary">
+        {
+          entry.prompt && (
+            <section class="panel prompt-panel">
+              <h2>Prompt</h2>
+              <p class="prompt-text">{entry.prompt}</p>
+            </section>
+          )
+        }
+
+        <section class="panel">
+          <h2>About this {typeSpec.label.toLowerCase()}</h2>
+          <div class="prose" set:html={descriptionHtml} />
+        </section>
+
+        {
+          entry.type === "cad" && entry.cad && entry.cad.params.length > 0 && (
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Parameters</h2>
+                <span class="chip">{entry.cad.params.length} configurable</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Param</th>
+                      <th>Label</th>
+                      <th class="num">Default</th>
+                      <th class="num">Range</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {entry.cad.params.map((p) => {
+                      const range =
+                        p.min !== undefined && p.max !== undefined
+                          ? `${fmtParam(p.min)} – ${fmtParam(p.max)}`
+                          : "—";
+                      const notes = [
+                        p.integer ? "int" : "",
+                        p.step !== undefined ? `step ${fmtParam(p.step)}` : "",
+                        p.group ?? "",
+                      ]
+                        .filter(Boolean)
+                        .join(", ");
+                      return (
+                        <tr>
+                          <td><code>{p.name}</code></td>
+                          <td>{p.label ?? "—"}</td>
+                          <td class="num"><code>{fmtParam(p.default)}</code></td>
+                          <td class="num">{range}</td>
+                          <td class="muted">{notes || "—"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          entry.type === "anim" && entry.anim && (
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Timeline &amp; Clips</h2>
+                <span class="chip">
+                  {formatDuration(entry.anim.duration)} · {entry.anim.fps} fps
+                </span>
+              </div>
+              {entry.anim.clips.length > 0 ? (
+                <div class="timeline-bars">
+                  {entry.anim.clips.map((clip) => {
+                    const leftPct = (clip.start / entry.anim!.duration) * 100;
+                    const widthPct = Math.max(4, (clip.duration / entry.anim!.duration) * 100);
+                    return (
+                      <div class="tl-row">
+                        <div class="tl-label">
+                          <code>{clip.label}</code>
+                          <span class="muted">
+                            {clip.start.toFixed(1)}s–{(clip.start + clip.duration).toFixed(1)}s
+                          </span>
+                        </div>
+                        <div class="tl-track">
+                          <div
+                            class:list={["tl-bar", { "has-beat": Boolean(clip.beat) }]}
+                            style={`left: ${leftPct.toFixed(2)}%; width: ${Math.min(100 - leftPct, widthPct).toFixed(2)}%;`}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p class="muted">Single continuous timeline composition.</p>
+              )}
+
+              {entry.anim.variables.length > 0 && (
+                <div class="vars-block">
+                  <h3>Variables</h3>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Label</th>
+                          <th>Type</th>
+                          <th>Default</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {entry.anim.variables.map((v) => (
+                          <tr>
+                            <td><code>{v.id}</code></td>
+                            <td>{v.label}</td>
+                            <td><span class="chip">{v.type}</span></td>
+                            <td><code>{String(v.default ?? "")}</code></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </section>
+          )
+        }
+
+        <SourceExplorer sources={sources} />
+      </div>
+
+      <aside class="detail-sidebar">
+        <section class="panel">
+          <h2>Downloads</h2>
+          <ul class="download-list">
+            {
+              entry.downloads.map((d) => (
+                <li>
+                  <a class="download-item" href={assetUrl(base, d.path)} download>
+                    <div>
+                      <div class="dl-label">{d.label}</div>
+                      <div class="dl-desc">{d.description}</div>
+                    </div>
+                    <span class="dl-size">{formatBytes(d.bytes)}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>Use in Contexter</h2>
+          <p class="sidebar-note">
+            Copy into a Contexter workspace as a native <code>{entry.targetExt}</code> file to edit,
+            inspect, or iterate with an agent:
+          </p>
+          <div class="cmd-box">
+            <code>{contexterSnippet}</code>
+            <button type="button" class="copy-mini" data-copy={contexterSnippet}>Copy</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Provenance</h2>
+          <dl class="facts">
+            <dt>Type</dt>
+            <dd>{typeSpec.label} (<code>{entry.targetExt}</code>)</dd>
+
+            <dt>Generator</dt>
+            <dd>
+              <a href={entry.generatorHomepage}>{entry.generator}</a>
+            </dd>
+
+            {
+              entry.source && (
+                <>
+                  <dt>Eval run</dt>
+                  <dd>
+                    <code>
+                      {[
+                        entry.source.experiment,
+                        entry.source.task,
+                        entry.source.server,
+                        entry.source.variant,
+                        entry.source.repeat,
+                      ]
+                        .filter((x) => x !== undefined)
+                        .join(" / ")}
+                    </code>
+                  </dd>
+                </>
+              )
+            }
+
+            {
+              modelLabel && (
+                <>
+                  <dt>Model</dt>
+                  <dd>{modelLabel}</dd>
+                </>
+              )
+            }
+
+            {
+              entry.judge && (
+                <>
+                  <dt>Judge</dt>
+                  <dd>
+                    {entry.judge.score} / 100
+                    {entry.judge.rank && entry.judge.of ? ` (rank #${entry.judge.rank} of ${entry.judge.of})` : ""}
+                  </dd>
+                </>
+              )
+            }
+
+            {
+              entry.checks && (
+                <>
+                  <dt>Checks</dt>
+                  <dd>{entry.checks.passed} / {entry.checks.total} passed</dd>
+                </>
+              )
+            }
+
+            {
+              entry.group && (
+                <>
+                  <dt>Group</dt>
+                  <dd>
+                    <a href={`${homeUrl}?all=1&q=${encodeURIComponent(entry.group)}`}>{entry.group}</a>
+                  </dd>
+                </>
+              )
+            }
+
+            {
+              entry.added && (
+                <>
+                  <dt>Added</dt>
+                  <dd>{entry.added}</dd>
+                </>
+              )
+            }
+
+            <dt>License</dt>
+            <dd>{entry.license || "Not decided yet"}</dd>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script is:inline>
+    (() => {
+      for (const btn of document.querySelectorAll("[data-copy]")) {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy") || "";
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          } catch {}
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .detail-main {
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--fg-muted);
+    margin-bottom: 1.15rem;
+  }
+
+  .breadcrumbs a {
+    color: var(--fg-secondary);
+  }
+
+  .crumb-current {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .chip-score {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .detail-header h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .detail-kind {
+    margin: 0.25rem 0 0;
+    color: var(--fg-muted);
+    font-size: 0.96rem;
+  }
+
+  .tag-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+  }
+
+  .tag-list a {
+    display: inline-block;
+    font-size: 0.78rem;
+    padding: 0.14rem 0.52rem;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    color: var(--fg-secondary);
+  }
+
+  .tag-list a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .hero-stage {
+    margin-bottom: 1.75rem;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .detail-primary,
+  .detail-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .detail-sidebar {
+    position: sticky;
+    top: 76px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .panel h3 {
+    margin: 1.15rem 0 0.55rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--fg-secondary);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+  }
+
+  .prompt-panel {
+    background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface));
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+  }
+
+  .prompt-text {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--fg);
+    white-space: pre-wrap;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+
+  .data-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .muted {
+    color: var(--fg-muted);
+  }
+
+  /* Timeline bars */
+  .timeline-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .tl-row {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tl-label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.78rem;
+  }
+
+  .tl-track {
+    position: relative;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    overflow: hidden;
+  }
+
+  .tl-bar {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent), #7c3aed);
+  }
+
+  .tl-bar.has-beat {
+    background: linear-gradient(90deg, #f97316, #ec4899);
+  }
+
+  /* Downloads */
+  .download-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .download-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg);
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+
+  .download-item:hover {
+    border-color: var(--accent);
+    background: var(--surface-raised);
+    text-decoration: none;
+  }
+
+  .dl-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .dl-desc {
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .dl-size {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+
+  .sidebar-note {
+    margin: 0 0 0.65rem;
+    font-size: 0.82rem;
+    color: var(--fg-secondary);
+  }
+
+  .cmd-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    overflow-x: auto;
+  }
+
+  .copy-mini {
+    flex-shrink: 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg-secondary);
+    font-size: 0.72rem;
+    cursor: pointer;
+  }
+
+  .copy-mini:hover {
+    color: var(--fg);
+    border-color: var(--border-strong);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.4rem 0.9rem;
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .facts dt {
+    color: var(--fg-muted);
+  }
+
+  .facts dd {
+    margin: 0;
+    color: var(--fg);
+    word-break: break-word;
+  }
+
+  @media (max-width: 960px) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+    }
+    .detail-sidebar {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html
+  data-composition-variables='[{"id":"title","type":"string","label":"Title","default":"4-Slot Geneva Drive"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0b1120;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        font-family: Inter, sans-serif;
+        color: #f8fafc;
+        background:
+          radial-gradient(circle at 75% 45%, rgba(79, 70, 229, 0.22), transparent 52%),
+          radial-gradient(circle at 22% 55%, rgba(56, 189, 248, 0.14), transparent 48%),
+          #0b1120;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .eyebrow {
+        position: absolute;
+        left: 72px;
+        top: 64px;
+        font: 700 18px "JetBrains Mono", monospace;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #38bdf8;
+      }
+      #heading {
+        position: absolute;
+        left: 72px;
+        top: 102px;
+        margin: 0;
+        font-size: 56px;
+        font-weight: 900;
+        letter-spacing: -1.6px;
+        line-height: 1.08;
+      }
+      #subhead {
+        position: absolute;
+        left: 72px;
+        top: 176px;
+        width: 470px;
+        margin: 0;
+        font-size: 23px;
+        line-height: 1.45;
+        color: #94a3b8;
+      }
+      #diagram-card {
+        position: absolute;
+        right: 64px;
+        top: 112px;
+        width: 600px;
+        height: 496px;
+        border-radius: 24px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: rgba(15, 23, 42, 0.78);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #diagram-svg {
+        width: 560px;
+        height: 440px;
+      }
+      .phase-stack {
+        position: absolute;
+        left: 72px;
+        top: 300px;
+        width: 470px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .phase-card {
+        padding: 20px 24px;
+        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: rgba(15, 23, 42, 0.72);
+      }
+      .phase-card.active-engage {
+        border-color: rgba(249, 115, 22, 0.55);
+      }
+      .phase-card.active-dwell {
+        border-color: rgba(56, 189, 248, 0.5);
+      }
+      .phase-tag {
+        font: 700 14px "JetBrains Mono", monospace;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .phase-tag.orange {
+        color: #fb923c;
+      }
+      .phase-tag.sky {
+        color: #38bdf8;
+      }
+      .phase-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+      .phase-desc {
+        font-size: 17px;
+        color: #94a3b8;
+        margin: 0;
+      }
+      #footer-bar {
+        position: absolute;
+        left: 72px;
+        right: 64px;
+        bottom: 42px;
+        display: flex;
+        justify-content: space-between;
+        font: 700 16px "JetBrains Mono", monospace;
+        color: #64748b;
+      }
+      #progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(90deg, #38bdf8, #818cf8, #f97316);
+        transform-origin: 0 50%;
+      }
+    </style>
+    <script src="vendor/anime.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-no-timeline
+      data-start="0"
+      data-duration="8"
+      data-width="1280"
+      data-height="720"
+    >
+      <div class="grid-bg"></div>
+
+      <div id="intro" class="clip" data-start="0" data-duration="2.2" data-track-index="1" data-beat="intro">
+        <div class="eyebrow">Kinematic Explainer · SVG + anime.js</div>
+        <h1 id="heading" data-var-text="title">4-Slot Geneva Drive</h1>
+        <p id="subhead">Continuous input rotation transformed into exact 90° intermittent steps.</p>
+      </div>
+
+      <div id="diagram-card" class="clip" data-start="0.3" data-duration="7.7" data-track-index="2">
+        <svg id="diagram-svg" data-src="geneva-diagram.svg"></svg>
+      </div>
+
+      <div class="phase-stack">
+        <div
+          id="engage-phase"
+          class="clip phase-card active-engage"
+          data-start="1.4"
+          data-duration="3.2"
+          data-track-index="1"
+          data-beat="engage"
+        >
+          <div class="phase-tag orange">01 · Engage (90° crank arc)</div>
+          <p class="phase-title">Pin enters slot &amp; indexes 90°</p>
+          <p class="phase-desc">Zero-shock tangential entry smoothly accelerates then decelerates the wheel.</p>
+        </div>
+
+        <div
+          id="dwell-phase"
+          class="clip phase-card active-dwell"
+          data-start="engage-phase - 0.2"
+          data-duration="3.4"
+          data-track-index="1"
+          data-beat="dwell"
+        >
+          <div class="phase-tag sky">02 · Dwell (270° crank arc)</div>
+          <p class="phase-title">Wheel locks stationary</p>
+          <p class="phase-desc">Driver completes its revolution while the output remains fixed at the new quadrant.</p>
+        </div>
+      </div>
+
+      <div id="footer-bar">
+        <span>CONTEXTER MOTION · MULTI-FILE SVG</span>
+        <span>2 CYCLES · 180° INDEXED</span>
+      </div>
+      <div id="progress"></div>
+    </div>
+
+    <script>
+      const tl = anime.createTimeline({ autoplay: false });
+
+      tl.add("#progress", { scaleX: [0, 1], duration: 8000, ease: "linear" }, 0)
+        .add("#heading", { opacity: [0, 1], y: [28, 0], duration: 650, ease: "outCubic" }, 120)
+        .add("#subhead", { opacity: [0, 1], y: [20, 0], duration: 600, ease: "outCubic" }, 350)
+        .add("#diagram-card", { opacity: [0, 1], scale: [0.94, 1], duration: 700, ease: "outCubic" }, 250)
+        .add("#engage-phase", { opacity: [0, 1], x: [-24, 0], duration: 600, ease: "outCubic" }, 1400)
+        .add("#dwell-phase", { opacity: [0, 1], x: [-24, 0], duration: 600, ease: "outCubic" }, 4400)
+        // Two full driver revolutions (720 deg) with two crisp 90 deg Geneva index steps
+        .add("#driver-crank", { rotate: [0, 720], duration: 7200, ease: "linear" }, 600)
+        .add("#geneva-wheel", { rotate: [0, -90], duration: 1050, ease: "inOutSine" }, 1450)
+        .add("#geneva-wheel", { rotate: [-90, -180], duration: 1050, ease: "inOutSine" }, 5050);
+
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

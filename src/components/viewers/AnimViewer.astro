@@ -1,0 +1,477 @@
+---
+import { assetUrl, formatDuration } from "../../lib/gallery.ts";
+import type { GalleryEntry } from "../../lib/schema.ts";
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const playerUrl = entry.media.viewer?.kind === "player" ? assetUrl(base, entry.media.viewer.path) : null;
+const videoUrl = entry.media.video ? assetUrl(base, entry.media.video.path) : null;
+const stillUrl = entry.media.still ? assetUrl(base, entry.media.still.path) : null;
+const width = entry.anim?.width ?? 1280;
+const height = entry.anim?.height ?? 720;
+const duration = entry.anim?.duration ?? 6;
+const fps = entry.anim?.fps ?? 30;
+const beats = entry.anim?.beats ?? [];
+---
+
+<div
+  class="anim-shell"
+  id="anim-viewer"
+  data-width={width}
+  data-height={height}
+  data-duration={duration}
+  data-fps={fps}
+>
+  <div class="anim-stage-wrap" id="anim-stage-wrap" style={`aspect-ratio: ${width} / ${height};`}>
+    {
+      playerUrl && (
+        <div class="anim-live-host" id="anim-live-host">
+          <iframe
+            id="anim-frame"
+            src={playerUrl}
+            title={`${entry.name} live animation`}
+            sandbox="allow-scripts"
+            style={`width: ${width}px; height: ${height}px;`}
+          />
+          <button
+            type="button"
+            class="stage-click-catcher"
+            id="anim-stage-toggle"
+            aria-label="Play or pause animation"
+          />
+        </div>
+      )
+    }
+
+    {
+      videoUrl && (
+        <video
+          id="anim-video"
+          class="anim-video"
+          src={videoUrl}
+          poster={stillUrl ?? undefined}
+          controls
+          loop
+          playsinline
+          hidden={Boolean(playerUrl)}
+        />
+      )
+    }
+  </div>
+
+  <div class="anim-transport" id="anim-transport">
+    {
+      playerUrl && (
+        <div class="transport-row" id="live-controls">
+          <div class="transport-btns">
+            <button type="button" class="t-btn t-btn-play" id="anim-play" title="Play / Pause (Space)">
+              ▶ Play
+            </button>
+            <button type="button" class="t-btn" id="anim-prev" title="Previous frame (,)">
+              ‹
+            </button>
+            <button type="button" class="t-btn" id="anim-next" title="Next frame (.)">
+              ›
+            </button>
+            <button type="button" class="t-btn is-active" id="anim-loop" title="Loop playback">
+              ⟳ Loop
+            </button>
+          </div>
+
+          <div class="scrubber-wrap">
+            <div class="beat-markers" aria-hidden="true">
+              {beats.map((b) => (
+                <span
+                  class="beat-dot"
+                  style={`left: ${(Math.min(1, b.time / duration) * 100).toFixed(2)}%;`}
+                  title={`Beat "${b.name}" at ${b.time.toFixed(1)}s`}
+                />
+              ))}
+            </div>
+            <input
+              type="range"
+              id="anim-scrub"
+              class="scrubber"
+              min="0"
+              max={duration}
+              step={Number((1 / fps).toFixed(4))}
+              value="0"
+              aria-label="Timeline position"
+            />
+          </div>
+
+          <div class="timecode" id="anim-time">
+            0.0s / {formatDuration(duration)}
+          </div>
+        </div>
+      )
+    }
+
+    <div class="transport-meta">
+      <div class="mode-switch">
+        {playerUrl && (
+          <button type="button" class="ctrl-btn is-active" id="anim-mode-live">
+            Live HTML
+          </button>
+        )}
+        {videoUrl && (
+          <button type="button" class:list={["ctrl-btn", { "is-active": !playerUrl }]} id="anim-mode-mp4">
+            Rendered MP4
+          </button>
+        )}
+      </div>
+      <div class="viewer-specs">
+        <span>{width}×{height}</span>
+        <span>·</span>
+        <span>{fps} fps</span>
+        <span>·</span>
+        <span>{formatDuration(duration)}</span>
+        {entry.anim && entry.anim.clips.length > 0 && (
+          <>
+            <span>·</span>
+            <span>{entry.anim.clips.length} clips</span>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById("anim-viewer");
+    const stageWrap = document.getElementById("anim-stage-wrap");
+    const liveHost = document.getElementById("anim-live-host");
+    const frame = document.getElementById("anim-frame");
+    const stageBtn = document.getElementById("anim-stage-toggle");
+    const video = document.getElementById("anim-video");
+    const liveControls = document.getElementById("live-controls");
+    const playBtn = document.getElementById("anim-play");
+    const prevBtn = document.getElementById("anim-prev");
+    const nextBtn = document.getElementById("anim-next");
+    const loopBtn = document.getElementById("anim-loop");
+    const scrub = document.getElementById("anim-scrub");
+    const timeEl = document.getElementById("anim-time");
+    const modeLive = document.getElementById("anim-mode-live");
+    const modeMp4 = document.getElementById("anim-mode-mp4");
+    if (!root || !stageWrap) return;
+
+    const compW = Number(root.dataset.width || 1280);
+    const compH = Number(root.dataset.height || 720);
+    const duration = Number(root.dataset.duration || 6);
+    const fps = Number(root.dataset.fps || 30);
+
+    let playing = false;
+    let loop = true;
+    let currentTime = 0;
+    let liveMode = Boolean(frame);
+
+    const fitFrame = () => {
+      if (!frame || !stageWrap) return;
+      const rect = stageWrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const scale = Math.min(rect.width / compW, rect.height / compH);
+      const offsetX = Math.max(0, (rect.width - compW * scale) / 2);
+      const offsetY = Math.max(0, (rect.height - compH * scale) / 2);
+      frame.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+    };
+    new ResizeObserver(fitFrame).observe(stageWrap);
+    fitFrame();
+
+    const send = (action, timeSeconds) => {
+      if (!frame?.contentWindow) return;
+      frame.contentWindow.postMessage(
+        { source: "hf-parent", type: "control", action, ...(timeSeconds !== undefined ? { timeSeconds } : {}) },
+        "*",
+      );
+    };
+
+    const fmt = (s) => `${s.toFixed(1)}s`;
+    const updateUi = () => {
+      if (playBtn) playBtn.textContent = playing ? "❚❚ Pause" : "▶ Play";
+      if (scrub) scrub.value = String(currentTime);
+      if (timeEl) timeEl.textContent = `${fmt(currentTime)} / ${fmt(duration)}`;
+    };
+
+    const togglePlay = () => {
+      if (!liveMode) return;
+      if (playing) {
+        send("pause");
+        playing = false;
+      } else {
+        if (currentTime >= duration - 0.05) send("seek", 0);
+        send("play");
+        playing = true;
+      }
+      updateUi();
+    };
+
+    const seekTo = (t) => {
+      currentTime = Math.max(0, Math.min(duration, t));
+      send("pause");
+      send("seek", currentTime);
+      playing = false;
+      updateUi();
+    };
+
+    window.addEventListener("message", (event) => {
+      if (!frame || event.source !== frame.contentWindow) return;
+      const msg = event.data;
+      if (!msg || msg.source !== "hf-preview") return;
+      if (msg.type === "ready") {
+        // Auto-start playback once ready so the viewer feels alive immediately
+        send("seek", 0);
+        send("play");
+        playing = true;
+        updateUi();
+      } else if (msg.type === "state") {
+        if (typeof msg.currentTime === "number") currentTime = msg.currentTime;
+        if (typeof msg.isPlaying === "boolean") playing = msg.isPlaying;
+        if (msg.ended && loop && liveMode) {
+          send("seek", 0);
+          send("play");
+          playing = true;
+        }
+        updateUi();
+      }
+    });
+
+    playBtn?.addEventListener("click", togglePlay);
+    stageBtn?.addEventListener("click", togglePlay);
+    prevBtn?.addEventListener("click", () => seekTo(currentTime - 1 / fps));
+    nextBtn?.addEventListener("click", () => seekTo(currentTime + 1 / fps));
+    loopBtn?.addEventListener("click", () => {
+      loop = !loop;
+      loopBtn.classList.toggle("is-active", loop);
+    });
+    scrub?.addEventListener("input", () => seekTo(Number(scrub.value)));
+
+    const setMode = (mode) => {
+      liveMode = mode === "live" && Boolean(frame);
+      if (liveHost) liveHost.hidden = !liveMode;
+      if (liveControls) liveControls.hidden = !liveMode;
+      if (video) {
+        video.hidden = liveMode;
+        if (liveMode) video.pause();
+        else {
+          send("pause");
+          playing = false;
+          updateUi();
+        }
+      }
+      modeLive?.classList.toggle("is-active", liveMode);
+      modeMp4?.classList.toggle("is-active", !liveMode);
+      if (liveMode) fitFrame();
+    };
+
+    modeLive?.addEventListener("click", () => setMode("live"));
+    modeMp4?.addEventListener("click", () => setMode("mp4"));
+
+    window.addEventListener("keydown", (e) => {
+      if (!liveMode) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === ",") {
+        e.preventDefault();
+        seekTo(currentTime - 1 / fps);
+      } else if (e.key === ".") {
+        e.preventDefault();
+        seekTo(currentTime + 1 / fps);
+      }
+    });
+  })();
+</script>
+
+<style>
+  .anim-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .anim-stage-wrap {
+    position: relative;
+    width: 100%;
+    max-height: 620px;
+    background: var(--stage-anim);
+    overflow: hidden;
+  }
+
+  .anim-live-host {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .anim-live-host iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .stage-click-catcher {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .anim-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #000;
+  }
+
+  .anim-transport {
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    background: var(--surface);
+  }
+
+  .transport-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .transport-btns {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .t-btn {
+    padding: 0.34rem 0.62rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .t-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--fg);
+  }
+
+  .t-btn-play {
+    min-width: 78px;
+    background: var(--accent);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .t-btn-play:hover {
+    background: color-mix(in srgb, var(--accent) 88%, #000);
+    color: #fff;
+  }
+
+  .t-btn.is-active {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--accent);
+  }
+
+  .scrubber-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+  }
+
+  .scrubber {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .beat-markers {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: -5px;
+    height: 6px;
+    pointer-events: none;
+  }
+
+  .beat-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f97316;
+    transform: translateX(-50%);
+  }
+
+  .timecode {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--fg-secondary);
+    font-variant-numeric: tabular-nums;
+    min-width: 96px;
+    text-align: right;
+  }
+
+  .transport-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .mode-switch {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .ctrl-btn {
+    padding: 0.28rem 0.62rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--fg-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .ctrl-btn.is-active {
+    background: var(--anim-bg);
+    border-color: color-mix(in srgb, var(--anim-color) 35%, transparent);
+    color: var(--anim-color);
+  }
+
+  .viewer-specs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+  }
+</style>

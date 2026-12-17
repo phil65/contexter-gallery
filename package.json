@@ -1,0 +1,30 @@
+{
+  "name": "contexter-gallery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Curated gallery of AI-generated Contexter documents (animations, CAD parts, and more) with interactive viewers and a machine-readable index",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "prepare:entries": "bun run scripts/build-entries.ts",
+    "build": "bun run prepare:entries && astro build",
+    "build:site": "astro build",
+    "preview": "astro preview",
+    "import": "bun run scripts/import.ts",
+    "typecheck": "astro check && tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "marked": "^15.0.0",
+    "parse5": "^8.0.0",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@types/bun": "^1.3.5",
+    "playwright-core": "^1.58.0",
+    "typescript": "^5.9.3"
+  }
+}

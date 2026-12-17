@@ -1,0 +1,209 @@
+---
+import type { SourceSnippet } from "../lib/gallery.ts";
+import { formatBytes } from "../lib/markdown.ts";
+
+interface Props {
+  sources: SourceSnippet[];
+}
+
+const { sources } = Astro.props;
+---
+
+<details class="source-box" open={sources.length === 1 && (sources[0]?.lines ?? 0) <= 180}>
+  <summary class="source-summary">
+    <div class="source-summary-left">
+      <span class="source-title">Source</span>
+      <span class="chip">{sources.length === 1 ? sources[0]!.name : `${sources.length} files`}</span>
+      <span class="source-meta">
+        {sources.reduce((s, f) => s + f.lines, 0)} lines · {formatBytes(sources.reduce((s, f) => s + f.bytes, 0))}
+      </span>
+    </div>
+    <span class="source-chevron">Toggle</span>
+  </summary>
+
+  <div class="source-body" id="source-explorer">
+    {
+      sources.length > 1 && (
+        <div class="source-tabs" role="tablist">
+          {sources.map((file, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={["source-tab", { "is-active": idx === 0 }]}
+              data-src-idx={idx}
+            >
+              {file.name}
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      sources.map((file, idx) => (
+        <div class="source-panel" data-src-panel={idx} hidden={idx !== 0}>
+          <div class="source-panel-bar">
+            <span class="source-file-info">
+              <code>{file.name}</code> · {file.lines} lines · {formatBytes(file.bytes)}
+            </span>
+            <button type="button" class="copy-btn" data-copy-panel={idx}>
+              Copy source
+            </button>
+          </div>
+          <pre class="source-pre"><code>{file.content}</code></pre>
+        </div>
+      ))
+    }
+  </div>
+</details>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById("source-explorer");
+    if (!root) return;
+    const tabs = [...root.querySelectorAll("[data-src-idx]")];
+    const panels = [...root.querySelectorAll("[data-src-panel]")];
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        const idx = tab.dataset.srcIdx;
+        for (const t of tabs) t.classList.toggle("is-active", t.dataset.srcIdx === idx);
+        for (const p of panels) p.hidden = p.dataset.srcPanel !== idx;
+      });
+    }
+
+    for (const btn of root.querySelectorAll("[data-copy-panel]")) {
+      btn.addEventListener("click", async () => {
+        const panel = root.querySelector(`[data-src-panel="${btn.dataset.copyPanel}"]`);
+        const text = panel?.querySelector("code")?.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch {}
+      });
+    }
+  })();
+</script>
+
+<style>
+  .source-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .source-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.85rem 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    user-select: none;
+  }
+
+  .source-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .source-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  .source-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .source-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .source-chevron {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .source-body {
+    border-top: 1px solid var(--border);
+  }
+
+  .source-tabs {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem 0;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .source-tab {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: transparent;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .source-tab.is-active {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--fg);
+  }
+
+  .source-panel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-subtle) 50%, var(--surface));
+  }
+
+  .source-file-info {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+  }
+
+  .copy-btn {
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg-secondary);
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
+
+  .source-pre {
+    margin: 0;
+    padding: 1rem;
+    max-height: 460px;
+    overflow: auto;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    background: var(--bg);
+    color: var(--fg-secondary);
+  }
+</style>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html
+  data-composition-variables='[{"id":"headline","type":"string","label":"Headline","default":"Motion, written as text"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #0b1020;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        font-family: Inter, sans-serif;
+        color: #f8fafc;
+        background: radial-gradient(circle at 30% 20%, #1e293b, #0b1020 70%);
+      }
+      #title h1 {
+        position: absolute;
+        left: 120px;
+        top: 250px;
+        margin: 0;
+        font-size: 88px;
+        font-weight: 900;
+        letter-spacing: -2px;
+      }
+      #title p {
+        position: absolute;
+        left: 124px;
+        top: 370px;
+        margin: 0;
+        font-size: 32px;
+        color: #94a3b8;
+      }
+      #shapes {
+        position: absolute;
+        inset: 0;
+      }
+      .shape {
+        position: absolute;
+        top: 290px;
+        width: 140px;
+        height: 140px;
+        border-radius: 32px;
+        background: #6366f1;
+      }
+      #outro h2 {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 560px;
+        margin: 0;
+        text-align: center;
+        font-size: 44px;
+        font-weight: 700;
+      }
+      #corner {
+        position: absolute;
+        left: 120px;
+        top: 64px;
+        font: 700 20px "JetBrains Mono", monospace;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #94a3b8;
+      }
+      #progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 8px;
+        background: #f97316;
+        transform-origin: 0 50%;
+      }
+    </style>
+    <script src="vendor/anime.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-no-timeline
+      data-start="0"
+      data-duration="6"
+      data-width="1280"
+      data-height="720"
+    >
+      <div id="title" class="clip" data-start="0" data-duration="2.7" data-track-index="1">
+        <h1 id="headline" data-var-text="headline">Motion, written as text</h1>
+        <p id="subtitle">HTML, CSS and anime.js</p>
+      </div>
+
+      <div
+        id="shapes"
+        class="clip"
+        data-start="title"
+        data-duration="1.8"
+        data-track-index="2"
+        data-beat="shapes"
+      >
+        <div class="shape" style="left: 210px"></div>
+        <div class="shape" style="left: 390px"></div>
+        <div class="shape" style="left: 570px"></div>
+        <div class="shape" style="left: 750px"></div>
+        <div class="shape" style="left: 930px"></div>
+      </div>
+
+      <div id="outro" class="clip" data-start="shapes - 0.7" data-duration="2.2" data-track-index="1">
+        <h2 id="outro-text">Change the source, the timeline follows</h2>
+      </div>
+
+      <div id="corner">anime.js · 6 s</div>
+      <div id="progress"></div>
+    </div>
+
+    <script>
+      const tl = anime.createTimeline({ autoplay: false });
+      tl.add("#progress", { scaleX: [0, 1], duration: 6000, ease: "linear" }, 0)
+        .add("#headline", { opacity: [0, 1], y: [40, 0], duration: 700, ease: "outCubic" }, 150)
+        .add("#subtitle", { opacity: [0, 1], duration: 500, ease: "outQuad" }, 450)
+        .add("#title", { opacity: [1, 0], y: [0, -24], duration: 350, ease: "inQuad" }, 2300)
+        .add(
+          ".shape",
+          { opacity: [0, 1], scale: [0.4, 1], rotate: [-30, 0], duration: 600, ease: "outBack(1.6)" },
+          anime.stagger(90, { start: 2700 }),
+        )
+        .add(".shape", { backgroundColor: ["#6366f1", "#f97316"], duration: 500 }, 3500)
+        .add(".shape", { opacity: [1, 0], y: [0, 30], duration: 300, ease: "inQuad" }, 4150)
+        .add("#outro-text", { opacity: [0, 1], scale: [0.92, 1], duration: 500, ease: "outCubic" }, 3800);
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

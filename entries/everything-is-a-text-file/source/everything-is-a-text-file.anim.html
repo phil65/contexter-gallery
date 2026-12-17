@@ -1,0 +1,169 @@
+<!doctype html>
+<html
+  data-composition-variables='[{"id":"tagline","type":"string","label":"Tagline","default":"One workspace. Every format as text."}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #f8f7f4;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        font-family: Inter, sans-serif;
+        color: #0f172a;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(79, 70, 229, 0.13), transparent 42%),
+          radial-gradient(circle at 18% 85%, rgba(13, 148, 136, 0.12), transparent 44%),
+          #f8f7f4;
+      }
+      #kicker {
+        position: absolute;
+        left: 96px;
+        top: 84px;
+        font: 700 18px "JetBrains Mono", monospace;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #4f46e5;
+      }
+      #hero-title {
+        position: absolute;
+        left: 96px;
+        top: 132px;
+        width: 960px;
+        margin: 0;
+        font-size: 78px;
+        font-weight: 900;
+        letter-spacing: -2.5px;
+        line-height: 1.05;
+      }
+      #hero-sub {
+        position: absolute;
+        left: 96px;
+        top: 312px;
+        margin: 0;
+        font-size: 28px;
+        color: #475569;
+      }
+      #format-row {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        top: 416px;
+        display: flex;
+        gap: 18px;
+      }
+      .fmt-card {
+        flex: 1;
+        padding: 22px 20px;
+        border-radius: 18px;
+        background: #ffffff;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.16);
+      }
+      .fmt-ext {
+        font: 700 18px "JetBrains Mono", monospace;
+        margin-bottom: 8px;
+      }
+      .fmt-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .c-indigo { color: #4f46e5; }
+      .c-violet { color: #7c3aed; }
+      .c-teal { color: #0f766e; }
+      .c-amber { color: #b45309; }
+      .c-rose { color: #be123c; }
+      #cta-line {
+        position: absolute;
+        left: 96px;
+        bottom: 72px;
+        font: 700 22px "JetBrains Mono", monospace;
+        color: #334155;
+      }
+      #accent-bar {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 8px;
+        background: linear-gradient(90deg, #4f46e5, #7c3aed, #0d9488);
+        transform-origin: 0 50%;
+      }
+    </style>
+    <script src="vendor/anime.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-no-timeline
+      data-start="0"
+      data-duration="7"
+      data-width="1280"
+      data-height="720"
+    >
+      <div id="headline-clip" class="clip" data-start="0" data-duration="7" data-track-index="1" data-beat="headline">
+        <div id="kicker">CONTEXTER · TEXT-NATIVE AI WORKSPACE</div>
+        <h1 id="hero-title">Everything is a text file.</h1>
+        <p id="hero-sub" data-var-text="tagline">One workspace. Every format as text.</p>
+      </div>
+
+      <div id="formats-clip" class="clip" data-start="1.6" data-duration="5.4" data-track-index="2" data-beat="formats">
+        <div id="format-row">
+          <div class="fmt-card">
+            <div class="fmt-ext c-violet">.anim.html</div>
+            <div class="fmt-name">Animations</div>
+          </div>
+          <div class="fmt-card">
+            <div class="fmt-ext c-teal">.cad.json</div>
+            <div class="fmt-name">3D CAD</div>
+          </div>
+          <div class="fmt-card">
+            <div class="fmt-ext c-indigo">.slides.md</div>
+            <div class="fmt-name">Slide Decks</div>
+          </div>
+          <div class="fmt-card">
+            <div class="fmt-ext c-amber">.typ</div>
+            <div class="fmt-name">Typst PDFs</div>
+          </div>
+          <div class="fmt-card">
+            <div class="fmt-ext c-rose">.wiring.yaml</div>
+            <div class="fmt-name">Harnesses</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer-clip" class="clip" data-start="3.8" data-duration="3.2" data-track-index="1" data-beat="outro">
+        <div id="cta-line">diffable · versioned · rendered on demand · contexter.net</div>
+      </div>
+
+      <div id="accent-bar"></div>
+    </div>
+
+    <script>
+      const tl = anime.createTimeline({ autoplay: false });
+
+      tl.add("#accent-bar", { scaleX: [0, 1], duration: 7000, ease: "linear" }, 0)
+        .add("#kicker", { opacity: [0, 1], y: [18, 0], duration: 500, ease: "outCubic" }, 100)
+        .add("#hero-title", { opacity: [0, 1], y: [36, 0], duration: 750, ease: "outCubic" }, 250)
+        .add("#hero-sub", { opacity: [0, 1], y: [20, 0], duration: 600, ease: "outCubic" }, 650)
+        .add(
+          ".fmt-card",
+          { opacity: [0, 1], y: [34, 0], scale: [0.92, 1], duration: 650, ease: "outBack(1.4)" },
+          anime.stagger(110, { start: 1650 }),
+        )
+        .add(".fmt-card", { y: [0, -10, 0], duration: 700, ease: "inOutSine" }, anime.stagger(90, { start: 3400 }))
+        .add("#cta-line", { opacity: [0, 1], y: [14, 0], duration: 550, ease: "outCubic" }, 3900);
+
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,450 @@
+---
+import GalleryCard from "../components/GalleryCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadGalleryIndex } from "../lib/gallery.ts";
+import { ENTRY_TYPE_ORDER, ENTRY_TYPES } from "../lib/schema.ts";
+
+const index = loadGalleryIndex();
+const defaultCount = index.entries.filter((e) => e.default).length;
+---
+
+<BaseLayout
+  title="Contexter Gallery"
+  description="Curated gallery of AI-generated Contexter animations, parametric CAD parts, and text-native documents."
+>
+  <main class="container page-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AI-Generated Artifacts · Text-Native Formats</p>
+        <h1>Contexter Gallery</h1>
+        <p class="hero-lead">
+          Interactive animations and parametric 3D parts authored as plain text files by AI agents —
+          with live previews, downloadable sources, and honest model &amp; eval provenance.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-num">{index.count}</span>
+          <span class="stat-label">Artifacts</span>
+        </div>
+        {
+          ENTRY_TYPE_ORDER.map((type) => (
+            <div class="stat-card">
+              <span class="stat-num">{index.types[type].count}</span>
+              <span class="stat-label">{ENTRY_TYPES[type].plural}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter gallery">
+      <div class="type-tabs" role="tablist" aria-label="Document type">
+        <button type="button" role="tab" class="tab-btn is-active" data-filter-type="all">
+          All <span class="tab-count">{index.count}</span>
+        </button>
+        {
+          ENTRY_TYPE_ORDER.map((type) => (
+            <button type="button" role="tab" class="tab-btn" data-filter-type={type}>
+              {ENTRY_TYPES[type].plural}
+              <span class="tab-count">{index.types[type].count}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="toolbar-right">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="gallery-search"
+            placeholder="Search name, tag, model… (/)"
+            autocomplete="off"
+          />
+        </div>
+
+        <select id="gallery-sort" aria-label="Sort entries">
+          <option value="curated">Curated</option>
+          <option value="score">Highest judge score</option>
+          <option value="newest">Newest</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+
+        <label class="toggle-all">
+          <input type="checkbox" id="gallery-all" />
+          <span>Show all</span>
+        </label>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <span id="gallery-count">Showing {defaultCount} curated of {index.count}</span>
+      <span class="status-hint">Hover cards to preview motion · Click for live 3D &amp; HTML players</span>
+    </div>
+
+    <section class="gallery-grid" id="gallery-grid">
+      {index.entries.map((entry) => <GalleryCard entry={entry} />)}
+    </section>
+
+    <div class="empty-state" id="gallery-empty" hidden>
+      <p>No entries match your current filter.</p>
+      <button type="button" class="btn" id="gallery-reset">Reset filters</button>
+    </div>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const grid = document.getElementById("gallery-grid");
+      const search = document.getElementById("gallery-search");
+      const sortSel = document.getElementById("gallery-sort");
+      const showAll = document.getElementById("gallery-all");
+      const countEl = document.getElementById("gallery-count");
+      const emptyEl = document.getElementById("gallery-empty");
+      const resetBtn = document.getElementById("gallery-reset");
+      const tabBtns = [...document.querySelectorAll("[data-filter-type]")];
+      if (!grid || !search || !sortSel || !showAll) return;
+
+      const cards = [...grid.querySelectorAll(".g-card")];
+      let activeType = "all";
+
+      const syncTabs = () => {
+        for (const btn of tabBtns) {
+          btn.classList.toggle("is-active", btn.dataset.filterType === activeType);
+        }
+      };
+
+      const applySort = () => {
+        const mode = sortSel.value;
+        const sorted = [...cards].sort((a, b) => {
+          if (mode === "score") {
+            return Number(b.dataset.score) - Number(a.dataset.score) || a.dataset.name.localeCompare(b.dataset.name);
+          }
+          if (mode === "newest") {
+            return (b.dataset.added || "").localeCompare(a.dataset.added || "") || Number(b.dataset.score) - Number(a.dataset.score);
+          }
+          if (mode === "name") {
+            return a.dataset.name.localeCompare(b.dataset.name);
+          }
+          // Curated: featured -> default -> score -> name
+          return (
+            Number(b.dataset.featured) - Number(a.dataset.featured) ||
+            Number(b.dataset.default) - Number(a.dataset.default) ||
+            Number(b.dataset.score) - Number(a.dataset.score) ||
+            a.dataset.name.localeCompare(b.dataset.name)
+          );
+        });
+        for (const c of sorted) grid.appendChild(c);
+      };
+
+      const apply = () => {
+        applySort();
+        const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let shown = 0;
+        let matchingTypeTotal = 0;
+
+        for (const card of cards) {
+          const typeOk = activeType === "all" || card.dataset.type === activeType;
+          if (typeOk) matchingTypeTotal++;
+          const queryOk = words.every((w) => (card.dataset.search || "").includes(w));
+          // When searching, search across all entries automatically so users find variants too
+          const visibilityOk = showAll.checked || words.length > 0 || card.dataset.default === "1";
+          const visible = typeOk && queryOk && visibilityOk;
+          card.hidden = !visible;
+          if (visible) shown++;
+        }
+
+        if (countEl) {
+          const scope = activeType === "all" ? "" : ` in ${activeType.toUpperCase()}`;
+          countEl.textContent = `Showing ${shown} of ${matchingTypeTotal}${scope}`;
+        }
+        if (emptyEl) emptyEl.hidden = shown > 0;
+
+        const url = new URL(location.href);
+        if (activeType !== "all") url.searchParams.set("type", activeType);
+        else url.searchParams.delete("type");
+        if (search.value.trim()) url.searchParams.set("q", search.value.trim());
+        else url.searchParams.delete("q");
+        if (showAll.checked) url.searchParams.set("all", "1");
+        else url.searchParams.delete("all");
+        if (sortSel.value !== "curated") url.searchParams.set("sort", sortSel.value);
+        else url.searchParams.delete("sort");
+        history.replaceState(null, "", url);
+      };
+
+      // Restore state from URL query params
+      const qp = new URLSearchParams(location.search);
+      const qType = qp.get("type");
+      if (qType && tabBtns.some((b) => b.dataset.filterType === qType)) activeType = qType;
+      search.value = qp.get("q") ?? "";
+      showAll.checked = qp.get("all") === "1";
+      const qSort = qp.get("sort");
+      if (qSort && [...sortSel.options].some((o) => o.value === qSort)) sortSel.value = qSort;
+      syncTabs();
+      apply();
+
+      for (const btn of tabBtns) {
+        btn.addEventListener("click", () => {
+          activeType = btn.dataset.filterType || "all";
+          syncTabs();
+          apply();
+        });
+      }
+      search.addEventListener("input", apply);
+      sortSel.addEventListener("change", apply);
+      showAll.addEventListener("change", apply);
+      resetBtn?.addEventListener("click", () => {
+        activeType = "all";
+        search.value = "";
+        showAll.checked = false;
+        sortSel.value = "curated";
+        syncTabs();
+        apply();
+      });
+
+      // `/` focuses search
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== search && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName || "")) {
+          e.preventDefault();
+          search.focus();
+        }
+      });
+
+      // Card hover previews: CAD WebP turntable + Animation MP4 preview
+      for (const card of cards) {
+        const img = card.querySelector("img[data-hover-img]");
+        if (img) {
+          const still = img.getAttribute("src");
+          const anim = img.getAttribute("data-hover-img");
+          card.addEventListener("mouseenter", () => { if (anim) img.setAttribute("src", anim); });
+          card.addEventListener("mouseleave", () => { if (still) img.setAttribute("src", still); });
+        }
+
+        const vid = card.querySelector("video[data-src]");
+        if (vid) {
+          card.addEventListener("mouseenter", () => {
+            if (!vid.getAttribute("src")) vid.setAttribute("src", vid.dataset.src);
+            vid.currentTime = 0;
+            vid.play().then(() => vid.classList.add("is-playing")).catch(() => {});
+          });
+          card.addEventListener("mouseleave", () => {
+            vid.classList.remove("is-playing");
+            vid.pause();
+          });
+        }
+      }
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .page-main {
+    padding-top: 2.25rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-copy {
+    max-width: 680px;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero h1 {
+    margin: 0 0 0.55rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .hero-lead {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--fg-secondary);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .stat-card {
+    min-width: 96px;
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--fg);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.65rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 0.9rem;
+  }
+
+  .type-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--bg-subtle);
+    padding: 0.22rem;
+    border-radius: 10px;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--fg-secondary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--fg);
+  }
+
+  .tab-btn.is-active {
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+  }
+
+  .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 190px;
+    max-width: 300px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 0.44rem 0.78rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.86rem;
+  }
+
+  .search-wrap input:focus {
+    outline: 2px solid var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  #gallery-sort {
+    padding: 0.44rem 0.65rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .toggle-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    color: var(--fg-secondary);
+    cursor: pointer;
+    user-select: none;
+    padding: 0 0.25rem;
+  }
+
+  .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin-bottom: 1.1rem;
+    padding: 0 0.15rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 720px) {
+    .toolbar-right {
+      justify-content: stretch;
+    }
+    .search-wrap {
+      max-width: none;
+    }
+    .status-hint {
+      display: none;
+    }
+  }
+</style>

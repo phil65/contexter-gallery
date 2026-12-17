@@ -1,0 +1,302 @@
+---
+import { assetUrl, entryUrl, formatDuration, shortModelLabel } from "../lib/gallery.ts";
+import { ENTRY_TYPES, type GalleryEntry } from "../lib/schema.ts";
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const href = entryUrl(base, entry.slug);
+const thumbUrl = entry.media.thumbnail ? assetUrl(base, entry.media.thumbnail.path) : null;
+const hoverUrl = entry.media.hover ? assetUrl(base, entry.media.hover.path) : null;
+const hoverKind = entry.media.hover?.kind ?? null;
+const modelLabel = shortModelLabel(entry);
+const typeSpec = ENTRY_TYPES[entry.type];
+
+const searchHaystack = [
+  entry.name,
+  entry.kind,
+  entry.type,
+  typeSpec.label,
+  entry.group ?? "",
+  ...entry.tags,
+  modelLabel ?? "",
+  entry.summary,
+  entry.prompt ?? "",
+]
+  .join(" ")
+  .toLowerCase();
+---
+
+<a
+  class:list={["g-card", { "is-secondary": !entry.default }]}
+  href={href}
+  data-type={entry.type}
+  data-default={entry.default ? "1" : "0"}
+  data-score={entry.score ?? -1}
+  data-added={entry.added}
+  data-name={entry.name.toLowerCase()}
+  data-featured={entry.featured ? "1" : "0"}
+  data-search={searchHaystack}
+>
+  <div class:list={["g-stage", `g-stage-${entry.type}`]}>
+    {
+      thumbUrl ? (
+        <img
+          class="g-thumb"
+          src={thumbUrl}
+          alt={entry.name}
+          loading="lazy"
+          decoding="async"
+          data-hover-img={hoverKind === "image" && hoverUrl ? hoverUrl : undefined}
+        />
+      ) : (
+        <div class="g-placeholder">{typeSpec.label}</div>
+      )
+    }
+
+    {
+      hoverKind === "video" && hoverUrl && (
+        <video
+          class="g-hover-video"
+          data-src={hoverUrl}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+        />
+      )
+    }
+
+    <div class="g-overlay-bottom">
+      <div class="g-stage-badges">
+        {entry.type === "anim" && entry.anim && (
+          <span class="g-media-pill">▶ {formatDuration(entry.anim.duration)}</span>
+        )}
+        {entry.type === "cad" && entry.cad?.hasMotion && (
+          <span class="g-media-pill">⟳ Motion</span>
+        )}
+        {entry.type === "cad" && <span class="g-media-pill">3D</span>}
+      </div>
+    </div>
+  </div>
+
+  <div class="g-body">
+    <div class="g-kicker-row">
+      <span class="type-pill" data-type={entry.type}>{typeSpec.label}</span>
+      {entry.featured && <span class="g-star" title="Featured">★</span>}
+    </div>
+    <h3 class="g-title">{entry.name}</h3>
+    <p class="g-summary">{entry.summary || entry.kind}</p>
+
+    <div class="g-meta-row">
+      <div class="g-meta-left">
+        {modelLabel && <span class="chip">{modelLabel}</span>}
+        {entry.score !== null && (
+          <span class="chip chip-score" title="LLM Judge score (50 = typical)">
+            Judge {entry.score}
+          </span>
+        )}
+        {!entry.default && <span class="chip chip-muted">{entry.selectionReason}</span>}
+      </div>
+      {entry.type === "cad" && entry.cad && (
+        <span class="g-stat">{entry.cad.params.length} params</span>
+      )}
+      {entry.type === "anim" && entry.anim && (
+        <span class="g-stat">{entry.anim.width}×{entry.anim.height}</span>
+      )}
+    </div>
+  </div>
+</a>
+
+<style>
+  .g-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .g-card[hidden] {
+    display: none;
+  }
+
+  .g-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+    text-decoration: none;
+  }
+
+  .g-card.is-secondary {
+    opacity: 0.82;
+  }
+
+  .g-card.is-secondary:hover {
+    opacity: 1;
+  }
+
+  .g-stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .g-stage-cad {
+    background: #ffffff;
+  }
+
+  .g-stage-anim {
+    background: var(--stage-anim);
+  }
+
+  .g-thumb,
+  .g-hover-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .g-stage-cad .g-thumb {
+    object-fit: contain;
+  }
+
+  .g-stage-anim .g-thumb,
+  .g-stage-anim .g-hover-video {
+    object-fit: cover;
+  }
+
+  .g-hover-video {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .g-card:hover .g-hover-video.is-playing {
+    opacity: 1;
+  }
+
+  .g-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+  }
+
+  .g-overlay-bottom {
+    position: absolute;
+    bottom: 0.6rem;
+    right: 0.65rem;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .g-stage-badges {
+    display: inline-flex;
+    gap: 0.3rem;
+  }
+
+  .g-media-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.16rem 0.48rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.76);
+    color: #f8fafc;
+    backdrop-filter: blur(8px);
+  }
+
+  .g-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem 0.95rem;
+    flex: 1;
+  }
+
+  .g-kicker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .g-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    line-height: 1.3;
+  }
+
+  .g-star {
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .g-summary {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--fg-muted);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .g-meta-row {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .g-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .chip-score {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .chip-muted {
+    font-size: 0.7rem;
+    color: var(--fg-muted);
+  }
+
+  .g-stat {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+  }
+</style>

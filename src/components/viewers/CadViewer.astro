@@ -1,0 +1,224 @@
+---
+import { assetUrl } from "../../lib/gallery.ts";
+import type { GalleryEntry } from "../../lib/schema.ts";
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const glbUrl = entry.media.viewer?.kind === "glb" ? assetUrl(base, entry.media.viewer.path) : null;
+const stillUrl = entry.media.still ? assetUrl(base, entry.media.still.path) : null;
+const turntableUrl = entry.media.hover?.kind === "image" ? assetUrl(base, entry.media.hover.path) : null;
+---
+
+<div class="viewer-shell" id="cad-viewer-shell">
+  <div class="cad-stage">
+    {
+      glbUrl ? (
+        <model-viewer
+          id="cad-mv"
+          src={glbUrl}
+          poster={stillUrl ?? undefined}
+          alt={entry.name}
+          camera-controls
+          touch-action="pan-y"
+          auto-rotate
+          auto-rotate-delay="1200"
+          rotation-per-second="18deg"
+          shadow-intensity="0.7"
+          exposure="1.06"
+        />
+      ) : stillUrl ? (
+        <img class="cad-still" src={stillUrl} alt={entry.name} />
+      ) : null
+    }
+    {
+      turntableUrl && (
+        <img
+          id="cad-turntable"
+          class="cad-turntable"
+          src={turntableUrl}
+          alt={`${entry.name} turntable`}
+          hidden
+        />
+      )
+    }
+  </div>
+
+  <div class="viewer-bar">
+    <div class="viewer-controls">
+      {
+        glbUrl && (
+          <>
+            <button type="button" class="ctrl-btn is-active" id="cad-mode-3d">
+              Interactive 3D
+            </button>
+            {turntableUrl && (
+              <button type="button" class="ctrl-btn" id="cad-mode-turn">
+                Turntable
+              </button>
+            )}
+            <button type="button" class="ctrl-btn is-active" id="cad-rotate">
+              ⟳ Auto-rotate
+            </button>
+            <button type="button" class="ctrl-btn" id="cad-reset">
+              Reset view
+            </button>
+          </>
+        )
+      }
+    </div>
+    {
+      entry.cad && (
+        <div class="viewer-specs">
+          <span>{entry.cad.params.length} params</span>
+          <span>·</span>
+          <span>{entry.cad.steps} steps</span>
+          {entry.cad.components > 0 && (
+            <>
+              <span>·</span>
+              <span>{entry.cad.components} components</span>
+            </>
+          )}
+          {entry.cad.hasMotion && (
+            <>
+              <span>·</span>
+              <span class="spec-highlight">animated mechanism</span>
+            </>
+          )}
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const mv = document.getElementById("cad-mv");
+    const turn = document.getElementById("cad-turntable");
+    const btn3d = document.getElementById("cad-mode-3d");
+    const btnTurn = document.getElementById("cad-mode-turn");
+    const btnRot = document.getElementById("cad-rotate");
+    const btnReset = document.getElementById("cad-reset");
+    if (!mv) return;
+
+    const setMode = (mode) => {
+      const showTurn = mode === "turn" && turn;
+      mv.hidden = Boolean(showTurn);
+      if (turn) turn.hidden = !showTurn;
+      btn3d?.classList.toggle("is-active", !showTurn);
+      btnTurn?.classList.toggle("is-active", Boolean(showTurn));
+    };
+
+    btn3d?.addEventListener("click", () => setMode("3d"));
+    btnTurn?.addEventListener("click", () => setMode("turn"));
+
+    btnRot?.addEventListener("click", () => {
+      const on = mv.hasAttribute("auto-rotate");
+      if (on) mv.removeAttribute("auto-rotate");
+      else mv.setAttribute("auto-rotate", "");
+      btnRot.classList.toggle("is-active", !on);
+    });
+
+    btnReset?.addEventListener("click", () => {
+      mv.cameraOrbit = "auto auto auto";
+      mv.cameraTarget = "auto auto auto";
+      mv.fieldOfView = "auto";
+    });
+  })();
+</script>
+
+<style>
+  .viewer-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cad-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 580px;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--stage-cad) 75%, #fff), var(--stage-cad));
+    display: grid;
+    place-items: center;
+  }
+
+  :global([data-theme="dark"]) .cad-stage {
+    background: radial-gradient(circle at 50% 35%, #1e2538, #111520);
+  }
+
+  model-viewer {
+    width: 100%;
+    height: 100%;
+    --poster-color: transparent;
+  }
+
+  .cad-still,
+  .cad-turntable {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1.5rem;
+  }
+
+  .viewer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .viewer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .ctrl-btn {
+    padding: 0.34rem 0.68rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--fg-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .ctrl-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--fg);
+  }
+
+  .ctrl-btn.is-active {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--accent);
+  }
+
+  .viewer-specs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+  }
+
+  .spec-highlight {
+    color: var(--cad-color);
+    font-weight: 600;
+  }
+</style>
