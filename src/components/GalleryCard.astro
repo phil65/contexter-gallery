@@ -1,5 +1,6 @@
 ---
 import { assetUrl, entryUrl, formatDuration, shortModelLabel } from "../lib/gallery.ts";
+import { formatClock } from "../lib/music-player.ts";
 import { ENTRY_TYPES, type GalleryEntry } from "../lib/schema.ts";
 
 interface Props {
@@ -80,6 +81,9 @@ const searchHaystack = [
           <span class="g-media-pill">⟳ Motion</span>
         )}
         {entry.type === "cad" && <span class="g-media-pill">3D</span>}
+        {entry.type === "music" && entry.music && (
+          <span class="g-media-pill">♪ {formatClock(entry.music.duration, false)}</span>
+        )}
       </div>
     </div>
   </div>
@@ -107,6 +111,11 @@ const searchHaystack = [
       )}
       {entry.type === "anim" && entry.anim && (
         <span class="g-stat">{entry.anim.width}×{entry.anim.height}</span>
+      )}
+      {entry.type === "music" && entry.music && (
+        <span class="g-stat">
+          {entry.music.bpm} BPM{entry.music.key ? ` · ${entry.music.key}` : ""}
+        </span>
       )}
     </div>
   </div>
@@ -160,6 +169,15 @@ const searchHaystack = [
 
   .g-stage-anim {
     background: var(--stage-anim);
+  }
+
+  .g-stage-music {
+    background: var(--stage-music);
+  }
+
+  .g-stage-music .g-thumb {
+    object-fit: contain;
+    padding: 0.4rem;
   }
 
   .g-thumb,

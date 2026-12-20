@@ -22,6 +22,7 @@ import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { parseAnimDetails } from "../src/lib/anim-parse.ts";
 import { parseCadDetails } from "../src/lib/cad-parse.ts";
+import { musicDetails, parseMusicJson } from "../src/lib/music-parse.ts";
 import { summarizeMarkdown } from "../src/lib/markdown.ts";
 import {
   type DownloadAsset,
@@ -40,6 +41,19 @@ import {
 import { selectDefaults } from "../src/lib/select.ts";
 import { ANIM_HOMEPAGE, buildAnimArtifacts } from "./builders/anim.ts";
 import { buildCadArtifacts, CAD_HOMEPAGE, ensureFormcad } from "./builders/cad.ts";
+import { buildMusicArtifacts, MUSIC_HOMEPAGE, MUSIC_OUTPUTS } from "./builders/music.ts";
+
+const HOMEPAGES: Record<EntryType, string> = {
+  anim: ANIM_HOMEPAGE,
+  cad: CAD_HOMEPAGE,
+  music: MUSIC_HOMEPAGE,
+};
+
+const SOURCE_DESCRIPTIONS: Record<EntryType, string> = {
+  anim: "HyperFrames HTML source (Contexter .anim.html)",
+  cad: "Parametric formcad recipe (Contexter .cad.json)",
+  music: "Declarative multi-track song (Contexter .music.yaml)",
+};
 
 /** Bump whenever build output format/quality changes so cached entries rebuild. */
 export const BUILD_VERSION = 1;
@@ -206,6 +220,12 @@ export async function buildEntries(options: {
           vendorDir,
           outDir: tmp,
         });
+      } else if (p.entry.meta.type === "music") {
+        await buildMusicArtifacts({
+          sourcePath: p.fullPath,
+          mediaDir: p.entry.mediaDir,
+          outDir: tmp,
+        });
       }
       const produced = readdirSync(tmp).filter((f) => f !== STAMP && !f.startsWith("_")).sort();
       const ms = Math.round(performance.now() - started);
@@ -271,6 +291,8 @@ export async function buildEntries(options: {
     const threeMf = fileAsset(destDir, relBase, "model.3mf");
     const player = fileAsset(destDir, relBase, "player.html");
     const video = fileAsset(destDir, relBase, "preview.mp4");
+    const audio = fileAsset(destDir, relBase, MUSIC_OUTPUTS.audio);
+    const timeline = fileAsset(destDir, relBase, MUSIC_OUTPUTS.timeline);
 
     const downloads: DownloadAsset[] = [];
     if (entry.meta.type === "cad") {
@@ -279,15 +301,14 @@ export async function buildEntries(options: {
       if (glb) downloads.push({ id: "glb", label: "GLB", description: "3D mesh for viewers and the web", ...glb });
     } else if (entry.meta.type === "anim") {
       if (video) downloads.push({ id: "mp4", label: "MP4 Video", description: "Rendered H.264 preview clip", ...video });
+    } else if (entry.meta.type === "music") {
+      if (audio) downloads.push({ id: "mp3", label: "MP3", description: "Rendered song, 48 kHz stereo", ...audio });
     }
     const primarySource = sourceFiles.find((f) => f.primary)!;
     downloads.push({
       id: "source",
       label: primarySource.name,
-      description:
-        entry.meta.type === "cad"
-          ? "Parametric formcad recipe (Contexter .cad.json)"
-          : "HyperFrames HTML source (Contexter .anim.html)",
+      description: SOURCE_DESCRIPTIONS[entry.meta.type],
       path: primarySource.path,
       bytes: primarySource.bytes,
     });
@@ -295,6 +316,10 @@ export async function buildEntries(options: {
     const primaryText = readFileSync(p.fullPath, "utf8");
     const cad = entry.meta.type === "cad" ? parseCadDetails(primaryText) : undefined;
     const anim = entry.meta.type === "anim" ? parseAnimDetails(primaryText) : undefined;
+    const music =
+      entry.meta.type === "music" && timeline
+        ? musicDetails(parseMusicJson(readFileSync(join(destDir, MUSIC_OUTPUTS.timeline), "utf8")))
+        : undefined;
     const sel = selections.get(entry.slug)!;
 
     return {
@@ -307,7 +332,7 @@ export async function buildEntries(options: {
       description: entry.description,
       prompt: entry.meta.prompt ?? null,
       generator: entry.meta.generator,
-      generatorHomepage: entry.meta.type === "cad" ? CAD_HOMEPAGE : ANIM_HOMEPAGE,
+      generatorHomepage: HOMEPAGES[entry.meta.type],
       license: entry.meta.license,
       added: entry.meta.added,
       default: sel.default,
@@ -339,10 +364,13 @@ export async function buildEntries(options: {
             ? { viewer: { ...player, kind: "player" as const } }
             : {}),
         ...(video ? { video } : {}),
+        ...(audio ? { audio } : {}),
+        ...(timeline ? { timeline } : {}),
       },
       downloads,
       ...(cad ? { cad } : {}),
       ...(anim ? { anim } : {}),
+      ...(music ? { music } : {}),
     };
   });
 

@@ -1,0 +1,1241 @@
+---
+/**
+ * Music viewer: the rendered MP3 under a waveform (from `music.json`'s bins) with section
+ * bands, track lanes drawn from the note events, and the `.music.yaml` source with the notes
+ * that sound right now highlighted by their offsets. Without JS: a plain `<audio controls>`,
+ * the static waveform, lanes and source.
+ */
+import { assetUrl, loadEntrySources, loadMusicTimeline } from "../../lib/gallery.ts";
+import { barLabelStep, formatClock, segmentSource, trackColor } from "../../lib/music-player.ts";
+import type { GalleryEntry } from "../../lib/schema.ts";
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const timeline = loadMusicTimeline(entry);
+if (!timeline) throw new Error(`${entry.slug}: music entry without a built music.json`);
+
+const audioUrl = entry.media.audio ? assetUrl(base, entry.media.audio.path) : null;
+const timelineUrl = entry.media.timeline ? assetUrl(base, entry.media.timeline.path) : null;
+const source = loadEntrySources(entry).find((s) => s.primary);
+const sourceText = source?.content ?? "";
+
+const D = timeline.duration > 0 ? timeline.duration : 1;
+const barDur = (timeline.beatsPerBar * 60) / timeline.bpm;
+const pct = (t: number) => `${((Math.min(Math.max(t, 0), D) / D) * 100).toFixed(3)}%`;
+const f = (n: number, d = 2) => Number(n.toFixed(d));
+
+// Tokens: one per distinct [from, to] span; events point at them
+const tokenIds = new Map<string, number>();
+const tokens: [number, number][] = [];
+const tokenTracks: number[] = [];
+const eventTokens = timeline.events.map((ev) => {
+  const key = `${ev.from}:${ev.to}`;
+  let id = tokenIds.get(key);
+  if (id === undefined) {
+    id = tokens.length;
+    tokenIds.set(key, id);
+    tokens.push([ev.from, ev.to]);
+    tokenTracks.push(ev.track);
+  }
+  return id;
+});
+const segments = segmentSource(sourceText, tokens, tokenTracks);
+
+// Sections: one colour per distinct name, so a repeated section looks the same
+const sectionNames = [...new Set(timeline.sections.map((s) => s.name))];
+const sectionColor = (name: string) => trackColor(sectionNames.indexOf(name));
+
+// Waveform: peak and RMS as two paths of bars, drawn twice (base, and the played part clipped)
+const bins = timeline.analysis?.bins ?? [];
+// Scaled so the loudest bin nearly fills the row: a quiet mix still shows its shape
+const waveScale = 46 / Math.max(0.05, ...bins.map((b) => b[0]));
+const waveBars = (pick: 0 | 1) =>
+  bins
+    .map((b, i) => {
+      const h = Math.max(0.6, Math.min(46, b[pick] * waveScale));
+      return `M${f(i + 0.12)} ${f(50 - h)}h0.76v${f(h * 2)}h-0.76Z`;
+    })
+    .join("");
+const peakPath = waveBars(0);
+const rmsPath = waveBars(1);
+
+// Lanes: per track, its notes as blocks over time, the pitch as height within the lane
+const LANE_H = 26;
+const lanes = timeline.tracks.map((track, ti) => {
+  const items = timeline.events.map((ev, i) => ({ ev, i })).filter(({ ev }) => ev.track === ti);
+  const midis = items.map(({ ev }) => ev.midi);
+  const lo = midis.length ? Math.min(...midis) : 60;
+  const hi = midis.length ? Math.max(...midis) : 60;
+  const inner = LANE_H - 6;
+  const h = hi === lo ? inner * 0.8 : Math.min(9, Math.max(2.5, inner / (hi - lo + 1)));
+  const rects = items
+    .map(({ ev, i }) => {
+      const x = (ev.time / D) * 1000;
+      // A small gap (proportional, so back-to-back hits of a short song stay apart)
+      const span = (ev.duration / D) * 1000;
+      const w = Math.max(1.1, span - Math.max(0.35, span * 0.08));
+      const y = hi === lo ? 3 + (inner - h) / 2 : 3 + ((hi - ev.midi) / (hi - lo)) * (inner - h);
+      const op = Math.min(1, Math.max(0.5, 0.45 + ev.velocity * 0.5));
+      return `<rect class="mv-note" data-i="${i}" x="${f(x)}" y="${f(y)}" width="${f(Math.min(w, 1000 - x))}" height="${f(h)}" fill-opacity="${f(op)}"/>`;
+    })
+    .join("");
+  return {
+    name: track.name,
+    instrument: track.instrument,
+    color: trackColor(ti),
+    notes: items.length,
+    svg: `<svg class="mv-lane-svg" viewBox="0 0 1000 ${LANE_H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${rects}</svg>`,
+  };
+});
+
+// Grid: a line per bar, stronger at section starts
+const sectionStartBars = new Set(timeline.sections.map((s) => s.startBar));
+const gridLines = Array.from({ length: timeline.bars + 1 }, (_, b) => b)
+  .map((b) => {
+    const x = f(((b * barDur) / D) * 1000, 3);
+    const strong = b > 0 && b < timeline.bars && sectionStartBars.has(b + 1);
+    return `<line x1="${x}" x2="${x}" y1="0" y2="100" class="${strong ? "mv-grid-sec" : "mv-grid-bar"}"/>`;
+  })
+  .join("");
+
+const labelStep = barLabelStep(timeline.bars);
+const rulerBars = Array.from({ length: timeline.bars }, (_, b) => b + 1).filter((b) => (b - 1) % labelStep === 0);
+
+const a = timeline.analysis;
+const fmtDb = (v: number | null | undefined, unit: string) => (v === null || v === undefined ? "—" : `${v.toFixed(1)} ${unit}`);
+const bandPct = (v: number) => `${Math.round(v * 100)}%`;
+const meter = `${timeline.beatsPerBar}/4`;
+
+const clientData = {
+  duration: D,
+  barDur,
+  sections: timeline.sections.map((s) => [s.name, s.startTime, s.endTime] as const),
+  events: timeline.events.map((ev, i) => [ev.track, ev.time, ev.duration, eventTokens[i]!] as const),
+  tokens: segments.tokenSpans,
+  bins: bins.length,
+};
+const clientJson = JSON.stringify(clientData).replace(/</g, "\\u003c");
+---
+
+<div class="mv-shell" id="music-viewer" style={timeline.tracks.map((_, i) => `--c${i}: ${trackColor(i)};`).join(" ")}>
+  <div class="mv-stage">
+    <div class="mv-transport" id="mv-transport" hidden>
+      <button type="button" class="mv-play" id="mv-play" aria-label="Play" title="Play / pause (Space)">
+        <span class="mv-play-icon" aria-hidden="true">▶</span>
+      </button>
+      <div class="mv-clock" aria-label="Playback position">
+        <span id="mv-now">0:00.0</span><span class="mv-clock-sep">/</span><span>{formatClock(D)}</span>
+      </div>
+      <div class="mv-where" id="mv-where">Bar 1{timeline.sections[0] ? ` · ${timeline.sections[0].name}` : ""}</div>
+      <div class="mv-transport-end">
+        <span class="mv-keys" aria-hidden="true">Space play · ←/→ bar · PgUp/PgDn section</span>
+        <label class="mv-follow">
+          <input type="checkbox" id="mv-follow" checked />
+          Follow in source
+        </label>
+      </div>
+    </div>
+
+    <div class="mv-timeline" id="mv-timeline">
+      {
+        timeline.sections.length > 0 && (
+          <div class="mv-row mv-row-sections">
+            <div class="mv-label">Sections</div>
+            <div class="mv-track mv-sections">
+              {timeline.sections.map((s) => (
+                <button
+                  type="button"
+                  class="mv-section"
+                  data-seek={s.startTime}
+                  style={`left: ${pct(s.startTime)}; width: calc(${pct(s.endTime - s.startTime)} - 2px); --sc: ${sectionColor(s.name)};`}
+                  title={`${s.name} · bars ${s.startBar}–${s.endBar} · ${formatClock(s.startTime, false)}–${formatClock(s.endTime, false)}`}
+                  aria-label={`Go to ${s.name}, bar ${s.startBar}`}
+                >
+                  {s.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <div class="mv-row mv-row-wave">
+        <div class="mv-label">Audio</div>
+        <div
+          class="mv-track mv-wave mv-scrub"
+          id="mv-wave"
+          role="slider"
+          tabindex="0"
+          aria-label="Seek"
+          aria-valuemin="0"
+          aria-valuemax={f(D, 1)}
+          aria-valuenow="0"
+          aria-valuetext={`0:00 of ${formatClock(D, false)}`}
+        >
+          {
+            bins.length > 0 ? (
+              <svg class="mv-wave-svg" viewBox={`0 0 ${bins.length} 100`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="mv-played-clip">
+                    <rect id="mv-played-rect" x="0" y="0" width="0" height="100" />
+                  </clipPath>
+                  <g id="mv-wave-shape">
+                    <path d={peakPath} fill-opacity="0.38" />
+                    <path d={rmsPath} />
+                  </g>
+                </defs>
+                <line x1="0" x2={bins.length} y1="50" y2="50" class="mv-wave-axis" />
+                <use href="#mv-wave-shape" class="mv-wave-base" />
+                <use href="#mv-wave-shape" class="mv-wave-played" clip-path="url(#mv-played-clip)" />
+              </svg>
+            ) : (
+              <div class="mv-wave-empty">No audio analysis</div>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="mv-row mv-row-ruler">
+        <div class="mv-label">Bar</div>
+        <div class="mv-track mv-ruler mv-scrub" aria-hidden="true">
+          {rulerBars.map((b) => (
+            <span class:list={["mv-bar-num", { minor: (b - 1) % (labelStep * 2) !== 0 }]} style={`left: ${pct((b - 1) * barDur)};`}>{b}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="mv-lanes" id="mv-lanes">
+        {lanes.map((lane) => (
+          <div class="mv-row mv-row-lane" style={`--tc: ${lane.color};`}>
+            <div class="mv-label mv-lane-label" title={`${lane.name} (${lane.instrument}) · ${lane.notes} notes`}>
+              <span class="mv-dot" aria-hidden="true" />
+              <span class="mv-lane-name">{lane.name}</span>
+            </div>
+            <div class="mv-track mv-lane mv-scrub" set:html={lane.svg} />
+          </div>
+        ))}
+      </div>
+
+      <div class="mv-overlay" aria-hidden="true">
+        <svg class="mv-grid" viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false" set:html={gridLines} />
+        <div class="mv-playhead" id="mv-playhead" />
+      </div>
+    </div>
+  </div>
+
+  {
+    audioUrl ? (
+      <audio class="mv-audio" id="mv-audio" src={audioUrl} controls preload="metadata">
+        <a href={audioUrl}>Download the MP3</a>
+      </audio>
+    ) : (
+      <p class="mv-no-audio">No rendered audio for this song.</p>
+    )
+  }
+
+  <div class="mv-below">
+    <section class="mv-source" aria-label="Source">
+      <div class="mv-source-bar">
+        <span class="mv-source-info">
+          <code>{source?.name ?? "song.music.yaml"}</code> · {source?.lines ?? 0} lines
+          <span class="mv-source-hint">notes light up as they play; click a note in the lanes to find it</span>
+        </span>
+        <button type="button" class="mv-copy" id="mv-copy">Copy source</button>
+      </div>
+      <pre class="mv-source-pre" id="mv-source" tabindex="0" aria-label="Song source"><code set:html={segments.html} /></pre>
+    </section>
+
+    <aside class="mv-facts" aria-label="Song facts">
+      <dl class="mv-stats">
+        <div><dt>Tempo</dt><dd>{timeline.bpm} BPM</dd></div>
+        <div><dt>Key</dt><dd>{timeline.key ?? "—"}</dd></div>
+        <div><dt>Meter</dt><dd>{meter}</dd></div>
+        <div><dt>Bars</dt><dd>{timeline.bars}</dd></div>
+        <div><dt>Length</dt><dd>{formatClock(D)}</dd></div>
+        <div><dt>Notes</dt><dd>{timeline.events.length}</dd></div>
+        <div><dt>Loudness</dt><dd>{fmtDb(a?.lufs, "LUFS")}</dd></div>
+        <div><dt>Peak</dt><dd>{fmtDb(a?.peakDb, "dBFS")}</dd></div>
+        <div><dt>RMS</dt><dd>{fmtDb(a?.rmsDb, "dBFS")}</dd></div>
+      </dl>
+
+      {
+        a && (
+          <div class="mv-bands">
+            <div class="mv-facts-h">Band balance</div>
+            <div class="mv-band-bar" role="img" aria-label={`Low ${bandPct(a.bands.low)}, mid ${bandPct(a.bands.mid)}, high ${bandPct(a.bands.high)}`}>
+              <span class="mv-band low" style={`width: ${bandPct(a.bands.low)};`} />
+              <span class="mv-band mid" style={`width: ${bandPct(a.bands.mid)};`} />
+              <span class="mv-band high" style={`width: ${bandPct(a.bands.high)};`} />
+            </div>
+            <div class="mv-band-legend">
+              <span><i class="low" />low {bandPct(a.bands.low)}</span>
+              <span><i class="mid" />mid {bandPct(a.bands.mid)}</span>
+              <span><i class="high" />high {bandPct(a.bands.high)}</span>
+            </div>
+          </div>
+        )
+      }
+
+      <div class="mv-facts-h">Tracks</div>
+      <ul class="mv-track-list">
+        {lanes.map((lane) => (
+          <li style={`--tc: ${lane.color};`}>
+            <span class="mv-dot" aria-hidden="true" />
+            <span class="mv-tl-name">{lane.name}</span>
+            {lane.instrument !== lane.name && <span class="mv-tl-inst">{lane.instrument}</span>}
+            <span class="mv-tl-count">{lane.notes}</span>
+          </li>
+        ))}
+      </ul>
+
+      {
+        timeline.sections.length > 0 && (
+          <>
+            <div class="mv-facts-h">Sections</div>
+            <ol class="mv-section-list">
+              {timeline.sections.map((s) => (
+                <li>
+                  <button type="button" data-seek={s.startTime} style={`--sc: ${sectionColor(s.name)};`}>
+                    <span class="mv-dot" aria-hidden="true" />
+                    <span class="mv-sl-name">{s.name}</span>
+                    <span class="mv-sl-bars">bars {s.startBar}–{s.endBar}</span>
+                    <span class="mv-sl-time">{formatClock(s.startTime, false)}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </>
+        )
+      }
+
+      {timelineUrl && (
+        <p class="mv-facts-foot">
+          Timeline: <a href={timelineUrl}><code>music.json</code></a>
+        </p>
+      )}
+    </aside>
+  </div>
+
+  <script type="application/json" id="mv-data" set:html={clientJson} />
+</div>
+
+<script>
+  import { ActiveNotes, formatClock } from "../../lib/music-player.ts";
+
+  type ClientData = {
+    duration: number;
+    barDur: number;
+    sections: [string, number, number][];
+    events: [number, number, number, number][];
+    tokens: [number, number][];
+    bins: number;
+  };
+
+  const root = document.getElementById("music-viewer");
+  const dataEl = document.getElementById("mv-data");
+  const audio = document.getElementById("mv-audio") as HTMLAudioElement | null;
+  if (root && dataEl) {
+    const data = JSON.parse(dataEl.textContent || "{}") as ClientData;
+    const D = data.duration;
+    const events = data.events.map(([track, time, duration, tok]) => ({ track, time, duration, tok }));
+    const active = new ActiveNotes(events);
+
+    const notes: (Element | undefined)[] = [];
+    for (const el of root.querySelectorAll<SVGRectElement>(".mv-note")) notes[Number(el.dataset.i)] = el;
+    const spans = [...root.querySelectorAll<HTMLElement>(".tk")];
+
+    const transport = document.getElementById("mv-transport");
+    const playBtn = document.getElementById("mv-play") as HTMLButtonElement | null;
+    const playIcon = playBtn?.querySelector(".mv-play-icon");
+    const nowEl = document.getElementById("mv-now");
+    const whereEl = document.getElementById("mv-where");
+    const follow = document.getElementById("mv-follow") as HTMLInputElement | null;
+    const wave = document.getElementById("mv-wave");
+    const playedRect = document.getElementById("mv-played-rect");
+    const playhead = document.getElementById("mv-playhead");
+    const pane = document.getElementById("mv-source");
+    const sectionBtns = [...root.querySelectorAll<HTMLButtonElement>(".mv-section")];
+
+    let shownIds: number[] = [];
+    let shownKey = "";
+    let shownSpans: HTMLElement[] = [];
+    let lastClock = "";
+    let lastSecond = -1;
+    let lastSection = -2;
+    let raf = 0;
+
+    const clamp = (t: number) => Math.min(Math.max(t, 0), D);
+    const sectionAt = (t: number) => data.sections.findIndex(([, s, e]) => t >= s && t < e);
+
+    const spansOfToken = (tok: number): HTMLElement[] => {
+      const range = data.tokens[tok];
+      if (!range) return [];
+      const out: HTMLElement[] = [];
+      for (let s = range[0]; s <= range[1]; s++) if (spans[s]) out.push(spans[s]!);
+      return out;
+    };
+
+    const isVisibleInPane = (el: HTMLElement) =>
+      !!pane && el.offsetTop >= pane.scrollTop && el.offsetTop + el.offsetHeight <= pane.scrollTop + pane.clientHeight;
+
+    const centerInPane = (el: HTMLElement) => {
+      if (!pane) return;
+      pane.scrollTop = Math.max(0, el.offsetTop - pane.clientHeight / 2 + el.offsetHeight / 2);
+    };
+
+    const showActive = (ids: number[]) => {
+      const key = ids.join(",");
+      if (key === shownKey) return;
+      for (const id of shownIds) notes[id]?.classList.remove("is-on");
+      for (const el of shownSpans) el.classList.remove("on");
+      const tokens = new Set(ids.map((id) => events[id]!.tok));
+      const nextSpans: HTMLElement[] = [];
+      for (const tok of tokens) nextSpans.push(...spansOfToken(tok));
+      for (const id of ids) notes[id]?.classList.add("is-on");
+      for (const el of nextSpans) el.classList.add("on");
+      shownIds = ids;
+      shownKey = key;
+      shownSpans = nextSpans;
+
+      // Keep the pane on the music: when fewer than half the sounding tokens are in view,
+      // centre the middle one (a pane that jumps on every note would be unreadable)
+      if (follow?.checked && audio && !audio.paused && nextSpans.length > 0 && pane) {
+        const firsts = [...tokens].map((tok) => spansOfToken(tok)[0]).filter((el): el is HTMLElement => !!el);
+        const visible = firsts.filter(isVisibleInPane).length;
+        if (visible * 2 < firsts.length) {
+          firsts.sort((x, y) => x.offsetTop - y.offsetTop);
+          centerInPane(firsts[Math.floor((firsts.length - 1) / 2)]!);
+        }
+      }
+    };
+
+    const render = (time: number) => {
+      const t = clamp(time);
+      const frac = t / D;
+      if (playhead) playhead.style.left = `${(frac * 100).toFixed(3)}%`;
+      playedRect?.setAttribute("width", String(frac * data.bins));
+      const clock = formatClock(t);
+      if (clock !== lastClock && nowEl) {
+        nowEl.textContent = clock;
+        lastClock = clock;
+      }
+      const second = Math.floor(t);
+      if (second !== lastSecond && wave) {
+        wave.setAttribute("aria-valuenow", t.toFixed(1));
+        wave.setAttribute("aria-valuetext", `${formatClock(t, false)} of ${formatClock(D, false)}`);
+        lastSecond = second;
+      }
+      const sec = sectionAt(t);
+      const bar = Math.min(Math.floor(t / data.barDur) + 1, Math.max(1, Math.round(D / data.barDur)));
+      if (whereEl) whereEl.textContent = `Bar ${bar}${sec >= 0 ? ` · ${data.sections[sec]![0]}` : ""}`;
+      if (sec !== lastSection) {
+        sectionBtns.forEach((b, i) => b.classList.toggle("is-current", i === sec));
+        lastSection = sec;
+      }
+      showActive(active.at(time));
+    };
+
+    const tick = () => {
+      if (!audio) return;
+      render(audio.currentTime);
+      raf = audio.paused ? 0 : requestAnimationFrame(tick);
+    };
+
+    const seek = (t: number) => {
+      const target = Math.min(Math.max(t, 0), audio && Number.isFinite(audio.duration) ? audio.duration : D);
+      if (audio) audio.currentTime = target;
+      render(target);
+    };
+
+    const togglePlay = () => {
+      if (!audio) return;
+      if (audio.paused) {
+        if (audio.ended || audio.currentTime >= D) audio.currentTime = 0;
+        void audio.play().catch(() => {});
+      } else audio.pause();
+    };
+
+    const syncButton = () => {
+      const playing = !!audio && !audio.paused;
+      playBtn?.setAttribute("aria-label", playing ? "Pause" : "Play");
+      playBtn?.classList.toggle("is-playing", playing);
+      if (playIcon) playIcon.textContent = playing ? "❚❚" : "▶";
+    };
+
+    if (audio) {
+      // JS takes over: the custom transport replaces the browser's controls
+      audio.controls = false;
+      audio.hidden = true;
+      if (transport) transport.hidden = false;
+      root.classList.add("has-js");
+
+      audio.addEventListener("play", () => {
+        syncButton();
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      audio.addEventListener("pause", () => {
+        syncButton();
+        render(audio.currentTime);
+      });
+      audio.addEventListener("ended", syncButton);
+      audio.addEventListener("seeked", () => {
+        if (audio.paused) render(audio.currentTime);
+      });
+      playBtn?.addEventListener("click", togglePlay);
+    }
+
+    // Scrubbing: press and drag on the waveform, ruler or lanes; a note seeks to its start
+    const timeAtX = (el: Element, clientX: number) => {
+      const r = el.getBoundingClientRect();
+      return ((clientX - r.left) / r.width) * D;
+    };
+    for (const track of root.querySelectorAll<HTMLElement>(".mv-scrub")) {
+      track.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        const note = (e.target as Element).closest?.(".mv-note") as SVGRectElement | null;
+        if (note) {
+          const ev = events[Number(note.dataset.i)];
+          if (ev) {
+            seek(ev.time);
+            const first = spansOfToken(ev.tok)[0];
+            if (first) {
+              centerInPane(first);
+              first.classList.remove("flash");
+              void first.offsetWidth;
+              first.classList.add("flash");
+            }
+          }
+          return;
+        }
+        e.preventDefault();
+        track.setPointerCapture(e.pointerId);
+        seek(timeAtX(track, e.clientX));
+        const move = (m: PointerEvent) => seek(timeAtX(track, m.clientX));
+        const up = () => {
+          track.removeEventListener("pointermove", move);
+          track.removeEventListener("pointerup", up);
+          track.removeEventListener("pointercancel", up);
+        };
+        track.addEventListener("pointermove", move);
+        track.addEventListener("pointerup", up);
+        track.addEventListener("pointercancel", up);
+      });
+    }
+
+    for (const btn of root.querySelectorAll<HTMLElement>("[data-seek]")) {
+      btn.addEventListener("click", () => seek(Number(btn.dataset.seek)));
+    }
+
+    const current = () => (audio ? audio.currentTime : 0);
+    const seekSection = (dir: 1 | -1) => {
+      const t = current();
+      const starts = data.sections.map(([, s]) => s);
+      if (starts.length === 0) return seek(dir > 0 ? D : 0);
+      // Back: to this section's start, or the previous one's when just past it
+      const target =
+        dir > 0 ? starts.find((s) => s > t + 0.05) ?? D : [...starts].reverse().find((s) => s < t - 0.75) ?? 0;
+      seek(target);
+    };
+
+    wave?.addEventListener("keydown", (e) => {
+      if (e.key === "Home") seek(0);
+      else if (e.key === "End") seek(D);
+      else if (e.key === "PageDown") seekSection(1);
+      else if (e.key === "PageUp") seekSection(-1);
+      else return;
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!audio || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) return;
+      if (e.code === "Space") {
+        // A focused button or link activates itself on Space
+        if (tag === "BUTTON" || tag === "A" || tag === "SUMMARY") return;
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        if (target === pane) return;
+        e.preventDefault();
+        const step = data.barDur * (e.shiftKey ? 4 : 1);
+        seek(current() + (e.key === "ArrowRight" ? step : -step));
+      }
+    });
+
+    document.getElementById("mv-copy")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      try {
+        await navigator.clipboard.writeText(pane?.textContent ?? "");
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      } catch {}
+    });
+
+    render(0);
+  }
+</script>
+
+<style>
+  .mv-shell {
+    --label-w: 84px;
+    --col-gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mv-stage {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  /* Transport */
+  .mv-transport {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .mv-transport[hidden] {
+    display: none;
+  }
+
+  .mv-play {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 0;
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform 120ms ease, background 120ms ease;
+  }
+
+  .mv-play:hover {
+    background: #7dd3fc;
+  }
+
+  .mv-play:active {
+    transform: scale(0.95);
+  }
+
+  .mv-play:focus-visible,
+  .mv-wave:focus-visible,
+  .mv-section:focus-visible,
+  .mv-source-pre:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+  }
+
+  .mv-play.is-playing .mv-play-icon {
+    font-size: 0.8rem;
+    letter-spacing: -0.1em;
+  }
+
+  .mv-clock {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    color: #f1f5f9;
+  }
+
+  .mv-clock-sep {
+    color: #64748b;
+    margin: 0 0.35rem;
+  }
+
+  .mv-where {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+    min-width: 9.5em;
+  }
+
+  .mv-transport-end {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.76rem;
+    color: #94a3b8;
+  }
+
+  .mv-keys {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #64748b;
+  }
+
+  .mv-follow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mv-follow input {
+    accent-color: #38bdf8;
+  }
+
+  /* Timeline grid: a label column and a time column shared by every row */
+  .mv-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mv-row {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    align-items: center;
+  }
+
+  .mv-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mv-track {
+    position: relative;
+    min-width: 0;
+  }
+
+  .mv-scrub {
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .mv-sections {
+    height: 24px;
+  }
+
+  .mv-section {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    padding: 0 0.4rem;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--sc) 60%, transparent);
+    background: color-mix(in srgb, var(--sc) 20%, transparent);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+
+  .mv-section:hover,
+  .mv-section.is-current {
+    background: color-mix(in srgb, var(--sc) 42%, transparent);
+  }
+
+  .mv-section.is-current {
+    border-color: var(--sc);
+  }
+
+  .mv-wave {
+    height: 84px;
+    border-radius: 6px;
+    background: #1e293b;
+    outline: 1px solid #334155;
+    outline-offset: -1px;
+  }
+
+  .mv-wave-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mv-wave-axis {
+    stroke: #334155;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .mv-wave-base {
+    fill: #64748b;
+  }
+
+  .mv-wave-played {
+    fill: #38bdf8;
+  }
+
+  .mv-wave-empty {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .mv-ruler {
+    height: 16px;
+  }
+
+  .mv-bar-num {
+    position: absolute;
+    top: 0;
+    padding-left: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: #64748b;
+    line-height: 16px;
+    user-select: none;
+  }
+
+  .mv-lanes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mv-lane-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+  }
+
+  .mv-lane-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mv-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tc, var(--sc));
+    flex-shrink: 0;
+  }
+
+  .mv-lane {
+    height: 26px;
+    border-radius: 4px;
+    background: rgba(30, 41, 59, 0.75);
+  }
+
+  .mv-lane :global(.mv-lane-svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mv-lane :global(.mv-note) {
+    fill: var(--tc);
+    cursor: pointer;
+  }
+
+  .mv-lane :global(.mv-note.is-on) {
+    fill: #ffffff;
+    fill-opacity: 1;
+  }
+
+  .mv-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label-w) + var(--col-gap));
+    right: 0;
+    pointer-events: none;
+  }
+
+  .mv-grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mv-grid :global(line) {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1;
+  }
+
+  .mv-grid :global(.mv-grid-bar) {
+    stroke: rgba(148, 163, 184, 0.12);
+  }
+
+  .mv-grid :global(.mv-grid-sec) {
+    stroke: rgba(226, 232, 240, 0.32);
+  }
+
+  .mv-playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: #fbbf24;
+    box-shadow: 0 0 6px rgba(251, 191, 36, 0.7);
+    display: none;
+  }
+
+  .has-js .mv-playhead {
+    display: block;
+  }
+
+  /* Audio fallback without JS */
+  .mv-audio {
+    display: block;
+    width: calc(100% - 2rem);
+    margin: 0.75rem 1rem 0;
+  }
+
+  .mv-audio[hidden] {
+    display: none;
+  }
+
+  .mv-no-audio {
+    margin: 0.75rem 1rem 0;
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+  }
+
+  /* Source and facts */
+  .mv-below {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mv-source {
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .mv-source-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-subtle) 50%, var(--surface));
+  }
+
+  .mv-source-info {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+  }
+
+  .mv-source-hint {
+    margin-left: 0.5rem;
+    color: var(--fg-muted);
+    opacity: 0.8;
+  }
+
+  .mv-copy {
+    flex-shrink: 0;
+    padding: 0.28rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg-secondary);
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .mv-copy:hover {
+    border-color: var(--border-strong);
+    color: var(--fg);
+  }
+
+  .mv-source-pre {
+    position: relative;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    height: 420px;
+    overflow: auto;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--fg-secondary);
+  }
+
+  .mv-source-pre :global(.tk) {
+    border-radius: 3px;
+    transition: background-color 90ms linear, color 90ms linear;
+  }
+
+  .mv-source-pre :global(.tk.on) {
+    color: #0f172a;
+    background: var(--tk);
+    box-shadow: 0 0 0 1px var(--tk);
+  }
+
+  .mv-source-pre :global(.tk.flash) {
+    animation: mv-flash 1.1s ease-out;
+  }
+
+  @keyframes mv-flash {
+    0% {
+      box-shadow: 0 0 0 3px #fbbf24;
+    }
+    100% {
+      box-shadow: 0 0 0 3px transparent;
+    }
+  }
+
+  .mv-source-pre :global(.c0) { --tk: var(--c0, #38bdf8); }
+  .mv-source-pre :global(.c1) { --tk: var(--c1, #a78bfa); }
+  .mv-source-pre :global(.c2) { --tk: var(--c2, #34d399); }
+  .mv-source-pre :global(.c3) { --tk: var(--c3, #fbbf24); }
+  .mv-source-pre :global(.c4) { --tk: var(--c4, #f472b6); }
+  .mv-source-pre :global(.c5) { --tk: var(--c5, #fb923c); }
+  .mv-source-pre :global(.c6) { --tk: var(--c6, #2dd4bf); }
+  .mv-source-pre :global(.c7) { --tk: var(--c7, #818cf8); }
+  .mv-source-pre :global(.c8) { --tk: var(--c8, #38bdf8); }
+  .mv-source-pre :global(.c9) { --tk: var(--c9, #a78bfa); }
+  .mv-source-pre :global(.c10) { --tk: var(--c10, #34d399); }
+  .mv-source-pre :global(.c11) { --tk: var(--c11, #fbbf24); }
+
+  .mv-facts {
+    padding: 0.9rem 1rem 1rem;
+    font-size: 0.82rem;
+    max-height: 462px;
+    overflow: auto;
+  }
+
+  .mv-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem 0.75rem;
+    margin: 0 0 0.9rem;
+  }
+
+  .mv-stats dt {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fg-muted);
+  }
+
+  .mv-stats dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .mv-facts-h {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fg-muted);
+    margin: 0.85rem 0 0.4rem;
+  }
+
+  .mv-bands .mv-facts-h {
+    margin-top: 0;
+  }
+
+  .mv-band-bar {
+    display: flex;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--bg-subtle);
+  }
+
+  .mv-band.low,
+  .mv-band-legend i.low {
+    background: #6366f1;
+  }
+
+  .mv-band.mid,
+  .mv-band-legend i.mid {
+    background: #22c55e;
+  }
+
+  .mv-band.high,
+  .mv-band-legend i.high {
+    background: #f59e0b;
+  }
+
+  .mv-band-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+    font-size: 0.74rem;
+    color: var(--fg-secondary);
+  }
+
+  .mv-band-legend i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 0.3rem;
+  }
+
+  .mv-track-list,
+  .mv-section-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .mv-track-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.12rem 0;
+  }
+
+  .mv-tl-name {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .mv-tl-inst {
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+  }
+
+  .mv-tl-count,
+  .mv-sl-time {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mv-section-list button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.22rem 0.35rem;
+    margin: 0 -0.35rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .mv-section-list button:hover {
+    background: var(--bg-subtle);
+  }
+
+  .mv-sl-name {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .mv-sl-bars {
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+  }
+
+  .mv-facts-foot {
+    margin: 0.9rem 0 0;
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 860px) {
+    .mv-below {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mv-source {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mv-source-pre {
+      height: 340px;
+    }
+    .mv-facts {
+      max-height: none;
+    }
+    .mv-keys {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .mv-shell {
+      --label-w: 52px;
+      --col-gap: 6px;
+    }
+    .mv-stage {
+      padding: 0.7rem 0.6rem 0.8rem;
+    }
+    .mv-wave {
+      height: 64px;
+    }
+    .mv-lane-label {
+      font-size: 0.68rem;
+      gap: 0.25rem;
+    }
+    .mv-lane-label .mv-dot {
+      display: none;
+    }
+    .mv-bar-num.minor {
+      display: none;
+    }
+    .mv-section {
+      padding: 0 0.2rem;
+      font-size: 0.62rem;
+    }
+    .mv-where {
+      min-width: 0;
+    }
+    .mv-transport-end {
+      margin-left: 0;
+      width: 100%;
+    }
+    .mv-source-hint {
+      display: none;
+    }
+    .mv-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

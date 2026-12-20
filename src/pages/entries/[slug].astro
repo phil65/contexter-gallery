@@ -2,6 +2,7 @@
 import SourceExplorer from "../../components/SourceExplorer.astro";
 import AnimViewer from "../../components/viewers/AnimViewer.astro";
 import CadViewer from "../../components/viewers/CadViewer.astro";
+import MusicViewer from "../../components/viewers/MusicViewer.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { assetUrl, formatDuration, loadEntrySources, loadGalleryIndex, shortModelLabel } from "../../lib/gallery.ts";
 import { formatBytes, renderMarkdown } from "../../lib/markdown.ts";
@@ -96,7 +97,13 @@ const fmtParam = (v: unknown): string => {
     </header>
 
     <section class="hero-stage">
-      {entry.type === "cad" ? <CadViewer entry={entry} /> : <AnimViewer entry={entry} />}
+      {entry.type === "cad" ? (
+        <CadViewer entry={entry} />
+      ) : entry.type === "music" ? (
+        <MusicViewer entry={entry} />
+      ) : (
+        <AnimViewer entry={entry} />
+      )}
     </section>
 
     <div class="detail-grid">
@@ -111,7 +118,7 @@ const fmtParam = (v: unknown): string => {
         }
 
         <section class="panel">
-          <h2>About this {typeSpec.label.toLowerCase()}</h2>
+          <h2>About this {entry.type === "music" ? "song" : typeSpec.label.toLowerCase()}</h2>
           <div class="prose" set:html={descriptionHtml} />
         </section>
 
@@ -230,7 +237,8 @@ const fmtParam = (v: unknown): string => {
           )
         }
 
-        <SourceExplorer sources={sources} />
+        {/* The music viewer shows its source itself, with the playing notes highlighted */}
+        {entry.type !== "music" && <SourceExplorer sources={sources} />}
       </div>
 
       <aside class="detail-sidebar">
@@ -708,7 +716,7 @@ const fmtParam = (v: unknown): string => {
 
   @media (max-width: 960px) {
     .detail-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .detail-sidebar {
       position: static;

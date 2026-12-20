@@ -5,7 +5,9 @@
  *   entry.md      YAML frontmatter + markdown description
  *   source/       Contexter-ready source file(s) with their real extensions
  *                 (e.g. `part.cad.json`, or `scene.anim.html` + companion `*.svg`)
- *   media/        Optional pre-rendered previews (e.g. from eval `post_run`)
+ *   media/        Optional pre-rendered previews (e.g. from eval `post_run`); music entries
+ *                 need theirs (`music.json`, `song.mp3`, `overview.png`): the gallery can't
+ *                 synthesize audio
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +15,7 @@ import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 
 export const INDEX_FORMAT = 1;
 
-export type EntryType = "cad" | "anim";
+export type EntryType = "cad" | "anim" | "music";
 
 export interface EntryTypeSpec {
   type: EntryType;
@@ -43,9 +45,17 @@ export const ENTRY_TYPES: Record<EntryType, EntryTypeSpec> = {
     tagline: "Parametric B-Rep models with STEP, 3MF & GLB exports",
     contexterDir: "/files",
   },
+  music: {
+    type: "music",
+    label: "Music",
+    plural: "Songs",
+    extension: ".music.yaml",
+    tagline: "Multi-track songs as declarative YAML, synthesized to audio",
+    contexterDir: "/files",
+  },
 };
 
-export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["anim", "cad"];
+export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["anim", "cad", "music"];
 
 export function isEntryType(value: unknown): value is EntryType {
   return typeof value === "string" && Object.hasOwn(ENTRY_TYPES, value);
@@ -150,6 +160,46 @@ export interface AnimDetails {
   svgRefs: string[];
 }
 
+export interface MusicSectionInfo {
+  name: string;
+  /** 1-based, inclusive. */
+  startBar: number;
+  endBar: number;
+  /** Seconds. */
+  startTime: number;
+  endTime: number;
+}
+
+export interface MusicTrackInfo {
+  name: string;
+  instrument: string;
+  /** Notes and hits the track plays in the whole song. */
+  notes: number;
+}
+
+export interface MusicDetails {
+  title: string;
+  bpm: number;
+  /** E.g. `Am`; null when the song names none. */
+  key: string | null;
+  beatsPerBar: number;
+  bars: number;
+  /** The song in seconds (its bars); the audio is a short reverb tail longer. */
+  duration: number;
+  /** As arranged: a repeated section appears again. Empty without `sections:`. */
+  sections: MusicSectionInfo[];
+  tracks: MusicTrackInfo[];
+  /** Notes and hits in the song. */
+  events: number;
+  /** Integrated loudness (BS.1770); null for silence or a song without audio. */
+  lufs: number | null;
+  /** dBFS after the limiter; null for silence or a song without audio. */
+  peakDb: number | null;
+  rmsDb: number | null;
+  /** Shares of energy below 250 Hz, up to 4 kHz and above (sum 1); null without audio. */
+  bands: { low: number; mid: number; high: number } | null;
+}
+
 export interface FileAsset {
   /** Path relative to the site root (no leading slash). */
   path: string;
@@ -213,10 +263,18 @@ export interface GalleryEntry {
     viewer?: FileAsset & { kind: "glb" | "player" };
     /** Full rendered video for animations, if available. */
     video?: FileAsset;
+    /** Rendered song (MP3) for music. */
+    audio?: FileAsset;
+    /**
+     * Music timeline (`music.json`, format 1 of the Contexter evals): note events with
+     * their offsets in the source, sections, tracks and the waveform bins the viewer plays.
+     */
+    timeline?: FileAsset;
   };
   downloads: DownloadAsset[];
   cad?: CadDetails;
   anim?: AnimDetails;
+  music?: MusicDetails;
 }
 
 export interface GalleryIndex {

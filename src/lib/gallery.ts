@@ -1,6 +1,7 @@
 /** Runtime loader used by Astro pages at build time to read `public/index.json` and source texts. */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { type MusicTimeline, parseMusicJson } from "./music-parse.ts";
 import type { GalleryEntry, GalleryIndex } from "./schema.ts";
 
 const ROOT = process.cwd();
@@ -46,6 +47,13 @@ export function loadEntrySources(entry: GalleryEntry): SourceSnippet[] {
       lines: content ? content.split("\n").length : 0,
     };
   });
+}
+
+/** The built `music.json` of a music entry, or null when it has none. */
+export function loadMusicTimeline(entry: GalleryEntry): MusicTimeline | null {
+  if (!entry.media.timeline) return null;
+  const full = resolve(ROOT, "public", entry.media.timeline.path);
+  return existsSync(full) ? parseMusicJson(readFileSync(full, "utf8")) : null;
 }
 
 /** Joins an asset path (relative to site root) with Astro's configured `BASE_URL`. */

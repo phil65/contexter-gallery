@@ -1,6 +1,6 @@
 # Contexter Gallery
 
-A presentation-focused static gallery and machine-readable index (`index.json`) for AI-generated [Contexter](https://contexter.net) documents — starting with **Animations** (`.anim.html`) and **Parametric CAD** (`.cad.json`), designed to expand cleanly to additional Contexter formats (slides, Typst, wiring harnesses, diagrams, maps, SVGs).
+A presentation-focused static gallery and machine-readable index (`index.json`) for AI-generated [Contexter](https://contexter.net) documents — starting with **Animations** (`.anim.html`), **Parametric CAD** (`.cad.json`) and **Music** (`.music.yaml`), designed to expand cleanly to additional Contexter formats (slides, Typst, wiring harnesses, diagrams, maps, SVGs).
 
 ## What is in the repo
 
@@ -9,9 +9,15 @@ Only sources live in git. Per entry, one folder under `entries/<slug>/`:
 ```
 entries/<slug>/
   entry.md       YAML frontmatter (`type`, `name`, `kind`, `tags`, `generator`, `prompt`, `source`, `judge`, ...) + description
-  source/        Contexter-ready source file(s) with real extensions (`*.anim.html`, `*.svg`, `*.cad.json`, ...)
+  source/        Contexter-ready source file(s) with real extensions (`*.anim.html`, `*.svg`, `*.cad.json`, `*.music.yaml`, ...)
   media/         Optional pre-rendered previews (e.g. from an eval `post_run` hook)
 ```
+
+A music entry needs its `media/`: the gallery can't synthesize audio, so it keeps what Contexter's
+music evals render (`render-music-artifacts.ts`): `music.json` (format 1: the song's facts, sections,
+tracks, every note with the offsets of its token in the source, and the waveform bins), the MP3 it
+names (`song.mp3`) and `overview.png` (thumbnail and still). The source in `source/` must be the
+very file `music.json` was made from (its offsets point into it; the build checks that they fit).
 
 Everything served by the site (thumbnails, stills, turntables, MP4 previews, standalone live players, GLB/STEP/3MF exports, `index.json`, and HTML pages) is built incrementally by `bun run build`.
 
@@ -29,17 +35,28 @@ bun test                         # unit tests
 bun run import --from-slopables ../slopables
 bun run import --from-eval --type anim ../contexter/evals/results/motion --add-all
 bun run import --from-eval --type cad ../formcad/evals/results/freestyle --add-all
+bun run import --from-eval --type music ../contexter/evals/results/music --add-all
+bun run import --from-artifacts <run>/artifacts --type music [--name N] [--generator contexter@x.y.z]
 ```
+
+`--from-eval` walks RepoDeck results (`<results>/<experiment>/<task>/<server>/<variant>/<repeat>/`
+with `digest.json`, `run.json` for the prompt, `artifacts/`, and
+`<results>/<experiment>/judgments/<task>.json` for the judge) and takes runs that passed every check.
+Without `--add-all` it lists the candidates. Music runs also need `music.json` and the MP3 in
+`artifacts/` (an invalid song has neither and is skipped); the song is copied to
+`source/<slug>.music.yaml`, `music.json`, `song.mp3` and `overview.png` to `media/` (not the WAV or
+`summary.md`). `--from-artifacts` makes a music entry from a bare artifacts folder (no digest:
+no prompt, judge or checks).
 
 ## Machine index (`index.json`)
 
 Every non-hidden entry is published in `index.json` (format `1`) with:
 
-- `slug`, `type` (`"anim" | "cad"`), `name`, `kind`, `tags`, `summary`, `description`, `prompt`
+- `slug`, `type` (`"anim" | "cad" | "music"`), `name`, `kind`, `tags`, `summary`, `description`, `prompt`
 - `default`, `selectionReason`, `featured`, `group`, `score`, `rating`, `model`, `source`, `judge`, `checks`
-- `targetExt` (`.anim.html`, `.cad.json`), `sourceFiles[]` (supporting multi-file entries such as an animation + companion SVGs)
-- `media` (`thumbnail`, `still`, `hover`, `viewer`, `video`) and `downloads[]`
-- Type-specific metadata (`cad`: params/components/steps/hasMotion; `anim`: width/height/duration/fps/clips/beats/variables/svgRefs)
+- `targetExt` (`.anim.html`, `.cad.json`, `.music.yaml`), `sourceFiles[]` (supporting multi-file entries such as an animation + companion SVGs)
+- `media` (`thumbnail`, `still`, `hover`, `viewer`, `video`; music: `audio` (MP3) and `timeline` (`music.json`, format 1, with the note events and waveform bins)) and `downloads[]`
+- Type-specific metadata (`cad`: params/components/steps/hasMotion; `anim`: width/height/duration/fps/clips/beats/variables/svgRefs; `music`: title/bpm/key/beatsPerBar/bars/duration/sections/tracks (name, instrument, notes)/events (count)/lufs/peakDb/rmsDb/bands)
 
 Contexter can consume `index.json` either as a read-only VFS mount or to power an in-app Examples browser.
 

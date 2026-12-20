@@ -6,11 +6,13 @@ import { ENTRY_TYPE_ORDER, ENTRY_TYPES } from "../lib/schema.ts";
 
 const index = loadGalleryIndex();
 const defaultCount = index.entries.filter((e) => e.default).length;
+// A type without entries yet gets no tab or stat
+const shownTypes = ENTRY_TYPE_ORDER.filter((type) => (index.types[type]?.count ?? 0) > 0);
 ---
 
 <BaseLayout
   title="Contexter Gallery"
-  description="Curated gallery of AI-generated Contexter animations, parametric CAD parts, and text-native documents."
+  description="Curated gallery of AI-generated Contexter animations, parametric CAD parts, songs, and text-native documents."
 >
   <main class="container page-main">
     <section class="hero">
@@ -18,7 +20,7 @@ const defaultCount = index.entries.filter((e) => e.default).length;
         <p class="eyebrow">AI-Generated Artifacts · Text-Native Formats</p>
         <h1>Contexter Gallery</h1>
         <p class="hero-lead">
-          Interactive animations and parametric 3D parts authored as plain text files by AI agents —
+          Interactive animations, parametric 3D parts and songs authored as plain text files by AI agents —
           with live previews, downloadable sources, and honest model &amp; eval provenance.
         </p>
       </div>
@@ -28,7 +30,7 @@ const defaultCount = index.entries.filter((e) => e.default).length;
           <span class="stat-label">Artifacts</span>
         </div>
         {
-          ENTRY_TYPE_ORDER.map((type) => (
+          shownTypes.map((type) => (
             <div class="stat-card">
               <span class="stat-num">{index.types[type].count}</span>
               <span class="stat-label">{ENTRY_TYPES[type].plural}</span>
@@ -44,7 +46,7 @@ const defaultCount = index.entries.filter((e) => e.default).length;
           All <span class="tab-count">{index.count}</span>
         </button>
         {
-          ENTRY_TYPE_ORDER.map((type) => (
+          shownTypes.map((type) => (
             <button type="button" role="tab" class="tab-btn" data-filter-type={type}>
               {ENTRY_TYPES[type].plural}
               <span class="tab-count">{index.types[type].count}</span>
