@@ -26,6 +26,8 @@
   --gold-bg: rgba(245, 158, 11, 0.15);
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 10px 28px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+  /* The sticky site header's height (inner row + its 1px border): sticky content sits below it */
+  --topbar-h: 61px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -122,7 +124,7 @@ pre {
 }
 
 .topbar-inner {
-  height: 60px;
+  height: calc(var(--topbar-h) - 1px);
   display: flex;
   align-items: center;
   justify-content: space-between;
