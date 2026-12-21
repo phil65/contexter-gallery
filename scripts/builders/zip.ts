@@ -1,4 +1,4 @@
-/** Recompresses uncompressed ZIP archives (like formcad's 3MF) with DEFLATE. */
+/** Recompresses uncompressed ZIP archives (like formcad's 3MF) with DEFLATE, and writes new ones. */
 import { deflateRawSync } from "node:zlib";
 
 function crc32(bytes: Uint8Array): number {
@@ -100,6 +100,79 @@ export function recompressZip(input: Uint8Array): Uint8Array {
 
   const total = offset + cdSize + 22;
   const out = new Uint8Array(total);
+  let pos = 0;
+  for (const part of [...localParts, ...cdParts, end]) {
+    out.set(part, pos);
+    pos += part.length;
+  }
+  return out;
+}
+
+/** A ZIP of the given files (DEFLATE where it helps, else stored), with a fixed timestamp. */
+export function createZip(files: { name: string; data: Uint8Array }[]): Uint8Array {
+  const encoder = new TextEncoder();
+  const localParts: Uint8Array[] = [];
+  const cdParts: Uint8Array[] = [];
+  let offset = 0;
+  // 1980-01-01 00:00: the same bytes for the same files
+  const dosTime = 0;
+  const dosDate = (0 << 9) | (1 << 5) | 1;
+
+  for (const file of files) {
+    const name = encoder.encode(file.name);
+    const crc = crc32(file.data);
+    const deflated = deflateRawSync(file.data, { level: 9 });
+    const useDeflate = deflated.length < file.data.length;
+    const data = useDeflate
+      ? new Uint8Array(deflated.buffer, deflated.byteOffset, deflated.byteLength)
+      : file.data;
+    const method = useDeflate ? 8 : 0;
+
+    const lfh = new Uint8Array(30 + name.length);
+    const lv = new DataView(lfh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); // UTF-8 names
+    lv.setUint16(8, method, true);
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, file.data.length, true);
+    lv.setUint16(26, name.length, true);
+    lfh.set(name, 30);
+
+    const cdh = new Uint8Array(46 + name.length);
+    const cv = new DataView(cdh.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, method, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, file.data.length, true);
+    cv.setUint16(28, name.length, true);
+    cv.setUint32(42, offset, true);
+    cdh.set(name, 46);
+
+    localParts.push(lfh, data);
+    cdParts.push(cdh);
+    offset += lfh.length + data.length;
+  }
+
+  const cdSize = cdParts.reduce((s, p) => s + p.length, 0);
+  const end = new Uint8Array(22);
+  const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+
+  const out = new Uint8Array(offset + cdSize + 22);
   let pos = 0;
   for (const part of [...localParts, ...cdParts, end]) {
     out.set(part, pos);

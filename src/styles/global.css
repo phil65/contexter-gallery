@@ -22,6 +22,8 @@
   --music-color: #0369a1;
   --music-bg: rgba(3, 105, 161, 0.11);
   --stage-music: #0f172a;
+  --project-color: #be185d;
+  --project-bg: rgba(190, 24, 93, 0.1);
   --gold: #b45309;
   --gold-bg: rgba(245, 158, 11, 0.15);
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
@@ -56,6 +58,8 @@
   --cad-bg: rgba(20, 184, 166, 0.18);
   --music-color: #7dd3fc;
   --music-bg: rgba(56, 189, 248, 0.17);
+  --project-color: #f9a8d4;
+  --project-bg: rgba(236, 72, 153, 0.18);
   --gold: #fbbf24;
   --gold-bg: rgba(251, 191, 36, 0.16);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -261,6 +265,11 @@ pre {
 .type-pill[data-type="music"] {
   background: var(--music-bg);
   color: var(--music-color);
+}
+
+.type-pill[data-type="project"] {
+  background: var(--project-bg);
+  color: var(--project-color);
 }
 
 .chip {

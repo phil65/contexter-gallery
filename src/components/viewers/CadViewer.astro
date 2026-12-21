@@ -1,16 +1,27 @@
 ---
 import { assetUrl } from "../../lib/gallery.ts";
-import type { GalleryEntry } from "../../lib/schema.ts";
+import type { FileAsset, GalleryEntry } from "../../lib/schema.ts";
 
 interface Props {
   entry: GalleryEntry;
+  /** A model that isn't the entry's own media (a project's CAD part): its GLB, still and turntable. */
+  model?: { glb?: FileAsset; still?: FileAsset; turntable?: FileAsset };
 }
 
-const { entry } = Astro.props;
+const { entry, model } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const glbUrl = entry.media.viewer?.kind === "glb" ? assetUrl(base, entry.media.viewer.path) : null;
-const stillUrl = entry.media.still ? assetUrl(base, entry.media.still.path) : null;
-const turntableUrl = entry.media.hover?.kind === "image" ? assetUrl(base, entry.media.hover.path) : null;
+const url = (asset: FileAsset | undefined) => (asset ? assetUrl(base, asset.path) : null);
+const glbUrl = model
+  ? url(model.glb)
+  : entry.media.viewer?.kind === "glb"
+    ? assetUrl(base, entry.media.viewer.path)
+    : null;
+const stillUrl = model ? url(model.still) : url(entry.media.still);
+const turntableUrl = model
+  ? url(model.turntable)
+  : entry.media.hover?.kind === "image"
+    ? assetUrl(base, entry.media.hover.path)
+    : null;
 ---
 
 <div class="viewer-shell" id="cad-viewer-shell">

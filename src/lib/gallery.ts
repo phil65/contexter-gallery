@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { type MusicTimeline, parseMusicJson } from "./music-parse.ts";
-import type { GalleryEntry, GalleryIndex } from "./schema.ts";
+import type { FileAsset, GalleryEntry, GalleryIndex } from "./schema.ts";
 
 const ROOT = process.cwd();
 
@@ -31,13 +31,17 @@ function languageFor(name: string): string {
   if (name.endsWith(".svg")) return "xml";
   if (name.endsWith(".yaml") || name.endsWith(".yml")) return "yaml";
   if (name.endsWith(".md")) return "markdown";
+  if (name.endsWith(".collection")) return "json";
+  if (name.endsWith(".mmd")) return "mermaid";
   return "text";
 }
 
 export function loadEntrySources(entry: GalleryEntry): SourceSnippet[] {
   return entry.sourceFiles.map((f) => {
     const full = resolve(ROOT, "public", f.path);
-    const content = existsSync(full) ? readFileSync(full, "utf8") : "";
+    const raw = existsSync(full) ? readFileSync(full, "utf8") : "";
+    // A project may hold a binary file: name it, don't print it
+    const content = raw.includes("\u0000") ? "(binary file)" : raw;
     return {
       name: f.name,
       primary: f.primary,
@@ -49,10 +53,14 @@ export function loadEntrySources(entry: GalleryEntry): SourceSnippet[] {
   });
 }
 
-/** The built `music.json` of a music entry, or null when it has none. */
+/** The built `music.json` of a music entry (a project's jingle), or null when it has none. */
 export function loadMusicTimeline(entry: GalleryEntry): MusicTimeline | null {
-  if (!entry.media.timeline) return null;
-  const full = resolve(ROOT, "public", entry.media.timeline.path);
+  return entry.media.timeline ? loadTimelineAsset(entry.media.timeline) : null;
+}
+
+/** A built timeline (`music.json` format 1) by its asset, or null when it isn't there. */
+export function loadTimelineAsset(asset: FileAsset): MusicTimeline | null {
+  const full = resolve(ROOT, "public", asset.path);
   return existsSync(full) ? parseMusicJson(readFileSync(full, "utf8")) : null;
 }
 

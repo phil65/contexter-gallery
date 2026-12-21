@@ -7,7 +7,7 @@
  *                 (e.g. `part.cad.json`, or `scene.anim.html` + companion `*.svg`)
  *   media/        Optional pre-rendered previews (e.g. from eval `post_run`); music entries
  *                 need theirs (`music.json`, `song.mp3`, `overview.png`): the gallery can't
- *                 synthesize audio
+ *                 synthesize audio; project entries keep the eval's renders and `project.json`
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -15,7 +15,7 @@ import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 
 export const INDEX_FORMAT = 1;
 
-export type EntryType = "cad" | "anim" | "music";
+export type EntryType = "cad" | "anim" | "music" | "project";
 
 export interface EntryTypeSpec {
   type: EntryType;
@@ -53,9 +53,18 @@ export const ENTRY_TYPES: Record<EntryType, EntryTypeSpec> = {
     tagline: "Multi-track songs as declarative YAML, synthesized to audio",
     contexterDir: "/files",
   },
+  project: {
+    type: "project",
+    label: "Project",
+    plural: "Projects",
+    // The landing page: a project entry's primary file is its top-level README.md
+    extension: "README.md",
+    tagline: "Whole Contexter projects: brand, CAD model, music, launch film, pitch deck and plan",
+    contexterDir: "/files",
+  },
 };
 
-export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["anim", "cad", "music"];
+export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["project", "anim", "cad", "music"];
 
 export function isEntryType(value: unknown): value is EntryType {
   return typeof value === "string" && Object.hasOwn(ENTRY_TYPES, value);
@@ -200,6 +209,82 @@ export interface MusicDetails {
   bands: { low: number; mid: number; high: number } | null;
 }
 
+export interface ProjectBrandInfo {
+  file: string;
+  name: string | null;
+  colors: { name: string; value: string; roles: string[] }[];
+  fonts: string[];
+  /** Logo files (paths in the project) and where the brand uses them. */
+  logos: { label: string; file: string; dark: boolean }[];
+}
+
+export interface ProjectSongInfo {
+  /** Path in the project. */
+  file: string;
+  title: string;
+  duration: number;
+  bpm: number;
+  key: string | null;
+  /** Rendered MP3 and timeline (`music.json` format 1). */
+  audio?: FileAsset;
+  timeline?: FileAsset;
+}
+
+/** A whole Contexter project (type `project`): its parts by file, renders, and the eval run. */
+export interface ProjectDetails {
+  product: string;
+  tagline: string | null;
+  /** Iconify id from the README frontmatter (`mdi:cellphone-dock`). */
+  icon: string | null;
+  /** Hex colour from the README frontmatter. */
+  color: string | null;
+  readme: string;
+  agents: string | null;
+  /** Files in the project (all of them are in `sourceFiles`). */
+  files: number;
+  brand: ProjectBrandInfo | null;
+  cad: { file: string; size: [number, number, number] | null } | null;
+  deck: string | null;
+  film: string | null;
+  jingle: ProjectSongInfo | null;
+  sonicLogo: ProjectSongInfo | null;
+  diagrams: { file: string; image?: FileAsset }[];
+  mindmaps: string[];
+  collections: string[];
+  todos: string[];
+  notes: string[];
+  checks: { name: string; pass: boolean; detail: string }[];
+  /** Subagents the agent started (RepoDeck delegation), empty when it worked alone. */
+  delegates: {
+    id: string;
+    label: string | null;
+    brief: string;
+    status: string;
+    calls: number;
+    durationMs: number | null;
+    result: string | null;
+  }[];
+  run: { calls: number | null; minutes: number | null; costUsd: number | null } | null;
+  /** The agent's closing report (Markdown). */
+  report: string | null;
+  /** Renders and exports beside the generic `media` slots. */
+  assets: {
+    /** The README's icon as SVG (from Iconify, at build time). */
+    icon?: FileAsset;
+    /** Every source file in one ZIP. */
+    zip?: FileAsset;
+    logo?: FileAsset;
+    deck?: FileAsset;
+    filmSheet?: FileAsset;
+    cadImage?: FileAsset;
+    cadModel?: FileAsset;
+    cadStill?: FileAsset;
+    cadTurntable?: FileAsset;
+    cadStep?: FileAsset;
+    cad3mf?: FileAsset;
+  };
+}
+
 export interface FileAsset {
   /** Path relative to the site root (no leading slash). */
   path: string;
@@ -257,13 +342,13 @@ export interface GalleryEntry {
   media: {
     thumbnail?: FileAsset;
     still?: FileAsset;
-    /** Hover preview: animated WebP for CAD, MP4 for animations. */
+    /** Hover preview: animated WebP for CAD, MP4 for animations and projects (the launch film). */
     hover?: FileAsset & { kind: "image" | "video" };
     /** Interactive viewer asset: GLB for CAD, standalone player HTML for animations. */
     viewer?: FileAsset & { kind: "glb" | "player" };
     /** Full rendered video for animations, if available. */
     video?: FileAsset;
-    /** Rendered song (MP3) for music. */
+    /** Rendered song (MP3) for music; a project's jingle. */
     audio?: FileAsset;
     /**
      * Music timeline (`music.json`, format 1 of the Contexter evals): note events with
@@ -275,6 +360,7 @@ export interface GalleryEntry {
   cad?: CadDetails;
   anim?: AnimDetails;
   music?: MusicDetails;
+  project?: ProjectDetails;
 }
 
 export interface GalleryIndex {

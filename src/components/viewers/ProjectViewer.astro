@@ -1,0 +1,1149 @@
+---
+/**
+ * Project viewer: a whole Contexter project on one page. The README as its landing page
+ * (workspace links and embeds resolved to the parts below or to the file in the source
+ * explorer), then each part as a section: brand, pitch deck, launch film, jingle and sonic logo,
+ * CAD model, diagrams, brainstorm, decisions and plan, the handover notes (AGENTS.md), the
+ * subagents when the agent delegated, its closing report, and the eval's checks.
+ */
+import { assetUrl, loadEntrySources, loadTimelineAsset, shortModelLabel } from "../../lib/gallery.ts";
+import { renderMarkdown } from "../../lib/markdown.ts";
+import {
+  collectionTable,
+  formatSize,
+  type RefView,
+  rewriteProjectLinks,
+  splitFrontmatter,
+} from "../../lib/project-parse.ts";
+import { formatClock } from "../../lib/music-player.ts";
+import type { FileAsset, GalleryEntry } from "../../lib/schema.ts";
+import CadViewer from "./CadViewer.astro";
+import MusicViewer from "./MusicViewer.astro";
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry } = Astro.props;
+const p = entry.project;
+if (!p) throw new Error(`${entry.slug}: project entry without project details`);
+const base = import.meta.env.BASE_URL;
+const url = (asset: FileAsset | undefined) => (asset ? assetUrl(base, asset.path) : null);
+
+const sources = loadEntrySources(entry);
+const files = new Set(entry.sourceFiles.map((f) => f.name));
+const text = (name: string) => sources.find((s) => s.name === name)?.content ?? "";
+const srcUrl = (name: string) => {
+  const f = entry.sourceFiles.find((s) => s.name === name);
+  return f ? assetUrl(base, f.path) : null;
+};
+const srcLink = (name: string) => `#src:${name}`;
+const fileAnchor = (name: string) => `pf-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+// The card still is the film's end card (the logo when there is no film)
+const filmStill = entry.media.video ? url(entry.media.still) : null;
+const filmVideo = url(entry.media.video);
+const cadPicture = url(p.assets.cadStill) ?? url(p.assets.cadImage);
+const brandFiles = new Set([p.brand?.file, ...(p.brand?.logos.map((l) => l.file) ?? [])].filter(Boolean));
+const planningFiles = new Set([...p.mindmaps, ...p.collections, ...p.todos, ...p.notes]);
+const diagramImage = new Map(p.diagrams.map((d) => [d.file, url(d.image)]));
+
+/** Where a file is shown on this page: its part's section, else the source explorer. */
+const anchorOf = (file: string): string => {
+  const lower = file.toLowerCase();
+  if (file === p.cad?.file || lower.endsWith(".cad.json") || lower.endsWith(".scad")) return "#p-cad";
+  if (file === p.deck || lower.endsWith(".slides.md")) return "#p-deck";
+  if (file === p.film || lower.endsWith(".anim.html")) return "#p-film";
+  if (lower.endsWith(".music.yaml")) return "#p-sound";
+  if (brandFiles.has(file) || lower.endsWith(".brand.yml")) return "#p-brand";
+  if (lower.endsWith(".mmd")) return "#p-diagrams";
+  if (planningFiles.has(file)) return `#${fileAnchor(file)}`;
+  if (file === p.agents) return "#p-handover";
+  if (file === p.readme) return "#p-overview";
+  return srcLink(file);
+};
+
+const view = (file: string, embed: boolean): RefView => {
+  const lower = file.toLowerCase();
+  const href = anchorOf(file);
+  if (embed) {
+    if (lower.endsWith(".svg")) {
+      const src = srcUrl(file);
+      if (src) return { kind: "image", src, ...(href.startsWith("#p-") ? { href } : {}) };
+    }
+    if (lower.endsWith(".mmd") && diagramImage.get(file)) return { kind: "image", src: diagramImage.get(file)!, href };
+    if (href === "#p-cad" && cadPicture) return { kind: "image", src: cadPicture, href };
+    if (href === "#p-film" && filmStill) return { kind: "image", src: filmStill, href };
+    if (href === "#p-deck" && p.assets.deck) return { kind: "image", src: url(p.assets.deck)!, href };
+  }
+  return { kind: "link", href };
+};
+
+const md = (file: string) => {
+  const { body } = splitFrontmatter(text(file));
+  return renderMarkdown(rewriteProjectLinks(body, file, files, view));
+};
+
+// The README's own `# Title` repeats the header above it
+const readmeHtml = p.readme
+  ? renderMarkdown(
+      rewriteProjectLinks(
+        splitFrontmatter(text(p.readme)).body.replace(/^\s*#\s+(.+)\n/, (all, title: string) =>
+          title.trim() === p.product ? "" : all,
+        ),
+        p.readme,
+        files,
+        view,
+      ),
+    )
+  : "";
+const agentsHtml = p.agents ? md(p.agents) : "";
+const reportHtml = p.report ? renderMarkdown(rewriteProjectLinks(p.report, "", files, view)) : "";
+
+const brandBg = p.brand?.colors.find((c) => c.roles.includes("background"))?.value ?? "#ffffff";
+const brandDark =
+  p.brand?.colors.find((c) => c.roles.includes("dark"))?.value ??
+  p.brand?.colors.find((c) => c.roles.includes("foreground"))?.value ??
+  "#111827";
+const accent = p.color ?? p.brand?.colors.find((c) => c.roles.includes("primary"))?.value ?? null;
+
+const sonicTimeline = p.sonicLogo?.timeline ? loadTimelineAsset(p.sonicLogo.timeline) : null;
+const sonicBins = sonicTimeline?.analysis?.bins ?? [];
+const sonicScale = 46 / Math.max(0.05, ...sonicBins.map((b) => b[0]));
+const sonicPath = sonicBins
+  .map((b, i) => {
+    const h = Math.max(0.6, Math.min(46, b[0] * sonicScale));
+    return `M${(i + 0.12).toFixed(2)} ${(50 - h).toFixed(2)}h0.76v${(h * 2).toFixed(2)}h-0.76Z`;
+  })
+  .join("");
+
+const failed = p.checks.filter((c) => !c.pass);
+const passed = p.checks.length - failed.length;
+const modelLabel = shortModelLabel(entry);
+const fmtMs = (ms: number | null) => (ms === null ? "—" : formatClock(ms / 1000, false));
+
+const sections = [
+  ["p-overview", "Overview", true],
+  ["p-brand", "Brand", Boolean(p.brand || p.assets.logo)],
+  ["p-deck", "Pitch deck", Boolean(p.deck || p.assets.deck)],
+  ["p-film", "Launch film", Boolean(filmVideo || p.film)],
+  ["p-sound", "Sound", Boolean(p.jingle || p.sonicLogo)],
+  ["p-cad", "CAD model", Boolean(p.cad || cadPicture)],
+  ["p-diagrams", "Diagrams", p.diagrams.length > 0],
+  ["p-planning", "Brainstorm & plan", planningFiles.size > 0],
+  ["p-handover", "Handover", Boolean(p.agents)],
+  ["p-subagents", "Subagents", p.delegates.length > 0],
+  ["p-report", "Agent's report", Boolean(p.report)],
+  ["p-checks", "Checks", p.checks.length > 0],
+] as const;
+---
+
+<div class="pv" style={accent ? `--pv-accent: ${accent};` : undefined}>
+  <nav class="pv-nav" aria-label="Project sections">
+    {sections.filter(([, , on]) => on).map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    <a href="#source">All files ({p.files})</a>
+  </nav>
+
+  <section class="pv-section pv-overview" id="p-overview">
+    <article class="pv-readme">
+      <header class="pv-readme-head">
+        {url(p.assets.icon) && <img class="pv-icon" src={url(p.assets.icon)!} alt="" width="40" height="40" />}
+        <div>
+          <div class="pv-readme-title">{p.product}</div>
+          {p.tagline && <div class="pv-readme-tagline">{p.tagline}</div>}
+        </div>
+        {p.readme && (
+          <a class="pv-file" href={srcLink(p.readme)} title="Show the file">{p.readme}</a>
+        )}
+      </header>
+      <div class="prose pv-prose" set:html={readmeHtml} />
+    </article>
+
+    <aside class="pv-glance" aria-label="At a glance">
+      {filmStill && (
+        <a class="pv-glance-still" href="#p-film">
+          <img src={filmStill} alt={`${p.product}: the launch film's end card`} loading="lazy" />
+        </a>
+      )}
+      <dl class="pv-facts">
+        {p.cad?.size && (<><dt>Size</dt><dd>{formatSize(p.cad.size)}</dd></>)}
+        {p.jingle && p.jingle.duration > 0 && (<><dt>Jingle</dt><dd>{formatClock(p.jingle.duration, false)} · {p.jingle.bpm} BPM{p.jingle.key ? ` · ${p.jingle.key}` : ""}</dd></>)}
+        <dt>Files</dt><dd>{p.files}</dd>
+        {p.checks.length > 0 && (
+          <>
+            <dt>Checks</dt>
+            <dd>
+              <a href="#p-checks">{passed} / {p.checks.length} passed</a>
+              {failed.length > 0 && <span class="pv-failed-names">{failed.map((c) => c.name).join(", ")}</span>}
+            </dd>
+          </>
+        )}
+        {entry.judge && (<><dt>Judge</dt><dd>{entry.judge.score} / 100{entry.judge.rank && entry.judge.of ? ` (#${entry.judge.rank} of ${entry.judge.of})` : ""}</dd></>)}
+        {modelLabel && (<><dt>Model</dt><dd>{modelLabel}</dd></>)}
+        {p.run && (
+          <>
+            <dt>Run</dt>
+            <dd>
+              {[
+                p.run.calls !== null ? `${p.run.calls} tool calls` : null,
+                p.run.minutes !== null ? `${p.run.minutes.toFixed(1)} min` : null,
+                p.run.costUsd !== null ? `$${p.run.costUsd.toFixed(2)}` : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </dd>
+          </>
+        )}
+        <dt>Subagents</dt>
+        <dd>{p.delegates.length > 0 ? <a href="#p-subagents">{p.delegates.length}</a> : "none (worked alone)"}</dd>
+      </dl>
+    </aside>
+  </section>
+
+  {
+    (p.brand || p.assets.logo) && (
+      <section class="pv-section" id="p-brand">
+        <div class="pv-head">
+          <h2>Brand</h2>
+          {p.brand && <a class="pv-file" href={srcLink(p.brand.file)}>{p.brand.file}</a>}
+        </div>
+        <div class="pv-brand">
+          <div class="pv-logos">
+            {p.brand && p.brand.logos.length > 0
+              ? p.brand.logos.map((logo) => (
+                  <figure class="pv-logo" style={`background: ${logo.dark ? brandDark : brandBg};`}>
+                    <img src={srcUrl(logo.file)!} alt={`${p.product} logo (${logo.label})`} loading="lazy" />
+                    <figcaption><a href={srcLink(logo.file)}>{logo.file}</a> · {logo.label}</figcaption>
+                  </figure>
+                ))
+              : url(p.assets.logo) && (
+                  <figure class="pv-logo" style={`background: ${brandBg};`}>
+                    <img src={url(p.assets.logo)!} alt={`${p.product} logo`} loading="lazy" />
+                  </figure>
+                )}
+          </div>
+          {p.brand && (
+            <div class="pv-brand-facts">
+              {p.brand.colors.length > 0 && (
+                <ul class="pv-swatches">
+                  {p.brand.colors.map((c) => (
+                    <li>
+                      <span class="pv-swatch" style={`background: ${c.value};`} />
+                      <span class="pv-swatch-name">{c.name}</span>
+                      <code>{c.value}</code>
+                      {c.roles.length > 0 && <span class="pv-roles">{c.roles.join(", ")}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {p.brand.fonts.length > 0 && (
+                <p class="pv-fonts">
+                  Fonts: {p.brand.fonts.map((f, i) => (<>{i > 0 && ", "}<strong>{f}</strong></>))}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    (p.deck || p.assets.deck) && (
+      <section class="pv-section" id="p-deck">
+        <div class="pv-head">
+          <h2>Pitch deck</h2>
+          {p.deck && <a class="pv-file" href={srcLink(p.deck)}>{p.deck}</a>}
+        </div>
+        {url(p.assets.deck) ? (
+          <a class="pv-sheet" href={url(p.assets.deck)!} title="Open full size">
+            <img src={url(p.assets.deck)!} alt={`${p.product} pitch deck, every slide`} loading="lazy" />
+          </a>
+        ) : (
+          <p class="pv-muted">No rendered slides.</p>
+        )}
+      </section>
+    )
+  }
+
+  {
+    (filmVideo || p.film) && (
+      <section class="pv-section" id="p-film">
+        <div class="pv-head">
+          <h2>Launch film</h2>
+          {p.film && <a class="pv-file" href={srcLink(p.film)}>{p.film}</a>}
+        </div>
+        {filmVideo ? (
+          <video class="pv-video" src={filmVideo} poster={filmStill ?? undefined} controls preload="metadata" playsinline>
+            <a href={filmVideo}>Download the film (MP4)</a>
+          </video>
+        ) : (
+          <p class="pv-muted">No rendered film.</p>
+        )}
+        {url(p.assets.filmSheet) && (
+          <details class="pv-details">
+            <summary>Frames at the film's beats</summary>
+            <img src={url(p.assets.filmSheet)!} alt="The film's frames at its beats" loading="lazy" />
+          </details>
+        )}
+      </section>
+    )
+  }
+
+  {
+    (p.jingle || p.sonicLogo) && (
+      <section class="pv-section" id="p-sound">
+        <div class="pv-head">
+          <h2>Sound</h2>
+        </div>
+        {p.jingle && entry.media.timeline && (
+          <div class="pv-song">
+            <h3>
+              Jingle: {p.jingle.title}
+              {p.jingle.file && <a class="pv-file" href={srcLink(p.jingle.file)}>{p.jingle.file}</a>}
+            </h3>
+            <MusicViewer entry={entry} sourceName={p.jingle.file} />
+          </div>
+        )}
+        {p.sonicLogo && (
+          <div class="pv-song pv-sonic">
+            <h3>
+              Sonic logo: {p.sonicLogo.title}
+              {p.sonicLogo.file && <a class="pv-file" href={srcLink(p.sonicLogo.file)}>{p.sonicLogo.file}</a>}
+            </h3>
+            <div class="pv-sonic-card">
+              {sonicBins.length > 0 && (
+                <svg class="pv-sonic-wave" viewBox={`0 0 ${sonicBins.length} 100`} preserveAspectRatio="none" aria-hidden="true">
+                  <path d={sonicPath} />
+                </svg>
+              )}
+              <div class="pv-sonic-meta">
+                {formatClock(p.sonicLogo.duration, false)} · {p.sonicLogo.bpm} BPM{p.sonicLogo.key ? ` · ${p.sonicLogo.key}` : ""}
+                {sonicTimeline && ` · ${sonicTimeline.tracks.map((t) => t.name).join(", ")}`}
+              </div>
+              {url(p.sonicLogo.audio) ? (
+                <audio src={url(p.sonicLogo.audio)!} controls preload="metadata" />
+              ) : (
+                <p class="pv-muted">No rendered audio.</p>
+              )}
+              {p.sonicLogo.file && files.has(p.sonicLogo.file) && (
+                <details class="pv-details">
+                  <summary>Source</summary>
+                  <pre class="pv-pre"><code>{text(p.sonicLogo.file)}</code></pre>
+                </details>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  {
+    (p.cad || cadPicture) && (
+      <section class="pv-section" id="p-cad">
+        <div class="pv-head">
+          <h2>CAD model</h2>
+          <span class="pv-head-end">
+            {p.cad?.size && <span class="chip">{formatSize(p.cad.size)}</span>}
+            {p.cad && <a class="pv-file" href={srcLink(p.cad.file)}>{p.cad.file}</a>}
+          </span>
+        </div>
+        {p.assets.cadModel ? (
+          <CadViewer
+            entry={entry}
+            model={{ glb: p.assets.cadModel, still: p.assets.cadStill, turntable: p.assets.cadTurntable }}
+          />
+        ) : cadPicture ? (
+          <div class="pv-cad-still">
+            <img src={cadPicture} alt={`${p.product}: the CAD model`} loading="lazy" />
+          </div>
+        ) : (
+          <p class="pv-muted">No render of the model.</p>
+        )}
+      </section>
+    )
+  }
+
+  {
+    p.diagrams.length > 0 && (
+      <section class="pv-section" id="p-diagrams">
+        <div class="pv-head">
+          <h2>Diagrams</h2>
+        </div>
+        <div class="pv-diagrams">
+          {p.diagrams.map((d) => (
+            <figure class="pv-diagram">
+              {d.image ? (
+                <a href={url(d.image)!} title="Open full size">
+                  <img src={url(d.image)!} alt={`Diagram ${d.file}`} loading="lazy" />
+                </a>
+              ) : (
+                <pre class="pv-pre"><code>{text(d.file)}</code></pre>
+              )}
+              <figcaption><a href={srcLink(d.file)}>{d.file}</a></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    planningFiles.size > 0 && (
+      <section class="pv-section" id="p-planning">
+        <div class="pv-head">
+          <h2>Brainstorm, decisions &amp; plan</h2>
+        </div>
+        <div class="pv-planning">
+          {p.mindmaps.map((f) => (
+            <article class="pv-doc" id={fileAnchor(f)}>
+              <h3>Brainstorm <a class="pv-file" href={srcLink(f)}>{f}</a></h3>
+              <div class="prose pv-prose pv-mindmap" set:html={md(f)} />
+            </article>
+          ))}
+          {p.collections.map((f) => {
+            const table = collectionTable(text(f));
+            return (
+              <article class="pv-doc pv-doc-wide" id={fileAnchor(f)}>
+                <h3>Decisions <a class="pv-file" href={srcLink(f)}>{f}</a></h3>
+                {table && table.rows.length > 0 ? (
+                  <div class="pv-table-wrap">
+                    <table class="pv-table">
+                      <thead><tr>{table.columns.map((c) => <th>{c}</th>)}</tr></thead>
+                      <tbody>{table.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <pre class="pv-pre"><code>{text(f)}</code></pre>
+                )}
+              </article>
+            );
+          })}
+          {p.todos.map((f) => (
+            <article class="pv-doc" id={fileAnchor(f)}>
+              <h3>Plan <a class="pv-file" href={srcLink(f)}>{f}</a></h3>
+              <div class="prose pv-prose" set:html={md(f)} />
+            </article>
+          ))}
+          {p.notes.map((f) => (
+            <article class="pv-doc" id={fileAnchor(f)}>
+              <h3>Notes <a class="pv-file" href={srcLink(f)}>{f}</a></h3>
+              <div class="prose pv-prose" set:html={md(f)} />
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    p.agents && (
+      <section class="pv-section" id="p-handover">
+        <details class="pv-details pv-fold">
+          <summary>
+            <h2>Handover</h2>
+            <span class="pv-muted">instructions for whoever continues</span>
+            <a class="pv-file" href={srcLink(p.agents)}>{p.agents}</a>
+          </summary>
+          <div class="prose pv-prose" set:html={agentsHtml} />
+        </details>
+      </section>
+    )
+  }
+
+  {
+    p.delegates.length > 0 && (
+      <section class="pv-section" id="p-subagents">
+        <div class="pv-head">
+          <h2>Subagents</h2>
+          <span class="chip">{p.delegates.length}</span>
+        </div>
+        <ul class="pv-delegates">
+          {p.delegates.map((d) => (
+            <li class="pv-delegate">
+              <div class="pv-delegate-head">
+                <strong>{d.label ?? d.id}</strong>
+                <span class:list={["pv-status", `is-${d.status}`]}>{d.status}</span>
+                <span class="pv-muted">{d.calls} calls · {fmtMs(d.durationMs)}</span>
+              </div>
+              <details class="pv-details">
+                <summary>Brief</summary>
+                <pre class="pv-pre pv-wrap"><code>{d.brief}</code></pre>
+              </details>
+              {d.result && (
+                <details class="pv-details">
+                  <summary>Result</summary>
+                  <pre class="pv-pre pv-wrap"><code>{d.result}</code></pre>
+                </details>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    p.report && (
+      <section class="pv-section" id="p-report">
+        <details class="pv-details pv-fold">
+          <summary>
+            <h2>Agent's report</h2>
+            <span class="pv-muted">its closing message</span>
+          </summary>
+          <div class="prose pv-prose" set:html={reportHtml} />
+        </details>
+      </section>
+    )
+  }
+
+  {
+    p.checks.length > 0 && (
+      <section class="pv-section" id="p-checks">
+        <details class="pv-details pv-fold">
+          <summary>
+            <h2>Checks</h2>
+            <span class:list={["chip", { "pv-chip-bad": failed.length > 0 }]}>{passed} / {p.checks.length} passed</span>
+            {failed.length > 0 && <span class="pv-failed-inline">failed: {failed.map((c) => c.name).join(", ")}</span>}
+          </summary>
+          <ul class="pv-checks">
+            {[...failed, ...p.checks.filter((c) => c.pass)].map((c) => (
+              <li class:list={{ "is-fail": !c.pass }}>
+                <span class="pv-check-mark">{c.pass ? "pass" : "FAIL"}</span>
+                <code>{c.name}</code>
+                <span class="pv-check-detail">{c.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+    )
+  }
+</div>
+
+<style>
+  .pv {
+    --pv-accent: var(--accent);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .pv-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .pv-nav a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg-secondary);
+  }
+
+  .pv-nav a:hover {
+    border-color: var(--pv-accent);
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .pv-section {
+    scroll-margin-top: calc(var(--topbar-h) + 12px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .pv-head h2,
+  .pv-fold summary h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .pv-head-end {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pv h3 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .pv-file {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--fg-muted);
+  }
+
+  .pv-muted {
+    color: var(--fg-muted);
+    font-size: 0.84rem;
+  }
+
+  /* Overview: the README beside the facts */
+  .pv-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1.25rem;
+    border-top: 4px solid var(--pv-accent);
+  }
+
+  .pv-readme-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pv-readme-head .pv-file {
+    margin-left: auto;
+  }
+
+  .pv-icon {
+    width: 40px;
+    height: 40px;
+    padding: 6px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--pv-accent) 14%, transparent);
+  }
+
+  .pv-readme-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .pv-readme-tagline {
+    color: var(--fg-secondary);
+    font-size: 0.9rem;
+  }
+
+  .pv-glance {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .pv-glance-still img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .pv-facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.4rem 0.8rem;
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .pv-facts dt {
+    color: var(--fg-muted);
+  }
+
+  .pv-facts dd {
+    margin: 0;
+  }
+
+  .pv-failed-names {
+    display: block;
+    color: #dc2626;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    word-break: break-word;
+  }
+
+  /* Markdown from the project */
+  .pv-prose {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pv-prose :global(h1),
+  .pv-prose :global(h2),
+  .pv-prose :global(h3),
+  .pv-prose :global(h4) {
+    margin: 1.1rem 0 0.5rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .pv-prose :global(h1) {
+    font-size: 1.3rem;
+  }
+
+  .pv-prose :global(h2) {
+    font-size: 1.08rem;
+  }
+
+  .pv-prose :global(h3),
+  .pv-prose :global(h4) {
+    font-size: 0.95rem;
+  }
+
+  .pv-prose > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .pv-prose :global(img) {
+    display: block;
+    max-width: 100%;
+    max-height: 380px;
+    margin: 0.5rem 0;
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+
+  .pv-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.5rem 0 1rem;
+    font-size: 0.84rem;
+  }
+
+  .pv-prose :global(th),
+  .pv-prose :global(td) {
+    text-align: left;
+    padding: 0.4rem 0.55rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .pv-prose :global(th) {
+    color: var(--fg-muted);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .pv-prose :global(pre) {
+    overflow-x: auto;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    font-size: 0.78rem;
+  }
+
+  .pv-prose :global(pre code) {
+    padding: 0;
+    background: none;
+  }
+
+  .pv-prose :global(blockquote) {
+    margin: 0.5rem 0;
+    padding: 0.2rem 0 0.2rem 0.9rem;
+    border-left: 3px solid var(--pv-accent);
+    color: var(--fg-secondary);
+  }
+
+  .pv-prose :global(li:has(> input[type="checkbox"])) {
+    list-style: none;
+    margin-left: -1.1rem;
+  }
+
+  .pv-prose :global(input[type="checkbox"]) {
+    margin: 0 0.4rem 0 0;
+    accent-color: var(--pv-accent);
+  }
+
+  .pv-mindmap :global(ul ul) {
+    border-left: 1px dashed var(--border-strong);
+    padding-left: 1rem;
+  }
+
+  /* Brand */
+  .pv-brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .pv-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pv-logo {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .pv-logo img {
+    height: 140px;
+    width: 100%;
+    object-fit: contain;
+    padding: 1.25rem;
+  }
+
+  .pv-logo figcaption {
+    flex: 1;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.72rem;
+    background: var(--surface);
+    color: var(--fg-muted);
+  }
+
+  .pv-swatches {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+  }
+
+  .pv-swatches li {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 0.1rem 0.6rem;
+  }
+
+  .pv-swatch {
+    grid-row: span 2;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+  }
+
+  .pv-swatch-name {
+    font-weight: 600;
+  }
+
+  .pv-swatches code {
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+  }
+
+  .pv-roles {
+    grid-column: 2 / 4;
+    font-size: 0.72rem;
+    color: var(--fg-muted);
+  }
+
+  .pv-fonts {
+    margin: 0.85rem 0 0;
+    font-size: 0.84rem;
+    color: var(--fg-secondary);
+  }
+
+  /* Deck, film, CAD, diagrams */
+  .pv-sheet img,
+  .pv-details img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .pv-video {
+    display: block;
+    width: 100%;
+    max-height: 620px;
+    border-radius: var(--radius-sm);
+    background: #000;
+  }
+
+  .pv-cad-still {
+    display: grid;
+    place-items: center;
+    background: var(--stage-cad);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
+
+  .pv-cad-still img {
+    max-width: 100%;
+    max-height: 480px;
+  }
+
+  .pv-diagrams {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pv-diagram {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .pv-diagram img {
+    display: block;
+    max-width: 100%;
+    max-height: 560px;
+    margin: 0 auto;
+    object-fit: contain;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .pv-diagram figcaption {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  /* Sound */
+  .pv-song + .pv-song {
+    margin-top: 1.25rem;
+  }
+
+  .pv-sonic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--stage-music);
+    color: #e2e8f0;
+  }
+
+  .pv-sonic-wave {
+    width: 100%;
+    height: 64px;
+    fill: var(--music-color, #38bdf8);
+  }
+
+  .pv-sonic-meta {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #94a3b8;
+  }
+
+  .pv-sonic-card audio {
+    width: 100%;
+  }
+
+  .pv-sonic-card .pv-details summary {
+    color: #94a3b8;
+  }
+
+  .pv-sonic-card .pv-pre {
+    color: #cbd5e1;
+    background: #020617;
+  }
+
+  /* Planning */
+  /* Brainstorm and plan side by side, the decision table across: dense fills the gap */
+  .pv-planning {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: 1.25rem 1.75rem;
+  }
+
+  .pv-doc {
+    scroll-margin-top: calc(var(--topbar-h) + 12px);
+    min-width: 0;
+  }
+
+  .pv-doc-wide {
+    grid-column: 1 / -1;
+  }
+
+  .pv-table-wrap {
+    overflow-x: auto;
+  }
+
+  .pv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  .pv-table th,
+  .pv-table td {
+    text-align: left;
+    padding: 0.42rem 0.55rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .pv-table th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+
+  /* Folds, subagents, checks */
+  .pv-details summary {
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--fg-secondary);
+    margin: 0.6rem 0 0.4rem;
+  }
+
+  .pv-fold summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--fg);
+  }
+
+  .pv-fold[open] summary {
+    margin-bottom: 0.85rem;
+  }
+
+  .pv-pre {
+    margin: 0;
+    padding: 0.75rem;
+    max-height: 360px;
+    overflow: auto;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--fg-secondary);
+  }
+
+  .pv-wrap {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .pv-delegates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .pv-delegate {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .pv-delegate-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.86rem;
+  }
+
+  .pv-status {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+  }
+
+  .pv-status.is-done {
+    background: var(--cad-bg);
+    color: var(--cad-color);
+  }
+
+  .pv-status.is-error,
+  .pv-status.is-stopped,
+  .pv-status.is-cancelled {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+  }
+
+  .pv-failed-inline {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #dc2626;
+  }
+
+  .pv-chip-bad {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+  }
+
+  .pv-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .pv-checks li {
+    display: grid;
+    grid-template-columns: 3rem max-content minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  .pv-check-mark {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--cad-color);
+  }
+
+  .pv-checks li.is-fail .pv-check-mark {
+    color: #dc2626;
+    font-weight: 700;
+  }
+
+  .pv-check-detail {
+    color: var(--fg-muted);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 960px) {
+    .pv-overview,
+    .pv-brand,
+    .pv-planning {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pv-checks li {
+      grid-template-columns: 3rem minmax(0, 1fr);
+    }
+    .pv-check-detail {
+      grid-column: 2;
+    }
+  }
+</style>

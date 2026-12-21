@@ -9,7 +9,7 @@ interface Props {
 const { sources } = Astro.props;
 ---
 
-<details class="source-box" open={sources.length === 1 && (sources[0]?.lines ?? 0) <= 180}>
+<details class="source-box" id="source" open={sources.length === 1 && (sources[0]?.lines ?? 0) <= 180}>
   <summary class="source-summary">
     <div class="source-summary-left">
       <span class="source-title">Source</span>
@@ -31,6 +31,7 @@ const { sources } = Astro.props;
               role="tab"
               class:list={["source-tab", { "is-active": idx === 0 }]}
               data-src-idx={idx}
+              data-src-name={file.name}
             >
               {file.name}
             </button>
@@ -72,6 +73,31 @@ const { sources } = Astro.props;
       });
     }
 
+    // Links to `#src:<file>` (a project page's links to its files) open that file here
+    const box = document.getElementById("source");
+    const openFile = (name) => {
+      const tab = tabs.find((t) => t.dataset.srcName === name);
+      if (!tab || !box) return false;
+      box.open = true;
+      tab.click();
+      tab.scrollIntoView({ block: "nearest", inline: "center" });
+      box.scrollIntoView({ block: "start" });
+      return true;
+    };
+    document.addEventListener("click", (e) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href^="#src:"]') : null;
+      if (!link) return;
+      let name = link.getAttribute("href").slice(5);
+      try { name = decodeURIComponent(name); } catch {}
+      if (openFile(name)) e.preventDefault();
+    });
+    const fromHash = () => {
+      if (!location.hash.startsWith("#src:")) return;
+      try { openFile(decodeURIComponent(location.hash.slice(5))); } catch {}
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+
     for (const btn of root.querySelectorAll("[data-copy-panel]")) {
       btn.addEventListener("click", async () => {
         const panel = root.querySelector(`[data-src-panel="${btn.dataset.copyPanel}"]`);
@@ -89,6 +115,7 @@ const { sources } = Astro.props;
 
 <style>
   .source-box {
+    scroll-margin-top: calc(var(--topbar-h) + 12px);
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -148,6 +175,8 @@ const { sources } = Astro.props;
   }
 
   .source-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
     padding: 0.4rem 0.75rem;
     border: 1px solid transparent;
     border-bottom: 0;

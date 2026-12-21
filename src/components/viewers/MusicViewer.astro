@@ -11,16 +11,18 @@ import type { GalleryEntry } from "../../lib/schema.ts";
 
 interface Props {
   entry: GalleryEntry;
+  /** The song's file among the sources (a project's jingle); default: the primary source. */
+  sourceName?: string;
 }
 
-const { entry } = Astro.props;
+const { entry, sourceName } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const timeline = loadMusicTimeline(entry);
 if (!timeline) throw new Error(`${entry.slug}: music entry without a built music.json`);
 
 const audioUrl = entry.media.audio ? assetUrl(base, entry.media.audio.path) : null;
 const timelineUrl = entry.media.timeline ? assetUrl(base, entry.media.timeline.path) : null;
-const source = loadEntrySources(entry).find((s) => s.primary);
+const source = loadEntrySources(entry).find((s) => (sourceName ? s.name === sourceName : s.primary));
 const sourceText = source?.content ?? "";
 
 const D = timeline.duration > 0 ? timeline.duration : 1;
