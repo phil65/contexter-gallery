@@ -1,0 +1,97 @@
+title: Dusty Study Loop
+bpm: 85
+key: Dm
+beatsPerBar: 4
+swing: 0.2
+reverb: 0.2
+delay: 0.1
+delayTime: "1/8"
+delayFeedback: 0.3
+
+sections:
+  intro:
+    bars: 4
+    tracks:
+      pad:
+        chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+        gain: [0.18, 0.26, 0.3, 0.3]
+        cutoff: 1400
+        drive: 0.2
+        pan: -0.15
+        reverb: 0.4
+      keys:
+        pattern: "D5 - . . C5 . A4 . | . . Bb4 - . . G4 . | D5 . . F5 . . . E5 | C#5 - . . A4 . C5 ."
+        gain: 0.3
+        cutoff: 3000
+        drive: 0.15
+        pan: 0.22
+        delay: 0.28
+      hat:
+        pattern: "x . x . x . x . "
+        gain: [0.08, 0.12, 0.16, 0.18]
+        cutoff: 6000
+        pan: -0.1
+
+  main:
+    bars: 8
+    tracks:
+      pad:
+        chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+        gain: 0.3
+        cutoff: 1800
+        resonance: 0.15
+        drive: 0.2
+        reverb: 0.4
+        pan: -0.15
+        sidechain: {source: kick, amount: 0.5, release: 0.18}
+      kick:
+        pattern: "x . . . . . x . . . x . . . . ."
+        steps: 4
+        gain: 0.65
+      snare:
+        pattern: ". . x . . . x ."
+        gain: 0.42
+      hat:
+        pattern: "x . x x x . x . x . x x x . x o"
+        steps: 4
+        gain: 0.26
+        cutoff: 7000
+        pan: -0.1
+      bass:
+        pattern: "D2 - . . D2 - . . | G2 - . . G2 - . . | Bb2 - . . Bb2 - . . | A2 - . . A2 - . ."
+        gain: 0.52
+        cutoff: 700
+        resonance: 0.2
+        drive: 0.3
+        sidechain: {source: kick, amount: 0.4, release: 0.15}
+      keys:
+        pattern: "D5 - . . C5 . A4 . | . . Bb4 - . . G4 . | D5 . . F5 . . . E5 | C#5 - . . A4 . C5 ."
+        gain: 0.42
+        cutoff: 3500
+        drive: 0.15
+        pan: 0.22
+        delay: 0.28
+
+  break:
+    bars: 4
+    tracks:
+      pad:
+        chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+        gain: 0.32
+        cutoff: {from: 1200, to: 2600, bars: 4, curve: exponential}
+        reverb: 0.45
+        pan: -0.15
+      keys:
+        pattern: "D5 - . . C5 . A4 . | . . Bb4 - . . G4 . | D5 . . F5 . . . E5 | C#5 - . . A4 . C5 ."
+        gain: 0.42
+        cutoff: 3500
+        drive: 0.15
+        pan: 0.22
+        delay: 0.28
+      hat:
+        pattern: "x . . . x . . ."
+        gain: 0.2
+        cutoff: 6000
+        pan: -0.1
+
+arrangement: [intro, main, break, main]

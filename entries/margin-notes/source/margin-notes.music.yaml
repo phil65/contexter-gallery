@@ -1,0 +1,119 @@
+title: Margin Notes
+key: Dm
+bpm: 84
+beatsPerBar: 4
+swing: 0.27
+reverb: 0.08
+delay: 0
+delayTime: "3/16"
+delayFeedback: 0.24
+
+sections:
+  intro:
+    bars: 4
+    tracks:
+      keys:
+        chords: "Dm7 - - . | Bbmaj7 - . Fmaj7 | Gm7 - - . | A7 - - ."
+        voiceLeading: true
+        cutoff: {from: 780, to: 2800, curve: exponential}
+        drive: 0.16
+        gain: 0.43
+        pan: 0.12
+        reverb: 0.26
+      hat:
+        pattern: ". x . . . x . x | . x . x . x . [x x]"
+        gain: [0.07, 0.11, 0.15, 0.19]
+        cutoff: 5100
+        pan: -0.18
+      pluck:
+        pattern: ". . . . . A4 C5 - | . . . . . . . . | . . . . . A4 Bb4 - | . . E4 - . . C#4 ."
+        cutoff: 1650
+        gain: 0.19
+        delay: 0.22
+        reverb: 0.34
+        pan: -0.24
+  main:
+    bars: 8
+    tracks:
+      kick:
+        pattern: "X . . x . x . . | X . . [. x] x . . x | X . . x . . x . | X . x . . x . ."
+        gain: 0.62
+        cutoff: 3200
+        reverb: 0
+      snare:
+        pattern: ". . X . . . x . | . . x . . [. x] X ."
+        gain: 0.42
+        drive: 0.14
+        cutoff: 5900
+        reverb: 0.13
+      hat:
+        pattern: "x x X x . x x [x x] | x x . x X x . o | x x X [x x] . x x x | x . x x X x . [x x]"
+        gain: 0.35
+        pan: -0.18
+        cutoff: 10800
+        drive: 0.09
+      bass:
+        pattern: "D2 - . A2 - C3 . A2 | Bb2 - - . F2 . A2 Ab2 | G2 - . D3 . F2 G2 . | A2 - E2 . . A2 C3 C#3"
+        gain: 0.48
+        drive: 0.19
+        cutoff: 940
+        reverb: 0
+        sidechain: {source: kick, amount: 0.23, release: 0.12}
+      pad:
+        chords: "Dm7 - - - | Bbmaj7 - - - | Gm7 - - - | A7 - - -"
+        voiceLeading: true
+        gain: 0.29
+        cutoff: 1480
+        pan: -0.14
+        reverb: 0.27
+        sidechain: {source: kick, amount: 0.48, release: 0.21}
+      keys:
+        steps: 2
+        chords: ". Dm7 - . . Dm7 - . | Bbmaj7 - . . . Fmaj7 . . | . Gm7 - . Gm7 - . . | A7 - . A7 - . . ."
+        voiceLeading: true
+        gain: 0.39
+        cutoff: 2700
+        drive: 0.17
+        pan: 0.16
+        reverb: 0.18
+      pluck:
+        pattern: >-
+          . . . A4 C5 - [A4 G4] F4 | - . . . . D4 F4 . |
+          . . . A4 Bb4 - . G4 | E4 - . . . . . . |
+          . . . A4 C5 - [D5 C5] A4 | - . . F4 . . . . |
+          . D4 F4 - . G4 A4 . | . . E4 - . C#4 D4 -
+        gain: 0.2
+        pan: -0.24
+        cutoff: 1950
+        delay: 0.21
+        reverb: 0.32
+  break:
+    bars: 4
+    tracks:
+      keys:
+        chords: "Bbmaj7 - - . | Am7 - - . | Gm7 - . Gm7 | A7 - - ."
+        gain: 0.44
+        cutoff: {from: 1450, to: 2850, curve: exponential}
+        drive: 0.15
+        reverb: 0.3
+        pan: 0.12
+      bass:
+        pattern: "Bb2 - - - . . . . | A2 - - . . . . . | G2 - - - . . . . | A2 - - . . . C3 C#3"
+        gain: 0.35
+        cutoff: 740
+        drive: 0.12
+        reverb: 0
+      hat:
+        pattern: ". x . . . x . . | . x . x . x . [x x]"
+        gain: [0.11, 0.12, 0.16, 0.22]
+        cutoff: 5600
+        pan: -0.18
+      pluck:
+        pattern: ". . . F4 A4 - . . | . . . E4 G4 - . . | . . . D4 F4 - . . | . E4 - . . . . ."
+        gain: 0.18
+        cutoff: 1700
+        reverb: 0.37
+        delay: 0.28
+        pan: -0.24
+
+arrangement: [intro, main, break, main]

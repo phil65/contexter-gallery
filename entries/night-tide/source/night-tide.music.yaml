@@ -1,0 +1,157 @@
+title: Night Tide
+bpm: 120
+key: Am
+beatsPerBar: 4
+bars: 40
+swing: 0.08
+reverb: 0.2
+delay: 0.15
+delayTime: "3/16"
+delayFeedback: 0.35
+
+sections:
+  intro:
+    bars: 4
+    tracks:
+      pad:
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.3
+        pan: -0.15
+        reverb: 0.45
+        cutoff: {from: 400, to: 3000, bars: 4, curve: exponential}
+        resonance: 0.2
+      keys:
+        pattern: "A4 . C5 . E5 [D5 C5] A4 . | C5 . A4 [F4 A4] C5 . F5 . | E5 . G5 . C5 [D5 E5] G4 . | D5 . B4 . G4 [B4 D5] G4 ."
+        gain: [0.34, 0.4, 0.42, 0.44]
+        pan: 0.22
+        delay: 0.28
+
+  build:
+    bars: 8
+    tracks:
+      pad:
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.32
+        pan: -0.15
+        reverb: {from: 0.3, to: 0.7}
+        cutoff: {from: 300, to: 6000, bars: 8, curve: exponential}
+        resonance: 0.4
+      keys:
+        pattern: "A4 . C5 . E5 [D5 C5] A4 . | C5 . A4 [F4 A4] C5 . F5 . | E5 . G5 . C5 [D5 E5] G4 . | D5 . B4 . G4 [B4 D5] G4 ."
+        gain: 0.44
+        pan: 0.22
+        delay: 0.28
+      hat:
+        pattern: "x x x o x x x o"
+        gain: [0.1, 0.12, 0.15, 0.18, 0.22, 0.26, 0.3, 0.35]
+        pan: -0.1
+      snare:
+        pattern: ". . x . . . x ."
+        gain: [0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5]
+
+  drop:
+    bars: 8
+    tracks:
+      kick:
+        pattern: "x . x . x . x ."
+        gain: 0.68
+      snare:
+        pattern: ". . x . . . x ."
+        gain: 0.42
+      hat:
+        pattern: "x x x o x x x o"
+        gain: 0.3
+        pan: -0.1
+      bass:
+        pattern: "A2 . A2 . A3 . A2 . | F2 . F2 . F3 . F2 . | C3 . C3 . C4 . C3 . | G2 . G2 . G3 . G2 ."
+        steps: 2
+        gain: 0.56
+        drive: 0.3
+        cutoff: 900
+        sidechain: kick
+      pad:
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.3
+        pan: -0.15
+        cutoff: 9000
+        sidechain: {source: kick, amount: 0.5, release: 0.15}
+      keys:
+        pattern: "A4 . C5 . E5 [D5 C5] A4 . | C5 . A4 [F4 A4] C5 . F5 . | E5 . G5 . C5 [D5 E5] G4 . | D5 . B4 . G4 [B4 D5] G4 ."
+        gain: 0.4
+        pan: 0.22
+        delay: 0.2
+
+  breakdown:
+    bars: 8
+    tracks:
+      pad:
+        chords: "i - - - | VII - - - | VI - - - | V - - -"
+        gain: 0.34
+        pan: -0.15
+        reverb: 0.5
+        cutoff: 2500
+        resonance: 0.2
+      arp:
+        pattern: "A4 C5 E5 C5 A4 C5 E5 C5 | G4 B4 D5 B4 G4 B4 D5 B4 | F4 A4 C5 A4 F4 A4 C5 A4 | E4 G#4 B4 G#4 E4 G#4 B4 G#4"
+        gain: 0.3
+        pan: 0.25
+        delay: 0.3
+      sub:
+        pattern: "A1 - - - | G1 - - - | F1 - - - | E1 - - -"
+        steps: 1
+        gain: 0.6
+      hat:
+        pattern: ". x . . . x . ."
+        gain: 0.14
+        pan: -0.1
+
+  drop2:
+    bars: 8
+    tracks:
+      kick:
+        pattern: "x . x . x . x ."
+        gain: 0.68
+      clap:
+        pattern: ". . x . . . x ."
+        gain: 0.38
+      hat:
+        pattern: "x o x x x o x x"
+        gain: 0.3
+        pan: -0.1
+      bass:
+        pattern: "A2 . A3 . A2 . E2 . | F2 . F3 . F2 . C3 . | C3 . C4 . C3 . G3 . | G2 . G3 . G2 . D3 ."
+        steps: 2
+        gain: 0.56
+        drive: 0.35
+        cutoff: 1000
+        sidechain: kick
+      pad:
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.28
+        pan: -0.15
+        cutoff: 9000
+        sidechain: {source: kick, amount: 0.5, release: 0.15}
+      lead:
+        pattern: "A5 . C6 [B5 A5] E5 . C5 . | F5 . A5 . C6 . A5 . | G5 [E5 G5] C6 . B5 . G5 . | D6 . B5 . G5 [F5 E5] D5 ."
+        gain: 0.42
+        pan: 0.2
+        cutoff: 6000
+        resonance: 0.2
+        delay: 0.3
+
+  outro:
+    bars: 4
+    tracks:
+      pad:
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: [0.3, 0.22, 0.15, 0.08]
+        pan: -0.15
+        reverb: 0.6
+        cutoff: 3000
+      keys:
+        pattern: "A4 . C5 . E5 [D5 C5] A4 . | C5 . A4 [F4 A4] C5 . F5 . | E5 . G5 . C5 [D5 E5] G4 . | D5 . B4 . G4 [B4 D5] G4 ."
+        gain: [0.4, 0.3, 0.2, 0.1]
+        pan: 0.22
+        delay: 0.3
+
+arrangement: [intro, build, drop, breakdown, drop2, outro]

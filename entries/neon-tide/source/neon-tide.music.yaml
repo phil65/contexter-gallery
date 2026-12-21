@@ -1,0 +1,286 @@
+title: Neon Tide
+bpm: 120
+key: Am
+beatsPerBar: 4
+bars: 4
+reverb: 0.22
+delay: 0.12
+delayTime: "3/16"
+delayFeedback: 0.3
+sections:
+  intro:
+    bars: 4
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: [0.2, 0.26, 0.3, 0.34]
+        pan: -0.15
+        reverb: 0.45
+        cutoff: {from: 400, to: 5000, curve: exponential}
+      arp:
+        instrument: arp
+        pattern: "A3 C4 E4 C4 A3 C4 E4 C4 | F3 A3 C4 A3 F3 A3 C4 A3 | C4 E4 G4 E4 C4 E4 G4 E4 | G3 B3 D4 B3 G3 B3 D4 B3"
+        gain: 0.22
+        pan: 0.3
+        delay: 0.2
+  verse:
+    bars: 8
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.3
+        pan: -0.15
+        reverb: 0.4
+      kick:
+        instrument: kick
+        pattern: "x . . . x . . . x . . . x . . ."
+        steps: 4
+        gain: 0.6
+        pan: 0
+      hat:
+        instrument: hat
+        pattern: "x x x x x x x o"
+        gain: 0.2
+        pan: -0.1
+      bass:
+        instrument: bass
+        pattern: "A2 - - - A2 - - - | F2 - - - F2 - - - | C3 - - - C3 - - - | G2 - - - G2 - - -"
+        gain: 0.5
+        pan: 0
+        cutoff: 900
+        drive: 0.25
+      pluck:
+        instrument: pluck
+        pattern: "E4 - . . C4 - . . | C4 - . . A3 - . . | G4 - . . E4 - . . | D4 - . . B3 - . ."
+        gain: 0.3
+        pan: -0.3
+        reverb: 0.3
+      arp:
+        instrument: arp
+        pattern: "A3 C4 E4 C4 A3 C4 E4 C4 | F3 A3 C4 A3 F3 A3 C4 A3 | C4 E4 G4 E4 C4 E4 G4 E4 | G3 B3 D4 B3 G3 B3 D4 B3"
+        gain: 0.2
+        pan: 0.3
+        delay: 0.2
+      lead:
+        instrument: lead
+        pattern: "E5 . C5 E5 A5 - G5 E5 | F5 . C5 F5 A5 - G5 F5 | E5 . C5 E5 G5 - E5 C5 | D5 . B4 D5 G5 - . ."
+        gain: 0.34
+        pan: 0.15
+        delay: 0.25
+        cutoff: 4500
+  build:
+    bars: 4
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.32
+        pan: -0.15
+        reverb: {from: 0.3, to: 0.7}
+        cutoff: {from: 800, to: 9000, curve: exponential}
+        resonance: 0.4
+      kick:
+        instrument: kick
+        pattern: "x . . . x . . . x . . . x . . ."
+        steps: 4
+        gain: [0.5, 0.55, 0.6, 0.66]
+        pan: 0
+      snare:
+        instrument: snare
+        pattern: "x x x x x x x x x x x x x x x x"
+        steps: 4
+        gain: [0.12, 0.2, 0.3, 0.42]
+        pan: 0
+      hat:
+        instrument: hat
+        pattern: "x x x x x x x o"
+        gain: 0.25
+        pan: -0.1
+      bass:
+        instrument: bass
+        pattern: "A2 - - - A2 - - - | F2 - - - F2 - - - | C3 - - - C3 - - - | G2 - - - G2 - - -"
+        gain: 0.5
+        pan: 0
+        cutoff: 900
+        drive: 0.25
+      arp:
+        instrument: arp
+        pattern: "A3 C4 E4 C4 A3 C4 E4 C4 | F3 A3 C4 A3 F3 A3 C4 A3 | C4 E4 G4 E4 C4 E4 G4 E4 | G3 B3 D4 B3 G3 B3 D4 B3"
+        gain: 0.3
+        pan: 0.3
+        delay: 0.2
+  drop:
+    bars: 8
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.34
+        pan: -0.15
+        reverb: 0.3
+        sidechain: {source: kick, amount: 0.55, release: 0.18}
+      kick:
+        instrument: kick
+        pattern: "x . . . x . . . x . . . x . . ."
+        steps: 4
+        gain: 0.7
+        pan: 0
+      snare:
+        instrument: snare
+        pattern: ". . x . . . x ."
+        gain: 0.42
+        pan: 0
+      clap:
+        instrument: clap
+        pattern: ". . x . . . x ."
+        gain: 0.32
+        pan: 0.1
+      hat:
+        instrument: hat
+        pattern: "x x x x x x x o"
+        gain: 0.38
+        pan: -0.1
+      bass:
+        instrument: bass
+        pattern: "A2 A2 . A2 A2 . A2 [A2 A2] | F2 F2 . F2 F2 . F2 [F2 F2] | C3 C3 . C3 C3 . C3 [C3 C3] | G2 G2 . G2 G2 . G2 [G2 G2]"
+        gain: 0.58
+        pan: 0
+        cutoff: 900
+        drive: 0.25
+        sidechain: {source: kick, amount: 0.55, release: 0.18}
+      lead:
+        instrument: lead
+        pattern: "A5 - G5 E5 C6 - B5 G5 | A5 - G5 F5 C6 - A5 F5 | G5 - E5 G5 C6 - B5 G5 | B5 - A5 G5 D5 - . ."
+        gain: 0.4
+        pan: 0.15
+        delay: 0.25
+        cutoff: 4500
+      arp:
+        instrument: arp
+        pattern: "A3 C4 E4 C4 A3 C4 E4 C4 | F3 A3 C4 A3 F3 A3 C4 A3 | C4 E4 G4 E4 C4 E4 G4 E4 | G3 B3 D4 B3 G3 B3 D4 B3"
+        gain: 0.3
+        pan: 0.3
+        delay: 0.2
+      pluck:
+        instrument: pluck
+        pattern: "E4 - . . C4 - . . | C4 - . . A3 - . . | G4 - . . E4 - . . | D4 - . . B3 - . ."
+        gain: 0.25
+        pan: -0.3
+        reverb: 0.3
+  break:
+    bars: 8
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.34
+        pan: -0.15
+        reverb: 0.55
+      keys:
+        instrument: keys
+        pattern: "E4+A4 - . . C4+F4 - . . | C4+F4 - . . A3+C4 - . . | G4 - . . E4 - . . | D4 - . . B3 - . ."
+        gain: 0.4
+        pan: 0.2
+        reverb: 0.35
+        delay: 0.2
+      lead:
+        instrument: lead
+        pattern: "E5 . C5 E5 A5 - G5 E5 | F5 . C5 F5 A5 - G5 F5 | E5 . C5 E5 G5 - E5 C5 | D5 . B4 D5 G5 - . ."
+        gain: 0.3
+        pan: 0.15
+        delay: 0.25
+        cutoff: 4500
+        fromBar: 5
+      hat:
+        instrument: hat
+        pattern: "x x x x x x x o"
+        gain: 0.12
+        pan: -0.1
+  drop2:
+    bars: 8
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: 0.34
+        pan: -0.15
+        reverb: 0.3
+        sidechain: {source: kick, amount: 0.55, release: 0.18}
+      kick:
+        instrument: kick
+        pattern: "x . . . x . . . x . . . x . . ."
+        steps: 4
+        gain: 0.7
+        pan: 0
+      snare:
+        instrument: snare
+        pattern: ". . x . . . x ."
+        gain: 0.42
+        pan: 0
+      clap:
+        instrument: clap
+        pattern: ". . x . . . x ."
+        gain: 0.32
+        pan: 0.1
+      hat:
+        instrument: hat
+        pattern: "x x x x x x x o"
+        gain: 0.38
+        pan: -0.1
+      bass:
+        instrument: bass
+        pattern: "A2 A2 . A2 A2 . A2 [A2 A2] | F2 F2 . F2 F2 . F2 [F2 F2] | C3 C3 . C3 C3 . C3 [C3 C3] | G2 G2 . G2 G2 . G2 [G2 G2]"
+        gain: 0.58
+        pan: 0
+        cutoff: 900
+        drive: 0.25
+        sidechain: {source: kick, amount: 0.55, release: 0.18}
+      lead:
+        instrument: lead
+        pattern: "A5 - G5 E5 C6 - B5 G5 | A5 - G5 F5 C6 - A5 F5 | G5 - E5 G5 C6 - B5 G5 | B5 - A5 G5 D5 - . ."
+        gain: 0.4
+        pan: 0.15
+        delay: 0.25
+        cutoff: 4500
+      arp:
+        instrument: arp
+        pattern: "A3 C4 E4 C4 A3 C4 E4 C4 | F3 A3 C4 A3 F3 A3 C4 A3 | C4 E4 G4 E4 C4 E4 G4 E4 | G3 B3 D4 B3 G3 B3 D4 B3"
+        gain: 0.3
+        pan: 0.3
+        delay: 0.2
+      pluck:
+        instrument: pluck
+        pattern: "E4 - . . C4 - . . | C4 - . . A3 - . . | G4 - . . E4 - . . | D4 - . . B3 - . ."
+        gain: 0.25
+        pan: -0.3
+        reverb: 0.3
+      sub:
+        instrument: sub
+        pattern: "A1 - - - - - - - | F1 - - - - - - - | C2 - - - - - - - | G1 - - - - - - -"
+        gain: 0.35
+        pan: 0
+  outro:
+    bars: 4
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - -"
+        gain: [0.34, 0.3, 0.24, 0.16]
+        pan: -0.15
+        reverb: 0.5
+      keys:
+        instrument: keys
+        pattern: "E4 - . . C4 - . . | C4 - . . A3 - . . | G4 - . . E4 - . . | D4 - . . B3 - . ."
+        gain: [0.36, 0.3, 0.24, 0.16]
+        pan: 0.2
+        reverb: 0.4
+      kick:
+        instrument: kick
+        pattern: "x . . . x . . . x . . . x . . ."
+        steps: 4
+        gain: 0.5
+        pan: 0
+        toBar: 2
+arrangement: [intro, verse, build, drop, break, drop2, outro]

@@ -1,0 +1,113 @@
+title: Dusty Study Window
+bpm: 84
+key: Am
+beatsPerBar: 4
+swing: 0.28
+reverb: 0.25
+delay: 0.12
+delayTime: "3/8"
+delayFeedback: 0.3
+
+sections:
+  intro:
+    bars: 4
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Am7 - - - | Dm7 - - - | G7 - - - | Cmaj7 - - -"
+        gain: [0.31, 0.36, 0.42, 0.45]
+        cutoff: {from: 700, to: 2200, curve: exponential}
+        drive: 0.15
+        pan: -0.15
+        reverb: 0.4
+      keys:
+        instrument: keys
+        pattern: ". . . . E5 - . . | . . . . . . D5 - | . . B4 - . . . . | . . . . E5 - - -"
+        gain: 0.42
+        cutoff: 2800
+        drive: 0.15
+        pan: 0.2
+        delay: 0.25
+      hat:
+        instrument: hat
+        pattern: "x x x x x x x [x x]"
+        gain: [0.11, 0.17, 0.21, 0.25]
+        cutoff: 8000
+        pan: -0.1
+  main:
+    bars: 8
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Am7 - - - | Dm7 - - - | G7 - - - | Cmaj7 - - - | Fmaj7 - - - | Dm7 - - - | E7 - - - | Am7 - - -"
+        gain: 0.48
+        cutoff: 2400
+        drive: 0.15
+        pan: -0.15
+        reverb: 0.4
+        sidechain: {source: kick, amount: 0.55, release: 0.2}
+      bass:
+        instrument: bass
+        pattern: "A2 - . A2 . . A2 . | D3 - . D3 . . D3 . | G2 - . G2 . . G2 . | C3 - . C3 . . C3 . | F2 - . F2 . . F2 . | D3 - . D3 . . D3 . | E2 - . E2 . . G#2 . | A2 - . A2 . . . ."
+        gain: 0.70
+        cutoff: 700
+        drive: 0.25
+        sidechain: {source: kick, amount: 0.35, release: 0.15}
+      kick:
+        instrument: kick
+        pattern: "x . . . . x . . | x . . x . . . . "
+        gain: 0.87
+        cutoff: 1800
+      snare:
+        instrument: snare
+        pattern: ". . x . . . x ."
+        gain: 0.48
+        cutoff: 4500
+        pan: 0.05
+      hat:
+        instrument: hat
+        pattern: "x x x x x x x [x x]"
+        gain: 0.28
+        cutoff: 8000
+        pan: -0.1
+      keys:
+        instrument: keys
+        pattern: "E5 - . . C5 - . . | . . D5 - . . A4 . | B4 - . . D5 - . . | . . E5 - . . . . | C5 - . . A4 - . . | . . F5 - E5 - . . | G#4 - . . B4 - . . | A4 - - - . . . ."
+        gain: 0.48
+        cutoff: 2800
+        drive: 0.15
+        pan: 0.2
+        delay: 0.25
+  break:
+    bars: 4
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Fmaj7 - - - | Em7 - - - | Dm7 - - - | E7 - - -"
+        gain: [0.42, 0.42, 0.48, 0.53]
+        cutoff: {from: 1200, to: 3000, curve: exponential}
+        drive: 0.15
+        pan: -0.15
+        reverb: 0.55
+      bass:
+        instrument: bass
+        pattern: "F2 - - - . . . . | E2 - - - . . . . | D3 - - - . . . . | E2 - - - . . . ."
+        gain: 0.56
+        cutoff: 600
+        drive: 0.2
+      keys:
+        instrument: keys
+        pattern: "A4 - - - C5 - . . | G4 - - - B4 - . . | F4 - - - A4 - . . | G#4 - - - B4 - - -"
+        gain: 0.42
+        cutoff: 2500
+        drive: 0.15
+        pan: 0.2
+        delay: 0.35
+      hat:
+        instrument: hat
+        pattern: ". . x . . . x ."
+        gain: 0.14
+        cutoff: 4500
+        pan: -0.1
+
+arrangement: [intro, main, break, main]

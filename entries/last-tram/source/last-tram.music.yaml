@@ -1,0 +1,235 @@
+title: Last Tram
+bpm: 120
+key: Dm
+beatsPerBar: 4
+swing: 0.09
+reverb: 0.08
+delay: 0
+delayTime: "3/16"
+delayFeedback: 0.29
+tracks:
+  kick:
+    gain: 0.64
+    reverb: 0
+    steps: 2
+    pattern: "x . x . x . x ."
+  clap:
+    gain: 0.31
+    reverb: 0.16
+    steps: 2
+    pattern: ". . x . . . x . | . . x . . . x [. x]"
+  hat:
+    gain: 0.26
+    pan: -0.14
+    steps: 2
+    pattern: ". x . o . x . o | . x . o . [x x] . o"
+sections:
+  Platform:
+    bars: 4
+    tracks:
+      pad:
+        gain: 0.29
+        pan: -0.19
+        cutoff: {from: 490, to: 2300, curve: exponential}
+        reverb: 0.26
+        steps: 1
+        chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+      keys:
+        gain: 0.35
+        pan: 0.23
+        reverb: 0.2
+        steps: 2
+        pattern: "D3+A3+F4 - - . . A4 . C5 | G3+Bb3+D4 - - . . . F4 . | Bb3+D4+F4 - . A4 - . . D5 | A3+C#4+G4 - - . E4 . . ."
+      pluck:
+        gain: 0.32
+        pan: 0.09
+        reverb: 0.18
+        delay: 0.21
+        cutoff: 1900
+        steps: 2
+        pattern: ". . . . . A4 D5 - | . . . . . . . . | . . . . . F4 A4 - | . . . . E5 - C#5 ."
+  Departures:
+    bars: 8
+    include: [kick, clap]
+    tracks:
+      pad:
+        gain: 0.26
+        pan: -0.19
+        cutoff: 2100
+        reverb: 0.26
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        steps: 1
+        chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+      bass:
+        gain: 0.52
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        drive: 0.21
+        cutoff: 970
+        reverb: 0
+        steps: 2
+        pattern: ". D2 - A2 . D3 . C3 | . G2 - D3 . G2 . A2 | . Bb2 . F2 - Bb2 . G2 | . A2 - E2 . A2 [B2 C#3] ."
+      hat:
+        gain: [0.14, 0.16, 0.18, 0.2, 0.24]
+        pan: -0.14
+        steps: 2
+        pattern: ". x . x . x . o | . x . x . [x x] . o"
+      pluck:
+        gain: 0.46
+        pan: 0.09
+        reverb: 0.18
+        delay: 0.21
+        cutoff: 5100
+        steps: 2
+        pattern: ". A4 D5 - . C5 A4 . | . G4 Bb4 - . A4 G4 D4 | . F4 A4 - D5 - C5 . | B4 - A4 . G4 E4 C#4 . | . A4 D5 - . [C5 D5] F5 - | D5 . Bb4 - . G4 A4 Bb4 | A4 - F4 . D4 F4 A4 . | E5 - . C#5 - . A4 ."
+  Incline:
+    bars: 4
+    include: [kick]
+    tracks:
+      pad:
+        gain: 0.32
+        pan: -0.19
+        cutoff: {from: 850, to: 7400, curve: exponential}
+        reverb: 0.26
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        steps: 1
+        chords: "Gm7 - - - | Am7 - - - | Bbmaj7 - - - | A7 - - -"
+      bass:
+        gain: 0.52
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        drive: 0.21
+        cutoff: 970
+        reverb: 0
+        steps: 2
+        pattern: ". G2 - . . D3 . G2 | . A2 - . . E3 . A2 | . Bb2 - . . F2 . Bb2 | A2 - - . . . . ."
+      snare:
+        gain: [0.18, 0.22, 0.27, 0.32]
+        steps: 2
+        pattern: ". . x . . . x . | . . x . . x x . | x . x . x . x x | x x x x [x x] [x x] . ."
+      pluck:
+        gain: 0.43
+        pan: 0.09
+        reverb: 0.18
+        delay: 0.21
+        cutoff: {from: 1400, to: 6500}
+        steps: 2
+        pattern: "G4 . Bb4 . D5 - . A4 | A4 . C5 . E5 - . C5 | Bb4 D5 F5 . A5 - G5 . | E5 . C#5 E5 G5 - . ."
+  Viaduct:
+    bars: 8
+    include: [kick, clap, hat]
+    tracks:
+      pad:
+        gain: 0.29
+        pan: -0.19
+        cutoff: 4200
+        reverb: 0.26
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        steps: 1
+        chords: "Bbmaj7 - - - | C7 - - - | Am7 - - - | Dm7 - - -"
+      bass:
+        gain: 0.52
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        drive: 0.21
+        cutoff: 970
+        reverb: 0
+        steps: 2
+        pattern: ". Bb2 . F2 . Bb2 - D3 | . C3 - G2 . C3 . Bb2 | . A2 . E2 . A2 - C3 | . D2 - A2 . D3 . C3"
+      keys:
+        gain: 0.32
+        pan: 0.23
+        reverb: 0.2
+        steps: 2
+        pattern: ". . . D4+F4+A4 . . . F4+A4 | . . . E4+G4+Bb4 . . G4 . | . . . C4+E4+G4 . . . C4+E4 | . . . F4+A4+C5 . . A4 ."
+      pluck:
+        gain: 0.46
+        pan: 0.09
+        reverb: 0.18
+        delay: 0.21
+        cutoff: 5100
+        steps: 2
+        pattern: ". F5 A5 - . G5 F5 . | E5 - C5 . [D5 E5] G5 - . | . E5 A5 - . G5 E5 . | F5 - D5 . A4 C5 D5 . | . F5 A5 - C6 - A5 . | G5 E5 . D5 C5 - Bb4 . | A4 C5 E5 - G5 . E5 C5 | D5 - - . . A4 D5 ."
+  Underpass:
+    bars: 4
+    tracks:
+      pad:
+        gain: 0.31
+        pan: -0.19
+        cutoff: {from: 3100, to: 760, curve: exponential}
+        reverb: 0.26
+        steps: 1
+        chords: "Gm7 - - - | Am7 - - - | Bbmaj7 - - - | A7 - - -"
+      keys:
+        gain: 0.45
+        pan: 0.23
+        reverb: 0.2
+        steps: 2
+        pattern: "G3+Bb3+D4 - . A4 D5 - C5 . | A3+C4+E4 - . G4 C5 - . E5 | Bb3+D4+F4 - A4 - . F4 D4 . | A3+C#4+G4 - E4 - . . . A4"
+      hat:
+        gain: [0.1, 0.12, 0.17, 0.24]
+        pan: -0.14
+        steps: 2
+        pattern: ". . . x . . . x | . x . x . x [x x] x"
+  Skyline:
+    bars: 4
+    include: [kick, clap, hat]
+    tracks:
+      pad:
+        gain: 0.3
+        pan: -0.19
+        cutoff: 5300
+        reverb: 0.26
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        steps: 1
+        chords: "Bbmaj7 - - - | C7 - - - | Am7 - - - | Dm7 - - -"
+      bass:
+        gain: 0.52
+        sidechain: {source: kick, amount: 0.53, release: 0.19}
+        drive: 0.21
+        cutoff: 970
+        reverb: 0
+        steps: 2
+        pattern: ". Bb2 . F2 . Bb2 - D3 | . C3 - G2 . C3 . Bb2 | . A2 . E2 . A2 - C3 | . D2 - A2 . D3 . C3"
+      keys:
+        gain: 0.35
+        pan: 0.23
+        reverb: 0.2
+        steps: 2
+        pattern: ". . . D4+F4+A4 . . . F4+A4 | . . . E4+G4+Bb4 . . G4 . | . . . C4+E4+G4 . . . C4+E4 | . . . F4+A4+C5 . . A4 ."
+      pluck:
+        gain: 0.51
+        pan: 0.09
+        reverb: 0.18
+        delay: 0.21
+        cutoff: 5100
+        steps: 2
+        pattern: ". F5 A5 - . G5 F5 . | E5 - C5 . [D5 E5] G5 - . | C5 E5 A5 - [G5 A5] C6 - B5 | A5 - F5 . E5 C5 D5 -"
+      arp:
+        gain: 0.33
+        pan: -0.32
+        delay: 0.13
+        steps: 2
+        pattern: "D4 . F4 . . A4 . D5 | C4 . E4 . . G4 . Bb4 | C4 . E4 . . G4 . C5 | D4 . F4 . . A4 . F4"
+  Terminus:
+    bars: 4
+    tracks:
+      pad:
+        gain: [0.29, 0.27, 0.24, 0.16]
+        pan: -0.19
+        cutoff: 1200
+        reverb: 0.26
+        steps: 1
+        chords: "Gm7 - - - | A7 - - - | Dm7 - - - | Dm7 - - -"
+      keys:
+        gain: 0.39
+        pan: 0.23
+        reverb: 0.2
+        steps: 2
+        pattern: "G3+Bb3+D4 - . F4 . D4 . Bb3 | A3+C#4+G4 - . E4 . G4 . C#4 | D3+A3+F4 - - . . A4 . C5 | D3+A3+E4+F4 - - - - - - -"
+      pluck:
+        gain: 0.34
+        pan: 0.09
+        reverb: 0.18
+        delay: 0.21
+        cutoff: 2200
+        steps: 2
+        pattern: ". A4 D5 - . C5 Bb4 . | A4 - G4 . E4 . C#4 . | D4 - . A4 D5 - - . | D5 - - - . . . ."
+arrangement: [Platform, Departures, Incline, Viaduct, Underpass, Skyline, Terminus]

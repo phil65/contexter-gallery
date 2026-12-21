@@ -1,0 +1,127 @@
+title: Dusty Pages
+bpm: 84
+key: Dm
+beatsPerBar: 4
+swing: 0.22
+reverb: 0.22
+delay: 0.1
+delayTime: "1/4"
+delayFeedback: 0.3
+
+tracks:
+  kick:
+    instrument: kick
+    steps: 4
+    pattern: "x . . . . . . x . . x . . . . . | x . . . . . . . . . x . . x . ."
+    gain: 0.72
+    cutoff: 3000
+  snare:
+    instrument: snare
+    steps: 2
+    pattern: ". . x . . . x . | . . x . . . x [. x]"
+    gain: 0.46
+    cutoff: 3500
+    drive: 0.15
+    reverb: 0.2
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x x x x x x x x | x x x x x x x o"
+    gain: 0.28
+    cutoff: 8500
+    pan: -0.12
+  bass:
+    instrument: bass
+    steps: 2
+    pattern: "D2 - . . . D2 A2 . | G2 - . . . G2 D3 . | Bb2 - . . . Bb2 F2 . | A2 - . . . A2 E2 ."
+    gain: 0.6
+    cutoff: 900
+    drive: 0.25
+
+sections:
+  intro:
+    bars: 4
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+        voices: 4
+        gain: {from: 0.12, to: 0.38, bars: 4, curve: exponential}
+        cutoff: 1800
+        pan: -0.15
+        reverb: 0.4
+      keys:
+        instrument: keys
+        chords: "Dm7 . . [. Dm7] | Gm7 . . [. Gm7] | Bbmaj7 . . [. Bbmaj7] | A7 . . ."
+        gain: 0.38
+        cutoff: 2200
+        drive: 0.1
+        pan: 0.2
+        reverb: 0.3
+      hat:
+        steps: 2
+        pattern: "x . x . x . x . | x . x . x . x ."
+        gain: [0.12, 0.16, 0.2, 0.25]
+        cutoff: 5000
+        pan: -0.12
+
+  main:
+    bars: 8
+    include: [kick, snare, hat, bass]
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+        voices: 4
+        gain: 0.44
+        cutoff: 2000
+        pan: -0.15
+        reverb: 0.35
+        sidechain: {source: kick, amount: 0.5, release: 0.22}
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: ". . F4 - E4 . D4 . | . . . A4 - G4 F4 . | . . D5 - C5 . A4 . | . . G4 - E4 - . . | . . F4 A4 - C5 - . | . . Bb4 - A4 G4 . . | . . A4 - F4 . D5 - | C#5 - . . A4 - . ."
+        gain: 0.5
+        cutoff: 2600
+        drive: 0.12
+        pan: 0.22
+        reverb: 0.3
+        delay: 0.22
+
+  break:
+    bars: 4
+    include: [hat]
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Bbmaj7 - - - | Gm7 - - - | Em7b5 - - - | A7 - - -"
+        voices: 4
+        gain: [0.42, 0.34, 0.28, 0.38]
+        cutoff: {from: 900, to: 2400, bars: 4, curve: exponential}
+        pan: -0.15
+        reverb: 0.5
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: ". . D5 - . . A4 - | . . Bb4 - . . G4 - | . . . E4 G4 - Bb4 - | A4 - - - . . . ."
+        gain: 0.44
+        cutoff: 2000
+        pan: 0.22
+        reverb: 0.45
+        delay: 0.3
+      bass:
+        instrument: bass
+        steps: 2
+        pattern: "Bb2 - - - . . . . | G2 - - - . . . . | E2 - - - . . . . | A2 - - - . . E2 ."
+        gain: 0.48
+        cutoff: 700
+        drive: 0.25
+      hat:
+        steps: 2
+        pattern: "x . x . x . x . | x . x . x . x ."
+        gain: 0.2
+        cutoff: 6500
+        pan: -0.12
+
+arrangement: [intro, main, break, main]
