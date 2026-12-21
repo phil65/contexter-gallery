@@ -1,0 +1,155 @@
+title: Late Lamp (Lo-Fi Study)
+bpm: 84
+key: Dm
+beatsPerBar: 4
+swing: 0.22
+reverb: 0.35
+delay: 0.16
+delayTime: "3/16"
+delayFeedback: 0.38
+
+tracks:
+  pad:
+    instrument: pad
+    chords: "Dm7 - - - | Gm7 - - - | C7 - - - | Fmaj7 - - - | Bbmaj7 - - - | Gm7 - - - | A7 - - - | Dm7 - - -"
+    voiceLeading: true
+    voices: 4
+    gain: 0.4
+    pan: -0.18
+    cutoff: 1100
+    resonance: 0.12
+    drive: 0.14
+    reverb: 0.52
+    delay: 0.1
+
+  keys:
+    instrument: keys
+    steps: 2
+    chords: "Dm7 - - . . Dm7 - . | Gm7 - - . Gm7 - - . | C7 - - . . C7 - . | Fmaj7 - - . . Fmaj7 - . | Bbmaj7 - - . . Bbmaj7 - . | Gm7 - - . Gm7 - . . | A7 - - . . A7 - . | Dm7 - - - - . . ."
+    voiceLeading: true
+    voices: 4
+    gain: 0.38
+    pan: 0.22
+    cutoff: 2600
+    resonance: 0.1
+    drive: 0.18
+    reverb: 0.38
+    delay: 0.18
+
+  bass:
+    instrument: bass
+    steps: 2
+    pattern: "D2 - - . D2 - A2 . | G2 - - . . F2 D2 . | C2 - - . C2 - G2 . | F2 - - . . E2 D2 C2 | Bb1 - - . Bb1 - F2 . | G2 - - . . G2 F2 . | A1 - - . E2 - A2 . | D2 - - . . C2 A1 ."
+    gain: 0.67
+    pan: 0
+    cutoff: 720
+    resonance: 0.15
+    drive: 0.24
+    reverb: 0.06
+
+  kick:
+    instrument: kick
+    steps: 4
+    pattern: "x . . . . . . . . . x . . . . . | x . . . . . . x . . x . . . . . | x . . . . . . . . . x . . . x . | x . . . . . . x . . x . . . . ."
+    gain: 0.75
+    pan: 0
+    cutoff: 1300
+    drive: 0.18
+    reverb: 0.05
+
+  snare:
+    instrument: snare
+    steps: 4
+    pattern: ". . . . X . . . . . . . X . . . | . . . . X . . . . . . . X . . x | . . . . X . . . . . . . X . . . | . . . . X . . . . x . . X . . ."
+    gain: 0.5
+    pan: 0
+    cutoff: 6000
+    drive: 0.22
+    reverb: 0.28
+
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x x x x x x x o | x x x [x x] x x x x | x x x x x x o x | x x x [x x] x x x ."
+    gain: 0.36
+    pan: -0.14
+    cutoff: 8800
+    reverb: 0.16
+
+  guitar:
+    instrument: guitar
+    tone: nylon
+    pick: 0.72
+    humanize: 0.8
+    steps: 2
+    pattern: ". . A4 - F4 - . . | . . G4 . D4 - . . | . E4 - G4 - C5 . . | A4 - - . . . . . | . . F4 - D4 . Bb4 - | A4 - G4 . . . . . | . . E4 - G4 - . . | F4 - D4 - - . . ."
+    gain: 0.39
+    pan: -0.22
+    cutoff: 2700
+    drive: 0.08
+    reverb: 0.48
+    delay: 0.28
+
+sections:
+  intro:
+    bars: 4
+    include:
+      - pad:
+          chords: "Dm7 - - - | Gm7 - - - | C7 - - - | Fmaj7 - - -"
+          cutoff: {from: 360, to: 1000, curve: exponential}
+          gain: {from: 0.2, to: 0.34}
+          reverb: 0.65
+      - keys:
+          chords: "Dm7 - - . . Dm7 - . | Gm7 - - . Gm7 - - . | C7 - - . . C7 - . | Fmaj7 - - - - . . ."
+          cutoff: {from: 700, to: 2000, curve: exponential}
+          gain: {from: 0.22, to: 0.34}
+      - hat:
+          gain: [0.08, 0.12, 0.17, 0.23]
+          cutoff: 5200
+
+  main:
+    bars: 8
+    include:
+      - pad:
+          sidechain: {source: kick, amount: 0.58, release: 0.24}
+      - keys:
+          sidechain: {source: kick, amount: 0.25, release: 0.18}
+      - bass:
+          sidechain: {source: kick, amount: 0.32, release: 0.15}
+      - kick
+      - snare
+      - hat
+      - guitar
+
+  break:
+    bars: 8
+    include:
+      - pad:
+          chords: "Bbmaj7 - - - | Am7 - - - | Gm7 - - - | A7 - - - | Bbmaj7 - - - | Am7 - - - | Gm7 - - - | A7 - - -"
+          cutoff: {from: 500, to: 1450, curve: exponential}
+          resonance: 0.25
+          gain: [0.34, 0.32, 0.3, 0.32, 0.34, 0.36, 0.38, 0.4]
+          reverb: {from: 0.55, to: 0.72}
+      - keys:
+          chords: "Bbmaj7 - - - - . . . | Am7 - - - - . . . | Gm7 - - - - . . . | A7 - - . . A7 - . | Bbmaj7 - - - - . . . | Am7 - - - - . . . | Gm7 - - - - . . . | A7 - - . . A7 - ."
+          cutoff: 1900
+          gain: 0.33
+          reverb: 0.52
+          delay: 0.28
+      - bass:
+          steps: 1
+          pattern: "Bb1 - - - | A1 - - - | G1 - - - | A1 - - - | Bb1 - - - | A1 - - - | G1 - - - | A1 - - -"
+          cutoff: 560
+          drive: 0.22
+          gain: 0.5
+      - hat:
+          gain: [0.08, 0.1, 0.12, 0.14, 0.17, 0.2, 0.24, 0.28]
+          cutoff: {from: 4200, to: 6800, curve: exponential}
+      - guitar:
+          pattern: ". . F4 - D4 - . . | . . E4 - C4 - . . | . . D4 - Bb3 - . . | E4 - - . . . . . | . . F4 - A4 - . . | . . G4 - E4 - . . | . . F4 - D4 . Bb3 . | E4 - - . A4 - . ."
+          cutoff: 2200
+          gain: 0.36
+          reverb: 0.58
+          delay: 0.35
+
+arrangement: [intro, main, break, main]

@@ -1,0 +1,220 @@
+title: Late Night Study
+bpm: 84
+key: Dm
+beatsPerBar: 4
+swing: 0.22
+reverb: 0.28
+delay: 0.14
+delayTime: "3/16"
+delayFeedback: 0.34
+
+tracks:
+  kick:
+    instrument: kick
+    steps: 2
+    pattern: "X . . . . x . [. x] | X . . [. x] . x . ."
+    gain: 0.66
+    pan: 0
+    cutoff: 2400
+    drive: 0.2
+    reverb: 0.04
+    swing: 0.24
+
+  snare:
+    instrument: snare
+    steps: 2
+    pattern: ". . X . . . X . | . . X . . . X [. x]"
+    gain: 0.48
+    pan: 0
+    cutoff: 6400
+    drive: 0.16
+    reverb: 0.26
+    swing: 0.24
+
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x x x x x [x x] x x | x x x x x x x o"
+    gain: 0.39
+    pan: -0.14
+    cutoff: 12500
+    drive: 0.12
+    reverb: 0.16
+    swing: 0.28
+
+  bass:
+    instrument: bass
+    steps: 2
+    pattern: >-
+      D2 - - - . D2 F2 - |
+      G2 - - - . G2 A2 - |
+      C2 - - - . C2 E2 G2 |
+      F2 - - - . F2 A2 - |
+      Bb2 - - - . Bb2 A2 - |
+      G2 - - - . G2 Bb2 - |
+      A2 - - - . A2 G2 E2 |
+      D2 - - - A2 - E2 -
+    gain: 0.64
+    pan: 0
+    cutoff: 720
+    drive: 0.26
+    reverb: 0.04
+    sidechain: {source: kick, amount: 0.38, release: 0.16}
+
+  keys:
+    instrument: keys
+    steps: 2
+    chords: >-
+      Dm7 - - - . Dm7 - - |
+      Gm7 - - Gm7 - - - - |
+      C7 - - - . C7 - - |
+      Fmaj7 - - Fmaj7 - - - - |
+      Bbmaj7 - - - . Bbmaj7 - - |
+      Gm7 - - Gm7 - - - - |
+      A7 - - - . A7 - - |
+      Dm7 - - - A7 - - -
+    voiceLeading: true
+    voices: 4
+    gain: 0.43
+    pan: 0.22
+    cutoff: 2600
+    drive: 0.16
+    reverb: 0.34
+    delay: 0.16
+
+  pad:
+    instrument: pad
+    steps: 1
+    chords: >-
+      Dm7 - - - |
+      Gm7 - - - |
+      C7 - - - |
+      Fmaj7 - - - |
+      Bbmaj7 - - - |
+      Gm7 - - - |
+      A7 - - - |
+      Dm7 - A7 -
+    voiceLeading: true
+    voices: 4
+    gain: 0.34
+    pan: -0.22
+    cutoff: 1350
+    resonance: 0.15
+    drive: 0.12
+    reverb: 0.48
+    sidechain: {source: kick, amount: 0.62, release: 0.22}
+
+  melody:
+    instrument: guitar
+    tone: nylon
+    pick: 0.78
+    humanize: 0.65
+    steps: 2
+    pattern: >-
+      . . A4 - F4 E4 D4 - |
+      . . . . D4 F4 G4 - |
+      A4 - G4 - E4 - . . |
+      . . C5 - A4 - . . |
+      . . A4 - F4 D4 F4 - |
+      G4 - . . F4 E4 D4 - |
+      E4 - . G4 F4 E4 C#4 - |
+      D4 - - - . . . .
+    gain: 0.35
+    pan: -0.26
+    cutoff: 3000
+    drive: 0.1
+    reverb: 0.36
+    delay: 0.24
+
+sections:
+  intro:
+    bars: 4
+    include:
+      - pad:
+          chords: "Dm7 - - - | Gm7 - - - | Bbmaj7 - - - | A7 - - -"
+          cutoff: {from: 450, to: 1350, curve: exponential}
+          gain: {from: 0.22, to: 0.36, curve: exponential}
+          sidechain: null
+      - keys:
+          chords: >-
+            Dm7 - - - . Dm7 - - |
+            Gm7 - - Gm7 - - - - |
+            Bbmaj7 - - - . Bbmaj7 - - |
+            A7 - - - . A7 - -
+          cutoff: {from: 1000, to: 2400, curve: exponential}
+          gain: {from: 0.3, to: 0.42, curve: exponential}
+      - hat:
+          gain: [0.12, 0.18, 0.25, 0.32]
+          cutoff: {from: 3600, to: 9500, curve: exponential}
+
+  main:
+    bars: 8
+    include: [kick, snare, hat, bass, keys, pad, melody]
+
+  break:
+    bars: 8
+    include:
+      - pad:
+          chords: >-
+            Bbmaj7 - - - |
+            Fmaj7 - - - |
+            Gm7 - - - |
+            Dm7 - - - |
+            Bbmaj7 - - - |
+            Gm7 - - - |
+            C7 - - - |
+            A7 - - -
+          cutoff: {from: 800, to: 1650, curve: exponential}
+          gain: {from: 0.24, to: 0.34, curve: exponential}
+          reverb: 0.56
+          sidechain: null
+      - keys:
+          steps: 1
+          chords: >-
+            Bbmaj7 - - - |
+            Fmaj7 - - - |
+            Gm7 - - - |
+            Dm7 - - - |
+            Bbmaj7 - - - |
+            Gm7 - - - |
+            C7 - - - |
+            A7 - - -
+          cutoff: {from: 1450, to: 2500, curve: exponential}
+          gain: 0.36
+          reverb: 0.44
+          delay: 0.22
+      - bass:
+          steps: 1
+          pattern: >-
+            Bb2 - - - |
+            F2 - - - |
+            G2 - - - |
+            D2 - - - |
+            Bb2 - - - |
+            G2 - - - |
+            C2 - - - |
+            A2 - - -
+          cutoff: 560
+          gain: 0.4
+          sidechain: null
+      - melody:
+          pattern: >-
+            . . F4 - A4 - . . |
+            . . G4 - F4 E4 C4 - |
+            D4 - . . . . . . |
+            . . A4 - G4 F4 D4 - |
+            . . F4 - A4 - C5 - |
+            Bb4 - A4 - G4 - . . |
+            . . G4 - E4 - C4 - |
+            E4 - . . G4 - E4 -
+          gain: 0.31
+          cutoff: 2400
+          reverb: 0.46
+          delay: 0.3
+      - hat:
+          gain: [0, 0, 0, 0, 0.14, 0.2, 0.27, 0.34]
+          cutoff: {from: 3800, to: 9800, curve: exponential}
+      - snare:
+          gain: [0, 0, 0, 0, 0, 0, 0, 0.36]
+
+arrangement: [intro, main, break, main]

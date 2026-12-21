@@ -45,7 +45,7 @@ source:
 judge:
   score: 76
   rank: 2
-  of: 8
+  of: 14
   points: 67
 checks:
   passed: 14

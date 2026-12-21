@@ -40,9 +40,9 @@ source:
   repeat: 1
   agent: acp gpt-6.3-astra
 judge:
-  score: 36
-  rank: 6
-  of: 8
+  score: 34
+  rank: 11
+  of: 14
   points: 50
 checks:
   passed: 9

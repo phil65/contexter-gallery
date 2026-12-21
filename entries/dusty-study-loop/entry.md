@@ -44,8 +44,8 @@ source:
   agent: claude-code haiku
 judge:
   score: 36
-  rank: 6
-  of: 8
+  rank: 11
+  of: 14
   points: 50
 checks:
   passed: 14

@@ -40,10 +40,10 @@ source:
   repeat: 1
   agent: claude-code opus
 judge:
-  score: 76
-  rank: 3
-  of: 8
-  points: 75
+  score: 64
+  rank: 6
+  of: 14
+  points: 69
 checks:
   passed: 9
   total: 9

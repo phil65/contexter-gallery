@@ -40,10 +40,10 @@ source:
   repeat: 2
   agent: claude-code sonnet
 judge:
-  score: 77
-  rank: 1
-  of: 8
-  points: 71
+  score: 68
+  rank: 5
+  of: 14
+  points: 67
 checks:
   passed: 9
   total: 9

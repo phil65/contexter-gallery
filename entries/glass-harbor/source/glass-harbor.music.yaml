@@ -1,0 +1,310 @@
+title: Glass Harbor
+bpm: 116
+key: Dm
+beatsPerBar: 4
+reverb: 0.26
+delay: 0.14
+delayTime: "3/16"
+delayFeedback: 0.38
+
+tracks:
+  kick:
+    instrument: kick
+    steps: 4
+    pattern: "x . . . x . . . x . . . x . . . | x . . . x . . . x . . . x . x ."
+    gain: 0.58
+    pan: 0
+
+  snare:
+    instrument: snare
+    steps: 2
+    pattern: ". . x . . . x . | . . x . . . x [x .]"
+    gain: 0.43
+    pan: 0
+    reverb: 0.24
+
+  clap:
+    instrument: clap
+    steps: 2
+    pattern: ". . x . . . x ."
+    gain: 0.30
+    pan: 0.12
+    reverb: 0.38
+
+  hat:
+    instrument: hat
+    steps: 4
+    pattern: "x . x o x . x . x . x o x . [x x] ."
+    gain: 0.33
+    pan: -0.14
+
+  sub:
+    instrument: sub
+    steps: 1
+    pattern: "D2 - - - | Bb1 - - - | F1 - - - | C2 - - - | D2 - - - | Bb1 - - - | G1 - - - | A1 - - -"
+    gain: 0.38
+    pan: 0
+    sidechain: {source: kick, amount: 0.60, release: 0.16}
+
+  bass:
+    instrument: bass
+    steps: 2
+    pattern: "D2 . D3 D2 . F2 A2 . | Bb1 . Bb2 Bb1 . D2 F2 . | F2 . F3 F2 . A2 C3 . | C2 . C3 C2 . G2 E2 . | D2 . D3 D2 . F2 A2 . | Bb1 . Bb2 Bb1 . D2 F2 . | G2 . G3 G2 . Bb2 D3 . | A1 . A2 A1 . E2 G2 A2"
+    gain: 0.44
+    pan: 0
+    cutoff: 2000
+    drive: 0.35
+    sidechain: {source: kick, amount: 0.55, release: 0.15}
+
+  pad:
+    instrument: pad
+    chords: "Dm7 - - - | Bbmaj7 - - - | F - - - | C - - - | Dm7 - - - | Bbmaj7 - - - | Gm7 - - - | A7 - - -"
+    voiceLeading: true
+    voices: 4
+    gain: 0.34
+    pan: -0.18
+    cutoff: 7400
+    reverb: 0.45
+    sidechain: {source: kick, amount: 0.50, release: 0.18}
+
+  arp:
+    instrument: arp
+    steps: 4
+    pattern: "D4 F4 A4 C5 D5 C5 A4 F4 D4 F4 A4 C5 F5 C5 A4 F4 | Bb3 D4 F4 A4 Bb4 A4 F4 D4 Bb3 D4 F4 A4 D5 A4 F4 D4 | F4 A4 C5 E5 F5 E5 C5 A4 F4 A4 C5 E5 F5 C5 A4 F4 | C4 E4 G4 B4 C5 B4 G4 E4 C4 E4 G4 C5 E5 C5 G4 E4 | D4 F4 A4 C5 D5 C5 A4 F4 D4 F4 A4 C5 F5 C5 A4 F4 | Bb3 D4 F4 A4 Bb4 A4 F4 D4 Bb3 D4 F4 A4 D5 A4 F4 D4 | G4 Bb4 D5 F5 G5 F5 D5 Bb4 G4 Bb4 D5 F5 G5 D5 Bb4 G4 | A3 C#4 E4 G4 A4 G4 E4 C#4 A3 C#4 E4 G4 A4 E4 G4 A4"
+    gain: 0.31
+    pan: 0.26
+    delay: 0.28
+    reverb: 0.25
+    sidechain: {source: kick, amount: 0.35, release: 0.14}
+
+sections:
+  intro:
+    bars: 4
+    include:
+      - pad:
+          chords: "Dm9 - - - | Bbmaj7 - - - | Gm7 - - - | Asus4 - A7 -"
+          cutoff: {from: 420, to: 2100, curve: exponential}
+          gain: 0.32
+          reverb: 0.52
+          sidechain: null
+      - arp:
+          pattern: "D4 F4 A4 C5 D5 C5 A4 F4 D4 F4 A4 C5 F5 C5 A4 F4 | Bb3 D4 F4 A4 Bb4 A4 F4 D4 Bb3 D4 F4 A4 D5 A4 F4 D4 | G4 Bb4 D5 F5 G5 F5 D5 Bb4 G4 Bb4 D5 F5 G5 D5 Bb4 G4 | A3 D4 E4 A4 D5 A4 E4 D4 A3 C#4 E4 G4 A4 E4 C#4 A3"
+          cutoff: {from: 350, to: 1700, curve: exponential}
+          gain: [0.14, 0.18, 0.22, 0.26]
+          sidechain: null
+      - hat:
+          gain: [0.06, 0.09, 0.13, 0.17]
+          cutoff: {from: 1800, to: 5800, curve: exponential}
+    tracks:
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: "A4 - F4 . E4 - D4 . | A4 - F4 . D4 - C4 . | Bb4 - G4 . F4 - D4 . | E4 - D4 . C#4 - E4 ."
+        gain: 0.42
+        pan: 0.20
+        delay: 0.30
+        reverb: 0.35
+        cutoff: 4500
+
+  verse:
+    bars: 8
+    include:
+      - kick: {gain: 0.62}
+      - snare: {gain: 0.38}
+      - hat: {gain: 0.23, cutoff: 6800}
+      - pad:
+          chords: "Dm7 - - - | Bbmaj7 - - - | F - - - | C - A7 - | Dm7 - - - | Bbmaj7 - - - | Gm7 - - - | C - A7 -"
+          cutoff: 2600
+          gain: 0.30
+          sidechain: {source: kick, amount: 0.35, release: 0.15}
+      - bass:
+          pattern: "D2 . D3 D2 . F2 A2 . | Bb1 . Bb2 Bb1 . D2 F2 . | F2 . F3 F2 . A2 C3 . | C2 . G2 C2 A1 . E2 A2 | D2 . D3 D2 . F2 A2 . | Bb1 . Bb2 Bb1 . D2 F2 . | G2 . G3 G2 . Bb2 D3 . | C2 . G2 C2 A1 E2 G2 A2"
+          cutoff: 1100
+          drive: 0.22
+          gain: 0.50
+          sidechain: {source: kick, amount: 0.45, release: 0.14}
+    tracks:
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: "A4 - F4 . E4 - D4 . | F4 - A4 . G4 - F4 . | C5 - A4 . F4 - A4 . | G4 - E4 . C#4 - E4 . | A4 - F4 . E4 - D4 F4 | A4 - Bb4 . A4 - F4 . | Bb4 - G4 . D5 - Bb4 . | C5 - G4 . A4 - - ."
+        gain: 0.44
+        pan: 0.22
+        delay: 0.26
+        reverb: 0.30
+
+  build:
+    bars: 4
+    include:
+      - pad:
+          chords: "Gm7 - - - | Bbmaj7 - - - | Csus4 - C - | A7sus4 - A7 -"
+          cutoff: {from: 650, to: 8500, curve: exponential}
+          resonance: 0.45
+          reverb: {from: 0.35, to: 0.72}
+          gain: [0.32, 0.36, 0.40, 0.44]
+          sidechain: null
+      - bass:
+          pattern: "G2 G2 G2 G2 G2 G2 G2 G2 | Bb1 Bb1 Bb1 Bb1 Bb1 Bb1 Bb1 Bb1 | C2 C2 C2 C2 C2 C2 C2 C2 | A1 A1 A1 A1 A2 - - ."
+          cutoff: {from: 500, to: 3200, curve: exponential}
+          drive: 0.38
+          gain: [0.44, 0.48, 0.52, 0.56]
+          sidechain: null
+      - hat:
+          pattern: "x . x . x . x . x . x . x . x . | x . x . x . x . x . x . x . x . | x . x x x . x x x . x x x . x x | x x x x x x x x x x x x x x o ."
+          gain: [0.20, 0.24, 0.30, 0.36]
+      - arp:
+          pattern: "G4 Bb4 D5 F5 G5 F5 D5 Bb4 G4 Bb4 D5 F5 G5 D5 Bb4 G4 | Bb3 D4 F4 A4 Bb4 A4 F4 D4 Bb3 D4 F4 A4 D5 A4 F4 D4 | C4 F4 G4 C5 F5 C5 G4 F4 C4 E4 G4 C5 E5 C5 G4 E4 | A3 D4 E4 A4 D5 A4 E4 D4 A3 C#4 E4 G4 A4 C#5 E5 A5"
+          cutoff: {from: 500, to: 9000, curve: exponential}
+          resonance: 0.40
+          gain: [0.24, 0.28, 0.33, 0.38]
+          sidechain: null
+    tracks:
+      clap:
+        instrument: clap
+        steps: 4
+        pattern: ". . . . x . . . . . . . x . . . | . . . . x . . . . . . . x . . . | x . . . x . . . x . . . x . . . | x . x . x . x . x x x x [x x] [x x] [x x] ."
+        gain: [0.24, 0.28, 0.34, 0.40]
+        pan: 0.10
+        reverb: 0.42
+      kick:
+        instrument: kick
+        steps: 4
+        pattern: "x . . . . . . . . . . . . . . . | x . . . . . . . . . . . . . . . | x . . . x . . . x . . . x . . . | x . x . x . x . x x x x . . . ."
+        gain: 0.58
+        cutoff: {from: 450, to: 12000, curve: exponential}
+
+  chorus:
+    bars: 8
+    include: [kick, snare, clap, hat, sub, bass, pad, arp]
+    tracks:
+      keys:
+        instrument: keys
+        chords: "Dm7 . Dm7 - | Bbmaj7 . Bbmaj7 - | F . F - | C . C - | Dm7 . Dm7 - | Bbmaj7 . Bbmaj7 - | Gm7 . Gm7 - | A7 . A7 -"
+        voiceLeading: true
+        voices: 4
+        gain: 0.30
+        pan: -0.24
+        reverb: 0.28
+        sidechain: {source: kick, amount: 0.45, release: 0.15}
+      lead:
+        instrument: lead
+        steps: 2
+        pattern: "A4 - F5 - E5 - D5 . | D5 - F5 - G5 - F5 . | C5 - A4 - F4 - G4 A4 | G4 - - - . E4 F4 G4 | A4 - F5 - G5 - A5 . | A5 - G5 F5 - D5 F5 . | G5 - F5 E5 - D5 C5 . | E5 - - - C#5 - - ."
+        gain: 0.44
+        pan: 0.08
+        cutoff: 6600
+        drive: 0.15
+        reverb: 0.35
+        delay: 0.32
+        sidechain: {source: kick, amount: 0.25, release: 0.12}
+
+  bridge:
+    bars: 8
+    include:
+      - pad:
+          chords: "Bbmaj7 - - - | Gm7 - - - | Dm7 - - - | C - - - | Bbmaj7 - - - | Gm7 - - - | Asus4 - - - | A7 - - -"
+          cutoff: {from: 1400, to: 4600, curve: exponential}
+          gain: [0.24, 0.26, 0.28, 0.30, 0.32, 0.34, 0.36, 0.38]
+          sidechain: null
+      - sub:
+          pattern: "Bb1 - - - | G1 - - - | D2 - - - | C2 - - - | Bb1 - - - | G1 - - - | A1 - - - | A1 - - -"
+          gain: [0.24, 0.26, 0.28, 0.30, 0.33, 0.35, 0.37, 0.39]
+          sidechain: null
+      - hat:
+          gain: [0.12, 0.14, 0.16, 0.18, 0.22, 0.26, 0.30, 0.34]
+          cutoff: 7000
+      - kick:
+          pattern: ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | x . . . . . . . . . x . . . . . | x . . . . . . . . . x . . . . . | x . . . . . x . . . x . . . . . | x . . . . . x . . . x . . . . . | x . . . x . . . x . . . x . . . | x . x . x . x . x x x x . . . ."
+          gain: [0.42, 0.42, 0.44, 0.46, 0.50, 0.52, 0.55, 0.58]
+    tracks:
+      guitar:
+        instrument: guitar
+        tone: steel
+        chords: "Bbmaj7 - - - | Gm7 - - - | Dm7 - - - | C - - - | Bbmaj7 - - - | Gm7 - - - | Asus4 - - - | A7 - - -"
+        strum: {pattern: "D . D U . U D U"}
+        gain: 0.48
+        pan: -0.22
+        reverb: 0.38
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: "F4 - D5 - C5 - Bb4 . | Bb4 - D5 - C5 - G4 . | A4 - F4 - E4 - D4 . | G4 - E4 - C4 - . . | F4 - D5 - E5 - F5 . | G5 - D5 - Bb4 - G4 . | A4 - D5 - E5 - A5 . | G5 - E5 - C#5 - - ."
+        gain: 0.38
+        pan: 0.22
+        delay: 0.28
+        reverb: 0.35
+      lead:
+        instrument: lead
+        steps: 2
+        pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | F4 - D5 - E5 - F5 . | G5 - D5 - Bb4 - G4 . | A4 - D5 - E5 - A5 . | G5 - E5 - C#5 - - ."
+        gain: [0, 0, 0, 0, 0.22, 0.26, 0.32, 0.36]
+        pan: 0.06
+        cutoff: {from: 1000, to: 5500, curve: exponential}
+        reverb: 0.40
+        delay: 0.30
+
+  chorus_final:
+    bars: 8
+    include:
+      - kick
+      - snare
+      - clap: {gain: 0.32}
+      - hat: {gain: 0.35}
+      - sub
+      - bass
+      - pad: {gain: 0.36, cutoff: 8200}
+      - arp: {gain: 0.33}
+    tracks:
+      keys:
+        instrument: keys
+        chords: "Dm7 . Dm7 - | Bbmaj7 . Bbmaj7 - | F . F - | C . C - | Dm7 . Dm7 - | Bbmaj7 . Bbmaj7 - | Gm7 . Gm7 - | A7 . A7 -"
+        voiceLeading: true
+        voices: 4
+        gain: 0.31
+        pan: -0.24
+        reverb: 0.30
+        sidechain: {source: kick, amount: 0.45, release: 0.15}
+      lead:
+        instrument: lead
+        steps: 2
+        pattern: "A4 - F5 - E5 - D5 . | D5 - F5 - G5 - F5 . | C5 - A4 - F4 - G4 A4 | G4 - - - . E4 F4 G4 | A4 - F5 - G5 - A5 . | D6 - C6 Bb5 - A5 G5 . | G5 - F5 E5 - D5 C5 . | E5 - - - C#5 - - ."
+        gain: 0.45
+        pan: 0.08
+        cutoff: 6800
+        drive: 0.16
+        reverb: 0.36
+        delay: 0.34
+        sidechain: {source: kick, amount: 0.25, release: 0.12}
+
+  outro:
+    bars: 4
+    include:
+      - pad:
+          chords: "Dm9 - - - | Bbmaj7 - - - | Gm7 - - - | Dm9 - - -"
+          cutoff: {from: 3200, to: 450, curve: exponential}
+          gain: [0.34, 0.30, 0.24, 0.16]
+          reverb: 0.55
+          sidechain: null
+      - sub:
+          pattern: "D2 - - - | Bb1 - - - | G1 - - - | D2 - - -"
+          gain: [0.30, 0.24, 0.16, 0.08]
+          sidechain: null
+      - hat:
+          gain: [0.14, 0.10, 0.06, 0.03]
+          cutoff: 5000
+      - arp:
+          pattern: "D4 F4 A4 C5 D5 C5 A4 F4 D4 F4 A4 C5 F5 C5 A4 F4 | Bb3 D4 F4 A4 Bb4 A4 F4 D4 Bb3 D4 F4 A4 D5 A4 F4 D4 | G4 Bb4 D5 F5 G5 F5 D5 Bb4 G4 Bb4 D5 F5 G5 D5 Bb4 G4 | D4 F4 A4 E5 D5 - - - . . . . . . . ."
+          cutoff: {from: 3000, to: 400, curve: exponential}
+          gain: [0.26, 0.20, 0.14, 0.08]
+          sidechain: null
+    tracks:
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: "A4 - F4 . E4 - D4 . | A4 - F4 . D4 - C4 . | Bb4 - G4 . F4 - D4 . | E4 - A4 . D4 - - -"
+        gain: [0.40, 0.35, 0.28, 0.20]
+        pan: 0.18
+        delay: 0.32
+        reverb: 0.45
+
+arrangement: [intro, verse, build, chorus, bridge, chorus_final, outro]
