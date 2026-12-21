@@ -1,0 +1,52 @@
+meta:
+  name: Koto R1
+  link:
+    home: https://koto-dial.example
+
+logo:
+  small: brand/koto-icon.svg
+  medium:
+    light: brand/koto-logo.svg
+    dark: brand/koto-logo-dark.svg
+
+color:
+  palette:
+    graphite: "#16191D"
+    slate: "#232830"
+    titanium: "#7E8794"
+    bone: "#F6F4EF"
+    sand: "#EAE6DD"
+    vermilion: "#C43B1B"
+    ember: "#EE5A36"
+    sage: "#2A7B5C"
+    amber: "#B87314"
+  foreground: graphite
+  background: bone
+  primary: vermilion
+  secondary: titanium
+  tertiary: sand
+  success: sage
+  info: titanium
+  warning: amber
+  danger: vermilion
+  light: bone
+  dark: graphite
+  link: vermilion
+
+typography:
+  fonts:
+    - family: Inter
+      source: bunny
+    - family: JetBrains Mono
+      source: bunny
+  base:
+    family: Inter
+    line-height: 1.5
+  headings:
+    family: Inter
+    weight: 700
+    color: graphite
+  monospace: JetBrains Mono
+  link:
+    weight: 600
+    color: vermilion

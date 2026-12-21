@@ -1,0 +1,17 @@
+title: Perch Sonic Logo
+bpm: 140
+key: Am
+beatsPerBar: 4
+bars: 2
+reverb: 0.3
+tracks:
+  mark:
+    instrument: pluck
+    steps: 2
+    pattern: "A4 C5 E5 A5 - - - - | . . . . . . . ."
+    gain: 0.95
+    reverb: 0.35
+  pad:
+    instrument: pad
+    chords: "Am - - - | . . . ."
+    gain: 0.4

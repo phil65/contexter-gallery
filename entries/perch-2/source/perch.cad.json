@@ -1,0 +1,26 @@
+{
+  "name": "Perch headphone stand",
+  "params": { "baseW": 130, "baseD": 110, "baseT": 10, "postW": 34, "postD": 20, "height": 250, "headW": 96, "headD": 44, "headT": 16 },
+  "paramMeta": {
+    "baseW": { "min": 100, "max": 180, "step": 1, "label": "Base width" },
+    "baseD": { "min": 90, "max": 160, "step": 1, "label": "Base depth" },
+    "baseT": { "min": 8, "max": 16, "step": 1, "label": "Base thickness" },
+    "postW": { "min": 24, "max": 50, "step": 1, "label": "Post width" },
+    "postD": { "min": 14, "max": 30, "step": 1, "label": "Post depth" },
+    "height": { "min": 200, "max": 300, "step": 5, "label": "Overall height" },
+    "headW": { "min": 70, "max": 120, "step": 1, "label": "Cradle width" },
+    "headD": { "min": 30, "max": 60, "step": 1, "label": "Cradle depth" },
+    "headT": { "min": 12, "max": 24, "step": 1, "label": "Cradle thickness" }
+  },
+  "steps": [
+    { "op": "extrude", "id": "base", "profile": { "outer": { "kind": "path", "points": [[ "-baseW/2", "-baseD/2" ], [ "baseW/2", "-baseD/2" ], [ "baseW/2", "baseD/2" ], [ "-baseW/2", "baseD/2" ]], "fillet": 22 } }, "distance": "baseT",
+      "expect": { "size": ["baseW", "baseD", "baseT"], "solids": 1 } },
+    { "op": "extrude", "id": "post", "profile": { "outer": { "kind": "path", "points": [[ "-postW/2", "-postD/2" ], [ "postW/2", "-postD/2" ], [ "postW/2", "postD/2" ], [ "-postW/2", "postD/2" ]], "fillet": 6 } }, "distance": "height - baseT - headT + 1" },
+    { "op": "translate", "id": "postUp", "target": "post", "offset": [0, 0, "baseT - 0.5"] },
+    { "op": "extrude", "id": "head", "profile": { "outer": { "kind": "path", "points": [[ "-headW/2", "-headD/2" ], [ "headW/2", "-headD/2" ], [ "headW/2", "headD/2" ], [ "-headW/2", "headD/2" ]], "fillet": 14 } }, "distance": "headT" },
+    { "op": "translate", "id": "headUp", "target": "head", "offset": [0, 0, "height - headT"] },
+    { "op": "union", "id": "body", "bodies": ["base", "postUp", "headUp"],
+      "expect": { "size": ["baseW", "baseD", "height"], "solids": 1 } },
+    { "op": "style", "id": "perch", "target": "body", "color": "#E4572E", "name": "Perch" }
+  ]
+}

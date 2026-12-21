@@ -1,0 +1,581 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"productName","type":"string","label":"Product Name","default":"Koto R1"},
+    {"id":"bgBone","type":"color","label":"Bone Paper","default":"#F6F4EF"},
+    {"id":"bgGraphite","type":"color","label":"Machined Graphite","default":"#16191D"},
+    {"id":"accentVermilion","type":"color","label":"Signal Vermilion","default":"#C43B1B"},
+    {"id":"titanium","type":"color","label":"Brushed Titanium","default":"#7E8794"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #16191D;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bgBone);
+        color: var(--bgGraphite);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1280px;
+        height: 720px;
+      }
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      /* Scene 1: Problem & Tactile Dial Intro (0 - 4s) */
+      #s1 {
+        background: var(--bgBone);
+        color: var(--bgGraphite);
+      }
+      #s1-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(22, 25, 29, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(22, 25, 29, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      #s1-copy {
+        position: absolute;
+        left: 72px;
+        top: 205px;
+        width: 600px;
+      }
+      #s1-kicker {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accentVermilion);
+        margin: 0 0 20px 0;
+      }
+      #s1-title {
+        font-size: 68px;
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        margin: 0 0 24px 0;
+        color: var(--bgGraphite);
+      }
+      #s1-sub {
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1.35;
+        margin: 0;
+        color: #3B424D;
+      }
+      #s1-dial-stage {
+        position: absolute;
+        right: 84px;
+        top: 130px;
+        width: 460px;
+        height: 460px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #s1-plinth {
+        width: 420px;
+        height: 420px;
+        border-radius: 90px;
+        background: #232830;
+        box-shadow: 0 28px 60px rgba(22, 25, 29, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      #s1-well {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: #16191D;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #s1-crown {
+        width: 276px;
+        height: 276px;
+        border-radius: 50%;
+        background: #7E8794;
+        border: 8px solid #636B78;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #s1-crown-dish {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background: #6D7683;
+      }
+      #s1-index-dot {
+        position: absolute;
+        top: 26px;
+        left: 50%;
+        margin-left: -14px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--accentVermilion);
+      }
+
+      /* Scene 2: CAD Machining & Real Dimensions (4 - 8s) */
+      #s2 {
+        background: var(--bgGraphite);
+        color: #F6F4EF;
+      }
+      #s2-wipe {
+        position: absolute;
+        inset: 0;
+        background: var(--bgGraphite);
+      }
+      #s2-copy {
+        position: absolute;
+        left: 72px;
+        top: 170px;
+        width: 500px;
+      }
+      #s2-tag {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #EE5A36;
+        margin: 0 0 18px 0;
+      }
+      #s2-title {
+        font-size: 58px;
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+        margin: 0 0 28px 0;
+        color: #F6F4EF;
+      }
+      #s2-dims {
+        display: inline-block;
+        padding: 14px 22px;
+        background: #232830;
+        border-left: 6px solid #EE5A36;
+        font-size: 28px;
+        font-weight: 700;
+        color: #F6F4EF;
+      }
+      #s2-cad-card {
+        position: absolute;
+        right: 68px;
+        top: 96px;
+        width: 600px;
+        height: 528px;
+        background: var(--bgBone);
+        border-radius: 16px;
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      #cad-iso {
+        width: 528px;
+        height: 390px;
+      }
+      #s2-cad-caption {
+        font-size: 22px;
+        font-weight: 600;
+        color: #16191D;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* Scene 3: Hook Drop — Exploded Anatomy (8 - 14s) */
+      #s3 {
+        background: var(--bgBone);
+        color: var(--bgGraphite);
+      }
+      #s3-header {
+        position: absolute;
+        left: 72px;
+        top: 64px;
+        width: 1136px;
+      }
+      #s3-title {
+        font-size: 54px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0;
+        color: #16191D;
+      }
+      #s3-stack {
+        position: absolute;
+        left: 110px;
+        top: 190px;
+        width: 500px;
+        height: 460px;
+      }
+      #s3-crown-block {
+        position: absolute;
+        left: 85px;
+        top: 30px;
+        width: 330px;
+        height: 118px;
+        border-radius: 16px 16px 8px 8px;
+        background: #7E8794;
+        border-bottom: 6px solid #565E69;
+      }
+      #s3-flutes {
+        position: absolute;
+        inset: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .flute-bar {
+        width: 10px;
+        height: 100%;
+        border-radius: 5px;
+        background: #616975;
+      }
+      #s3-inlay-cap {
+        position: absolute;
+        left: 226px;
+        top: 16px;
+        width: 48px;
+        height: 14px;
+        border-radius: 6px 6px 0 0;
+        background: var(--accentVermilion);
+      }
+      #s3-gap-line {
+        position: absolute;
+        left: 60px;
+        top: 195px;
+        width: 380px;
+        height: 4px;
+        background: var(--accentVermilion);
+      }
+      #s3-base-block {
+        position: absolute;
+        left: 30px;
+        top: 245px;
+        width: 440px;
+        height: 132px;
+        border-radius: 18px;
+        background: #232830;
+        border-top: 8px solid #16191D;
+      }
+      #s3-specs {
+        position: absolute;
+        left: 680px;
+        top: 210px;
+        width: 520px;
+      }
+      .spec-row {
+        padding: 22px 0;
+        border-bottom: 2px solid rgba(22, 25, 29, 0.14);
+      }
+      .spec-row:last-child { border-bottom: none; }
+      .spec-label {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--accentVermilion);
+        margin: 0 0 6px 0;
+      }
+      .spec-val {
+        font-size: 30px;
+        font-weight: 700;
+        color: #16191D;
+        margin: 0;
+      }
+
+      /* Scene 4: Tactile Studio Workflows (14 - 20s) */
+      #s4 {
+        background: var(--bgGraphite);
+        color: #F6F4EF;
+      }
+      #s4-left {
+        position: absolute;
+        left: 72px;
+        top: 110px;
+        width: 420px;
+      }
+      #s4-title {
+        font-size: 52px;
+        font-weight: 800;
+        line-height: 1.08;
+        margin: 0 0 36px 0;
+      }
+      #s4-scrub-dial {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: #7E8794;
+        border: 14px solid #232830;
+        position: relative;
+      }
+      #s4-scrub-pip {
+        position: absolute;
+        top: 28px;
+        left: 50%;
+        margin-left: -13px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #EE5A36;
+      }
+      #s4-right {
+        position: absolute;
+        left: 550px;
+        top: 120px;
+        width: 658px;
+      }
+      .mode-row {
+        padding: 28px 32px;
+        margin-bottom: 20px;
+        border-radius: 14px;
+        background: #232830;
+        border-left: 8px solid #7E8794;
+      }
+      .mode-name {
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+        color: #F6F4EF;
+      }
+      .mode-desc {
+        font-size: 22px;
+        margin: 0;
+        color: #D2D6DC;
+      }
+      #s4-track-bar {
+        margin-top: 28px;
+        height: 18px;
+        width: 658px;
+        border-radius: 9px;
+        background: #232830;
+        position: relative;
+        overflow: hidden;
+      }
+      #s4-playhead-fill {
+        height: 18px;
+        width: 658px;
+        background: #EE5A36;
+        transform-origin: left center;
+      }
+
+      /* Scene 5: Brand Close (20 - 24s) */
+      #s5 {
+        background: var(--bgBone);
+        color: var(--bgGraphite);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      #s5-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      #brand-logo {
+        width: 680px;
+        height: 207px;
+        margin-bottom: 28px;
+      }
+      #s5-tagline {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0 0 16px 0;
+        color: #16191D;
+      }
+      #s5-meta {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--accentVermilion);
+        margin: 0;
+      }
+    </style>
+    <script src="vendor/anime.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-no-timeline
+      data-duration="24"
+      data-width="1280"
+      data-height="720"
+      data-fps="30"
+    >
+      <audio data-src="jingle.music.yaml" data-start="0" data-duration="24" data-gain="0.82"></audio>
+
+      <!-- Beat 1: 0s - 4s -->
+      <div id="s1" class="clip" data-start="0" data-duration="4" data-track-index="1" data-beat="intro" data-timeline-label="Intro & Dial">
+        <div id="s1-grid"></div>
+        <div id="s1-copy">
+          <p id="s1-kicker" data-var-text="productName">Koto R1</p>
+          <h1 id="s1-title">Precision shouldn't hide in menus.</h1>
+          <p id="s1-sub">Machined tactile control for every timeline, canvas, and viewport.</p>
+        </div>
+        <div id="s1-dial-stage">
+          <div id="s1-plinth">
+            <div id="s1-well">
+              <div id="s1-crown">
+                <div id="s1-crown-dish"></div>
+                <div id="s1-index-dot"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 2: 4s - 8s -->
+      <div id="s2" class="clip" data-start="4" data-duration="4" data-track-index="1" data-beat="cad-reveal" data-timeline-label="CNC & Dimensions">
+        <div id="s2-wipe">
+          <div id="s2-copy">
+            <p id="s2-tag">6061-T6 Aluminum</p>
+            <h2 id="s2-title">Milled from solid billet.</h2>
+            <div id="s2-dims" class="mono">84 × 84 × 34 mm · 350 g</div>
+          </div>
+          <div id="s2-cad-card">
+            <svg id="cad-iso" data-src="koto-r1-iso.svg"></svg>
+            <div id="s2-cad-caption" class="mono">
+              <span>CAD B-REP · ISO VIEW</span>
+              <span>3 BODIES · 129.6 cm³</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 3: 8s - 14s (Hook drops at 8.0s!) -->
+      <div id="s3" class="clip" data-start="8" data-duration="6" data-track-index="1" data-beat="anatomy" data-timeline-label="Exploded Anatomy">
+        <div id="s3-header">
+          <h2 id="s3-title">Three parts. Zero play.</h2>
+        </div>
+        <div id="s3-stack">
+          <div id="s3-inlay-cap"></div>
+          <div id="s3-crown-block">
+            <div id="s3-flutes">
+              <div class="flute-bar"></div><div class="flute-bar"></div><div class="flute-bar"></div>
+              <div class="flute-bar"></div><div class="flute-bar"></div><div class="flute-bar"></div>
+              <div class="flute-bar"></div><div class="flute-bar"></div><div class="flute-bar"></div>
+              <div class="flute-bar"></div>
+            </div>
+          </div>
+          <div id="s3-gap-line"></div>
+          <div id="s3-base-block"></div>
+        </div>
+        <div id="s3-specs">
+          <div class="spec-row" id="spec-1">
+            <p class="spec-label mono">ROTARY CROWN</p>
+            <p class="spec-val">Ø55 mm · 20 CNC Flutes</p>
+          </div>
+          <div class="spec-row" id="spec-2">
+            <p class="spec-label mono">CLEARANCE</p>
+            <p class="spec-val">0.5 mm Axial Shadow Gap</p>
+          </div>
+          <div class="spec-row" id="spec-3">
+            <p class="spec-label mono">BASE CHASSIS</p>
+            <p class="spec-val">84 × 84 mm · Rear USB-C</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 4: 14s - 20s -->
+      <div id="s4" class="clip" data-start="14" data-duration="6" data-track-index="1" data-beat="workflow" data-timeline-label="Studio Workflow">
+        <div id="s4-left">
+          <h2 id="s4-title">Turn once.<br/>Stay in flow.</h2>
+          <div id="s4-scrub-dial">
+            <div id="s4-scrub-pip"></div>
+          </div>
+        </div>
+        <div id="s4-right">
+          <div class="mode-row" id="mode-1">
+            <p class="mode-name">Video & Color</p>
+            <p class="mode-desc">Frame-accurate timeline scrub and wheel trim.</p>
+          </div>
+          <div class="mode-row" id="mode-2">
+            <p class="mode-name">CAD & 3D Viewport</p>
+            <p class="mode-desc">Smooth orbit, step zoom, and parameter scrub.</p>
+          </div>
+          <div class="mode-row" id="mode-3">
+            <p class="mode-name">Audio & Studio DAW</p>
+            <p class="mode-desc">Weighted gain fader and transport shuttle.</p>
+          </div>
+          <div id="s4-track-bar">
+            <div id="s4-playhead-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 5: 20s - 24s -->
+      <div id="s5" class="clip" data-start="20" data-duration="4" data-track-index="1" data-beat="close" data-timeline-label="Brand Close">
+        <div id="s5-inner">
+          <svg id="brand-logo" data-src="brand/koto-logo.svg"></svg>
+          <p id="s5-tagline">Tactile Studio Control</p>
+          <p id="s5-meta" class="mono">84 × 84 × 34 mm · Type III Anodized 6061-T6</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = anime.createTimeline({ autoplay: false });
+
+      // Beat 1 (0 - 4000 ms): First frame is visible; copy lands quickly & holds, dial rotates smoothly
+      tl.add("#s1-title", { opacity: [0.85, 1], y: [14, 0], duration: 450, ease: "outExpo" }, 0)
+        .add("#s1-sub", { opacity: [0, 1], y: [16, 0], duration: 500, ease: "outExpo" }, 180)
+        .add("#s1-crown", { rotate: [0, 120], duration: 3600, ease: "inOutCubic" }, 200);
+
+      // Beat 2 (4000 - 8000 ms): Wipe & CAD Iso Reveal
+      tl.add("#s2-wipe", { clipPath: ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"], duration: 550, ease: "outExpo" }, 4000)
+        .add("#s2-title", { opacity: [0, 1], y: [24, 0], duration: 550, ease: "outExpo" }, 4200)
+        .add("#s2-dims", { opacity: [0, 1], x: [-20, 0], duration: 500, ease: "outExpo" }, 4450)
+        .add("#s2-cad-card", { opacity: [0, 1], scale: [0.94, 1], duration: 650, ease: "outExpo" }, 4250);
+
+      // Beat 3 (8000 - 14000 ms): Exploded assembly on the 8.0s Hook drop
+      tl.add("#s3-title", { opacity: [0, 1], y: [24, 0], duration: 500, ease: "outExpo" }, 8050)
+        .add("#s3-crown-block", { y: [55, 0], opacity: [0, 1], duration: 750, ease: "outExpo" }, 8200)
+        .add("#s3-inlay-cap", { y: [70, 0], opacity: [0, 1], duration: 700, ease: "outBack(1.4)" }, 8450)
+        .add("#s3-base-block", { y: [-35, 0], opacity: [0, 1], duration: 750, ease: "outExpo" }, 8200)
+        .add("#s3-gap-line", { scaleX: [0, 1], opacity: [0, 1], duration: 500, ease: "outCubic" }, 8850)
+        .add(".spec-row", { opacity: [0, 1], x: [28, 0], duration: 500, ease: "outExpo" }, anime.stagger(220, { start: 8500 }))
+        // Gentle mechanical settle at 11.5s so there is no dead stretch
+        .add("#s3-crown-block", { y: [0, 22], duration: 900, ease: "inOutCubic" }, 11500)
+        .add("#s3-inlay-cap", { y: [0, 22], duration: 900, ease: "inOutCubic" }, 11500);
+
+      // Beat 4 (14000 - 20000 ms): Workflow scrubbing synced across 3 bars
+      tl.set("#mode-1", { borderColor: "#EE5A36", opacity: 1 }, 14000)
+        .set(["#mode-2", "#mode-3"], { borderColor: "#7E8794", opacity: 0.55 }, 14000)
+        .add("#s4-title", { opacity: [0, 1], y: [20, 0], duration: 500, ease: "outExpo" }, 14050)
+        .add("#s4-scrub-dial", { rotate: [0, 270], duration: 5400, ease: "inOutSine" }, 14200)
+        .add("#s4-playhead-fill", { scaleX: [0.05, 1], duration: 5400, ease: "inOutSine" }, 14200)
+        .add("#mode-1", { borderColor: ["#EE5A36", "#7E8794"], opacity: [1, 0.55], duration: 300 }, 16000)
+        .add("#mode-2", { borderColor: ["#7E8794", "#EE5A36"], opacity: [0.55, 1], duration: 300 }, 16000)
+        .add("#mode-2", { borderColor: ["#EE5A36", "#7E8794"], opacity: [1, 0.55], duration: 300 }, 18000)
+        .add("#mode-3", { borderColor: ["#7E8794", "#EE5A36"], opacity: [0.55, 1], duration: 300 }, 18000);
+
+      // Beat 5 (20000 - 24000 ms): Brand Close
+      tl.add("#brand-logo", { opacity: [0, 1], scale: [0.95, 1], duration: 650, ease: "outExpo" }, 20100)
+        .add("#s5-tagline", { opacity: [0, 1], y: [18, 0], duration: 550, ease: "outExpo" }, 20400)
+        .add("#s5-meta", { opacity: [0, 1], y: [14, 0], duration: 500, ease: "outExpo" }, 20650);
+
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

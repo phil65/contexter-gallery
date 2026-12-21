@@ -1,0 +1,166 @@
+title: Tono Dock — Launch Jingle
+# Key: D major | 120 BPM | 10 bars = 20.0 s exact
+# Hook motif (opens reveal, lift, and outro): D5 - F#5 - A5 - B5
+bpm: 120
+key: D
+beatsPerBar: 4
+swing: 0.08
+reverb: 0.28
+delay: 0.16
+delayTime: "3/16"
+delayFeedback: 0.32
+
+tracks:
+  pad:
+    instrument: pad
+    chords: "Dmaj7 - - - | Bm7 - - - | Gmaj7 - - - | A6 - - -"
+    voiceLeading: true
+    voices: 4
+    gain: 0.30
+    pan: -0.16
+    reverb: 0.44
+
+  bass:
+    instrument: bass
+    steps: 2
+    pattern: "D2 - D2 . A2 . F#2 . | B1 - B1 . F#2 . A2 . | G2 - G2 . D2 . B2 . | A2 - E2 . A2 . C#3 ."
+    gain: 0.52
+    pan: 0
+    cutoff: 1400
+
+  kick:
+    instrument: kick
+    steps: 2
+    pattern: "x . . . x . . . | x . . . x . x ."
+    gain: 0.62
+    pan: 0
+
+  snare:
+    instrument: snare
+    steps: 2
+    pattern: ". . x . . . x . | . . x . . . x ."
+    gain: 0.36
+    pan: 0
+
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x x x o x x x . | x x x o x [x x] x ."
+    gain: 0.24
+    pan: -0.12
+
+  hook:
+    instrument: keys
+    steps: 2
+    pattern: "D5 . F#5 . A5 . B5 - | A5 . F#5 . E5 - D5 . | D5 . F#5 . A5 . B5 - | C#6 . B5 . A5 - . ."
+    gain: 0.50
+    pan: 0.16
+    delay: 0.24
+    reverb: 0.34
+
+  sparkle:
+    instrument: pluck
+    steps: 2
+    pattern: "D5 . F#5 . A5 . B5 . | . . F#5 . E5 . D5 . | D5 . F#5 . A5 . B5 . | C#6 . B5 . A5 . . ."
+    gain: 0.26
+    pan: -0.22
+    delay: 0.30
+
+  arp:
+    instrument: arp
+    steps: 4
+    pattern: "D4 F#4 A4 C#5 D5 A4 F#4 D4 | B3 D4 F#4 A4 B4 F#4 D4 B3 | G3 B3 D4 F#4 G4 D4 B3 G3 | A3 C#4 E4 F#4 A4 E4 C#4 A3"
+    gain: 0.20
+    pan: 0.26
+    cutoff: 2600
+    delay: 0.22
+
+sections:
+  intro:
+    bars: 2
+    include:
+      - arp: { cutoff: { from: 900, to: 2800, curve: exponential }, gain: [0.14, 0.20] }
+      - hat: { gain: [0.10, 0.18] }
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Dmaj7 - - - | Bm7 - - -"
+        cutoff: { from: 700, to: 3200, curve: exponential }
+        gain: 0.32
+        pan: -0.16
+        reverb: 0.44
+      kick:
+        instrument: kick
+        steps: 2
+        pattern: "x . . . . . . . | x . . . x . . ."
+        gain: 0.44
+        pan: 0
+
+  reveal:
+    bars: 4
+    include:
+      - pad: { gain: 0.30, cutoff: 4200, sidechain: { source: kick, amount: 0.38, release: 0.16 } }
+      - bass: { gain: 0.52, sidechain: { source: kick, amount: 0.30, release: 0.14 } }
+      - kick: { gain: 0.62 }
+      - snare: { gain: 0.36 }
+      - hat: { gain: 0.24 }
+      - hook: { gain: 0.52 }
+      - sparkle: { gain: 0.26 }
+      - arp: { gain: 0.18, cutoff: 2600 }
+
+  lift:
+    bars: 2
+    include:
+      - pad: { gain: 0.34, cutoff: 5200, sidechain: { source: kick, amount: 0.40, release: 0.16 } }
+      - bass: { gain: 0.56, drive: 0.20, sidechain: { source: kick, amount: 0.30, release: 0.14 } }
+      - kick: { gain: 0.66 }
+      - snare: { gain: 0.40 }
+      - hat: { gain: 0.28 }
+      - arp: { gain: 0.22, cutoff: 3400 }
+    tracks:
+      hook:
+        instrument: keys
+        steps: 2
+        pattern: "D5 . F#5 . A5 . B5 - | D6 - A5 . F#5 - . ."
+        gain: 0.54
+        pan: 0.12
+        delay: 0.28
+        reverb: 0.38
+      sparkle:
+        instrument: pluck
+        steps: 2
+        pattern: "D5 . F#5 . A5 . B5 . | D6 . A5 . F#5 . . ."
+        gain: 0.30
+        pan: -0.20
+        delay: 0.32
+
+  outro:
+    bars: 2
+    tracks:
+      pad:
+        instrument: pad
+        chords: "Dmaj7 - - - | Dmaj7 - - -"
+        cutoff: { from: 3600, to: 1200, curve: exponential }
+        gain: { from: 0.32, to: 0.04, curve: exponential }
+        reverb: 0.52
+      sub:
+        instrument: sub
+        steps: 1
+        pattern: "D2 - - - | D2 - - -"
+        gain: { from: 0.44, to: 0.06, curve: exponential }
+      hook:
+        instrument: keys
+        steps: 2
+        pattern: "D5 F#5 A5 B5 - - - - | - - - - . . . ."
+        gain: { from: 0.52, to: 0.08, curve: exponential }
+        pan: 0.06
+        reverb: 0.48
+      sparkle:
+        instrument: pluck
+        steps: 2
+        pattern: "D5 F#5 A5 B5 . . . . | . . . . . . . ."
+        gain: 0.26
+        pan: -0.14
+        delay: 0.34
+
+arrangement: [intro, reveal, lift, outro]

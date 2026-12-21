@@ -1,0 +1,222 @@
+{
+  "name": "Koto R1 Rotary Studio Dial",
+  "params": {
+    "baseSize": 84,
+    "baseCornerR": 18,
+    "baseHeight": 18,
+    "wellDia": 58,
+    "wellDepth": 3,
+    "crownDia": 55,
+    "crownHeight": 18.5,
+    "axialGap": 0.5,
+    "fluteCount": 20,
+    "shaftDia": 6.4,
+    "crownZ": "baseHeight - wellDepth + axialGap",
+    "indexY": "crownDia / 2 - 8.5"
+  },
+  "paramMeta": {
+    "baseSize": { "min": 72, "max": 110, "step": 1, "label": "Base Width (mm)" },
+    "baseCornerR": { "min": 10, "max": 28, "step": 1, "label": "Base Corner Radius (mm)" },
+    "baseHeight": { "min": 14, "max": 26, "step": 1, "label": "Base Height (mm)" },
+    "wellDia": { "min": 48, "max": 66, "step": 1, "label": "Encoder Well Dia (mm)" },
+    "wellDepth": { "min": 2, "max": 5, "step": 0.5, "label": "Well Depth (mm)" },
+    "crownDia": { "min": 44, "max": 63, "step": 1, "label": "Crown Diameter (mm)" },
+    "crownHeight": { "min": 12, "max": 26, "step": 0.5, "label": "Crown Height (mm)" },
+    "axialGap": { "min": 0.3, "max": 1.5, "step": 0.1, "label": "Axial Shadow Gap (mm)" },
+    "fluteCount": { "min": 12, "max": 36, "step": 2, "integer": true, "label": "Flute Count" },
+    "shaftDia": { "min": 5.5, "max": 8.0, "step": 0.1, "label": "Encoder Shaft Bore (mm)" }
+  },
+  "steps": [
+    {
+      "op": "extrude",
+      "id": "baseBlank",
+      "profile": {
+        "outer": {
+          "kind": "roundedRect",
+          "width": "baseSize",
+          "height": "baseSize",
+          "radius": "baseCornerR"
+        }
+      },
+      "distance": "baseHeight"
+    },
+    {
+      "op": "chamfer",
+      "id": "baseChamfered",
+      "target": "baseBlank",
+      "edges": "top",
+      "distance": 1.5
+    },
+    {
+      "op": "pocket",
+      "id": "baseWell",
+      "target": "baseChamfered",
+      "face": "top",
+      "outer": { "kind": "circle", "radius": "wellDia / 2" },
+      "depth": "wellDepth"
+    },
+    {
+      "op": "pocket",
+      "id": "basePcbPocket",
+      "target": "baseWell",
+      "face": "bottom",
+      "outer": { "kind": "roundedRect", "width": 48, "height": 48, "radius": 6 },
+      "depth": 10
+    },
+    {
+      "op": "pocket",
+      "id": "baseUsbAlcove",
+      "target": "basePcbPocket",
+      "face": "bottom",
+      "outer": { "kind": "roundedRect", "width": 22, "height": 18, "radius": 4, "center": [0, 27] },
+      "depth": 10
+    },
+    {
+      "op": "hole",
+      "id": "baseFootHoles",
+      "target": "baseUsbAlcove",
+      "face": "bottom",
+      "at": [[-28, -28], [28, -28], [-28, 28], [28, 28]],
+      "size": "M3",
+      "depth": 6,
+      "counterbore": { "diameter": 6.5, "depth": 2 }
+    },
+    {
+      "op": "cylinder",
+      "id": "shaftHoleCutter",
+      "radius": "shaftDia / 2 + 0.4",
+      "height": "baseHeight",
+      "origin": [0, 0, 2]
+    },
+    {
+      "op": "subtract",
+      "id": "baseWithShaft",
+      "target": "baseFootHoles",
+      "tool": "shaftHoleCutter"
+    },
+    {
+      "op": "extrude",
+      "id": "usbCutterRaw",
+      "profile": {
+        "plane": { "origin": [0, 0, 0], "x": [1, 0, 0], "y": [0, 0, 1] },
+        "outer": { "kind": "roundedRect", "width": 11, "height": 5.5, "radius": 2.2 }
+      },
+      "distance": 24
+    },
+    {
+      "op": "translate",
+      "id": "usbCutter",
+      "target": "usbCutterRaw",
+      "offset": [0, "baseSize / 2 + 1", 6.5]
+    },
+    {
+      "op": "subtract",
+      "id": "baseCut",
+      "target": "baseWithShaft",
+      "tool": "usbCutter"
+    },
+    {
+      "op": "style",
+      "id": "base",
+      "target": "baseCut",
+      "name": "Base Chassis",
+      "color": "#232830"
+    },
+    {
+      "op": "cylinder",
+      "id": "crownBlank",
+      "radius": "crownDia / 2",
+      "height": "crownHeight"
+    },
+    {
+      "op": "chamfer",
+      "id": "crownChamfered",
+      "target": "crownBlank",
+      "edges": "top",
+      "distance": 1.4
+    },
+    {
+      "op": "cylinder",
+      "id": "fluteCutter",
+      "radius": 1.6,
+      "height": "crownHeight - 4.0",
+      "origin": ["crownDia / 2 + 0.85", 0, 2.2]
+    },
+    {
+      "op": "patternCircular",
+      "id": "flutePattern",
+      "target": "fluteCutter",
+      "count": "fluteCount",
+      "angleDeg": 360
+    },
+    {
+      "op": "subtract",
+      "id": "crownFluted",
+      "target": "crownChamfered",
+      "tool": "flutePattern"
+    },
+    {
+      "op": "pocket",
+      "id": "crownCenterDish",
+      "target": "crownFluted",
+      "face": "top",
+      "outer": { "kind": "circle", "radius": 10 },
+      "depth": 0.8
+    },
+    {
+      "op": "pocket",
+      "id": "crownIndexPocket",
+      "target": "crownCenterDish",
+      "face": "top",
+      "outer": { "kind": "circle", "radius": 2.6, "center": [0, "indexY"] },
+      "depth": 1.2
+    },
+    {
+      "op": "cylinder",
+      "id": "crownBoreCutter",
+      "radius": "shaftDia / 2",
+      "height": 11,
+      "origin": [0, 0, -1]
+    },
+    {
+      "op": "subtract",
+      "id": "crownBored",
+      "target": "crownIndexPocket",
+      "tool": "crownBoreCutter"
+    },
+    {
+      "op": "style",
+      "id": "crownAtOrigin",
+      "target": "crownBored",
+      "name": "Rotary Crown",
+      "color": "#7E8794"
+    },
+    {
+      "op": "translate",
+      "id": "crown",
+      "target": "crownAtOrigin",
+      "offset": [0, 0, "crownZ"]
+    },
+    {
+      "op": "cylinder",
+      "id": "inlayRaw",
+      "radius": 2.45,
+      "height": 1.2,
+      "origin": [0, "indexY", "crownZ + crownHeight - 1.2"]
+    },
+    {
+      "op": "style",
+      "id": "inlay",
+      "target": "inlayRaw",
+      "name": "Index Inlay",
+      "color": "#C43B1B"
+    }
+  ],
+  "outputs": ["base", "crown", "inlay"],
+  "checks": [
+    { "apart": ["base", "crown"], "label": "crown spins freely in well" },
+    { "clearance": ["base", "crown"], "min": "axialGap - 0.05", "max": "axialGap + 0.05", "label": "axial shadow gap" },
+    { "minWall": "base", "min": 2.0, "label": "base minimum CNC wall" },
+    { "minWall": "crown", "min": 2.0, "label": "crown minimum CNC wall" }
+  ]
+}

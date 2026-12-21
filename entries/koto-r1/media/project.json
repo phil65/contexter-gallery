@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "product": "Koto R1",
+  "jingle": "jingle.music.yaml",
+  "sonicLogo": "sonic-logo.music.yaml",
+  "cad": {
+    "file": "koto-r1.cad.json",
+    "size": [
+      84,
+      84,
+      34
+    ]
+  },
+  "deck": "pitch.slides.md",
+  "film": "launch.anim.html",
+  "diagrams": {
+    "assembly-flow.mmd": "diagram.png",
+    "launch-timeline.mmd": "diagram-2.png"
+  },
+  "formcad": "0.36.0",
+  "checks": [
+    {
+      "name": "readme_frontmatter",
+      "pass": true,
+      "detail": "title \"Koto R1\", icon lucide:disc-3, color #C43B1B"
+    },
+    {
+      "name": "parts_present",
+      "pass": true,
+      "detail": "all 12 parts"
+    },
+    {
+      "name": "files_valid",
+      "pass": true,
+      "detail": "18 file(s), all pass Contexter's write checks"
+    },
+    {
+      "name": "links_resolve",
+      "pass": true,
+      "detail": "19 link(s) and embed(s) in 5 Markdown file(s), all found; counted although the app reads them as documents (animations aren't link targets there): README.md → [[launch.anim.html]]"
+    },
+    {
+      "name": "readme_links_parts",
+      "pass": true,
+      "detail": "links or embeds: CAD model, deck, film, music, brand, diagram, brainstorm, plan"
+    },
+    {
+      "name": "agents_md",
+      "pass": true,
+      "detail": "names the brand (file or colors); names 11 project file(s): assembly-flow.mmd, brainstorm.mindmap.md, decisions.collection, jingle.music.yaml, koto-r1.cad.json, koto.brand.yml and 5 more"
+    },
+    {
+      "name": "brainstorm_mindmap",
+      "pass": true,
+      "detail": "brainstorm.mindmap.md: 41 headings and items (wanted 8 or more)"
+    },
+    {
+      "name": "decision_log_and_plan",
+      "pass": true,
+      "detail": "decisions.collection: 6 row(s); plan.todo.md: 14 task(s), 9 done (wanted 3 or more rows and tasks)"
+    },
+    {
+      "name": "diagrams_render",
+      "pass": true,
+      "detail": "2 diagram(s) render: assembly-flow.mmd, launch-timeline.mmd"
+    },
+    {
+      "name": "brand_valid",
+      "pass": true,
+      "detail": "koto.brand.yml: name \"Koto R1\", 9 palette color(s) (wanted 2 or more), 2 font(s)"
+    },
+    {
+      "name": "brand_logo",
+      "pass": true,
+      "detail": "brand/koto-logo.svg"
+    },
+    {
+      "name": "cad_builds",
+      "pass": true,
+      "detail": "koto-r1.cad.json: 84 × 84 × 34 mm, 3 body(ies)"
+    },
+    {
+      "name": "cad_geometry",
+      "pass": true,
+      "detail": "watertight=true; Geometry: ok (each body watertight, valid and one solid; no outputs intersect)"
+    },
+    {
+      "name": "jingle_valid",
+      "pass": true,
+      "detail": "jingle.music.yaml: ok"
+    },
+    {
+      "name": "jingle_duration",
+      "pass": true,
+      "detail": "jingle.music.yaml: 24.0 s (12 bars at 120 BPM); wanted 15-30 s"
+    },
+    {
+      "name": "jingle_whole_bars",
+      "pass": true,
+      "detail": "jingle.music.yaml: all 13 loop(s) land on the bar line (4 beats per bar)"
+    },
+    {
+      "name": "jingle_no_clipping",
+      "pass": true,
+      "detail": "jingle.music.yaml: peak -4.0 dBFS before the limiter, pulled down 0.00 dB (allowed 1 dB)"
+    },
+    {
+      "name": "jingle_no_silent_gaps",
+      "pass": true,
+      "detail": "jingle.music.yaml: none"
+    },
+    {
+      "name": "jingle_loudness",
+      "pass": true,
+      "detail": "jingle.music.yaml: -17.8 LUFS integrated; wanted -20 to -8"
+    },
+    {
+      "name": "jingle_tracks",
+      "pass": true,
+      "detail": "jingle.music.yaml: 7 track(s) with notes (wanted 3 or more)"
+    },
+    {
+      "name": "logo_valid",
+      "pass": true,
+      "detail": "sonic-logo.music.yaml: ok"
+    },
+    {
+      "name": "logo_duration",
+      "pass": true,
+      "detail": "sonic-logo.music.yaml: 3.0 s (2 bars at 160 BPM); wanted 2-4 s"
+    },
+    {
+      "name": "logo_no_clipping",
+      "pass": true,
+      "detail": "sonic-logo.music.yaml: peak -5.2 dBFS before the limiter, pulled down 0.00 dB (allowed 1 dB)"
+    },
+    {
+      "name": "logo_is_hook_start",
+      "pass": true,
+      "detail": "sonic-logo.music.yaml in jingle.music.yaml: the logo's hookKeys (D A G F D) is played by the jingle's hookKeys at 8.00 s"
+    },
+    {
+      "name": "film_plays_jingle",
+      "pass": true,
+      "detail": "launch.anim.html plays jingle.music.yaml; the jingle is jingle.music.yaml"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "launch.anim.html: 24 s (wanted 15-30 s)"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "launch.anim.html: 1280×720, 24 s, its SVG and music files found"
+    },
+    {
+      "name": "film_runtime",
+      "pass": true,
+      "detail": "0 errors"
+    },
+    {
+      "name": "film_motion",
+      "pass": true,
+      "detail": "mean pixel difference between 4.8 s and 16.8 s: 78.27 (wanted above 1.5)"
+    },
+    {
+      "name": "deck_renders",
+      "pass": true,
+      "detail": "pitch.slides.md: 8 slide(s) (wanted 5 or more)"
+    },
+    {
+      "name": "name_in_readme",
+      "pass": true,
+      "detail": "\"Koto R1\" (from the brand's meta.name (koto.brand.yml)) is in README.md"
+    },
+    {
+      "name": "name_in_deck",
+      "pass": true,
+      "detail": "\"Koto R1\" (from the brand's meta.name (koto.brand.yml)) is in pitch.slides.md"
+    },
+    {
+      "name": "name_in_film",
+      "pass": true,
+      "detail": "\"Koto R1\" (from the brand's meta.name (koto.brand.yml)) is in launch.anim.html"
+    },
+    {
+      "name": "deck_brand",
+      "pass": true,
+      "detail": "brand: koto"
+    },
+    {
+      "name": "film_brand_colors",
+      "pass": true,
+      "detail": "launch.anim.html uses #16191d, #232830, #7e8794, #f6f4ef, #c43b1b, #ee5a36 of the brand's #16191d, #232830, #7e8794, #f6f4ef, #eae6dd, #c43b1b and 3 more (wanted 2)"
+    },
+    {
+      "name": "deck_dimensions",
+      "pass": true,
+      "detail": "koto-r1.cad.json measures 84 × 84 × 34 mm; pitch.slides.md states \"84 × 84 × 34 mm\", \"84 × 84 × 34 mm\", \"84 × 84 × 18 mm\", \"55 × 55 × 18.5 mm\", \"4.9 × 4.9 × 1.2 mm\", \"84x84x18 mm\", \"55x55x18.5 mm\", \"4.9x4.9x1.2 mm\", \"84 × 84 × 34 mm\", \"Ø55 × 18.5 mm\""
+    },
+    {
+      "name": "deck_shows_product",
+      "pass": true,
+      "detail": "pitch.slides.md shows koto-r1-iso.svg, drawn from the CAD model"
+    },
+    {
+      "name": "brainstorm_before_build",
+      "pass": true,
+      "detail": "first brainstorm: brainstorm.mindmap.md (write #1); first CAD model, deck or film: koto-r1.cad.json (write #9)"
+    },
+    {
+      "name": "decision_before_build",
+      "pass": true,
+      "detail": "first decision log or plan: decisions.collection (write #2); first CAD model, deck or film: koto-r1.cad.json (write #9)"
+    }
+  ],
+  "delegates": [],
+  "run": {
+    "calls": 80,
+    "minutes": 5.08,
+    "costUsd": null
+  },
+  "report": "Created the complete **Koto R1** Contexter project in `/files/`, starting with product ideation and selection before building all engineering, brand, audio, film, and pitch deliverables.\n\n### Product Chosen\n- **Koto R1 — CNC Rotary Studio Dial** (`84 × 84 × 34 mm`, `129.61 cm³`, ~`350 g` in Aluminum 6061-T6): a weighted three-body machined aluminum USB-C rotary encoder controller (`Base Chassis`, 20-flute `Rotary Crown`, and `Index Inlay`) for tactile timeline scrubbing, CAD viewport control, and DAW transport.\n- **Dropped Candidates** (documented in [brainstorm.mindmap.md](file:///files/brainstorm.mindmap.md) and [decisions.collection](file:///files/decisions.collection)):\n  1. **Vesper — Modular Pour-Over Coffee Stand**: dropped due to tall ~170 mm pillars that pack poorly, high commodity competition, and low differentiation.\n  2. **Saddle — Weighted Cable & Pen Desk Valet**: dropped as too passive to justify an $80+ price point or deliver an engaging mechanical reveal.\n  3. **Looma — Folding Pocket Tripod & Phone Clamp**: dropped because 8+ hinged/sprung custom parts add too much tooling and fatigue-testing overhead for a small first run.\n\n### Project Files\n- **Landing & Handoff:** [README.md](file:///files/README.md) (with `title`, `icon`, `color`, `brand`, product summary, and live embeds) and [AGENTS.md](file:///files/AGENTS.md) (brand rules, CAD/audio sync rules, file map)\n- **Ideation, Decisions & Plan:** [brainstorm.mindmap.md](file:///files/brainstorm.mindmap.md), [decisions.collection](file:///files/decisions.collection), [plan.todo.md](file:///files/plan.todo.md)\n- **Diagrams:** [assembly-flow.mmd](file:///files/assembly-flow.mmd) (`1024 × 415 px`) and [launch-timeline.mmd](file:///files/launch-timeline.mmd) (`1024 × 367 px`)\n- **Brand & Logos:** [koto.brand.yml](file:///files/koto.brand.yml) (`meta.name: Koto R1`, Bone `#F6F4EF`, Graphite `#16191D`, Vermilion `#C43B1B`, `Inter` + `JetBrains Mono`) and SVGs [koto-icon.svg](file:///files/brand/koto-icon.svg), [koto-logo.svg](file:///files/brand/koto-logo.svg), [koto-logo-dark.svg](file:///files/brand/koto-logo-dark.svg)\n- **CAD & Derived Drawings:** [koto-r1.cad.json](file:///files/koto-r1.cad.json) plus exported SVGs [koto-r1-iso.svg](file:///files/koto-r1-iso.svg) and [koto-r1-drawing.svg](file:///files/koto-r1-drawing.svg)\n- **Audio:** [jingle.music.yaml](file:///files/jingle.music.yaml) (`24.0 s`, 120 BPM, `Dm`, 12 bars; peak `-4.1 dBFS`, `-17.8 LUFS`) and [sonic-logo.music.yaml](file:///files/sonic-logo.music.yaml) (`3.0 s`, 160 BPM, `Dm`, 2 bars; peak `-6.0 dBFS`, `-17.4 LUFS`) — both sharing the exact 5-note hook `D5 A5 G5 F5 D5`\n- **Launch Film:** [launch.anim.html](file:///files/launch.anim.html) (`1280×720`, `24 s` @ 30 fps, using `koto-r1-iso.svg`, `brand/koto-logo.svg`, and `jingle.music.yaml`)\n- **Pitch Deck:** [pitch.slides.md](file:///files/pitch.slides.md) (8 slides in `brand: koto`, embedding `koto-r1-iso.svg`, `koto-r1-drawing.svg`, `assembly-flow.mmd`, `launch-timeline.mmd`, and measured size `84 × 84 × 34 mm`)\n\n### Checks & Fixes\n- **CAD (`koto-r1.cad.json`):** `render` initially flagged `minWall` on `crown` (`1.4 mm < 2 mm` below the flutes) and `cad inspect --machinability` flagged `R1.1 mm` flute corners below the `1.5 mm` 3-axis endmill floor. Fixed by raising the flute cut start to `z = 2.2 mm`, increasing flute cutter radius to `1.6 mm` (`20` flutes), and adding `baseUsbAlcove` for a shorter USB-C rear wall. Re-rendered (`Geometry: ok`, 3 watertight solids, `84 × 84 × 34 mm`, all recipe checks passing).\n- **Audio (`jingle.music.yaml`, `sonic-logo.music.yaml`):** Rendered both tracks; raised `sonic-logo.music.yaml` track gains so integrated loudness reached `-17.4 LUFS` with zero mix warnings.\n- **Launch Film (`launch.anim.html`):** Rendered the 24 s contact sheet and inspected frames at `4.6, 8.8, 16.5, 21.0 s`, then added explicit Beat 4 initial highlight `.set` calls at `14000 ms` and re-rendered at `14.5, 16.5, 18.5 s` (`0` runtime/console errors, audio peak `-5.8 dBFS`, no craft or audio warnings).\n- **Diagrams & Pitch Deck (`pitch.slides.md`):** Initial `render` reported bottom-margin crowding/overflow on Slides 3–7. Fixed by tightening Slide 3/5 copy, placing `koto-r1-drawing.svg` in a right-hand split layout on Slide 4, switching Slide 6 to `assembly-flow.mmd`, and compacting `launch-timeline.mmd`. Re-rendered contact sheet and full-size slides `3-8` with zero warnings.\n- **Remaining Handoff Scope:** Visual PNG outputs were generated and verified for zero errors/warnings via `render` and `cad inspect`, while EVT CNC prototyping, PCB fit verification, and firmware implementation remain in the \"Next for Handoff Team\" column of [plan.todo.md](file:///files/plan.todo.md)."
+}

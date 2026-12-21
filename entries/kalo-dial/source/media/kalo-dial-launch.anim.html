@@ -1,0 +1,1117 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"productName","type":"string","label":"Product Name","default":"Kalo Dial"},
+    {"id":"tagline","type":"string","label":"Tagline","default":"Turn to focus. Nothing else."},
+    {"id":"bgDark","type":"color","label":"Obsidian Ground","default":"#181A1F"},
+    {"id":"accentAmber","type":"color","label":"Amber Primary","default":"#C84B11"},
+    {"id":"accentGlow","type":"color","label":"Amber Glow","default":"#F28C38"},
+    {"id":"inkLight","type":"color","label":"Chalk Ink","default":"#F7F5F0"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <!-- SPEC
+    GOAL:    Make the viewer feel the tactile calm of turning machined aluminum to start deep work without a screen.
+    TIME:    20 s at 30 fps; 120 BPM groove (500 ms beat, 2000 ms bar) aligned to intro 0-4s, hook 4-12s, lift 12-20s.
+    LOOK:    ground Obsidian #181A1F with subtle 10% warm radial key light from top-left; surface Slate #2B303A with 1.5px stone-alpha border;
+             ink Chalk #F7F5F0 and Muted #9CA3AF; accent Glow #F28C38 on dark and Amber #C84B11 for fills and light-arc core;
+             display Inter 700 64-72px tracking -0.03em, body Inter 400-500 25-30px, precision metadata JetBrains Mono 500 24px;
+             medium: anodized CNC 6061 aluminum hardware on dark matte architectural studio sweep; contact shadow 0 28px 56px rgba(0,0,0,0.62).
+    OBJECTS: Kalo Dial (84x82mm rounded chamfered anodized obsidian base, 60-tick recessed track, 360-deg frosted amber polycarbonate light-arc,
+             elevated 36-flute brushed silver #D4CFC5 rotary crown with 12-o-clock amber index marker and subtle rear USB-C recess),
+             architectural feature cards, precision CAD dimension callouts, workspace dark SVG brand lockup.
+    MOTION:  enter outExpo 450-650ms, hardware carry inOutCubic 550ms, crown turns outCubic 1200-2200ms, exits inQuad 240-320ms, card stagger 280ms.
+    SHOTS:   0.0-4.0s hook: breathing amber ring + opening tension headline visible at t=0, holds 3.6s, tightens into hardware.
+             4.0-8.5s reveal: Kalo Dial enters hero-left, crown clicks 0 to 25 min as amber arc sweeps 150deg, right title Meet Kalo Dial holds 3.4s.
+             8.5-12.5s craft: Dial glides left and ticks to 30 min, 3 Slate craft pillar cards stagger in right, hold 2.6s.
+             12.5-16.2s specs: Dial reframes with CAD calipers, amber arc drains smoothly to 0:00 with warm dual-ring completion pulse, 4 mono spec tiles hold 2.7s.
+             16.2-20.0s finale: Obsidian stage + breathing amber halo, brand logo SVG + Kalo Dial display + tagline hold cleanly to 20.0s.
+    BANNED:  Blank first frame, tiny unreadable sub-24px text, low-contrast muted gray on dark, slideshow crossfades, generic neon particles.
+    -->
+    <style>
+      :root {
+        --bgDark: #181A1F;
+        --slate: #2B303A;
+        --slateBorder: rgba(230, 225, 214, 0.16);
+        --accentAmber: #C84B11;
+        --accentGlow: #F28C38;
+        --inkLight: #F7F5F0;
+        --inkMuted: #9CA3AF;
+        --crownSilver: #D4CFC5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bgDark, #181A1F);
+      }
+
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--bgDark, #181A1F);
+        font-family: Inter, sans-serif;
+        color: var(--inkLight, #F7F5F0);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* Persistent architectural obsidian studio ground */
+      #bg-stage {
+        z-index: 1;
+        background:
+          radial-gradient(circle at 26% 48%, rgba(242, 140, 56, 0.085) 0%, rgba(24, 26, 31, 0) 54%),
+          radial-gradient(circle at 80% 18%, rgba(230, 225, 214, 0.045) 0%, rgba(24, 26, 31, 0) 48%),
+          linear-gradient(180deg, #1D2027 0%, var(--bgDark, #181A1F) 55%, #121418 100%);
+      }
+
+      #bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(230, 225, 214, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(230, 225, 214, 0.03) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.7) 0%, transparent 82%);
+      }
+
+      #bg-ambient-glow {
+        position: absolute;
+        left: 160px;
+        top: 60px;
+        width: 960px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(242, 140, 56, 0.14) 0%, rgba(200, 75, 17, 0.04) 44%, transparent 72%);
+        pointer-events: none;
+      }
+
+      /* Subtle corner studio registration marks */
+      .corner-mark {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        border-color: rgba(230, 225, 214, 0.22);
+        border-style: solid;
+        border-width: 0;
+      }
+      .cm-tl { left: 36px; top: 32px; border-left-width: 2px; border-top-width: 2px; }
+      .cm-tr { right: 36px; top: 32px; border-right-width: 2px; border-top-width: 2px; }
+      .cm-bl { left: 36px; bottom: 32px; border-left-width: 2px; border-bottom-width: 2px; }
+      .cm-br { right: 36px; bottom: 32px; border-right-width: 2px; border-bottom-width: 2px; }
+
+      /* ==================== BEAT 1: HOOK (0.0 - 4.0s) ==================== */
+      #beat-hook {
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #hook-ring-wrap {
+        position: absolute;
+        left: 360px;
+        top: 80px;
+        width: 560px;
+        height: 560px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #hook-copy {
+        position: relative;
+        z-index: 2;
+        width: 980px;
+        padding: 36px 48px;
+        border-radius: 32px;
+        background: radial-gradient(ellipse at center, rgba(24, 26, 31, 0.78) 0%, rgba(24, 26, 31, 0.35) 58%, rgba(24, 26, 31, 0) 78%);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accentGlow, #F28C38);
+      }
+
+      #hook-eyebrow {
+        color: var(--inkMuted, #9CA3AF);
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .eyebrow-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accentGlow, #F28C38);
+        box-shadow: 0 0 14px rgba(242, 140, 56, 0.75);
+      }
+
+      #hook-headline {
+        margin: 0;
+        font-size: 66px;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: var(--inkLight, #F7F5F0);
+      }
+
+      .hook-accent {
+        color: var(--accentGlow, #F28C38);
+      }
+
+      #hook-rule {
+        width: 220px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent 0%, var(--accentGlow, #F28C38) 50%, transparent 100%);
+      }
+
+      /* ==================== PERSISTENT HERO DIAL STAGE (4.0 - 16.2s) ==================== */
+      #hero-dial-stage {
+        z-index: 15;
+        pointer-events: none;
+      }
+
+      #dial-mover {
+        position: absolute;
+        left: 72px;
+        top: 120px;
+        width: 480px;
+        height: 480px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #dial-halo {
+        position: absolute;
+        inset: -32px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(242, 140, 56, 0.24) 0%, rgba(200, 75, 17, 0.08) 44%, transparent 72%);
+      }
+
+      #kalo-dial-svg {
+        position: relative;
+        width: 460px;
+        height: 460px;
+        overflow: visible;
+      }
+
+      /* Completion pulse rings anchored to dial center */
+      .pulse-ring {
+        position: absolute;
+        left: 90px;
+        top: 90px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        border: 3px solid var(--accentGlow, #F28C38);
+        box-shadow: 0 0 28px rgba(242, 140, 56, 0.55);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* CAD precision caliper overlay shown in Beat 4 */
+      #cad-calipers {
+        position: absolute;
+        left: 64px;
+        top: 120px;
+        width: 480px;
+        height: 480px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .caliper-label {
+        position: absolute;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--inkLight, #F7F5F0);
+        background: rgba(24, 26, 31, 0.94);
+        border: 1.5px solid rgba(242, 140, 56, 0.55);
+        padding: 4px 14px;
+        border-radius: 8px;
+        letter-spacing: 0.02em;
+      }
+
+      #caliper-top {
+        left: 170px;
+        top: -16px;
+      }
+
+      #caliper-bottom {
+        left: 122px;
+        bottom: -14px;
+        color: var(--accentGlow, #F28C38);
+        border-color: rgba(230, 225, 214, 0.25);
+      }
+
+      /* ==================== BEAT 2: HERO PRODUCT REVEAL (4.0 - 8.5s) ==================== */
+      #beat-reveal {
+        z-index: 20;
+      }
+
+      #reveal-panel {
+        position: absolute;
+        left: 596px;
+        top: 192px;
+        width: 612px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      #reveal-title {
+        margin: 0;
+        font-size: 68px;
+        font-weight: 700;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        color: var(--inkLight, #F7F5F0);
+      }
+
+      #reveal-subtitle {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1.38;
+        color: var(--inkMuted, #9CA3AF);
+      }
+
+      #reveal-status-row {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 22px;
+        border-radius: 12px;
+        background: var(--slate, #2B303A);
+        border: 1.5px solid var(--slateBorder);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--inkLight, #F7F5F0);
+      }
+
+      .status-pill-accent {
+        border-color: rgba(242, 140, 56, 0.55);
+        color: var(--accentGlow, #F28C38);
+      }
+
+      /* ==================== BEAT 3: THREE CRAFT PILLARS (8.5 - 12.5s) ==================== */
+      #beat-craft {
+        z-index: 25;
+      }
+
+      #craft-panel {
+        position: absolute;
+        left: 526px;
+        top: 108px;
+        width: 690px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      #craft-eyebrow {
+        margin-bottom: 2px;
+      }
+
+      .pillar-card {
+        background: linear-gradient(135deg, rgba(43, 48, 58, 0.96) 0%, rgba(32, 36, 44, 0.94) 100%);
+        border: 1.5px solid var(--slateBorder);
+        border-left: 5px solid var(--accentGlow, #F28C38);
+        border-radius: 14px;
+        padding: 22px 28px;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .pillar-kicker {
+        margin: 0;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--accentGlow, #F28C38);
+      }
+
+      .pillar-desc {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--inkLight, #F7F5F0);
+      }
+
+      /* ==================== BEAT 4: PRECISION SPECS (12.5 - 16.2s) ==================== */
+      #beat-specs {
+        z-index: 30;
+      }
+
+      #specs-panel {
+        position: absolute;
+        left: 592px;
+        top: 122px;
+        width: 620px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      #specs-title {
+        margin: 0;
+        font-size: 54px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: var(--inkLight, #F7F5F0);
+      }
+
+      #specs-grid {
+        margin-top: 8px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .spec-tile {
+        background: var(--slate, #2B303A);
+        border: 1.5px solid var(--slateBorder);
+        border-radius: 14px;
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+      }
+
+      .spec-tile-wide {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        border-color: rgba(242, 140, 56, 0.48);
+      }
+
+      .spec-key {
+        font-family: Inter, sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--inkMuted, #9CA3AF);
+      }
+
+      .spec-val {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 25px;
+        font-weight: 600;
+        color: var(--inkLight, #F7F5F0);
+        letter-spacing: 0.01em;
+      }
+
+      .spec-val-accent {
+        color: var(--accentGlow, #F28C38);
+      }
+
+      /* ==================== BEAT 5: BRAND FINALE (16.2 - 20.0s) ==================== */
+      #beat-finale {
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #finale-halo {
+        position: absolute;
+        left: 240px;
+        top: 60px;
+        width: 800px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(242, 140, 56, 0.22) 0%, rgba(200, 75, 17, 0.08) 42%, transparent 72%);
+      }
+
+      #finale-ring-svg {
+        position: absolute;
+        left: 320px;
+        top: 40px;
+        width: 640px;
+        height: 640px;
+        pointer-events: none;
+      }
+
+      #finale-lockup {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+      }
+
+      #brand-logo-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #finale-divider {
+        width: 140px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--accentGlow, #F28C38);
+      }
+
+      #finale-title {
+        margin: 0;
+        font-size: 74px;
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        color: var(--inkLight, #F7F5F0);
+      }
+
+      #finale-tagline {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+        color: var(--accentGlow, #F28C38);
+      }
+
+      #finale-bar-track {
+        margin-top: 8px;
+        width: 280px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(230, 225, 214, 0.14);
+        overflow: hidden;
+      }
+
+      #finale-bar-fill {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accentAmber, #C84B11), var(--accentGlow, #F28C38));
+        transform-origin: left center;
+      }
+    </style>
+    <script src="vendor/anime.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="kalo-dial-launch"
+      data-no-timeline
+      data-duration="20"
+      data-width="1280"
+      data-height="720"
+      data-fps="30"
+      data-bpm="120"
+    >
+      <!-- Persistent Obsidian Stage -->
+      <div id="bg-stage" class="clip" data-start="0" data-duration="20" data-track-index="0">
+        <div id="bg-grid"></div>
+        <div id="bg-ambient-glow"></div>
+        <div class="corner-mark cm-tl"></div>
+        <div class="corner-mark cm-tr"></div>
+        <div class="corner-mark cm-bl"></div>
+        <div class="corner-mark cm-br"></div>
+      </div>
+
+      <!-- BEAT 1: Opening Tension (0.0 - 4.0s) -->
+      <div
+        id="beat-hook"
+        class="clip"
+        data-start="0"
+        data-duration="4"
+        data-track-index="1"
+        data-beat="hook"
+      >
+        <div id="hook-ring-wrap">
+          <svg width="560" height="560" viewBox="0 0 560 560">
+            <defs>
+              <linearGradient id="hookRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F28C38" stop-opacity="0.88" />
+                <stop offset="55%" stop-color="#C84B11" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#F28C38" stop-opacity="0.12" />
+              </linearGradient>
+            </defs>
+            <circle cx="280" cy="280" r="254" fill="none" stroke="rgba(230,225,214,0.10)" stroke-width="2" />
+            <circle
+              id="hook-ring-arc"
+              cx="280"
+              cy="280"
+              r="254"
+              fill="none"
+              stroke="url(#hookRingGrad)"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-dasharray="1596"
+              stroke-dashoffset="920"
+              transform="rotate(-90 280 280)"
+            />
+            <circle
+              id="hook-ring-inner"
+              cx="280"
+              cy="280"
+              r="214"
+              fill="none"
+              stroke="rgba(242,140,56,0.20)"
+              stroke-width="1.5"
+              stroke-dasharray="6 12"
+            />
+          </svg>
+        </div>
+
+        <div id="hook-copy">
+          <p id="hook-eyebrow" class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>DEEP WORK DESERVES HARDWARE</span>
+          </p>
+          <h1 id="hook-headline">
+            Every timer lives on a<br />
+            <span id="hook-accent-phrase" class="hook-accent">distraction machine.</span>
+          </h1>
+          <div id="hook-rule"></div>
+        </div>
+      </div>
+
+      <!-- PERSISTENT HERO HARDWARE: Kalo Dial (4.0 - 16.2s across Beats 2, 3, 4) -->
+      <div
+        id="hero-dial-stage"
+        class="clip"
+        data-start="4"
+        data-duration="12.2"
+        data-track-index="2"
+      >
+        <div id="dial-mover">
+          <div id="dial-halo"></div>
+          <div id="pulse-ring-1" class="pulse-ring"></div>
+          <div id="pulse-ring-2" class="pulse-ring"></div>
+
+          <svg id="kalo-dial-svg" viewBox="0 0 460 460" width="460" height="460">
+            <defs>
+              <!-- Obsidian 6061-T6 anodized aluminum body -->
+              <linearGradient id="baseBodyGrad" x1="12%" y1="8%" x2="88%" y2="92%">
+                <stop offset="0%" stop-color="#353B48" />
+                <stop offset="38%" stop-color="#22262F" />
+                <stop offset="100%" stop-color="#14161B" />
+              </linearGradient>
+              <linearGradient id="baseRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#586174" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="#2B303A" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#0D0E12" stop-opacity="0.85" />
+              </linearGradient>
+              <!-- Polycarbonate diffuser channel -->
+              <radialGradient id="channelWell" cx="50%" cy="50%" r="50%">
+                <stop offset="76%" stop-color="#111318" />
+                <stop offset="92%" stop-color="#1E222A" />
+                <stop offset="100%" stop-color="#2C313C" />
+              </radialGradient>
+              <!-- Luminous amber arc gradient -->
+              <linearGradient id="amberArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFB169" />
+                <stop offset="45%" stop-color="#F28C38" />
+                <stop offset="100%" stop-color="#C84B11" />
+              </linearGradient>
+              <!-- Brushed silver 6061 crown -->
+              <radialGradient id="crownTopGrad" cx="38%" cy="34%" r="68%">
+                <stop offset="0%" stop-color="#ECE8E0" />
+                <stop offset="42%" stop-color="#D4CFC5" />
+                <stop offset="78%" stop-color="#B0AAA0" />
+                <stop offset="100%" stop-color="#8B867D" />
+              </radialGradient>
+              <radialGradient id="crownDishGrad" cx="58%" cy="60%" r="60%">
+                <stop offset="0%" stop-color="#DFDAD0" />
+                <stop offset="55%" stop-color="#C6C0B5" />
+                <stop offset="100%" stop-color="#9A948A" />
+              </radialGradient>
+              <!-- Soft shadows and amber bloom -->
+              <filter id="baseShadow" x="-22%" y="-18%" width="144%" height="148%">
+                <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#000000" flood-opacity="0.72" />
+              </filter>
+              <filter id="crownShadow" x="-20%" y="-20%" width="140%" height="145%">
+                <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000000" flood-opacity="0.65" />
+              </filter>
+              <filter id="amberBloom" x="-28%" y="-28%" width="156%" height="156%">
+                <feGaussianBlur stdDeviation="9" />
+              </filter>
+            </defs>
+
+            <!-- Chamfered 84 x 82 mm anodized aluminum base -->
+            <rect
+              x="30"
+              y="34"
+              width="400"
+              height="392"
+              rx="86"
+              fill="url(#baseBodyGrad)"
+              stroke="url(#baseRimGrad)"
+              stroke-width="2.5"
+              filter="url(#baseShadow)"
+            />
+            <!-- Flush rear USB-C port recess inset cleanly on top edge -->
+            <rect x="208" y="33" width="44" height="7" rx="3.5" fill="#0D0F13" stroke="#525B6D" stroke-width="1.2" />
+            <rect x="218" y="35.5" width="24" height="2" rx="1" fill="#353B48" />
+            <!-- Inner top bevel highlight -->
+            <rect
+              x="40"
+              y="44"
+              width="380"
+              height="372"
+              rx="78"
+              fill="none"
+              stroke="rgba(247, 245, 240, 0.08)"
+              stroke-width="1.5"
+            />
+
+            <!-- Recessed circular diffuser well -->
+            <circle cx="230" cy="230" r="168" fill="url(#channelWell)" stroke="rgba(230,225,214,0.10)" stroke-width="1.5" />
+
+            <!-- 60 fine minute calibration ticks (generated deterministically by script) -->
+            <g id="dial-ticks"></g>
+
+            <!-- Frosted polycarbonate 360-deg diffuser track -->
+            <circle cx="230" cy="230" r="146" fill="none" stroke="#252A34" stroke-width="14" />
+
+            <!-- Ambient amber glow bleed behind active arc -->
+            <circle
+              id="dial-amber-glow"
+              cx="230"
+              cy="230"
+              r="146"
+              fill="none"
+              stroke="#F28C38"
+              stroke-width="20"
+              stroke-linecap="round"
+              stroke-dasharray="918"
+              stroke-dashoffset="918"
+              transform="rotate(-90 230 230)"
+              filter="url(#amberBloom)"
+              opacity="0.82"
+            />
+
+            <!-- Crisp luminous 360-deg amber light-arc -->
+            <circle
+              id="dial-amber-arc"
+              cx="230"
+              cy="230"
+              r="146"
+              fill="none"
+              stroke="url(#amberArcGrad)"
+              stroke-width="11"
+              stroke-linecap="round"
+              stroke-dasharray="918"
+              stroke-dashoffset="918"
+              transform="rotate(-90 230 230)"
+            />
+
+            <!-- Full-ring completion flash (Beat 4 end pulse) -->
+            <circle
+              id="dial-complete-flash"
+              cx="230"
+              cy="230"
+              r="146"
+              fill="none"
+              stroke="#FFB875"
+              stroke-width="14"
+              filter="url(#amberBloom)"
+              opacity="0"
+            />
+
+            <!-- Elevated 36-Flute Brushed Silver Rotary Crown (centered at 0,0 for exact rotation) -->
+            <g transform="translate(230, 230)" filter="url(#crownShadow)">
+              <g id="dial-crown-spin">
+                <!-- Machined 36-flute knurled collar (generated deterministically by script) -->
+                <g id="dial-flutes"></g>
+
+                <!-- Crown main brushed face -->
+                <circle cx="0" cy="0" r="113" fill="url(#crownTopGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+                <!-- Fine lathe concentric brushing rings -->
+                <circle cx="0" cy="0" r="102" fill="none" stroke="rgba(24,26,31,0.12)" stroke-width="1" />
+                <circle cx="0" cy="0" r="88" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+
+                <!-- Concave machined finger dish -->
+                <circle cx="0" cy="0" r="78" fill="url(#crownDishGrad)" stroke="rgba(24,26,31,0.18)" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="64" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
+
+                <!-- 12-o-clock machined amber index marker -->
+                <rect x="-5" y="-106" width="10" height="32" rx="5" fill="#C84B11" />
+                <rect x="-3" y="-104" width="6" height="28" rx="3" fill="#F28C38" />
+
+                <!-- Subtle center tactile dimple -->
+                <circle cx="0" cy="0" r="7.5" fill="#181A1F" opacity="0.22" />
+                <circle cx="0" cy="0" r="4" fill="#F7F5F0" opacity="0.65" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Precision CAD dimension callout overlay (animated in Beat 4) -->
+        <div id="cad-calipers">
+          <svg width="480" height="480" viewBox="0 0 480 480" style="overflow: visible;">
+            <!-- Top width caliper aligned to 84.0 mm scaled base (46..434) -->
+            <line x1="46" y1="22" x2="434" y2="22" stroke="rgba(242,140,56,0.72)" stroke-width="2" />
+            <line x1="46" y1="12" x2="46" y2="38" stroke="rgba(242,140,56,0.88)" stroke-width="2" />
+            <line x1="434" y1="12" x2="434" y2="38" stroke="rgba(242,140,56,0.88)" stroke-width="2" />
+            <!-- Bottom profile reference line -->
+            <line x1="88" y1="456" x2="392" y2="456" stroke="rgba(230,225,214,0.35)" stroke-width="1.5" stroke-dasharray="6 6" />
+          </svg>
+          <div id="caliper-top" class="caliper-label">84.0 mm</div>
+          <div id="caliper-bottom" class="caliper-label">36.0 mm PROFILE</div>
+        </div>
+      </div>
+
+      <!-- BEAT 2: Hero Product Reveal (4.0 - 8.5s) -->
+      <div
+        id="beat-reveal"
+        class="clip"
+        data-start="4"
+        data-duration="4.5"
+        data-track-index="1"
+        data-beat="reveal"
+      >
+        <div id="reveal-panel">
+          <p id="reveal-eyebrow" class="eyebrow">INTRODUCING</p>
+          <h2 id="reveal-title">Meet <span data-var-text="productName">Kalo Dial</span></h2>
+          <p id="reveal-subtitle">Tactile focus, carved from solid aluminum.</p>
+          <div id="reveal-status-row">
+            <div id="reveal-pill-time" class="status-pill status-pill-accent">
+              <span class="eyebrow-dot"></span>
+              <span>25 MIN · SET</span>
+            </div>
+            <div id="reveal-pill-mode" class="status-pill">ZERO SCREEN</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 3: Three Craft Pillars (8.5 - 12.5s) -->
+      <div
+        id="beat-craft"
+        class="clip"
+        data-start="8.5"
+        data-duration="4"
+        data-track-index="1"
+        data-beat="craft"
+      >
+        <div id="craft-panel">
+          <p id="craft-eyebrow" class="eyebrow">BUILT FOR DEEP WORK</p>
+
+          <div id="pillar-1" class="pillar-card">
+            <p class="pillar-kicker">01 · 36-FLUTE CROWN</p>
+            <p class="pillar-desc">Magnetic detents. Zero screen glare.</p>
+          </div>
+
+          <div id="pillar-2" class="pillar-card">
+            <p class="pillar-kicker">02 · 360° AMBER ARC</p>
+            <p class="pillar-desc">Quiet frosted light counts down your session.</p>
+          </div>
+
+          <div id="pillar-3" class="pillar-card">
+            <p class="pillar-kicker">03 · SOLID 6061 ALUMINUM</p>
+            <p class="pillar-desc">Weighted desk presence. Flush rear USB-C.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 4: Precision Engineering & Focus Pulse (12.5 - 16.2s) -->
+      <div
+        id="beat-specs"
+        class="clip"
+        data-start="12.5"
+        data-duration="3.7"
+        data-track-index="1"
+        data-beat="specs"
+      >
+        <div id="specs-panel">
+          <p id="specs-eyebrow" class="eyebrow">PRECISION ENGINEERING</p>
+          <h2 id="specs-title">Silent countdown.<br />Gentle pulse.</h2>
+
+          <div id="specs-grid">
+            <div id="spec-1" class="spec-tile spec-tile-wide">
+              <span class="spec-key">Footprint</span>
+              <span class="spec-val spec-val-accent">84.0 × 82.0 × 36.0 mm</span>
+            </div>
+            <div id="spec-2" class="spec-tile">
+              <span class="spec-key">Chassis</span>
+              <span class="spec-val">CNC 6061-T6</span>
+            </div>
+            <div id="spec-3" class="spec-tile">
+              <span class="spec-key">Endurance</span>
+              <span class="spec-val">30-DAY BATTERY</span>
+            </div>
+            <div id="spec-4" class="spec-tile spec-tile-wide">
+              <span class="spec-key">Charging</span>
+              <span class="spec-val">USB-C · FLUSH REAR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 5: Brand Finale (16.2 - 20.0s) -->
+      <div
+        id="beat-finale"
+        class="clip"
+        data-start="16.2"
+        data-duration="3.8"
+        data-track-index="1"
+        data-beat="finale"
+      >
+        <div id="finale-halo"></div>
+
+        <svg id="finale-ring-svg" viewBox="0 0 640 640" width="640" height="640">
+          <circle cx="320" cy="320" r="292" fill="none" stroke="rgba(230,225,214,0.08)" stroke-width="2" />
+          <circle
+            id="finale-ring-arc"
+            cx="320"
+            cy="320"
+            r="292"
+            fill="none"
+            stroke="#F28C38"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-dasharray="1835"
+            stroke-dashoffset="1460"
+            transform="rotate(-90 320 320)"
+            opacity="0.38"
+          />
+        </svg>
+
+        <div id="finale-lockup">
+          <div id="brand-logo-wrap">
+            <svg id="brand-logo" data-src="../brand/logo-dark.svg" width="285" height="72"></svg>
+          </div>
+          <div id="finale-divider"></div>
+          <h2 id="finale-title" data-var-text="productName">Kalo Dial</h2>
+          <p id="finale-tagline" data-var-text="tagline">Turn to focus. Nothing else.</p>
+          <div id="finale-bar-track">
+            <div id="finale-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soundtrack & Subtle Tactile SFX -->
+      <audio
+        id="sfx-jingle"
+        data-src="../audio/kalo-dial-jingle.music.yaml"
+        data-start="0"
+        data-duration="20"
+        data-gain="0.72"
+      ></audio>
+      <audio
+        id="sfx-detents"
+        data-sfx="tick"
+        data-start="4.5"
+        data-repeat="5"
+        data-every="0.2"
+        data-gain="0.18"
+        data-timeline-label="Crown detents"
+      ></audio>
+      <audio
+        id="sfx-complete"
+        data-sfx="chime"
+        data-start="15.1"
+        data-pitch="D5"
+        data-gain="0.20"
+        data-timeline-label="Focus pulse chime"
+      ></audio>
+    </div>
+
+    <script>
+      // 1. Deterministically generate the 60 calibration ticks and 36 CNC-machined crown flutes
+      (function buildHardwareGeometry() {
+        const SVG_NS = "http://www.w3.org/2000/svg";
+
+        const ticksGroup = document.getElementById("dial-ticks");
+        for (let i = 0; i < 60; i++) {
+          const angle = (i * 6 - 90) * (Math.PI / 180);
+          const isMajor = i % 5 === 0;
+          const rOuter = 163;
+          const rInner = isMajor ? 155 : 158;
+          const x1 = 230 + Math.cos(angle) * rInner;
+          const y1 = 230 + Math.sin(angle) * rInner;
+          const x2 = 230 + Math.cos(angle) * rOuter;
+          const y2 = 230 + Math.sin(angle) * rOuter;
+
+          const line = document.createElementNS(SVG_NS, "line");
+          line.setAttribute("x1", x1.toFixed(2));
+          line.setAttribute("y1", y1.toFixed(2));
+          line.setAttribute("x2", x2.toFixed(2));
+          line.setAttribute("y2", y2.toFixed(2));
+          line.setAttribute("stroke", isMajor ? "rgba(247, 245, 240, 0.42)" : "rgba(230, 225, 214, 0.16)");
+          line.setAttribute("stroke-width", isMajor ? "2" : "1.2");
+          line.setAttribute("stroke-linecap", "round");
+          ticksGroup.appendChild(line);
+        }
+
+        const flutesGroup = document.getElementById("dial-flutes");
+        // Subtle metallic base rim underneath the 36 flutes
+        const rim = document.createElementNS(SVG_NS, "circle");
+        rim.setAttribute("cx", "0");
+        rim.setAttribute("cy", "0");
+        rim.setAttribute("r", "124");
+        rim.setAttribute("fill", "#8E8980");
+        rim.setAttribute("stroke", "#5C5852");
+        rim.setAttribute("stroke-width", "1.5");
+        flutesGroup.appendChild(rim);
+
+        for (let i = 0; i < 36; i++) {
+          const deg = i * 10;
+          const rad = (deg * Math.PI) / 180;
+          // Directional studio specular shading across the 36 flutes
+          const light = Math.cos(rad + 0.85);
+          const shade = Math.round(176 + light * 48);
+          const color = `rgb(${shade}, ${shade - 4}, ${shade - 10})`;
+
+          const flute = document.createElementNS(SVG_NS, "rect");
+          flute.setAttribute("x", "-4.6");
+          flute.setAttribute("y", "-127.5");
+          flute.setAttribute("width", "9.2");
+          flute.setAttribute("height", "16");
+          flute.setAttribute("rx", "3.4");
+          flute.setAttribute("fill", color);
+          flute.setAttribute("stroke", "rgba(24, 26, 31, 0.42)");
+          flute.setAttribute("stroke-width", "0.9");
+          flute.setAttribute("transform", `rotate(${deg})`);
+          flutesGroup.appendChild(flute);
+        }
+      })();
+
+      // 2. Single seeked anime.js 5 timeline covering 0 - 20,000 ms
+      const tl = anime.createTimeline({ autoplay: false });
+
+      // Subtle continuous ambient light drift across the full 20s film
+      tl.add("#bg-ambient-glow", { opacity: [0.72, 1.0], scale: [0.96, 1.06], duration: 5000, ease: "inOutSine" }, 0)
+        .add("#bg-ambient-glow", { opacity: [1.0, 0.78], scale: [1.06, 0.98], duration: 5000, ease: "inOutSine" }, 5000)
+        .add("#bg-ambient-glow", { opacity: [0.78, 1.0], scale: [0.98, 1.08], duration: 5000, ease: "inOutSine" }, 10000)
+        .add("#bg-ambient-glow", { opacity: [1.0, 0.88], scale: [1.08, 1.02], duration: 5000, ease: "inOutSine" }, 15000);
+
+      // ==================== BEAT 1: HOOK (0 - 4000 ms) ====================
+      // Already visible at t=0 (non-empty hero thumbnail!), smooth deliberate settle & ring build
+      tl.add("#hook-eyebrow", { opacity: [0.85, 1], y: [8, 0], duration: 550, ease: "outExpo" }, 0)
+        .add("#hook-headline", { opacity: [0.92, 1], y: [14, 0], duration: 650, ease: "outExpo" }, 0)
+        .add("#hook-rule", { scaleX: [0.35, 1], opacity: [0.6, 1], duration: 850, ease: "outExpo" }, 150)
+        .add("#hook-ring-wrap", { scale: [0.94, 1.03], opacity: [0.72, 1], duration: 1900, ease: "inOutSine" }, 0)
+        .add("#hook-ring-wrap", { scale: [1.03, 0.84], opacity: [1, 0], duration: 480, ease: "inCubic" }, 3480)
+        .add("#hook-ring-arc", { strokeDashoffset: [960, 320], duration: 3450, ease: "inOutCubic" }, 0)
+        .add("#hook-ring-inner", { rotate: [0, 32], duration: 3850, ease: "linear" }, 0)
+        // Clean blur-swap exit into Beat 2
+        .add("#hook-copy", { opacity: [1, 0], y: [0, -18], filter: ["blur(0px)", "blur(6px)"], duration: 320, ease: "inQuad" }, 3620);
+
+      // ==================== PERSISTENT HERO DIAL (4000 - 16200 ms) ====================
+      // Deterministic initial state for Beat 4 overlays during Beats 2 & 3
+      tl.set(["#cad-calipers", "#pulse-ring-1", "#pulse-ring-2", "#dial-complete-flash"], { opacity: 0 }, 4000)
+        // Beat 2 entry: hardware rises into hero-left
+        .add("#dial-mover", { opacity: [0, 1], scale: [0.84, 1], y: [36, 0], duration: 650, ease: "outExpo" }, 4000)
+        .add("#dial-halo", { opacity: [0.2, 0.92], scale: [0.85, 1.04], duration: 1800, ease: "outCubic" }, 4050)
+        // Crown rotates 0 -> 150 deg (25 min) while 360-deg amber arc sweeps cleanly
+        .add("#dial-crown-spin", { rotate: [0, 150], duration: 1200, ease: "outCubic" }, 4450)
+        .add("#dial-amber-arc", { strokeDashoffset: [918, 535.5], duration: 1200, ease: "outCubic" }, 4450)
+        .add("#dial-amber-glow", { strokeDashoffset: [918, 535.5], duration: 1200, ease: "outCubic" }, 4450)
+        // Subtle living halo pulse during Beat 2 hold
+        .add("#dial-halo", { opacity: [0.92, 0.72], scale: [1.04, 0.98], duration: 1800, ease: "inOutSine" }, 6200)
+
+        // Beat 3 carry: Dial glides slightly left & scales to give room to 3 craft cards
+        .add("#dial-mover", { x: [0, -44], scale: [1, 0.90], duration: 550, ease: "inOutCubic" }, 8500)
+        .add("#dial-crown-spin", { rotate: [150, 180], duration: 1150, ease: "inOutCubic" }, 9100)
+        .add("#dial-amber-arc", { strokeDashoffset: [535.5, 459], duration: 1150, ease: "inOutCubic" }, 9100)
+        .add("#dial-amber-glow", { strokeDashoffset: [535.5, 459], duration: 1150, ease: "inOutCubic" }, 9100)
+        .add("#dial-halo", { opacity: [0.72, 0.96], scale: [0.98, 1.06], duration: 2200, ease: "inOutSine" }, 9200)
+
+        // Beat 4 precision reframe & smooth countdown sweep to 0:00 + completion pulse
+        .add("#dial-mover", { x: [-44, -8], scale: [0.90, 0.97], duration: 520, ease: "inOutCubic" }, 12500)
+        .add("#dial-crown-spin", { rotate: [180, 0], duration: 2350, ease: "inOutCubic" }, 12700)
+        .add("#dial-amber-arc", { strokeDashoffset: [459, 918], duration: 2350, ease: "inOutCubic" }, 12700)
+        .add("#dial-amber-glow", { strokeDashoffset: [459, 918], duration: 2350, ease: "inOutCubic" }, 12700)
+        // Warm completion pulse right at 15.05s
+        .add("#dial-complete-flash", { opacity: [0, 0.95], duration: 260, ease: "outQuad" }, 15050)
+        .add("#dial-complete-flash", { opacity: [0.95, 0], duration: 680, ease: "outCubic" }, 15320)
+        .add("#pulse-ring-1", { opacity: [0.85, 0], scale: [0.95, 1.58], duration: 880, ease: "outCubic" }, 15080)
+        .add("#pulse-ring-2", { opacity: [0.65, 0], scale: [0.95, 1.42], duration: 820, ease: "outCubic" }, 15280)
+        .add("#dial-halo", { opacity: [0.96, 1.0], scale: [1.06, 1.18], duration: 400, ease: "outQuad" }, 15050)
+        // Graceful exit of hero hardware into Beat 5 finale
+        .add("#dial-mover", { opacity: [1, 0], scale: [0.97, 0.90], filter: ["blur(0px)", "blur(6px)"], duration: 320, ease: "inQuad" }, 15860)
+
+        // CAD calipers only during Beat 4
+        .add("#cad-calipers", { opacity: [0, 1], y: [10, 0], duration: 480, ease: "outExpo" }, 12700)
+        .add("#cad-calipers", { opacity: [1, 0], duration: 280, ease: "inQuad" }, 15860);
+
+      // ==================== BEAT 2: HERO PRODUCT REVEAL COPY (4000 - 8500 ms) ====================
+      tl.add("#reveal-eyebrow", { opacity: [0, 1], y: [20, 0], duration: 480, ease: "outExpo" }, 4150)
+        .add("#reveal-title", { opacity: [0, 1], y: [30, 0], duration: 560, ease: "outExpo" }, 4280)
+        .add("#reveal-subtitle", { opacity: [0, 1], y: [24, 0], duration: 520, ease: "outExpo" }, 4460)
+        .add("#reveal-pill-time", { opacity: [0, 1], y: [18, 0], duration: 460, ease: "outExpo" }, 4750)
+        .add("#reveal-pill-mode", { opacity: [0, 1], y: [18, 0], duration: 460, ease: "outExpo" }, 4920)
+        // Clean exit before Beat 3
+        .add("#reveal-panel", { opacity: [1, 0], y: [0, -16], filter: ["blur(0px)", "blur(5px)"], duration: 280, ease: "inQuad" }, 8180);
+
+      // ==================== BEAT 3: THREE CRAFT PILLARS (8500 - 12500 ms) ====================
+      tl.add("#craft-eyebrow", { opacity: [0, 1], y: [16, 0], duration: 420, ease: "outExpo" }, 8600)
+        .add("#pillar-1", { opacity: [0, 1], x: [36, 0], duration: 460, ease: "outExpo" }, 8700)
+        .add("#pillar-2", { opacity: [0, 1], x: [36, 0], duration: 460, ease: "outExpo" }, 8960)
+        .add("#pillar-3", { opacity: [0, 1], x: [36, 0], duration: 460, ease: "outExpo" }, 9220)
+        // Exit before Beat 4
+        .add("#craft-panel", { opacity: [1, 0], x: [0, 24], filter: ["blur(0px)", "blur(5px)"], duration: 280, ease: "inQuad" }, 12180);
+
+      // ==================== BEAT 4: PRECISION SPECS COPY (12500 - 16200 ms) ====================
+      tl.add("#specs-eyebrow", { opacity: [0, 1], y: [16, 0], duration: 420, ease: "outExpo" }, 12600)
+        .add("#specs-title", { opacity: [0, 1], y: [24, 0], duration: 520, ease: "outExpo" }, 12720)
+        .add("#spec-1", { opacity: [0, 1], y: [20, 0], duration: 420, ease: "outExpo" }, 12920)
+        .add("#spec-2", { opacity: [0, 1], y: [20, 0], duration: 420, ease: "outExpo" }, 13060)
+        .add("#spec-3", { opacity: [0, 1], y: [20, 0], duration: 420, ease: "outExpo" }, 13180)
+        .add("#spec-4", { opacity: [0, 1], y: [20, 0], duration: 420, ease: "outExpo" }, 13300)
+        // Exit into Beat 5 finale
+        .add("#specs-panel", { opacity: [1, 0], y: [0, -14], filter: ["blur(0px)", "blur(5px)"], duration: 280, ease: "inQuad" }, 15880);
+
+      // ==================== BEAT 5: BRAND FINALE (16200 - 20000 ms) ====================
+      tl.add("#finale-halo", { opacity: [0, 0.95], scale: [0.84, 1.04], duration: 1100, ease: "outCubic" }, 16200)
+        .add("#finale-halo", { opacity: [0.95, 0.78], scale: [1.04, 1.0], duration: 2650, ease: "inOutSine" }, 17320)
+        .add("#finale-ring-arc", { strokeDashoffset: [1640, 1080], opacity: [0, 0.42], duration: 3650, ease: "outCubic" }, 16250)
+        .add("#brand-logo-wrap", { opacity: [0, 1], y: [26, 0], scale: [0.94, 1], duration: 640, ease: "outExpo" }, 16300)
+        .add("#finale-divider", { scaleX: [0, 1], opacity: [0, 1], duration: 520, ease: "outExpo" }, 16560)
+        .add("#finale-title", { opacity: [0, 1], y: [24, 0], duration: 600, ease: "outExpo" }, 16660)
+        .add("#finale-tagline", { opacity: [0, 1], y: [18, 0], duration: 560, ease: "outExpo" }, 16880)
+        .add("#finale-bar-track", { opacity: [0, 1], duration: 400, ease: "outQuad" }, 17000)
+        .add("#finale-bar-fill", { scaleX: [0.08, 1], duration: 2850, ease: "outCubic" }, 17050);
+
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{"type":"collection","version":1,
+"fields":[
+ {"id":"title","name":"Decision","type":"text"},
+ {"id":"date","name":"Date","type":"date"},
+ {"id":"why","name":"Why","type":"text"},
+ {"id":"area","name":"Area","type":"select","options":[{"id":"product","label":"Product"},{"id":"cad","label":"CAD"},{"id":"brand","label":"Brand"},{"id":"sound","label":"Sound"},{"id":"launch","label":"Launch"}]},
+ {"id":"status","name":"Status","type":"select","options":[{"id":"done","label":"Done"},{"id":"open","label":"Open"},{"id":"revisit","label":"Revisit"}]}
+],
+"rows":[
+ {"id":"d1","title":"Build Leanto, the phone stand (not the plant spike, cable clip, bottle cage or spice rail)","date":"2026-12-05","why":"Highest score (17/25): one part, no electronics, a strong silhouette, €49 price band","area":"product","status":"done"},
+ {"id":"d2","title":"One solid part, milled from recycled 6063 aluminium","date":"2026-12-07","why":"No fasteners or assembly; ~590 g keeps it from tipping when you tap the screen","area":"cad","status":"done"},
+ {"id":"d3","title":"Lean angle 68°, ledge 14 mm, lip 27 mm","date":"2026-12-08","why":"68° reads well seated; 14 mm takes phones in most cases; the lip stops sliding","area":"cad","status":"done"},
+ {"id":"d4","title":"Cable in a 12 mm underside groove, up through a 10 mm ledge slot","date":"2026-12-09","why":"Hides the cable without a built-in charger: nothing to certify","area":"cad","status":"done"},
+ {"id":"d5","title":"Side window through the profile","date":"2026-12-10","why":"Cuts material and machining time; makes the silhouette lighter","area":"cad","status":"done"},
+ {"id":"d6","title":"Palette graphite / ember / sand; Space Grotesk + Inter","date":"2026-12-14","why":"Warm and industrial; ember on sand passes 4.5:1 contrast","area":"brand","status":"done"},
+ {"id":"d7","title":"Logo mark = the leaning slab on its base","date":"2026-12-14","why":"The lean is the product: one shape for logo, film and deck","area":"brand","status":"done"},
+ {"id":"d8","title":"20 s jingle; sonic logo = first notes of its hook","date":"2026-12-16","why":"One melody for film, ads and the unboxing moment","area":"sound","status":"done"},
+ {"id":"d9","title":"Launch at €49, pre-orders 1 March 2027","date":"2026-12-18","why":"Room for CNC cost at 1,000 units; check after shop quotes","area":"launch","status":"revisit"},
+ {"id":"d10","title":"Underside pad: cork or silicone?","date":"2026-12-20","why":"Cork fits the look; silicone grips better. Test both on prototypes","area":"product","status":"open"}
+],
+"views":[
+ {"id":"all","name":"Log","kind":"table","fields":["date","title","area","status","why"]},
+ {"id":"board","name":"By status","kind":"board","groupBy":"status"}
+]}

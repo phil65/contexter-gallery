@@ -1,0 +1,21 @@
+title: Perch Sonic Logo
+bpm: 100
+key: C
+beatsPerBar: 4
+bars: 1
+reverb: 0.3
+delay: 0.1
+
+tracks:
+  hook:
+    instrument: pluck
+    pattern: "C5 E5 G5 C6 - - - -"
+    gain: 0.9
+    pan: 0.1
+    delay: 0.15
+  pad:
+    instrument: pad
+    chords: "I - - -"
+    gain: 0.45
+    pan: -0.15
+    reverb: 0.4

@@ -1,0 +1,55 @@
+meta:
+  name: Kalo Dial
+  link: https://kalodial.example
+
+logo:
+  small: brand/icon.svg
+  medium:
+    light: brand/logo.svg
+    dark: brand/logo-dark.svg
+
+color:
+  palette:
+    obsidian: "#181A1F"
+    slate: "#2B303A"
+    chalk: "#F7F5F0"
+    stone: "#E6E1D6"
+    muted: "#5A606B"
+    amber: "#C84B11"
+    glow: "#F28C38"
+    sage: "#2D7A56"
+    steel: "#3A6EA5"
+    ochre: "#B87414"
+    crimson: "#B83232"
+  foreground: obsidian
+  background: chalk
+  primary: amber
+  secondary: slate
+  tertiary: stone
+  success: sage
+  info: steel
+  warning: ochre
+  danger: crimson
+  light: chalk
+  dark: obsidian
+  link: amber
+
+typography:
+  fonts:
+    - family: Inter
+      source: bunny
+    - family: JetBrains Mono
+      source: bunny
+  base:
+    family: Inter
+    line-height: 1.5
+  headings:
+    family: Inter
+    weight: 700
+    color: obsidian
+  monospace:
+    family: JetBrains Mono
+    size: 0.9em
+  link:
+    weight: 600
+    color: amber

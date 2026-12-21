@@ -1,0 +1,16 @@
+{"type":"collection","version":1,
+ "fields":[
+  {"id":"date","name":"Date","type":"date"},
+  {"id":"decision","name":"Decision","type":"text"},
+  {"id":"why","name":"Why","type":"text"},
+  {"id":"status","name":"Status","type":"select","options":[{"id":"done","label":"Done"},{"id":"open","label":"Open"}]}
+ ],
+ "rows":[
+  {"id":"r1","date":"2026-12-01","decision":"Build a headphone stand, named Perch","why":"Scored 18/20 against Tilt, Nest, Clip, Bloom; one part, clear need","status":"done"},
+  {"id":"r2","date":"2026-12-03","decision":"One part: base, post and cradle, 130 x 110 x 250 mm","why":"Fewest parts, lowest cost, fits most desks and fits over-ear headphones","status":"done"},
+  {"id":"r3","date":"2026-12-08","decision":"Brand colours: ink, sand, coral; font Inter","why":"Warm, readable, coral stands out on desks; contrast above 4.5:1","status":"done"},
+  {"id":"r4","date":"2026-12-12","decision":"Sonic logo = first four hook notes (A C E A, A minor)","why":"One recognisable motif across jingle, logo and film","status":"done"},
+  {"id":"r5","date":"2026-12-21","decision":"Launch film is 22 s with the jingle as soundtrack","why":"Fits social formats; jingle is 22.5 s","status":"done"},
+  {"id":"r6","date":"2027-01-11","decision":"Choose the production material (aluminium cast vs. printed)","why":"Needs prototype cost and weight tests","status":"open"}
+ ],
+ "views":[{"id":"all","name":"All","kind":"table"}]}

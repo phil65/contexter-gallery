@@ -1,0 +1,46 @@
+title: Koto R1 — Sonic Logo
+bpm: 160
+key: Dm
+beatsPerBar: 4
+bars: 2
+reverb: 0.38
+delay: 0.18
+delayTime: "3/16"
+delayFeedback: 0.3
+
+tracks:
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x . . . . . . . | . . . . . . . ."
+    gain: 0.34
+
+  bass:
+    instrument: sub
+    steps: 2
+    pattern: "D2 - - - . . D2 - | - - - - . . . ."
+    gain: { from: 0.60, to: 0.05, curve: linear }
+
+  pad:
+    instrument: pad
+    chords: ". - - - | i - - -"
+    voices: 4
+    gain: { from: 0.38, to: 0.04, curve: linear }
+    pan: -0.15
+    reverb: 0.5
+
+  hookKeys:
+    instrument: keys
+    steps: 2
+    pattern: "D5 . A5 G5 F5 . D5 - | - - - - - . . ."
+    gain: 0.64
+    pan: 0.18
+    delay: 0.25
+    reverb: 0.45
+
+  hookPluck:
+    instrument: pluck
+    steps: 2
+    pattern: "D5 . A5 G5 F5 . D5 - | - - - - - . . ."
+    gain: 0.44
+    pan: -0.18

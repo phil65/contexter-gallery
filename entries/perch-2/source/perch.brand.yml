@@ -1,0 +1,29 @@
+meta:
+  name: Perch
+logo:
+  small: logo.svg
+  medium:
+    light: logo.svg
+    dark: logo-white.svg
+color:
+  palette:
+    ink: "#1F2430"
+    sand: "#F6EFE3"
+    coral: "#C4401B"
+    coral-bright: "#E4572E"
+    sage: "#6F8F72"
+  foreground: ink
+  background: sand
+  primary: coral
+  secondary: sage
+  dark: ink
+  light: sand
+typography:
+  fonts:
+    - family: Inter
+      source: bunny
+    - family: JetBrains Mono
+      source: bunny
+  base: Inter
+  headings: { family: Inter, weight: 700, color: ink }
+  monospace: JetBrains Mono

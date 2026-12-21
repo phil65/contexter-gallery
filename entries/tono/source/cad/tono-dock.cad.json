@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "name": "Tono Dock",
+  "params": {
+    "width": 136,
+    "depth": 88,
+    "height": 76,
+    "baseZ": 1.0,
+    "shelfZ": 20,
+    "lipTopZ": 29,
+    "tiltDeg": 20,
+    "backTopY": 16,
+    "shelfFrontY": -20,
+    "lipFrontY": -28,
+    "rearLedgeY": 31,
+    "rearLedgeZ": 18,
+    "hornW": 34,
+    "hornOffsetX": 29,
+    "hornH": 10,
+    "hornFloorZ": 7,
+    "cableW": 12,
+    "footR": 8,
+    "footInsetX": 16,
+    "footInsetY": 14,
+    "linerInset": 0.25,
+    "linerH": 3.0,
+    "linerRecess": 1.5
+  },
+  "paramMeta": {
+    "width": { "min": 100, "max": 170, "step": 2, "label": "Width (mm)", "group": "Overall" },
+    "depth": { "min": 76, "max": 110, "step": 2, "label": "Depth (mm)", "group": "Overall" },
+    "height": { "min": 64, "max": 95, "step": 1, "label": "Height (mm)", "group": "Overall" },
+    "tiltDeg": { "min": 12, "max": 28, "step": 1, "label": "Backrest Tilt (°)", "group": "Ergonomics" },
+    "hornW": { "min": 24, "max": 42, "step": 1, "label": "Acoustic Port Width (mm)", "group": "Acoustics" },
+    "hornH": { "min": 7, "max": 13, "step": 0.5, "label": "Acoustic Port Height (mm)", "group": "Acoustics" },
+    "cableW": { "min": 10, "max": 18, "step": 1, "label": "USB-C Slot Width (mm)", "group": "Cable" }
+  },
+  "steps": [
+    {
+      "op": "extrude",
+      "id": "shellRaw",
+      "distance": "width",
+      "options": { "symmetric": true },
+      "profile": {
+        "plane": { "origin": [0, 0, 0], "x": [0, 1, 0], "y": [0, 0, 1] },
+        "outer": {
+          "kind": "path",
+          "points": [
+            { "at": ["-depth / 2", "baseZ"], "fillet": 3 },
+            { "at": ["depth / 2", "baseZ"], "fillet": 3 },
+            { "at": ["depth / 2", "rearLedgeZ"], "fillet": 2.5 },
+            { "at": ["rearLedgeY", "rearLedgeZ"], "fillet": 2 },
+            { "at": ["backTopY + 12", "height"], "fillet": 4 },
+            { "at": ["backTopY", "height"], "fillet": 3 },
+            { "at": ["backTopY - (height - shelfZ) * tand(tiltDeg)", "shelfZ"], "fillet": 2.5 },
+            { "at": ["shelfFrontY", "shelfZ"], "fillet": 2 },
+            { "at": ["shelfFrontY", "lipTopZ"], "fillet": 2 },
+            { "at": ["lipFrontY", "lipTopZ"], "fillet": 1.5 },
+            { "at": ["lipFrontY", "21"], "fillet": 1.5 },
+            { "at": ["-depth / 2", "15"], "fillet": 3 }
+          ]
+        }
+      }
+    },
+    {
+      "op": "fillet",
+      "id": "shellSoft",
+      "target": "shellRaw",
+      "edges": { "or": [{ "min": "x" }, { "max": "x" }] },
+      "radius": 2.2
+    },
+    {
+      "op": "box",
+      "id": "hornLeftMain",
+      "size": ["hornW", "depth * 0.45", "hornH"],
+      "center": [true, false, false],
+      "origin": ["-hornOffsetX", "-depth / 2 - 2", "hornFloorZ"]
+    },
+    {
+      "op": "box",
+      "id": "hornRightMain",
+      "size": ["hornW", "depth * 0.45", "hornH"],
+      "center": [true, false, false],
+      "origin": ["hornOffsetX", "-depth / 2 - 2", "hornFloorZ"]
+    },
+    {
+      "op": "box",
+      "id": "hornLeftFeed",
+      "size": ["hornW - 8", "10", "shelfZ - hornFloorZ + 4"],
+      "center": [true, true, false],
+      "origin": ["-hornOffsetX", "-11", "hornFloorZ + 1"]
+    },
+    {
+      "op": "box",
+      "id": "hornRightFeed",
+      "size": ["hornW - 8", "10", "shelfZ - hornFloorZ + 4"],
+      "center": [true, true, false],
+      "origin": ["hornOffsetX", "-11", "hornFloorZ + 1"]
+    },
+    {
+      "op": "box",
+      "id": "usbFrontNotch",
+      "size": ["cableW + 2", "20", "lipTopZ - 6"],
+      "center": [true, false, false],
+      "origin": [0, "lipFrontY - 2", "14"]
+    },
+    {
+      "op": "box",
+      "id": "usbVertDrop",
+      "size": ["cableW", "14", "shelfZ + 6"],
+      "center": [true, true, false],
+      "origin": [0, "-12", "baseZ - 1"]
+    },
+    {
+      "op": "box",
+      "id": "cableRearChannel",
+      "size": ["cableW - 2", "depth / 2 + 20", "6.5"],
+      "center": [true, false, false],
+      "origin": [0, "-16", "baseZ - 0.5"]
+    },
+    {
+      "op": "cylinder",
+      "id": "penGroove",
+      "radius": 5.5,
+      "height": "width - 28",
+      "axis": "x",
+      "origin": ["-(width - 28) / 2", "rearLedgeY + 6.5", "rearLedgeZ + 2.2"]
+    },
+    {
+      "op": "box",
+      "id": "linerPocketLeft",
+      "size": ["width / 2 - cableW / 2 - 11", "11", "linerRecess + 1"],
+      "center": [true, true, false],
+      "origin": ["-width / 4 - cableW / 4 - 2.5", "-12", "shelfZ - linerRecess"]
+    },
+    {
+      "op": "box",
+      "id": "linerPocketRight",
+      "size": ["width / 2 - cableW / 2 - 11", "11", "linerRecess + 1"],
+      "center": [true, true, false],
+      "origin": ["width / 4 + cableW / 4 + 2.5", "-12", "shelfZ - linerRecess"]
+    },
+    {
+      "op": "cylinder",
+      "id": "footPocketFL",
+      "radius": "footR + 0.25",
+      "height": 2.5,
+      "origin": ["-width / 2 + footInsetX", "-depth / 2 + footInsetY", "baseZ - 0.5"]
+    },
+    {
+      "op": "cylinder",
+      "id": "footPocketFR",
+      "radius": "footR + 0.25",
+      "height": 2.5,
+      "origin": ["width / 2 - footInsetX", "-depth / 2 + footInsetY", "baseZ - 0.5"]
+    },
+    {
+      "op": "cylinder",
+      "id": "footPocketBL",
+      "radius": "footR + 0.25",
+      "height": 2.5,
+      "origin": ["-width / 2 + footInsetX", "depth / 2 - footInsetY", "baseZ - 0.5"]
+    },
+    {
+      "op": "box",
+      "id": "trimPocketLeft",
+      "size": ["46", "2.0", "2.6"],
+      "center": [true, false, false],
+      "origin": ["-33", "lipFrontY - 0.8", "23.6"]
+    },
+    {
+      "op": "box",
+      "id": "trimPocketRight",
+      "size": ["46", "2.0", "2.6"],
+      "center": [true, false, false],
+      "origin": ["33", "lipFrontY - 0.8", "23.6"]
+    },
+    {
+      "op": "cylinder",
+      "id": "footPocketBR",
+      "radius": "footR + 0.25",
+      "height": 2.5,
+      "origin": ["width / 2 - footInsetX", "depth / 2 - footInsetY", "baseZ - 0.5"]
+    },
+    {
+      "op": "subtract",
+      "id": "bodyCarved",
+      "target": "shellSoft",
+      "tool": [
+        "hornLeftMain",
+        "hornRightMain",
+        "hornLeftFeed",
+        "hornRightFeed",
+        "usbFrontNotch",
+        "usbVertDrop",
+        "cableRearChannel",
+        "penGroove",
+        "linerPocketLeft",
+        "linerPocketRight",
+        "trimPocketLeft",
+        "trimPocketRight",
+        "footPocketFL",
+        "footPocketFR",
+        "footPocketBL",
+        "footPocketBR"
+      ]
+    },
+    {
+      "op": "text",
+      "id": "brandMark",
+      "text": "TONO",
+      "height": 3.4,
+      "depth": 1.0,
+      "plane": {
+        "origin": [0, "-depth / 2 + 0.7", "8.0"],
+        "x": [1, 0, 0],
+        "y": [0, 0, 1]
+      }
+    },
+    {
+      "op": "subtract",
+      "id": "bodyMarked",
+      "target": "bodyCarved",
+      "tool": "brandMark"
+    },
+    {
+      "op": "style",
+      "id": "body",
+      "target": "bodyMarked",
+      "name": "Anodized Aluminum Body",
+      "color": "#272B33"
+    },
+    {
+      "op": "box",
+      "id": "padLeftRaw",
+      "size": ["width / 2 - cableW / 2 - 11 - 2 * linerInset", "11 - 2 * linerInset", "linerH"],
+      "center": [true, true, false],
+      "origin": ["-width / 4 - cableW / 4 - 2.5", "-12", "shelfZ - linerRecess"]
+    },
+    {
+      "op": "box",
+      "id": "padLeftSlot",
+      "size": ["hornW - 8", "7.5", "linerH + 2"],
+      "center": [true, true, false],
+      "origin": ["-hornOffsetX", "-11.5", "shelfZ - linerRecess - 1"]
+    },
+    {
+      "op": "subtract",
+      "id": "padLeftCut",
+      "target": "padLeftRaw",
+      "tool": "padLeftSlot"
+    },
+    {
+      "op": "style",
+      "id": "linerLeft",
+      "target": "padLeftCut",
+      "name": "Terracotta Liner Left",
+      "color": "#B8431F"
+    },
+    {
+      "op": "box",
+      "id": "padRightRaw",
+      "size": ["width / 2 - cableW / 2 - 11 - 2 * linerInset", "11 - 2 * linerInset", "linerH"],
+      "center": [true, true, false],
+      "origin": ["width / 4 + cableW / 4 + 2.5", "-12", "shelfZ - linerRecess"]
+    },
+    {
+      "op": "box",
+      "id": "padRightSlot",
+      "size": ["hornW - 8", "7.5", "linerH + 2"],
+      "center": [true, true, false],
+      "origin": ["hornOffsetX", "-11.5", "shelfZ - linerRecess - 1"]
+    },
+    {
+      "op": "subtract",
+      "id": "padRightCut",
+      "target": "padRightRaw",
+      "tool": "padRightSlot"
+    },
+    {
+      "op": "style",
+      "id": "linerRight",
+      "target": "padRightCut",
+      "name": "Terracotta Liner Right",
+      "color": "#B8431F"
+    },
+    {
+      "op": "box",
+      "id": "trimLeftRaw",
+      "size": ["45.4", "1.4", "2.1"],
+      "center": [true, false, false],
+      "origin": ["-33", "lipFrontY - 0.4", "23.85"]
+    },
+    {
+      "op": "style",
+      "id": "trimLeft",
+      "target": "trimLeftRaw",
+      "name": "Brass Trim Left",
+      "color": "#C89B54"
+    },
+    {
+      "op": "box",
+      "id": "trimRightRaw",
+      "size": ["45.4", "1.4", "2.1"],
+      "center": [true, false, false],
+      "origin": ["33", "lipFrontY - 0.4", "23.85"]
+    },
+    {
+      "op": "style",
+      "id": "trimRight",
+      "target": "trimRightRaw",
+      "name": "Brass Trim Right",
+      "color": "#C89B54"
+    },
+    {
+      "op": "cylinder",
+      "id": "footFLRaw",
+      "radius": "footR",
+      "height": 2.9,
+      "origin": ["-width / 2 + footInsetX", "-depth / 2 + footInsetY", 0]
+    },
+    {
+      "op": "style",
+      "id": "footFL",
+      "target": "footFLRaw",
+      "name": "Desk Foot FL",
+      "color": "#181A1F"
+    },
+    {
+      "op": "cylinder",
+      "id": "footFRRaw",
+      "radius": "footR",
+      "height": 2.9,
+      "origin": ["width / 2 - footInsetX", "-depth / 2 + footInsetY", 0]
+    },
+    {
+      "op": "style",
+      "id": "footFR",
+      "target": "footFRRaw",
+      "name": "Desk Foot FR",
+      "color": "#181A1F"
+    },
+    {
+      "op": "cylinder",
+      "id": "footBLRaw",
+      "radius": "footR",
+      "height": 2.9,
+      "origin": ["-width / 2 + footInsetX", "depth / 2 - footInsetY", 0]
+    },
+    {
+      "op": "style",
+      "id": "footBL",
+      "target": "footBLRaw",
+      "name": "Desk Foot BL",
+      "color": "#181A1F"
+    },
+    {
+      "op": "cylinder",
+      "id": "footBRRaw",
+      "radius": "footR",
+      "height": 2.9,
+      "origin": ["width / 2 - footInsetX", "depth / 2 - footInsetY", 0]
+    },
+    {
+      "op": "style",
+      "id": "footBR",
+      "target": "footBRRaw",
+      "name": "Desk Foot BR",
+      "color": "#181A1F"
+    }
+  ],
+  "outputs": ["body", "linerLeft", "linerRight", "trimLeft", "trimRight", "footFL", "footFR", "footBL", "footBR"],
+  "checks": [
+    { "apart": ["linerLeft", "body"], "label": "left liner clears pocket" },
+    { "apart": ["linerRight", "body"], "label": "right liner clears pocket" },
+    { "apart": ["trimLeft", "body"], "label": "left trim clears recess" },
+    { "apart": ["trimRight", "body"], "label": "right trim clears recess" },
+    { "apart": ["footFL", "body"], "label": "FL foot clears pocket" },
+    { "apart": ["footFR", "body"], "label": "FR foot clears pocket" },
+    { "apart": ["footBL", "body"], "label": "BL foot clears pocket" },
+    { "apart": ["footBR", "body"], "label": "BR foot clears pocket" }
+  ]
+}

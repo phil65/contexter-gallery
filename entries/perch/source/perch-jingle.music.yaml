@@ -1,0 +1,43 @@
+title: Perch Jingle
+bpm: 96
+key: C
+beatsPerBar: 4
+bars: 8
+swing: 0.08
+reverb: 0.2
+delay: 0.1
+
+tracks:
+  hook:
+    instrument: pluck
+    pattern: "C5 E5 G5 C6 G5 - E5 - | D5 F5 A5 - G5 - F5 E5 | A4 C5 E5 A5 G5 - E5 - | F4 A4 C5 F5 E5 - D5 - | C5 E5 G5 C6 G5 - E5 - | D5 F5 A5 - G5 - F5 E5 | A4 C5 E5 A5 G5 - F5 E5 | C5 E5 G5 C6 - - - -"
+    gain: 0.45
+    pan: 0.12
+    delay: 0.22
+  pad:
+    instrument: pad
+    chords: "I - - - | vi - - - | IV - - - | V - - - | I - - - | vi - - - | IV - - - | I - - -"
+    gain: 0.3
+    pan: -0.15
+    reverb: 0.4
+  bass:
+    instrument: bass
+    fromBar: 2
+    pattern: "C2 - C2 - G2 - G2 - | A2 - A2 - E2 - E2 - | F2 - F2 - C3 - C3 - | G2 - G2 - D3 - D3 - | C2 - C2 - G2 - G2 - | A2 - A2 - E2 - E2 - | F2 - F2 - C3 - C3 - | C2 - - - - - - -"
+    gain: 0.55
+  kick:
+    instrument: kick
+    fromBar: 3
+    pattern: "x . . x . . x . | x . . x . . x . | x . . x . . x . | x . . x . . x . | x . . x . . x . | x . . x . . x . | x . . x . . x . | x . . . . . . ."
+    gain: 0.65
+  snare:
+    instrument: snare
+    fromBar: 3
+    pattern: ". . x . . . x . | . . x . . . x . | . . x . . . x . | . . x . . . x . | . . x . . . x . | . . x . . . x . | . . x . . . x . | . . . . . . . ."
+    gain: 0.42
+  hat:
+    instrument: hat
+    fromBar: 5
+    pattern: "x x x x x x x x | x x x x x x x x | x x x x x x x x | x x x x x x x x | x x x x x x x x | x x x x x x x x | x x x x x x x x | . . . . . . . ."
+    gain: 0.25
+    pan: -0.1

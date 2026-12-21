@@ -1,0 +1,59 @@
+title: Kalo Dial — Sonic Logo
+bpm: 160
+key: D
+beatsPerBar: 4
+bars: 2
+swing: 0
+reverb: 0.38
+delay: 0.18
+delayTime: "1/8"
+delayFeedback: 0.28
+
+tracks:
+  pluck:
+    instrument: pluck
+    steps: 2
+    pattern: "A4 D5 E5 F#5 A5 - - - | - - - - - - . ."
+    gain: 0.60
+    pan: 0.08
+    cutoff: 14000
+    reverb: 0.36
+    delay: 0.22
+
+  keys:
+    instrument: keys
+    chords: ". . Dmaj9 - | - - - -"
+    voiceLeading: true
+    voices: 5
+    gain: 0.48
+    pan: -0.18
+    cutoff: 11000
+    reverb: 0.44
+    delay: 0.14
+
+  pad:
+    instrument: pad
+    chords: ". . Dmaj9 - | - - - -"
+    voiceLeading: true
+    voices: 4
+    gain: 0.34
+    pan: 0.20
+    cutoff: {from: 2400, to: 10000, bars: 2, curve: exponential}
+    reverb: 0.55
+
+  bass:
+    instrument: bass
+    steps: 2
+    pattern: ". . . . D2 - - - | - - - - - - . ."
+    gain: 0.54
+    pan: 0
+    cutoff: 1200
+    reverb: 0.12
+
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x x x x o . . . | . . . . . . . ."
+    gain: 0.38
+    pan: -0.12
+    reverb: 0.18

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Tono mark">
+  <rect x="8" y="8" width="104" height="104" rx="24" fill="#181A1F"/>
+  <g id="mark-dock" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 28 84 L 42 36 L 56 36 L 46 71 L 84 71 L 80 84 Z" fill="#F5F3EE"/>
+    <path d="M 41 77.5 L 77 77.5" stroke="#E06D44" stroke-width="4.5"/>
+  </g>
+  <g id="mark-waves" fill="none" stroke="#E06D44" stroke-width="5" stroke-linecap="round">
+    <path d="M 65 45 A 11 11 0 0 1 65 62"/>
+    <path d="M 76 36 A 20 20 0 0 1 76 67"/>
+  </g>
+</svg>

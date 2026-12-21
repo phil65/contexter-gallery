@@ -1,0 +1,19 @@
+---
+title: Koto R1 — Manufacturing & Launch Timeline
+---
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %b %d
+
+  section Design & CAD
+    Brainstorm, CAD & brand assets     :done, p1, 2026-12-21, 2d
+
+  section EVT Prototyping
+    5-unit CNC 6061-T6 machining       :active, e1, 2026-12-24, 10d
+    Graphite & Vermilion anodizing     :e2, after e1, 4d
+    Encoder PCB fit & tolerance QA     :e3, after e2, 5d
+
+  section Firmware & Launch
+    QMK/VIA studio app profiles        :f1, 2026-12-28, 12d
+    Pre-order & launch film release    :crit, l1, after e3, 5d
+    500-unit Batch 1 production PO     :milestone, m1, after l1, 0d

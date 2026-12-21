@@ -1,0 +1,18 @@
+---
+title: How Leanto is used (and made)
+---
+flowchart TB
+  subgraph use["Using Leanto"]
+    u1["Plug the USB-C cable in behind the desk"] --> u2["Lay the cable in the 12 mm underside groove"]
+    u2 --> u3["Feed it up through the ledge slot"]
+    u3 --> u4["Plug in the phone, rest it on the 14 mm ledge"]
+    u4 --> u5["Phone leans back at 68°: calls, recipes, video"]
+  end
+  subgraph make["Making Leanto"]
+    m1["Recycled 6063 aluminium bar, 76 mm wide"] --> m2["Saw-cut a blank, 92 mm long"]
+    m2 --> m3["CNC: side profile + window, cable groove and slot"]
+    m3 --> m4["Edge round 1.5 mm, bead blast"]
+    m4 --> m5["Clear anodize, cork pad underneath"]
+  end
+  classDef accent fill:#F4EFE7,stroke:#C4441A,color:#1E2226
+  class u5,m5 accent

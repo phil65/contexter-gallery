@@ -1,0 +1,9 @@
+flowchart LR
+ A[Mill one maple rest] --> B[Sand and finish]
+ B --> C[Test three barrel sizes]
+ C --> D{Stable and clean?}
+ D -->|No| E[Revise groove or finish]
+ E --> A
+ D -->|Yes| F[Quote 25 units]
+ classDef gate fill:#F4BE72,color:#123D37,stroke:#123D37
+ class D gate

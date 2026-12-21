@@ -1,0 +1,31 @@
+{
+  "name": "perch",
+  "params": { "W": 60, "D": 30, "T": 4, "R": 25, "H": 44, "hw": 18 },
+  "paramMeta": {
+    "W": { "min": 40, "max": 90, "step": 1, "label": "Base width (mm)" },
+    "D": { "min": 20, "max": 40, "step": 1, "label": "Base depth (mm)" },
+    "T": { "min": 3, "max": 6, "step": 0.5, "label": "Base thickness (mm)" },
+    "R": { "min": 18, "max": 35, "step": 1, "label": "Arm reach (mm)" },
+    "H": { "min": 36, "max": 56, "step": 1, "label": "Hook height (mm)" },
+    "hw": { "min": 12, "max": 26, "step": 1, "label": "Hook width (mm)" }
+  },
+  "steps": [
+    { "op": "box", "id": "base", "size": ["W", "D", "T"], "center": [true, true, false] },
+    {
+      "op": "extrude", "id": "hook", "distance": "hw", "options": { "symmetric": true },
+      "profile": {
+        "plane": { "origin": [0, 0, 0], "x": [0, 1, 0], "y": [0, 0, 1] },
+        "outer": {
+          "kind": "path",
+          "points": [
+            [-5, 0], [5, 0], [5, 36], { "at": [21, 36], "fillet": 2 }, [21, 28], [25, 28],
+            { "at": [25, 44], "fillet": 3 }, { "at": [-5, 44], "fillet": 3 }
+          ]
+        }
+      }
+    },
+    { "op": "union", "id": "perch", "bodies": ["base", "hook"] },
+    { "op": "hole", "id": "screwed", "target": "perch", "at": [[-20, 0, "T"], [20, 0, "T"]], "size": "M4", "countersink": true },
+    { "op": "style", "id": "perchStyled", "target": "screwed", "name": "Perch", "color": "#E8674A" }
+  ]
+}

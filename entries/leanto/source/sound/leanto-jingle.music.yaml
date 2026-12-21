@@ -1,0 +1,76 @@
+# Leanto — launch jingle (20 s: 10 bars of 4/4 at 120 BPM, C major)
+# Hook: E5 G5 A5 C6 | B5 A5 G5 D5  (starts bar 3 = 0:04, "lead" track)
+# Sonic logo (leanto-sonic-logo.music.yaml) = the hook's first four notes: E5 G5 A5 C6
+title: Leanto Jingle
+bpm: 120
+key: C
+beatsPerBar: 4
+reverb: 0.22
+delay: 0.1
+delayTime: "3/16"
+delayFeedback: 0.3
+
+tracks:
+  pad:
+    instrument: pad
+    voices: 4
+    gain: 0.38
+    pan: -0.15
+  bass:
+    instrument: bass
+    gain: 0.6
+    cutoff: 1800
+  kick:
+    instrument: kick
+    gain: 0.68
+  hat:
+    instrument: hat
+    pattern: ". x . x . x . x"
+    gain: 0.3
+    pan: -0.1
+  click:              # the small "click" gesture: a rim-like clap on 2 and 4
+    instrument: clap
+    pattern: ". . x . . . x ."
+    gain: 0.32
+  lead:
+    instrument: pluck
+    gain: 0.75
+    pan: 0.15
+    delay: 0.22
+
+sections:
+  intro:              # bars 1-2 (0:00-0:04)
+    bars: 2
+    include:
+      - pad: {chords: "I - - - | V - - -", cutoff: {from: 500, to: 4000, curve: exponential}}
+    tracks:
+      tease:
+        instrument: keys
+        pattern: "C5 . . E5 . . G5 . | D5 . . G5 . . B4 ."
+        gain: 0.5
+        pan: 0.2
+      kick:
+        pattern: "x . . . x . . ."
+        gain: 0.55
+
+  hook:               # bars 3-6 (0:04-0:12) — THE HOOK starts on bar 3, beat 1
+    bars: 4
+    include:
+      - pad: {chords: "I - - - | V - - - | vi - - - | IV - - -"}
+      - bass: {pattern: "C3 - . C3 . . G2 . | G2 - . G2 . . D3 . | A2 - . A2 . . E3 . | F2 - . F2 . . C3 ."}
+      - kick: {pattern: "x . . . x . . ."}
+      - hat
+      - click
+      - lead: {pattern: "E5 G5 A5 . C6 - - . | B5 - A5 G5 D5 - - . | E5 G5 A5 . C6 - D6 . | C6 - A5 G5 F5 - E5 ."}
+
+  ending:             # bars 7-10 (0:12-0:20) — hook restated, resolving to C
+    bars: 4
+    include:
+      - pad: {chords: "I - - - | V - - - | IV - V - | I - - -", gain: [0.34, 0.34, 0.34, 0.3]}
+      - bass: {pattern: "C3 - . C3 . . G2 . | G2 - . G2 . . D3 . | F2 - . F2 G2 - . G2 | C3 - - - - - . ."}
+      - kick: {pattern: "x . . . x . . . | x . . . x . . . | x . . . x . . . | x . . . . . . ."}
+      - hat: {pattern: ". x . x . x . x | . x . x . x . x | . x . x . x . x | . . . . . . . ."}
+      - click: {pattern: ". . x . . . x . | . . x . . . x . | . . x . . . x . | x . . . . . . ."}
+      - lead: {pattern: "E5 G5 A5 . C6 - - . | B5 - A5 G5 D6 - - . | C6 - A5 - B5 - D6 - | C6 - - - - - . ."}
+
+arrangement: [intro, hook, ending]

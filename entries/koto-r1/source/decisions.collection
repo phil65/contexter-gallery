@@ -1,0 +1,157 @@
+{
+  "type": "collection",
+  "version": 1,
+  "fields": [
+    {
+      "id": "decision",
+      "name": "Decision",
+      "type": "text"
+    },
+    {
+      "id": "area",
+      "name": "Area",
+      "type": "select",
+      "options": [
+        {
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "id": "hardware",
+          "label": "Hardware"
+        },
+        {
+          "id": "brand",
+          "label": "Brand"
+        },
+        {
+          "id": "audio",
+          "label": "Audio"
+        },
+        {
+          "id": "launch",
+          "label": "Launch"
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "select",
+      "options": [
+        {
+          "id": "decided",
+          "label": "Decided"
+        },
+        {
+          "id": "exploring",
+          "label": "Exploring"
+        },
+        {
+          "id": "revisit",
+          "label": "Revisit"
+        }
+      ]
+    },
+    {
+      "id": "date",
+      "name": "Date",
+      "type": "date"
+    },
+    {
+      "id": "rationale",
+      "name": "Rationale",
+      "type": "text"
+    },
+    {
+      "id": "alternatives",
+      "name": "Dropped Alternatives",
+      "type": "text"
+    }
+  ],
+  "rows": [
+    {
+      "id": "r_1078f74e",
+      "decision": "Select Koto R1 CNC Rotary Studio Dial as launch product",
+      "area": "product",
+      "status": "decided",
+      "date": "2026-12-21",
+      "rationale": "High perceived value ($129 retail, ~$28 BOM), compact 2-piece machined assembly, strong tactile daily utility for creative workflows, iconic silhouette.",
+      "alternatives": "Vesper pour-over stand (bulky, commodity), Saddle desk valet (too passive), Looma pocket tripod (8+ custom hinge parts)"
+    },
+    {
+      "id": "r_6d9937a7",
+      "decision": "Two-piece 6061-T6 aluminum chassis + fluted rotary crown with EC11/magnetic encoder",
+      "area": "hardware",
+      "status": "decided",
+      "date": "2026-12-21",
+      "rationale": "Clean CNC 3-axis + turning workflow, replaceable USB-C encoder PCB, M3 fastener assembly with generous wall thickness and non-slip base recess.",
+      "alternatives": "Single-piece cast zinc body (high mold tooling cost for 500-unit run)"
+    },
+    {
+      "id": "r_9aa9d4ca",
+      "decision": "Define Koto R1 palette (Bone #F6F4EF, Graphite #16191D, Vermilion #C43B1B) and Inter + JetBrains Mono typography",
+      "area": "brand",
+      "status": "decided",
+      "date": "2026-12-21",
+      "rationale": "Meets >= 4.5:1 contrast across light and dark slides; Inter and JetBrains Mono render identically in HyperFrames editor and local MP4 renders.",
+      "alternatives": "Bright orange #E0532C (4.42:1 on Bone, slightly under 4.5:1 WCAG AA)"
+    },
+    {
+      "id": "r_e9add203",
+      "decision": "Fix Koto R1 envelope at 84 x 84 x 34 mm with 20 R1.6 mm flutes and USB-C PCB alcove",
+      "area": "hardware",
+      "status": "decided",
+      "date": "2026-12-21",
+      "rationale": "Passes all formcad geometry checks (0.5 mm axial gap, >= 2.2 mm walls) and CNC machinability R1.5 mm endmill clearance.",
+      "alternatives": "24 R1.1 mm flutes (failed 3-axis minEndmillRadiusMm 1.5 mm check)"
+    },
+    {
+      "id": "r_9b13366a",
+      "decision": "Anchor audio identity to D minor 5-note hook (D5-A5-G5-F5-D5) across 24 s jingle and 3 s sonic logo",
+      "area": "audio",
+      "status": "decided",
+      "date": "2026-12-21",
+      "rationale": "120 BPM 12-bar jingle locks cleanly to 24 s launch film bars; 160 BPM 2-bar sonic logo delivers identical pitch motif in 3.0 s.",
+      "alternatives": "Unrelated ambient pad intro without shared melodic hook"
+    },
+    {
+      "id": "r_d3cee27e",
+      "decision": "Produce 8-slide Marp deck and 24 s HyperFrames launch film driven directly from CAD SVG exports",
+      "area": "launch",
+      "status": "decided",
+      "date": "2026-12-21",
+      "rationale": "Keeps dimensions (84 x 84 x 34 mm) and visual geometry synchronized with koto-r1.cad.json via convert --to svg.",
+      "alternatives": "Hand-drawn product illustrations disconnected from CAD source"
+    }
+  ],
+  "views": [
+    {
+      "id": "all",
+      "name": "All Decisions",
+      "kind": "table",
+      "fields": [
+        "decision",
+        "area",
+        "status",
+        "date",
+        "rationale",
+        "alternatives"
+      ],
+      "widths": {
+        "decision": 240,
+        "area": 110,
+        "status": 110,
+        "date": 110,
+        "rationale": 340,
+        "alternatives": 260
+      }
+    },
+    {
+      "id": "by-area",
+      "name": "By Area",
+      "kind": "board",
+      "groupBy": "area"
+    }
+  ]
+}

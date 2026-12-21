@@ -1,0 +1,34 @@
+meta:
+  name: Leanto
+  description: A solid-aluminium phone stand that leans your phone at 68° and hides the cable.
+logo:
+  small: leanto-mark.svg
+  medium:
+    light: leanto-logo.svg
+    dark: leanto-logo-dark.svg
+color:
+  palette:
+    graphite: "#1E2226"
+    ember: "#C4441A"
+    flame: "#F26A3D"
+    sand: "#F4EFE7"
+    alu: "#B8BEC4"
+    sage: "#5F7A6A"
+  foreground: graphite
+  background: sand
+  primary: ember
+  secondary: sage
+  tertiary: alu
+  dark: graphite
+  light: sand
+typography:
+  fonts:
+    - family: Space Grotesk
+      source: google
+    - family: Inter
+      source: google
+    - family: JetBrains Mono
+      source: google
+  base: Inter
+  headings: { family: Space Grotesk, weight: 700, color: graphite }
+  monospace: JetBrains Mono

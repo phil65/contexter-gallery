@@ -1,0 +1,38 @@
+---
+title: Kalo Dial — Interaction & Hardware Loop
+---
+flowchart TD
+    subgraph input ["1. Tactile Input & Duration"]
+        twist(["Twist 36-Flute Crown<br/>User Gesture"]) --> enc["Hall-Effect Magnetic Encoder<br/>Reads 5–60 min Detents"]
+        enc -->|"Previews amber arc"| press(["Press Crown to Lock<br/>Start Focus Session"])
+    end
+
+    subgraph active ["2. Silent Focus & Completion"]
+        mcu["Low-Power MCU & Tact Switch<br/>Locks Timer · Control Loop"] --> leds["360° Amber LED Ring &<br/>Frosted PC Light-Guide"]
+        leds -->|"Counts down silently"| zero{"Timer Reaches<br/>0:00?"}
+        zero -->|"Still counting"| leds
+        zero -->|"0:00"| haptic["LRA Haptic & Light Pulse<br/>Gentle Ending Cue"]
+    end
+
+    subgraph standby ["3. Standby & Power"]
+        sleep(["Idle Deep Sleep<br/>Ready on Desk"])
+        usbc["Rear Flat USB-C &<br/>Li-Ion Charge Mgmt"]
+        usbc <-->|"5V recharge"| sleep
+    end
+
+    press --> mcu
+    haptic -->|"Fade to dark"| sleep
+    sleep -.->|"Twist crown to wake"| twist
+
+    classDef gesture fill:#2B303A,stroke:#181A1F,color:#F7F5F0,stroke-width:2px
+    classDef electronics fill:#3A6EA5,stroke:#181A1F,color:#F7F5F0,stroke-width:2px
+    classDef amber fill:#C84B11,stroke:#181A1F,color:#F7F5F0,stroke-width:2px
+    classDef powerClass fill:#2D7A56,stroke:#181A1F,color:#F7F5F0,stroke-width:2px
+
+    class twist,press,zero gesture
+    class enc,mcu electronics
+    class leds,haptic amber
+    class sleep,usbc powerClass
+
+
+

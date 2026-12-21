@@ -1,0 +1,44 @@
+title: Tono Sonic Logo
+# Signature 4-note motif in D major: D5 - F#5 - A5 - B5
+# Exact opening notes of the Tono Dock launch jingle hook.
+bpm: 80
+key: D
+beatsPerBar: 4
+bars: 1
+reverb: 0.42
+delay: 0.18
+delayTime: "3/16"
+delayFeedback: 0.28
+
+tracks:
+  keys:
+    instrument: keys
+    steps: 2
+    pattern: "D5 F#5 A5 B5 - - - -"
+    gain: 0.54
+    pan: 0.08
+    reverb: 0.45
+
+  pluck:
+    instrument: pluck
+    steps: 2
+    pattern: "D5 F#5 A5 B5 . . . ."
+    gain: 0.34
+    pan: -0.14
+    delay: 0.26
+
+  pad:
+    instrument: pad
+    chords: "Dmaj7 - - -"
+    voiceLeading: true
+    voices: 4
+    gain: 0.32
+    cutoff: 3200
+    reverb: 0.52
+
+  sub:
+    instrument: sub
+    steps: 1
+    pattern: "D2 - - -"
+    gain: 0.48
+    pan: 0

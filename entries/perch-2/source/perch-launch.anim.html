@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+html, body { margin:0; background:#1F2430; }
+#root { position:relative; width:1280px; height:720px; overflow:hidden; background:#1F2430; font-family:Inter, sans-serif; color:#F6EFE3; }
+.clip { position:absolute; left:0; top:0; width:1280px; height:720px; }
+.big { position:absolute; left:0; width:1280px; text-align:center; margin:0; font-weight:700; }
+#s1 h1 { top:270px; font-size:80px; line-height:1.1; }
+#s1 h1 span { color:#E4572E; }
+#glow { position:absolute; left:640px; top:360px; width:520px; height:520px; margin:-260px 0 0 -260px; border-radius:50%; background:radial-gradient(circle,#E4572E55,#E4572E00 70%); }
+#prod { position:absolute; left:0; top:0; width:1280px; height:720px; }
+.p { position:absolute; background:#E4572E; }
+#base { left:536px; top:626px; width:208px; height:16px; border-radius:8px; }
+#post { left:613px; top:240px; width:54px; height:390px; transform-origin:50% 100%; }
+#head { left:563px; top:214px; width:154px; height:26px; border-radius:12px; background:#F6EFE3; }
+#floor { position:absolute; left:440px; top:642px; width:400px; height:2px; background:#F6EFE355; }
+#name { position:absolute; left:80px; top:250px; font-size:72px; font-weight:700; }
+#name small { display:block; font-size:26px; font-weight:400; color:#F6EFE3cc; margin-top:12px; }
+#dim { position:absolute; left:830px; top:300px; width:430px; }
+#dim div { font-family:"JetBrains Mono", monospace; font-size:34px; white-space:nowrap; color:#E4572E; font-weight:700; }
+#dim p { font-size:24px; margin:10px 0 0; color:#F6EFE3cc; line-height:1.4; }
+#h-line { position:absolute; left:800px; top:214px; width:2px; height:430px; background:#6F8F72; transform-origin:50% 0; }
+#s4 #logo { position:absolute; left:340px; top:230px; width:600px; height:200px; }
+#tag { top:470px; font-size:40px; font-weight:400; }
+#url { top:560px; font-size:24px; font-family:"JetBrains Mono", monospace; color:#6F8F72; }
+</style>
+<script src="vendor/anime.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="22" data-width="1280" data-height="720" data-bpm="128">
+  <audio data-src="perch-jingle.music.yaml" data-start="0" data-gain="0.8"></audio>
+
+  <div id="s1" class="clip" data-start="0" data-duration="4.5" data-track-index="1" data-beat="hook">
+    <h1 class="big" id="t1">Your headphones<br>deserve <span>a perch.</span></h1>
+  </div>
+
+  <div id="s2" class="clip" data-start="4.5" data-duration="11.5" data-track-index="2" data-beat="reveal">
+    <div id="glow"></div>
+    <div id="prod">
+      <div id="floor"></div>
+      <div id="post" class="p"></div>
+      <div id="base" class="p"></div>
+      <div id="head" class="p"></div>
+    </div>
+    <div id="h-line"></div>
+    <div id="name">Perch<small>The one-piece headphone stand.</small></div>
+  </div>
+
+  <div id="s3" class="clip" data-start="10.5" data-duration="5.5" data-track-index="3" data-beat="specs">
+    <div id="dim"><div>130 × 110 × 250 mm</div><p>One coral part.<br>Weighted base, slim post, soft cradle.</p></div>
+  </div>
+
+  <div id="s4" class="clip" data-start="16" data-duration="6" data-track-index="3" data-beat="logo">
+    <svg id="logo" data-src="logo-white.svg" viewBox="0 0 240 80"></svg>
+    <p class="big" id="tag">Give them somewhere to land.</p>
+    <p class="big" id="url">perch — launching spring 2027</p>
+  </div>
+</div>
+<script>
+const tl = anime.createTimeline({ autoplay:false });
+tl.add("#t1", { opacity:[0,1], y:[40,0], duration:900, ease:"outExpo" }, 200)
+  .add("#s1", { opacity:[1,0], duration:500, ease:"inQuad" }, 3900)
+  .add("#glow", { opacity:[0,1], scale:[0.6,1], duration:1500, ease:"outQuad" }, 4600)
+  .add("#floor", { opacity:[0,1], scaleX:[0,1], duration:700, ease:"outExpo" }, 4700)
+  .add("#base", { opacity:[0,1], scaleX:[0.2,1], duration:800, ease:"outExpo" }, 5000)
+  .add("#post", { scaleY:[0,1], duration:1200, ease:"outExpo" }, 5600)
+  .add("#head", { opacity:[0,1], y:[-60,0], duration:900, ease:"outBack" }, 6600)
+  .add("#name", { opacity:[0,1], x:[-40,0], duration:900, ease:"outExpo" }, 7600)
+  .add("#h-line", { scaleY:[0,1], opacity:[0,1], duration:900, ease:"outExpo" }, 10600)
+  .add("#dim", { opacity:[0,1], x:[30,0], duration:900, ease:"outExpo" }, 10700)
+  .add("#s3", { opacity:[1,0], duration:400, ease:"inQuad" }, 15600)
+  .add("#s2", { opacity:[1,0], duration:400, ease:"inQuad" }, 15600)
+  .add("#logo", { opacity:[0,1], scale:[0.85,1], duration:900, ease:"outExpo" }, 16200)
+  .add("#tag", { opacity:[0,1], y:[20,0], duration:800, ease:"outExpo" }, 17200)
+  .add("#url", { opacity:[0,1], duration:800, ease:"outQuad" }, 18200);
+window.__hfAnime = window.__hfAnime || [];
+window.__hfAnime.push(tl);
+</script>
+</body>
+</html>

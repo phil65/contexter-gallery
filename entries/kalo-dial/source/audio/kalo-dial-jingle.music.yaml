@@ -1,0 +1,146 @@
+title: Kalo Dial — Launch Jingle
+bpm: 120
+key: D
+beatsPerBar: 4
+bars: 10
+swing: 0.06
+reverb: 0.28
+delay: 0.16
+delayTime: "3/16"
+delayFeedback: 0.30
+
+tracks:
+  keys:
+    instrument: keys
+    chords: "Dmaj9 - - - | Bm7 - - - | Gmaj7 - - - | A - - -"
+    voiceLeading: true
+    voices: 4
+    gain: 0.38
+    pan: -0.22
+    cutoff: 8500
+    reverb: 0.30
+    delay: 0.12
+
+  pad:
+    instrument: pad
+    chords: "Dmaj9 - - - | Bm7 - - - | Gmaj7 - - - | A - - -"
+    voiceLeading: true
+    voices: 4
+    gain: 0.25
+    pan: 0.18
+    cutoff: 4800
+    reverb: 0.45
+
+  bass:
+    instrument: bass
+    steps: 2
+    pattern: "D2 - . D2 . A2 D2 . | B1 - . B1 . F#2 B1 . | G2 - . G2 . D2 G2 . | A2 - . A2 . E2 A2 ."
+    gain: 0.48
+    pan: 0
+    cutoff: 1200
+    drive: 0.15
+
+  kick:
+    instrument: kick
+    steps: 2
+    pattern: "x . . x . . x ."
+    gain: 0.52
+    pan: 0
+
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x . x [x x] x . x . | x . x [x x] x . x o"
+    gain: 0.36
+    pan: -0.15
+    reverb: 0.14
+
+  snare:
+    instrument: snare
+    steps: 2
+    pattern: ". . . . x . . ."
+    gain: 0.34
+    pan: 0.08
+    reverb: 0.22
+
+  pluck:
+    instrument: pluck
+    steps: 2
+    pattern: "A4 D5 E5 F#5 A5 - . . | F#5 E5 D5 B4 D5 - . . | A4 D5 E5 F#5 B5 - A5 . | F#5 E5 D5 E5 E5 - . ."
+    gain: 0.45
+    pan: 0.12
+    cutoff: 12000
+    reverb: 0.28
+    delay: 0.22
+
+sections:
+  intro:
+    bars: 2
+    include:
+      - keys:
+          chords: "Dmaj9 - - - | Bm7 - - -"
+          gain: [0.34, 0.38]
+          cutoff: {from: 2200, to: 6500, curve: exponential}
+      - pad:
+          chords: "Dmaj9 - - - | Bm7 - - -"
+          gain: [0.18, 0.24]
+          cutoff: {from: 700, to: 3600, curve: exponential}
+      - hat:
+          pattern: "x . x . x [x x] x . | x . x . x [x x] x o"
+          gain: [0.24, 0.32]
+
+  hook:
+    bars: 4
+    include:
+      - keys
+      - pad:
+          sidechain: {source: kick, amount: 0.38, release: 0.16}
+      - bass:
+          sidechain: {source: kick, amount: 0.35, release: 0.14}
+      - kick
+      - hat
+      - snare
+      - pluck
+
+  lift:
+    bars: 4
+    include:
+      - keys:
+          chords: "Dmaj9 - - - | Bm7 - - - | Gmaj7 - A - | Dmaj9 - - -"
+          gain: 0.40
+          cutoff: 11000
+      - pad:
+          chords: "Dmaj9 - - - | Bm7 - - - | Gmaj7 - A - | Dmaj9 - - -"
+          gain: 0.27
+          cutoff: {from: 5000, to: 9000, bars: 3, curve: exponential}
+          sidechain: {source: kick, amount: 0.38, release: 0.16}
+      - bass:
+          pattern: "D2 - . D2 . A2 D2 . | B1 - . B1 . F#2 B1 . | G2 - . G2 A2 - . A2 | D2 - - - - - - -"
+          gain: 0.50
+          cutoff: 1400
+          sidechain: {source: kick, amount: 0.35, release: 0.14}
+      - kick:
+          pattern: "x . . x . . x . | x . . x . . x . | x . . x x . . . | x . . . . . . ."
+          gain: 0.54
+      - hat:
+          pattern: "x [x x] x . x [x x] x . | x [x x] x . x [x x] x o | x [x x] x . x [x x] x . | x . . . . . . ."
+          gain: 0.38
+      - snare:
+          pattern: ". . . . x . . . | . . . . x . . . | . . . . x . . . | . . . . . . . ."
+          gain: 0.36
+      - pluck:
+          pattern: "A4 D5 E5 F#5 A5 - . . | F#5 A5 B5 A5 F#5 - . . | G5 F#5 E5 D5 E5 - F#5 . | D5 - - - - - - -"
+          gain: 0.48
+          cutoff: 14000
+    tracks:
+      arp:
+        instrument: arp
+        steps: 2
+        pattern: "D5 F#5 A5 E5 D5 F#5 A5 E5 | B4 D5 F#5 A5 B4 D5 F#5 A5 | G4 B4 D5 F#5 A4 C#5 E5 A5 | D5 F#5 A5 D6 - - - -"
+        gain: 0.24
+        pan: 0.30
+        cutoff: 12000
+        reverb: 0.38
+        delay: 0.26
+
+arrangement: [intro, hook, lift]

@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0}#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#FFF7E6;color:#123D37;font:700 72px Inter,sans-serif}
+.clip{position:absolute;inset:0;text-align:center}
+h1{font-size:136px;letter-spacing:-7px;margin:32px 0 0}
+p{margin:90px 0 0;letter-spacing:-3px}
+#hero{width:1140px;height:450px;left:70px;top:230px}
+#end{background:#123D37;color:#FFF7E6}
+#end h1{margin-top:210px;color:#F4BE72}#end p{margin:15px;font-size:52px;letter-spacing:-1px}
+i{position:absolute;top:350px;width:80px;height:80px;border-radius:50%;background:#AE4026;box-shadow:inset 0 0 0 12px #123D37}
+i:after{content:"";position:absolute;inset:29px;border-radius:50%;background:#FFF7E6}
+</style><script src="vendor/anime.min.js"></script></head><body>
+<div id="root" data-composition-id="main" data-no-timeline data-width="1280" data-height="720" data-duration="20" data-fps="30">
+<audio data-src="Hook.music.yaml" data-start="0" data-duration="20" data-gain="0.95"></audio>
+<div id="roll" class="clip" data-start="0" data-duration="5" data-track-index="1" data-beat="rolling"><p>There goes the pencil.</p><div style="height:5px;background:#123D37;margin-top:252px"></div><i id="loose" style="left:0"></i></div>
+<div id="reveal" class="clip" data-start="5" data-duration="5" data-track-index="1" data-beat="maple"><h1>Furrow</h1></div>
+<svg id="hero" data-src="Rest.svg" class="clip" data-start="5" data-duration="5" data-track-index="2"></svg>
+<div id="land" class="clip" data-start="10" data-duration="5" data-track-index="1" data-beat="settle"><p>Three places to land.</p>
+<svg width="880" height="160" style="position:absolute;left:200px;top:350px"><path fill="#F4BE72" d="M0 0h100a60 60 0 0 0 120 0h160a60 60 0 0 0 120 0h160a60 60 0 0 0 120 0h100v160H0Z"/></svg>
+<i id="a" style="left:320px;top:330px"></i><i id="b" style="left:600px;top:330px;background:#F4BE72"></i><i id="c" style="left:880px;top:330px"></i></div>
+<div id="end" class="clip" data-start="15" data-duration="5" data-track-index="1" data-beat="signature"><h1>Furrow</h1><p>A maple rest for pencils and brushes.</p></div>
+</div><script>
+const tl=anime.createTimeline({autoplay:false});
+tl.add('#loose',{x:[60,1390],rotate:[0,1900],duration:4850,ease:'inQuad'},0)
+.add('#hero',{y:[480,0],duration:1050,ease:'outExpo'},5000)
+.add('#hero',{scale:[1,1.1],duration:3800,ease:'inOutQuad'},6100)
+.add('#reveal h1',{opacity:[0,1],y:[-50,0],duration:750},5050);
+['a','b','c'].forEach((id,j)=>tl.add('#'+id,{y:[-480,0],duration:800,ease:'outBounce'},10000+j*625));
+tl.add('#land',{scale:[1,1.12],duration:2600},12200)
+.add('#end h1',{y:[60,0],opacity:[0,1],duration:900},15000)
+.add('#end p',{opacity:[0,1],duration:800},15700)
+.add('#end h1',{scale:[1,1.08],duration:2450},17500);
+window.__hfAnime=window.__hfAnime||[];window.__hfAnime.push(tl);
+</script></body></html>

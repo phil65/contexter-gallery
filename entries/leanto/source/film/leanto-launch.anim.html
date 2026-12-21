@@ -1,0 +1,168 @@
+<!doctype html>
+<html data-composition-variables='[{"id":"ground","type":"color","label":"Ground","default":"#1E2226"},{"id":"ink","type":"color","label":"Ink","default":"#F4EFE7"},{"id":"accent","type":"color","label":"Accent","default":"#C4441A"},{"id":"tagline","type":"string","label":"Tagline","default":"Lean back. Cable hidden."}]'>
+<head>
+<meta charset="utf-8" />
+<!-- SPEC
+GOAL:    the viewer sees the Leanto stand built from its own CAD profile, sees why 68 degrees and the hidden cable matter, and leaves with name, tagline, price.
+TIME:    20 s at 30 fps, 1280x720; cuts on the jingle (120 BPM): hook at 4.0 s, phone lands 10.0 s, end card 14.2 s, final chord 18.0 s.
+LOOK:    ground graphite #1E2226 with a local radial light #2A3036 behind the stand; ink sand #F4EFE7; secondary ink alu #B8BEC4;
+         accent ember #C4441A for the lean line, cable, numbers; flame #F26A3D only for the phone screen edge.
+         Display Space Grotesk 700 (not bundled: falls back to Inter 700), 120 px name, 40 to 48 px lines, tracking -1 px; body Inter 22 to 28 px.
+         Medium: technical side elevation in mm at 3.2 px per mm, strokes 0.8 mm alu, filled bead-blasted alu silhouette.
+OBJECTS: the stand side profile (from /files/cad/leanto-stand-right.svg), a phone in side view leaning on the 68 degree face, the cable under the base up through the ledge slot.
+MOTION:  enter outExpo 600 to 900 ms, moves inOutCubic, exits inQuad 300 to 400 ms, staggers 1000 ms for callouts.
+SHOTS:   0 to 3.5 lean line and 68 degree arc draw; kicker reads 2.6 s. 3.4 to 9 CAD outline draws, fills; name at 4.0.
+         9 to 14 phone slides down the face, cable threads, three callouts. 14.2 to 20 logo performed, tagline, specs and price held 3 s.
+BANNED:  glow blobs, neon, linear full-screen gradients, 3D tilt, invented specs.
+-->
+<style>
+  html, body { margin: 0; background: #1E2226; }
+  #root { position: relative; width: 1280px; height: 720px; overflow: hidden;
+          background: var(--ground, #1E2226); color: var(--ink, #F4EFE7);
+          font-family: Inter, sans-serif; }
+  .display { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; letter-spacing: -1px; }
+  #light { position: absolute; inset: 0;
+           background: radial-gradient(520px 420px at 330px 420px, #2A3036 0%, #1E2226 100%); }
+  #camera { position: absolute; inset: 0; transform-origin: 330px 420px; }
+  .stage { position: absolute; left: 96px; top: 80px; width: 768px; height: 576px; overflow: visible; }
+  #cadline path { stroke: #B8BEC4; stroke-width: 0.7; fill: none; }
+  .col { position: absolute; left: 770px; width: 470px; }
+  #kicker { top: 250px; }
+  #kicker p { margin: 0; font-size: 44px; line-height: 1.15; }
+  #kicker .k2 { color: #F26A3D; margin-top: 14px; }
+  #name { top: 210px; }
+  #name .eyebrow { font-size: 22px; letter-spacing: 4px; text-transform: uppercase; color: #B8BEC4; margin: 0 0 6px; }
+  #name h1 { margin: 0; font-size: 124px; line-height: 1; color: #F4EFE7; }
+  #name .sub { margin: 18px 0 0; font-size: 28px; line-height: 1.3; color: #B8BEC4; }
+  #name .bar { width: 72px; height: 6px; background: #C4441A; margin-top: 26px; border-radius: 3px; transform-origin: 0 50%; }
+  #callouts { top: 170px; }
+  .co { display: flex; gap: 20px; margin-bottom: 44px; }
+  .co .num { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #F26A3D; padding-top: 10px; width: 34px; flex-shrink: 0; }
+  .co h3 { margin: 0; font-size: 40px; line-height: 1.1; color: #F4EFE7; }
+  .co p { margin: 8px 0 0; font-size: 22px; line-height: 1.35; color: #B8BEC4; }
+  #endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #logo { width: 390px; height: 96px; overflow: visible; }
+  #logo path { transform-box: fill-box; transform-origin: 0% 100%; }
+  #logo rect { transform-box: fill-box; transform-origin: 50% 50%; }
+  #tagline { margin: 44px 0 0; font-size: 48px; color: #F4EFE7; }
+  #specs { margin: 26px 0 0; font-size: 26px; color: #B8BEC4; letter-spacing: 0.5px; }
+  #specs b { color: #F26A3D; font-weight: 600; }
+  #rule { width: 0; height: 2px; background: #C4441A; margin-top: 30px; }
+</style>
+<script src="vendor/anime.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="20" data-width="1280" data-height="720" data-fps="30">
+  <div id="light"></div>
+
+  <div id="camera" class="clip" data-start="0" data-duration="14.6" data-track-index="1" data-beat="lean">
+    <!-- back layer: desk, lean line, arc, filled silhouette (outline traced from leanto-stand-right.svg, mm) -->
+    <svg id="stageBack" class="stage" viewBox="-70 -175 240 180">
+      <line id="desk" x1="-66" y1="0" x2="140" y2="0" stroke="#B8BEC4" stroke-opacity="0.35" stroke-width="0.6" />
+      <path id="silhouette" fill-rule="evenodd" fill="#B8BEC4" opacity="0"
+        d="M-42 0 L42 0 Q45 0 45 -3 L45 -9.8 L34.4 -106.2 Q33.6 -110 30.3 -110.6 L25.2 -111.5 Q22 -111.8 20.8 -109 L-15.5 -19.25 Q-16.2 -18 -17.35 -18 L-28 -18 Q-30 -18 -30 -20 L-30 -25.5 Q-30 -27 -31.5 -27 L-36.7 -27 Q-38 -27 -38.5 -25.8 L-44.8 -10.5 Q-45 -10 -45 -9.4 L-45 -3 Q-45 0 -42 0 Z M15.2 -78.9 L-8.2 -20.9 Q-9.5 -14 -3.6 -14 L31.5 -14 Q36.7 -14 36.4 -19.5 L30.5 -77.5 Q30 -82 25.5 -82 L19.8 -82 Q16.5 -82 15.2 -78.9 Z" />
+      <path id="sheen" fill="none" stroke="#F4EFE7" stroke-width="0.9" stroke-linecap="round" opacity="0"
+        d="M-15.5 -19.25 L20.8 -109" />
+      <line id="leanline" x1="-23.3" y1="0" x2="40.4" y2="-157.5" stroke="#C4441A" stroke-width="1.4" stroke-linecap="round" />
+      <path id="arc" d="M6.7 0 A30 30 0 0 0 -12.06 -27.8" fill="none" stroke="#F26A3D" stroke-width="0.9" />
+      <text id="deg" x="9" y="-22" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="11" fill="#F26A3D" opacity="0">68°</text>
+    </svg>
+    <!-- the CAD side view itself, restyled (alu strokes), drawn on -->
+    <svg id="cadline" data-src="../cad/leanto-stand-right.svg" class="clip stage" data-start="3.4" data-duration="11.2" data-track-index="2" data-beat="outline" viewBox="-70 -175 240 180" width="768" height="576"></svg>
+    <!-- front layer: cable and phone -->
+    <svg id="stageFront" class="stage" viewBox="-70 -175 240 180">
+      <path id="cable" fill="none" stroke="#C4441A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+        d="M128 -1.2 L52 -1.2 C44 -1.2 40 -5.5 32 -5.5 L-14 -5.5 C-19 -5.5 -21 -8 -21 -12 L-21 -19.5" />
+      <g id="phoneMove" opacity="0">
+        <g transform="translate(-16 -18.5) rotate(22)">
+          <rect x="-8" y="-150" width="8" height="150" rx="2" fill="#2B3036" stroke="#F4EFE7" stroke-width="0.6" />
+          <rect x="-8.3" y="-142" width="1.1" height="134" rx="0.5" fill="#F26A3D" />
+          <rect x="-2.6" y="-151.2" width="2.2" height="1.3" fill="#B8BEC4" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div id="kicker" class="clip col display" data-start="0" data-duration="3.6" data-track-index="3">
+    <p class="k1">Every phone has a best angle.</p>
+    <p class="k2">It's 68°.</p>
+  </div>
+
+  <div id="name" class="clip col" data-start="3.6" data-duration="5.6" data-track-index="3" data-beat="name">
+    <p class="eyebrow">Introducing</p>
+    <h1 class="display">Leanto</h1>
+    <p class="sub">The solid aluminium desk stand that leans your phone and hides the cable.</p>
+    <div class="bar"></div>
+  </div>
+
+  <div id="callouts" class="clip col" data-start="9.2" data-duration="5" data-track-index="3" data-beat="features">
+    <div class="co" id="co1"><div class="num">01</div><div><h3 class="display">68° lean</h3><p>Right for calls, recipes and video.</p></div></div>
+    <div class="co" id="co2"><div class="num">02</div><div><h3 class="display">Cable hidden</h3><p>Runs underneath, up through a slot in the ledge.</p></div></div>
+    <div class="co" id="co3"><div class="num">03</div><div><h3 class="display">590 g solid aluminium</h3><p>Recycled, bead-blasted, one piece.</p></div></div>
+  </div>
+
+  <div id="endcard" class="clip" data-start="14.2" data-duration="5.8" data-track-index="4" data-beat="endcard">
+    <svg id="logo" data-src="../brand/leanto-logo-dark.svg" viewBox="0 0 260 64" width="390" height="96"></svg>
+    <p id="tagline" class="display" data-var-text="tagline">Lean back. Cable hidden.</p>
+    <div id="rule"></div>
+    <p id="specs">76 × 90 × 111.5 mm · <b>€49</b> · Spring 2027</p>
+  </div>
+
+  <audio data-src="../sound/leanto-jingle.music.yaml" data-start="0" data-gain="0.8" data-timeline-label="Leanto jingle"></audio>
+</div>
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  const D = (s) => anime.svg.createDrawable(s);
+
+  // 0 - 3.5: the 68 degree lean draws
+  tl.add(D("#desk"), { draw: ["0 0.25", "0 1"], duration: 900, ease: "outCubic" }, 0)
+    .add(D("#leanline"), { draw: ["0 0", "0 1"], duration: 1300, ease: "inOutCubic" }, 300)
+    .add(D("#arc"), { draw: ["0 0", "0 1"], duration: 700, ease: "outCubic" }, 1300)
+    .add("#deg", { opacity: [0, 1], duration: 400, ease: "outQuad" }, 1700)
+    .add("#kicker .k1", { opacity: [0, 1], y: [24, 0], duration: 700, ease: "outExpo" }, 200)
+    .add("#kicker .k2", { opacity: [0, 1], y: [24, 0], duration: 700, ease: "outExpo" }, 1700)
+    .add("#kicker", { opacity: [1, 0], duration: 350, ease: "inQuad" }, 3200)
+    .add(["#arc", "#deg"], { opacity: [1, 0], duration: 400, ease: "inQuad" }, 3300);
+
+  // 3.4 - 9: the CAD outline draws on, then fills
+  tl.add(D("#cadline path"), { draw: ["0 0", "0 1"], duration: 2600, ease: "inOutSine" }, 3400)
+    .add("#leanline", { opacity: [1, 0], duration: 600, ease: "inQuad" }, 5600)
+    .add("#silhouette", { opacity: [0, 1], duration: 1100, ease: "outCubic" }, 5900)
+    .add("#cadline", { opacity: [1, 0.3], duration: 1100, ease: "outCubic" }, 5900)
+    .add("#sheen", { opacity: [0, 0.9], duration: 500, ease: "outQuad" }, 7000)
+    .add(D("#sheen"), { draw: ["0 0", "0 1"], duration: 900, ease: "inOutCubic" }, 7000)
+    .add("#camera", { scale: [1, 1.04], duration: 5000, ease: "inOutSine" }, 3600)
+    .add("#name .eyebrow", { opacity: [0, 1], y: [16, 0], duration: 600, ease: "outExpo" }, 3700)
+    .add("#name h1", { opacity: [0, 1], y: [50, 0], duration: 900, ease: "outExpo" }, 4000)
+    .add("#name .sub", { opacity: [0, 1], y: [20, 0], duration: 700, ease: "outExpo" }, 4700)
+    .add("#name .bar", { scaleX: [0, 1], duration: 600, ease: "outExpo" }, 5200)
+    .add("#name", { opacity: [1, 0], y: [0, -20], duration: 350, ease: "inQuad" }, 8800);
+
+  // 9 - 14: phone slides down the 68 degree face, cable threads, callouts
+  tl.add("#phoneMove", { opacity: [0, 1], duration: 250, ease: "linear" }, 9100)
+    .add("#phoneMove", { x: [56, 0], y: [-139, 0], duration: 900, ease: "outCubic" }, 9100)
+    .add("#sheen", { opacity: [0.9, 0], duration: 300, ease: "linear" }, 9500)
+    .add("#camera", { scale: [1.04, 1], duration: 900, ease: "inOutCubic" }, 9100)
+    .add(D("#cable"), { draw: ["0 0", "0 1"], duration: 1500, ease: "inOutCubic" }, 10300)
+    .add("#co1", { opacity: [0, 1], x: [30, 0], duration: 700, ease: "outExpo" }, 9400)
+    .add("#co2", { opacity: [0, 1], x: [30, 0], duration: 700, ease: "outExpo" }, 10400)
+    .add("#co3", { opacity: [0, 1], x: [30, 0], duration: 700, ease: "outExpo" }, 11400)
+    .add("#callouts", { opacity: [1, 0], duration: 350, ease: "inQuad" }, 13800)
+    .add("#camera", { opacity: [1, 0], scale: [1, 0.95], duration: 450, ease: "inQuad" }, 14000);
+
+  // 14.2 - 20: the logo is performed, then tagline and specs hold
+  tl.add("#logo rect", { scaleX: [0, 1], duration: 500, ease: "outExpo" }, 14300)
+    .add("#logo path", { opacity: [0, 1], duration: 200, ease: "linear" }, 14600)
+    .add("#logo path", { rotate: [24, 0], duration: 800, ease: "outBack(1.6)" }, 14600)
+    .add("#logo text", { opacity: [0, 1], translateX: [-18, 0], duration: 700, ease: "outExpo" }, 15100)
+    .add("#tagline", { opacity: [0, 1], y: [24, 0], duration: 800, ease: "outExpo" }, 15800)
+    .add("#rule", { width: [0, 220], duration: 600, ease: "outExpo" }, 16500)
+    .add("#specs", { opacity: [0, 1], y: [16, 0], duration: 700, ease: "outExpo" }, 16700)
+    .add("#logo", { scale: [1, 1.03], duration: 300, ease: "outQuad" }, 18000)
+    .add("#logo", { scale: [1.03, 1], duration: 600, ease: "inOutSine" }, 18300);
+
+  window.__hfAnime = window.__hfAnime || [];
+  window.__hfAnime.push(tl);
+</script>
+</body>
+</html>

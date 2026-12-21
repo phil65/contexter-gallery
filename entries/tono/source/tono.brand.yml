@@ -1,0 +1,58 @@
+meta:
+  name: Tono
+  description: Passive acoustic phone dock and desk valet crafted from anodized aluminum and molded silicone.
+logo:
+  small: brand/tono-mark.svg
+  medium:
+    light: brand/tono-logo.svg
+    dark: brand/tono-logo-dark.svg
+color:
+  palette:
+    obsidian: "#181A1F"
+    slate: "#272B33"
+    paper: "#F5F3EE"
+    mist: "#E8E4DC"
+    stone: "#555963"
+    silver: "#B8BCC4"
+    terracotta: "#B8431F"
+    copper: "#E06D44"
+    sage: "#2E6F5E"
+    brass: "#C89B54"
+    info: "#365D7D"
+    warning: "#B5741A"
+    danger: "#A83232"
+  foreground: obsidian
+  background: paper
+  primary: terracotta
+  secondary: stone
+  tertiary: sage
+  success: sage
+  info: info
+  warning: warning
+  danger: danger
+  light: paper
+  dark: obsidian
+  link: terracotta
+typography:
+  fonts:
+    - family: Inter
+      source: bunny
+    - family: JetBrains Mono
+      source: bunny
+  base:
+    family: Inter
+    size: 16px
+    weight: 400
+    line-height: 1.45
+    color: obsidian
+  headings:
+    family: Inter
+    weight: 700
+    color: obsidian
+  monospace:
+    family: JetBrains Mono
+    size: 14px
+  link:
+    color: terracotta
+    weight: 600
+    decoration: none

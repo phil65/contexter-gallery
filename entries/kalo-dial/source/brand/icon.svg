@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g id="icon-ring">
+    <circle cx="64" cy="64" r="40" fill="#181A1F" />
+    <circle cx="64" cy="64" r="31.5" fill="none" stroke="#393F4A" stroke-width="4.8" />
+    <path d="M 64 32.5 A 31.5 31.5 0 1 1 32.5 64" fill="none" stroke="#C84B11" stroke-width="5.2" stroke-linecap="round" />
+    <circle cx="64" cy="64" r="23" fill="#F7F5F0" />
+    <rect x="61.6" y="45" width="4.8" height="12.4" rx="2.4" fill="#C84B11" />
+    <circle cx="64" cy="64" r="3.3" fill="#181A1F" />
+  </g>
+</svg>

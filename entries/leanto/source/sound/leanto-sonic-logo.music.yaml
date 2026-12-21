@@ -1,0 +1,40 @@
+# Leanto — sonic logo (3 s: one 6/4 bar at 120 BPM, C major)
+# Hook (from leanto-jingle.music.yaml, bar 3): E5 G5 A5 C6 | B5 A5 G5 D5
+# Logo melody = the hook's first four notes, same pitches, same key: E5 G5 A5 C6
+title: Leanto Sonic Logo
+bpm: 120
+key: C
+beatsPerBar: 6
+bars: 1
+reverb: 0.28
+delay: 0.12
+
+tracks:
+  logo:
+    instrument: pluck
+    steps: 4
+    pattern: "E5 G5 A5 . C6 - - - - - - - - - - - - - - - . . . ."
+    gain: 1.0
+    pan: 0.1
+    delay: 0.2
+  bell:              # keys double, an octave down, for warmth
+    instrument: keys
+    steps: 4
+    pattern: "E4 G4 A4 . C5 - - - - - - - - - - - - - - - . . . ."
+    gain: 0.6
+    pan: -0.1
+  click:             # the "lean" click on the landing note
+    instrument: clap
+    steps: 4
+    pattern: ". . . . x . . . . . . . . . . . . . . . . . . ."
+    gain: 0.25
+  pad:
+    instrument: pad
+    chords: "C - - - - -"
+    voices: 4
+    gain: 0.32
+    cutoff: {from: 600, to: 3500, curve: exponential}
+  sub:
+    instrument: sub
+    pattern: ". . C2 - - - - - - - . ."
+    gain: 0.3

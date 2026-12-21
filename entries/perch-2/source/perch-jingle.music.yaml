@@ -1,0 +1,42 @@
+title: Perch Jingle
+bpm: 128
+key: Am
+beatsPerBar: 4
+bars: 12
+reverb: 0.25
+delay: 0.12
+tracks:
+  pad:
+    instrument: pad
+    chords: "Am - - - | F - - - | C - - - | G - - -"
+    gain: 0.4
+    pan: -0.15
+    reverb: 0.4
+  hook:
+    instrument: pluck
+    steps: 2
+    pattern: "A4 C5 E5 A5 . G5 E5 . | F4 A4 C5 F5 . E5 C5 . | G4 C5 E5 G5 . E5 C5 . | D5 G5 B5 D6 . B5 G5 ."
+    gain: 0.7
+    pan: 0.2
+    delay: 0.25
+  bass:
+    instrument: bass
+    pattern: "A2 . A2 . A2 . A2 . | F2 . F2 . F2 . F2 . | C3 . C3 . C3 . C3 . | G2 . G2 . G2 . G2 ."
+    gain: 0.7
+    fromBar: 3
+  kick:
+    instrument: kick
+    pattern: "x . . . x . . . | x . . . x . . . | x . . . x . . . | x . . . x . . ."
+    gain: 0.75
+    fromBar: 3
+  hat:
+    instrument: hat
+    pattern: "x x x x x x x x"
+    gain: 0.25
+    pan: -0.1
+    fromBar: 5
+  clap:
+    instrument: clap
+    pattern: ". . x . . . x ."
+    gain: 0.4
+    fromBar: 5

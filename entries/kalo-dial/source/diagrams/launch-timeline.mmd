@@ -1,0 +1,34 @@
+---
+title: Kalo Dial — Production & Launch Roadmap
+---
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat %b %Y
+
+    section Concept & Industrial Design
+    Product brainstorm & selection     :done, concept, 2026-10-12, 14d
+    Parametric CAD assembly            :done, cad, after concept, 28d
+    DFM review & tolerance stack       :done, dfm, after cad, 14d
+    Industrial design freeze           :done, milestone, idfreeze, after dfm, 0d
+
+    section Engineering & Tooling
+    CNC EVT prototypes (6061-T6)       :active, crit, evt, 2026-12-07, 28d
+    Hall-effect encoder firmware       :active, fw, 2026-12-14, 35d
+    PC diffuser mold quote & tooling   :crit, mold, after evt, 42d
+    DVT build & reliability testing    :crit, dvt, after mold, 28d
+    PVT pilot & QC sign-off            :crit, pvt, after dvt, 21d
+    Production readiness review        :milestone, prr, after pvt, 0d
+
+    section Brand & Launch Assets
+    Brand identity & SVG logos         :done, brand, 2026-11-02, 21d
+    Sonic identity & jingle            :done, sonic, after brand, 14d
+    Launch film & pitch deck           :done, film, after sonic, 14d
+    Packaging dieline & insert spec    :active, pack, 2026-12-18, 28d
+
+    section Pre-Order & Fulfillment
+    Fulfillment & 3PL onboarding       :ops, after pack, 35d
+    Direct-to-studio pre-order launch  :crit, milestone, preorder, after ops, 0d
+    Pre-order campaign window          :campaign, after preorder, 35d
+    Mass production & anodizing        :crit, mp, after prr, 35d
+    Batch 1 global fulfillment         :ship, after mp, 21d
+    Batch 1 customer delivery          :milestone, shipdone, after ship, 0d

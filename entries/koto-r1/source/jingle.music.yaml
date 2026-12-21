@@ -1,0 +1,121 @@
+title: Koto R1 — Launch Film Jingle
+bpm: 120
+key: Dm
+beatsPerBar: 4
+reverb: 0.28
+delay: 0.16
+delayTime: "3/16"
+delayFeedback: 0.34
+
+sections:
+  intro:
+    bars: 4
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | i - - - | v7 - - -"
+        voiceLeading: true
+        voices: 4
+        cutoff: { from: 420, to: 2400, curve: exponential }
+        gain: 0.32
+        pan: -0.15
+        reverb: 0.45
+
+      bass:
+        instrument: bass
+        steps: 2
+        pattern: "D2 . D2 . D2 . . . | Bb1 . Bb1 . Bb1 . . . | D2 . D2 . D2 . . . | A1 . A1 . A1 . . ."
+        cutoff: { from: 350, to: 900, curve: exponential }
+        gain: 0.54
+
+      hat:
+        instrument: hat
+        steps: 2
+        pattern: "x . x . x . x ."
+        gain: [0.16, 0.2, 0.24, 0.28]
+        pan: -0.12
+
+  hook:
+    bars: 6
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | VI - - - | III - - - | VII - - - | i - - - | VI - - -"
+        voiceLeading: true
+        voices: 4
+        cutoff: 4200
+        sidechain: { source: kick, amount: 0.45, release: 0.16 }
+        gain: 0.32
+        pan: -0.15
+        reverb: 0.4
+
+      bass:
+        instrument: bass
+        steps: 2
+        pattern: "D2 . D2 . D2 . A1 . | Bb1 . Bb1 . Bb1 . F2 . | F2 . F2 . F2 . C2 . | C2 . C2 . A1 . A1 . | D2 . D2 . D2 . A1 . | Bb1 . Bb1 . A1 . . ."
+        sidechain: { source: kick, amount: 0.45, release: 0.14 }
+        drive: 0.25
+        gain: 0.56
+
+      kick:
+        instrument: kick
+        steps: 2
+        pattern: "x . . x x . . . | x . . x x . . ."
+        gain: 0.66
+
+      snare:
+        instrument: snare
+        steps: 2
+        pattern: ". . x . . . x ."
+        gain: 0.42
+
+      hat:
+        instrument: hat
+        steps: 2
+        pattern: "x [x x] x o | x . x [x o]"
+        gain: 0.28
+        pan: -0.12
+
+      hookKeys:
+        instrument: keys
+        steps: 2
+        pattern: "D5 . A5 . G5 . F5 . | D5 - . . . A4 C5 D5 | D5 . A5 . G5 . F5 . | E5 - . . . C5 A4 . | D5 . A5 . G5 . F5 . | D5 - - - . . . ."
+        gain: 0.48
+        pan: 0.22
+        delay: 0.28
+        reverb: 0.35
+
+      hookPluck:
+        instrument: pluck
+        steps: 2
+        pattern: "D5 . A5 . G5 . F5 . | D5 - . . . . . . | D5 . A5 . G5 . F5 . | E5 - . . . . . . | D5 . A5 . G5 . F5 . | D5 - - - . . . ."
+        gain: 0.32
+        pan: -0.18
+        delay: 0.22
+
+  outro:
+    bars: 2
+    tracks:
+      pad:
+        instrument: pad
+        chords: "i - - - | i - - -"
+        voiceLeading: true
+        voices: 4
+        gain: { from: 0.32, to: 0.0, curve: linear }
+        pan: -0.15
+        reverb: 0.55
+
+      bass:
+        instrument: bass
+        steps: 2
+        pattern: "D2 - - - - - - - | D2 - - - . . . ."
+        gain: { from: 0.5, to: 0.0, curve: linear }
+
+      hookKeys:
+        instrument: keys
+        steps: 2
+        pattern: "D5 . A5 . G5 . F5 . | D5 - - - - - - ."
+        gain: { from: 0.46, to: 0.08, curve: linear }
+        pan: 0.22
+        delay: 0.3
+        reverb: 0.5

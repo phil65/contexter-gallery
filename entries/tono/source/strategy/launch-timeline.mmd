@@ -1,0 +1,27 @@
+---
+title: Tono Dock — Launch Roadmap
+---
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %b %d
+
+  section Strategy & Concept
+    Brainstorm & selection        :done, s1, 2026-12-01, 5d
+    Brand system & logo           :done, s2, after s1, 6d
+
+  section Industrial Design
+    Parametric CAD recipe         :done, d1, after s1, 10d
+    Acoustic horn DFM check       :active, d2, after d1, 8d
+    CNC EVT prototypes (5 units)  :d3, after d2, 14d
+    Acoustic SPL bench testing    :d4, after d3, 6d
+
+  section Media & Audio
+    Sonic logo & launch jingle    :done, m1, after s2, 5d
+    20s launch film               :done, m2, after m1, 4d
+    Pitch deck & README handoff   :done, m3, after m2, 2d
+
+  section Production & Launch
+    Tooling & silicone mold       :p1, after d4, 21d
+    Pre-order campaign live       :milestone, p2, after p1, 0d
+    Pilot run (500 units)         :p3, after p2, 28d
+    First customer shipments      :milestone, p4, after p3, 0d

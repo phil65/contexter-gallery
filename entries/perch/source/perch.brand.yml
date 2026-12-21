@@ -1,0 +1,31 @@
+meta:
+  name: Perch
+logo:
+  small: logos/perch-icon.svg
+  medium:
+    light: logos/perch.svg
+    dark: logos/perch-light.svg
+color:
+  palette:
+    ink: "#1B1F2A"
+    cream: "#F6F1E9"
+    coral: "#E8674A"
+    clay: "#B43F24"
+    moss: "#3E6B5C"
+  foreground: ink
+  background: cream
+  primary: clay
+  secondary: moss
+  tertiary: coral
+  dark: ink
+  light: cream
+typography:
+  fonts:
+    - family: Inter
+      source: bunny
+    - family: JetBrains Mono
+      source: bunny
+  base: Inter
+  headings: { family: Inter, weight: 700, color: ink }
+  monospace: JetBrains Mono
+  link: { color: clay, decoration: underline }

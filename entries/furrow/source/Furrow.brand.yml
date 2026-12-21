@@ -1,0 +1,22 @@
+meta:
+  name: Furrow
+logo:
+  small: mark.svg
+  medium: mark.svg
+color:
+  palette:
+    fir: "#123D37"
+    clay: "#AE4026"
+    paper: "#FFF7E6"
+    maple: "#F4BE72"
+  foreground: fir
+  background: paper
+  primary: clay
+  secondary: fir
+  tertiary: maple
+typography:
+  fonts:
+    - family: Inter
+      source: bunny
+  base: Inter
+  headings: {family: Inter, weight: 700, color: fir}

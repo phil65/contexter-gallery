@@ -1,0 +1,15 @@
+---
+title: Perch launch timeline
+---
+gantt
+  dateFormat YYYY-MM-DD
+  section Design
+  CAD model and fit check      :done, cad, 2026-12-01, 10d
+  Brand and logo               :done, brand, 2026-12-05, 7d
+  section Sound and film
+  Jingle and sonic logo        :done, snd, 2026-12-12, 5d
+  Launch film                  :active, film, after snd, 7d
+  section Launch
+  Prototype prints             :proto, 2027-01-12, 10d
+  Pre-orders open              :crit, pre, after proto, 14d
+  Ship first batch             :ship, after pre, 21d

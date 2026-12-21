@@ -1,0 +1,81 @@
+{
+  "type": "collection",
+  "version": 1,
+  "fields": [
+    {
+      "id": "decision",
+      "name": "Decision",
+      "type": "text"
+    },
+    {
+      "id": "why",
+      "name": "Why",
+      "type": "text"
+    },
+    {
+      "id": "date",
+      "name": "Date",
+      "type": "date"
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "select",
+      "options": [
+        {
+          "id": "done",
+          "label": "Done"
+        },
+        {
+          "id": "open",
+          "label": "Open"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "r_2aa61eae",
+      "decision": "Make Perch, a desk headphone hook",
+      "why": "Small, one solid, all sizes in mm, no certification",
+      "date": "2026-12-01",
+      "status": "done"
+    },
+    {
+      "id": "r_df9185ba",
+      "decision": "Brand: ink, cream, coral; Inter and JetBrains Mono",
+      "why": "Coral only on the accent; ink on cream passes contrast",
+      "date": "2026-12-05",
+      "status": "done"
+    },
+    {
+      "id": "r_a911f690",
+      "decision": "Jingle of 20 s, sonic logo of 2.4 s on the same hook",
+      "why": "One melody the brand can be known by",
+      "date": "2026-12-12",
+      "status": "done"
+    },
+    {
+      "id": "r_5f8076ab",
+      "decision": "Print material: PETG for the first run",
+      "why": "Stiffer than PLA, survives a warm desk",
+      "date": "2026-12-20",
+      "status": "open"
+    },
+    {
+      "id": "r_23275fa1",
+      "decision": "Confirm hook load with real headphones",
+      "why": "Target: 600 g without the arm bending",
+      "date": "2026-12-20",
+      "status": "open"
+    }
+  ],
+  "views": [
+    {
+      "id": "all",
+      "name": "All",
+      "kind": "table",
+      "fields": ["decision", "status"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+title: Furrow signature
+bpm: 96
+key: C
+bars: 1
+reverb: 0.16
+delay: 0
+tracks:
+  hook:
+    instrument: pluck
+    gain: 0.62
+    steps: 2
+    pattern: "E5 G5 C6 - - . . ."
+  felt:
+    instrument: keys
+    gain: 0.34
+    chords: "C - - ."

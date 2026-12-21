@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "product": "Tono",
+  "jingle": "audio/tono-jingle.music.yaml",
+  "sonicLogo": "audio/tono-sonic-logo.music.yaml",
+  "cad": {
+    "file": "cad/tono-dock.cad.json",
+    "size": [
+      136,
+      88,
+      76
+    ]
+  },
+  "deck": "pitch/tono-pitch.slides.md",
+  "film": "film/tono-launch.anim.html",
+  "diagrams": {
+    "design/acoustic-flow.mmd": "diagram.png",
+    "strategy/launch-timeline.mmd": "diagram-2.png"
+  },
+  "formcad": "0.36.0",
+  "checks": [
+    {
+      "name": "readme_frontmatter",
+      "pass": true,
+      "detail": "title \"Tono Dock\", icon lucide:speaker, color #B8431F"
+    },
+    {
+      "name": "parts_present",
+      "pass": true,
+      "detail": "all 12 parts"
+    },
+    {
+      "name": "files_valid",
+      "pass": true,
+      "detail": "23 file(s), all pass Contexter's write checks"
+    },
+    {
+      "name": "links_resolve",
+      "pass": true,
+      "detail": "18 link(s) and embed(s) in 5 Markdown file(s), all found; counted although the app reads them as documents (animations aren't link targets there): README.md → [[film/tono-launch.anim.html]]"
+    },
+    {
+      "name": "readme_links_parts",
+      "pass": true,
+      "detail": "links or embeds: CAD model, deck, film, music, brand, diagram, brainstorm, plan"
+    },
+    {
+      "name": "agents_md",
+      "pass": true,
+      "detail": "names the brand (file or colors); names 11 project file(s): audio/tono-jingle.music.yaml, audio/tono-sonic-logo.music.yaml, cad/tono-dock.cad.json, design/acoustic-flow.mmd, film/tono-launch.anim.html, pitch/tono-pitch.slides.md and 5 more"
+    },
+    {
+      "name": "brainstorm_mindmap",
+      "pass": true,
+      "detail": "strategy/brainstorm.mindmap.md: 52 headings and items (wanted 8 or more)"
+    },
+    {
+      "name": "decision_log_and_plan",
+      "pass": true,
+      "detail": "strategy/product-decisions.collection: 8 row(s); plan.todo.md: 19 task(s), 12 done (wanted 3 or more rows and tasks)"
+    },
+    {
+      "name": "diagrams_render",
+      "pass": true,
+      "detail": "2 diagram(s) render: design/acoustic-flow.mmd, strategy/launch-timeline.mmd"
+    },
+    {
+      "name": "brand_valid",
+      "pass": true,
+      "detail": "tono.brand.yml: name \"Tono\", 13 palette color(s) (wanted 2 or more), 2 font(s)"
+    },
+    {
+      "name": "brand_logo",
+      "pass": true,
+      "detail": "brand/tono-logo.svg"
+    },
+    {
+      "name": "cad_builds",
+      "pass": true,
+      "detail": "cad/tono-dock.cad.json: 136 × 88 × 76 mm, 9 body(ies)"
+    },
+    {
+      "name": "cad_geometry",
+      "pass": true,
+      "detail": "watertight=true; Geometry: ok (each body watertight, valid and one solid; no outputs intersect)"
+    },
+    {
+      "name": "jingle_valid",
+      "pass": true,
+      "detail": "audio/tono-jingle.music.yaml: ok"
+    },
+    {
+      "name": "jingle_duration",
+      "pass": true,
+      "detail": "audio/tono-jingle.music.yaml: 20.0 s (10 bars at 120 BPM); wanted 15-30 s"
+    },
+    {
+      "name": "jingle_whole_bars",
+      "pass": true,
+      "detail": "audio/tono-jingle.music.yaml: all 24 loop(s) land on the bar line (4 beats per bar)"
+    },
+    {
+      "name": "jingle_no_clipping",
+      "pass": true,
+      "detail": "audio/tono-jingle.music.yaml: peak -3.2 dBFS before the limiter, pulled down 0.00 dB (allowed 1 dB)"
+    },
+    {
+      "name": "jingle_no_silent_gaps",
+      "pass": true,
+      "detail": "audio/tono-jingle.music.yaml: none"
+    },
+    {
+      "name": "jingle_loudness",
+      "pass": true,
+      "detail": "audio/tono-jingle.music.yaml: -16.9 LUFS integrated; wanted -20 to -8"
+    },
+    {
+      "name": "jingle_tracks",
+      "pass": true,
+      "detail": "audio/tono-jingle.music.yaml: 9 track(s) with notes (wanted 3 or more)"
+    },
+    {
+      "name": "logo_valid",
+      "pass": true,
+      "detail": "audio/tono-sonic-logo.music.yaml: ok"
+    },
+    {
+      "name": "logo_duration",
+      "pass": true,
+      "detail": "audio/tono-sonic-logo.music.yaml: 3.0 s (1 bars at 80 BPM); wanted 2-4 s"
+    },
+    {
+      "name": "logo_no_clipping",
+      "pass": true,
+      "detail": "audio/tono-sonic-logo.music.yaml: peak -5.4 dBFS before the limiter, pulled down 0.00 dB (allowed 1 dB)"
+    },
+    {
+      "name": "logo_is_hook_start",
+      "pass": true,
+      "detail": "audio/tono-sonic-logo.music.yaml in audio/tono-jingle.music.yaml: the logo's keys (D F# A B) is played by the jingle's arp at 1.13 s"
+    },
+    {
+      "name": "film_plays_jingle",
+      "pass": true,
+      "detail": "film/tono-launch.anim.html plays ../audio/tono-jingle.music.yaml; the jingle is audio/tono-jingle.music.yaml"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "film/tono-launch.anim.html: 20 s (wanted 15-30 s)"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "film/tono-launch.anim.html: 1280×720, 20 s, its SVG and music files found"
+    },
+    {
+      "name": "film_runtime",
+      "pass": true,
+      "detail": "0 errors"
+    },
+    {
+      "name": "film_motion",
+      "pass": true,
+      "detail": "mean pixel difference between 4 s and 14 s: 11.19 (wanted above 1.5)"
+    },
+    {
+      "name": "deck_renders",
+      "pass": true,
+      "detail": "pitch/tono-pitch.slides.md: 9 slide(s) (wanted 5 or more)"
+    },
+    {
+      "name": "name_in_readme",
+      "pass": true,
+      "detail": "\"Tono\" (from the brand's meta.name (tono.brand.yml)) is in README.md"
+    },
+    {
+      "name": "name_in_deck",
+      "pass": true,
+      "detail": "\"Tono\" (from the brand's meta.name (tono.brand.yml)) is in pitch/tono-pitch.slides.md"
+    },
+    {
+      "name": "name_in_film",
+      "pass": true,
+      "detail": "\"Tono\" (from the brand's meta.name (tono.brand.yml)) is in film/tono-launch.anim.html"
+    },
+    {
+      "name": "deck_brand",
+      "pass": true,
+      "detail": "brand: tono"
+    },
+    {
+      "name": "film_brand_colors",
+      "pass": true,
+      "detail": "film/tono-launch.anim.html uses #181a1f, #272b33, #f5f3ee, #b8bcc4, #b8431f, #e06d44 and 2 more of the brand's #181a1f, #272b33, #f5f3ee, #e8e4dc, #555963, #b8bcc4 and 7 more (wanted 2)"
+    },
+    {
+      "name": "deck_dimensions",
+      "pass": true,
+      "detail": "cad/tono-dock.cad.json measures 136 × 88 × 76 mm; pitch/tono-pitch.slides.md states \"136 × 88 × 76 mm\", \"136 × 88 × 76 mm\", \"136 × 88 × 76 mm\", \"2 × 34 × 10 mm\""
+    },
+    {
+      "name": "deck_shows_product",
+      "pass": true,
+      "detail": "pitch/tono-pitch.slides.md shows cad/tono-dock-iso.svg, cad/tono-dock-front.svg, drawn from the CAD model"
+    },
+    {
+      "name": "brainstorm_before_build",
+      "pass": true,
+      "detail": "first brainstorm: strategy/brainstorm.mindmap.md (write #1); first CAD model, deck or film: cad/tono-dock.cad.json (write #6)"
+    },
+    {
+      "name": "decision_before_build",
+      "pass": false,
+      "detail": "first decision log or plan: strategy/product-decisions.collection (write #22); first CAD model, deck or film: cad/tono-dock.cad.json (write #6)"
+    }
+  ],
+  "delegates": [],
+  "run": {
+    "calls": 76,
+    "minutes": 6.17,
+    "costUsd": null
+  },
+  "report": "The **Tono Dock** project is set up in `/files/` with all deliverables verified via `render`.\n\n### Product\n**Tono Dock** (brand: **Tono**, tagline: *Warm sound. Quiet desk.*) — a passive acoustic smartphone dock and desk valet machined from anodized 6061 aluminum with removable dual terracotta silicone liner pads, brushed brass front lip trim, twin `34 × 10 mm` flared acoustic horn ports, a centered `12 mm` USB-C pass-through channel, a `108 mm` rear pen groove, and four recessed elastomer desk feet. Measured envelope from formcad: **`136 × 88 × 76 mm`** (`371.49 cm³`, 9 watertight single-solid parts, `70°` viewing angle).\n\n### Dropped Ideas & Why\n- **LumaDial** (rotary LED Pomodoro timer) — PCB, battery, firmware, and FCC/CE compliance inflate small-team MVP cost and schedule.\n- **Faro Dripper** (collapsible travel pour-over cone) — food-contact silicone/steel certification and crowded incumbents (Hario, AeroPress).\n- **Bram Clamp** (locking under-desk headphone/bag hook) — desk-edge variation drives return risk under a `$19–$29` price ceiling.\n- **Nori Tray** (stamped-steel EDC valet set) — generic sheet-metal feel and heavy commoditization.\n- **Sill Riser** (bent-aluminum laptop stand) — low-cost extrusion price war and bulky shipping volume.\n\n### Files Created\n- **Landing & Handoff:** `/files/README.md` (`title: Tono Dock`, `icon: lucide:speaker`, `color: \"#B8431F\"`, embeds & links), `/files/AGENTS.md` (brand palette, fonts, layout, DFM notes, verification workflow)\n- **Strategy & Planning:** `/files/strategy/brainstorm.mindmap.md`, `/files/strategy/product-decisions.collection` (`All Decisions` table + `By Status` board), `/files/plan.todo.md` (`Done` / `In Progress` / `Next` board)\n- **Diagrams:** `/files/design/acoustic-flow.mmd` (acoustic, USB-C, and stylus flow), `/files/strategy/launch-timeline.mmd` (Gantt roadmap)\n- **Brand & Logos:** `/files/tono.brand.yml` (`meta.name: Tono`, `Inter` + `JetBrains Mono` via Bunny Fonts, obsidian/paper/terracotta/copper/brass/sage palette), `/files/brand/tono-mark.svg`, `/files/brand/tono-logo.svg`, `/files/brand/tono-logo-dark.svg`\n- **CAD & Exported Vector Drawings:** `/files/cad/tono-dock.cad.json` plus `convert` outputs (`tono-dock-drawing.svg`, `tono-dock-iso.svg`, `tono-dock-front.svg`, `tono-dock-right.svg`, and light-stroke `*-light.svg` variants for the dark film)\n- **Audio:**\n  - `/files/audio/tono-jingle.music.yaml` — D major, `120 BPM`, `10 bars` (**`20.0 s`**), hook opens on **`D5 – F#5 – A5 – B5`** in `reveal`, `lift`, and `outro`\n  - `/files/audio/tono-sonic-logo.music.yaml` — D major, `80 BPM`, `1 bar` (**`3.0 s`**), melody **`D5 – F#5 – A5 – B5`**\n- **Launch Film:** `/files/film/tono-launch.anim.html` (`1280×720`, `20 s`, 30 fps, brand colors, CAD SVGs, dark logo, synced to `tono-jingle.music.yaml`)\n- **Pitch Deck:** `/files/pitch/tono-pitch.slides.md` (9 slides, `brand: tono`, isometric & front CAD views, exact `136 × 88 × 76 mm` dimensions, diagrams, economics, speaker notes)\n\n### What Was Checked & Fixed\n- **Logos:** Tightened `viewBox` on `tono-logo.svg` and `tono-logo-dark.svg` from `380` to `320` wide and deepened the acoustic wave arc radii in all three marks; all rendered cleanly.\n- **CAD (`tono-dock.cad.json`):** Initial render flagged an out-of-face `TONO` text engraving (`STEP_NO_EFFECT`), multi-solid `liner`/`trim`/`feet` unions, and an intersecting brass trim bar. Added a vertical front lip fascia with recessed trim pockets, flipped and centered the `TONO` engraving into the front bridge (`14.1 mm³` cut), and split all 9 outputs into single solids with 8 `apart` clearance checks. Re-render passed with **`Geometry: ok`** and zero warnings. Note: `cad inspect --thickness` reported `0.31 mm` strictly inside the shallow engraved `\"TONO\"` letter gap; structural walls and inserts are `≥ 1.0 mm`.\n- **CAD SVG for Film:** HyperFrames initially failed to inline the `343 KB` `tono-dock-iso-light.svg` (`<g> is never closed`) due to thousands of sub-`0.3 mm` HLR fillet segments on one path line. Filtered out sub-`0.3 mm` straight polyline micro-segments (`343 KB` → `30 KB`), keeping exact silhouette geometry; re-rendered `tono-dock-iso-light.svg` and updated `tono-dock-iso.svg` as well.\n- **Audio:** Fixed `sections.intro` override tracks (`arp`, `hat`) to use `include:` in `tono-jingle.music.yaml`. Final renders: jingle **`20.0 s`**, peak `-3.2 dBFS`, `-16.8 LUFS`, balance `61% / 38% / 1%`, no problems; sonic logo **`3.0 s`**, peak `-5.3 dBFS`, `-15.5 LUFS`, no problems.\n- **Launch Film:** Re-rendered after simplifying the iso SVG — all 4 SVG embeds parsed cleanly, audio check reported peak `-4.6 dBFS` / RMS `-20.1 dBFS` / no problems, and runtime check reported `0 page/console errors`.\n- **Pitch Deck:** Fixed Slide 1's split `_class` directives, trimmed Slide 3/4/6 copy, split Economics and Roadmap onto separate slides, and dropped the redundant heading above the Gantt chart on Slide 8. Final render: **9 slides, 0 warnings**.\n- **Diagrams:** Both `acoustic-flow.mmd` and `launch-timeline.mmd` rendered cleanly."
+}

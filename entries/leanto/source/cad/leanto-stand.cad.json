@@ -1,0 +1,96 @@
+{
+  "name": "Leanto phone stand",
+  "params": {
+    "W": 76,
+    "D": 90,
+    "H": 112,
+    "ledge": 14,
+    "lipH": 27,
+    "cableW": 12,
+    "edgeR": 1.5
+  },
+  "paramMeta": {
+    "W": { "min": 60, "max": 110, "step": 1, "label": "Width" },
+    "D": { "min": 84, "max": 110, "step": 1, "label": "Depth" },
+    "H": { "min": 100, "max": 130, "step": 1, "label": "Height" },
+    "ledge": { "min": 10, "max": 18, "step": 0.5, "label": "Phone ledge (case thickness)" },
+    "lipH": { "min": 22, "max": 32, "step": 0.5, "label": "Front lip height" },
+    "cableW": { "min": 8, "max": 16, "step": 0.5, "label": "Cable slot width" },
+    "edgeR": { "min": 0.5, "max": 2, "step": 0.1, "label": "Side edge round" }
+  },
+  "steps": [
+    {
+      "op": "extrude",
+      "id": "body",
+      "distance": "W",
+      "options": { "symmetric": true },
+      "profile": {
+        "plane": { "origin": [0, 0, 0], "x": [0, 1, 0], "y": [0, 0, 1] },
+        "outer": {
+          "kind": "path",
+          "fillet": 3,
+          "points": [
+            ["-D / 2", 0],
+            ["D / 2", 0],
+            { "at": ["D / 2", 10], "fillet": 4 },
+            { "at": ["D / 2 - 11", "H - 2"], "fillet": 5 },
+            { "at": ["D / 2 - 23", "H"], "fillet": 4 },
+            { "at": ["-D / 2 + 15 + ledge", 18], "fillet": 2 },
+            { "at": ["-D / 2 + 15", 18], "fillet": 2 },
+            { "at": ["-D / 2 + 15", "lipH"], "fillet": 1.5 },
+            { "at": ["-D / 2 + 7", "lipH"], "fillet": 2 },
+            ["-D / 2", 10]
+          ]
+        },
+        "holes": [
+          {
+            "kind": "path",
+            "fillet": 5,
+            "points": [
+              ["-D / 2 + 34", 14],
+              ["D / 2 - 8", 14],
+              ["D / 2 - 15", "H - 30"],
+              ["-D / 2 + 34 + (H - 44) * 0.404", "H - 30"]
+            ]
+          }
+        ]
+      },
+      "expect": { "size": ["W", "D", null], "volume": { "approx": 227000, "tol": "5%" }, "solids": 1 }
+    },
+    {
+      "op": "fillet",
+      "id": "soft",
+      "target": "body",
+      "edges": { "of": { "or": ["left", "right"] } },
+      "radius": "edgeR"
+    },
+    {
+      "op": "box",
+      "id": "groove",
+      "size": ["cableW", "D + 2", 6],
+      "origin": [0, 0, -1],
+      "center": [true, true, false]
+    },
+    {
+      "op": "box",
+      "id": "riser",
+      "size": ["cableW", "ledge - 4", 22],
+      "origin": [0, "-D / 2 + 15 + 2 + (ledge - 4) / 2", -1],
+      "center": [true, true, false]
+    },
+    {
+      "op": "subtract",
+      "id": "cabled",
+      "target": "soft",
+      "tool": ["groove", "riser"],
+      "expect": { "size": ["W", "D", null], "solids": 1 }
+    },
+    {
+      "op": "style",
+      "id": "leanto",
+      "target": "cabled",
+      "color": "#B8BEC4",
+      "name": "Leanto stand"
+    }
+  ]
+}

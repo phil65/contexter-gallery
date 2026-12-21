@@ -1,0 +1,556 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"product","type":"string","label":"Product Name","default":"Tono Dock"},
+    {"id":"tagline","type":"string","label":"Tagline","default":"Warm sound. Quiet desk."},
+    {"id":"accent","type":"color","label":"Accent","default":"#E06D44"},
+    {"id":"bg","type":"color","label":"Background","default":"#181A1F"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --bg: #181A1F;
+        --slate: #272B33;
+        --paper: #F5F3EE;
+        --silver: #B8BCC4;
+        --accent: #E06D44;
+        --terracotta: #B8431F;
+        --brass: #C89B54;
+        --sage: #2E6F5E;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: radial-gradient(circle at 72% 46%, #252831 0%, #181A1F 68%);
+        font-family: Inter, sans-serif;
+        color: var(--paper);
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1280px;
+        height: 720px;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 18px 0;
+      }
+      /* Ambient grid accent */
+      #grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(245, 243, 238, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(245, 243, 238, 0.03) 1px, transparent 1px);
+        background-size: 80px 80px;
+        pointer-events: none;
+      }
+      /* Scene 1: Intro */
+      #scene-intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 100px;
+      }
+      #intro-rings {
+        position: absolute;
+        right: -90px;
+        top: 50%;
+        width: 640px;
+        height: 640px;
+        margin-top: -320px;
+        pointer-events: none;
+      }
+      .ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        border-radius: 50%;
+        border: 2px solid rgba(224, 109, 68, 0.35);
+        transform: translate(-50%, -50%);
+      }
+      #r1 { width: 180px; height: 180px; }
+      #r2 { width: 320px; height: 320px; border-color: rgba(224, 109, 68, 0.24); }
+      #r3 { width: 470px; height: 470px; border-color: rgba(200, 155, 84, 0.18); }
+      #intro-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 780px;
+      }
+      #intro-title {
+        font-size: 74px;
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        margin: 0 0 24px 0;
+        color: var(--paper);
+      }
+      #intro-sub {
+        font-size: 26px;
+        font-weight: 400;
+        color: var(--silver);
+        margin: 0;
+        max-width: 620px;
+        line-height: 1.4;
+      }
+      /* Scene 2: Reveal */
+      #reveal-left {
+        position: absolute;
+        left: 88px;
+        top: 196px;
+        width: 510px;
+        z-index: 3;
+      }
+      #reveal-title {
+        font-size: 76px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
+        margin: 0 0 20px 0;
+      }
+      #reveal-desc {
+        font-size: 24px;
+        line-height: 1.45;
+        color: var(--silver);
+        margin: 0;
+      }
+      #reveal-accent-bar {
+        width: 84px;
+        height: 4px;
+        background: var(--accent);
+        margin-top: 30px;
+        border-radius: 2px;
+      }
+      #cad-iso-wrap {
+        position: absolute;
+        right: 68px;
+        top: 90px;
+        width: 600px;
+        height: 540px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(39, 43, 51, 0.72), rgba(24, 26, 31, 0.55));
+        border: 1px solid rgba(245, 243, 238, 0.12);
+        border-radius: 28px;
+        padding: 36px;
+      }
+      #cad-iso {
+        width: 100%;
+        height: 100%;
+      }
+      #iso-label {
+        position: absolute;
+        right: 92px;
+        bottom: 106px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        color: var(--brass);
+        letter-spacing: 0.08em;
+      }
+      /* Scene 3: Specs & Front Elevation */
+      #specs-left {
+        position: absolute;
+        left: 88px;
+        top: 148px;
+        width: 470px;
+      }
+      #specs-title {
+        font-size: 58px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.06;
+        margin: 0 0 34px 0;
+      }
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(245, 243, 238, 0.14);
+      }
+      .spec-k {
+        font-size: 18px;
+        color: var(--silver);
+      }
+      .spec-v {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--paper);
+      }
+      #cad-front-wrap {
+        position: absolute;
+        right: 84px;
+        top: 136px;
+        width: 600px;
+        height: 448px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(39, 43, 51, 0.65);
+        border: 1px solid rgba(224, 109, 68, 0.35);
+        border-radius: 24px;
+        padding: 36px 40px;
+      }
+      #cad-front {
+        width: 100%;
+        height: 316px;
+      }
+      #front-caption {
+        margin-top: 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+      }
+      /* Scene 4: Craft & Materials */
+      #craft-header {
+        position: absolute;
+        left: 88px;
+        top: 86px;
+        max-width: 720px;
+      }
+      #craft-title {
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin: 0;
+        line-height: 1.08;
+      }
+      #material-cards {
+        position: absolute;
+        left: 88px;
+        top: 256px;
+        width: 680px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .mat-card {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        background: rgba(39, 43, 51, 0.85);
+        border: 1px solid rgba(245, 243, 238, 0.12);
+        border-radius: 18px;
+        padding: 22px 28px;
+      }
+      .swatch {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        flex-shrink: 0;
+        border: 1px solid rgba(245, 243, 238, 0.22);
+      }
+      .mat-name {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+      }
+      .mat-sub {
+        font-size: 18px;
+        color: var(--silver);
+        margin: 0;
+      }
+      #cad-right-wrap {
+        position: absolute;
+        right: 84px;
+        top: 150px;
+        width: 396px;
+        height: 430px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(39, 43, 51, 0.55);
+        border: 1px solid rgba(200, 155, 84, 0.35);
+        border-radius: 24px;
+        padding: 32px;
+      }
+      #cad-right {
+        width: 100%;
+        height: 310px;
+      }
+      #right-caption {
+        margin-top: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        color: var(--brass);
+        letter-spacing: 0.1em;
+      }
+      /* Scene 5: Outro */
+      #scene-outro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #outro-pulse {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 240px;
+        height: 240px;
+        margin-left: -120px;
+        margin-top: -120px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        opacity: 0;
+        pointer-events: none;
+      }
+      #brand-logo {
+        width: 380px;
+        height: 142px;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+      }
+      #outro-tagline {
+        font-size: 40px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 0 0 26px 0;
+        color: var(--paper);
+        position: relative;
+        z-index: 2;
+      }
+      #outro-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin: 0;
+        position: relative;
+        z-index: 2;
+      }
+      /* Subtle top bar */
+      #top-bar {
+        position: absolute;
+        left: 88px;
+        right: 88px;
+        top: 38px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 20;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        color: rgba(245, 243, 238, 0.58);
+      }
+      #progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 5px;
+        background: rgba(245, 243, 238, 0.08);
+        z-index: 20;
+      }
+      #progress-fill {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--terracotta), var(--accent), var(--brass));
+        transform-origin: left center;
+      }
+    </style>
+    <script src="vendor/anime.min.js"></script>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-no-timeline
+      data-duration="20"
+      data-width="1280"
+      data-height="720"
+      data-fps="30"
+    >
+      <audio data-src="../audio/tono-jingle.music.yaml" data-start="0" data-duration="20" data-gain="0.88"></audio>
+
+      <div id="grid-overlay"></div>
+      <div id="top-bar">
+        <span>TONO STUDIO · 2026</span>
+        <span>PASSIVE ACOUSTICS</span>
+      </div>
+
+      <!-- Scene 1: Problem & Hook (0 - 4s) -->
+      <div id="scene-intro" class="clip" data-start="0" data-duration="4.2" data-track-index="1" data-beat="intro" data-timeline-label="Hook">
+        <div id="intro-rings">
+          <div id="r1" class="ring"></div>
+          <div id="r2" class="ring"></div>
+          <div id="r3" class="ring"></div>
+        </div>
+        <div id="intro-copy">
+          <p class="eyebrow">01 · The Problem</p>
+          <h1 id="intro-title">Your desk muffles<br/>your sound.</h1>
+          <p id="intro-sub">Bottom-firing phone speakers lose warmth the moment they lie flat. Cables tangle. Pens wander.</p>
+        </div>
+      </div>
+
+      <!-- Scene 2: Hero Reveal (4 - 8s) -->
+      <div id="scene-reveal" class="clip" data-start="4" data-duration="4.2" data-track-index="1" data-beat="reveal" data-timeline-label="Reveal">
+        <div id="reveal-left">
+          <p class="eyebrow">02 · Introducing</p>
+          <h1 id="reveal-title" data-var-text="product">Tono Dock</h1>
+          <p id="reveal-desc">Solid-milled 6061 aluminum phone dock with twin passive acoustic horns and clean rear cable routing.</p>
+          <div id="reveal-accent-bar"></div>
+        </div>
+        <div id="cad-iso-wrap">
+          <svg id="cad-iso" data-src="../cad/tono-dock-iso-light.svg"></svg>
+        </div>
+        <span id="iso-label">ISOMETRIC · 9-PART ASSEMBLY</span>
+      </div>
+
+      <!-- Scene 3: Engineered Specs (8 - 12s) -->
+      <div id="scene-specs" class="clip" data-start="8" data-duration="4.2" data-track-index="1" data-beat="specs" data-timeline-label="Specs">
+        <div id="specs-left">
+          <p class="eyebrow">03 · Precision Geometry</p>
+          <h2 id="specs-title">Shaped for<br/>clarity.</h2>
+          <div class="spec-row" id="sr1">
+            <span class="spec-k">Overall Size</span>
+            <span class="spec-v">136 × 88 × 76 mm</span>
+          </div>
+          <div class="spec-row" id="sr2">
+            <span class="spec-k">Viewing Angle</span>
+            <span class="spec-v">70° Ergonomic</span>
+          </div>
+          <div class="spec-row" id="sr3">
+            <span class="spec-k">Front Horn Ports</span>
+            <span class="spec-v">2 × 34 × 10 mm</span>
+          </div>
+          <div class="spec-row" id="sr4">
+            <span class="spec-k">Power Required</span>
+            <span class="spec-v">0 W · Passive</span>
+          </div>
+        </div>
+        <div id="cad-front-wrap">
+          <svg id="cad-front" data-src="../cad/tono-dock-front-light.svg"></svg>
+          <span id="front-caption">FRONT ELEVATION · USB-C + TWIN HORNS</span>
+        </div>
+      </div>
+
+      <!-- Scene 4: Craft & Materials (12 - 16s) -->
+      <div id="scene-craft" class="clip" data-start="12" data-duration="4.2" data-track-index="1" data-beat="craft" data-timeline-label="Materials">
+        <div id="craft-header">
+          <p class="eyebrow">04 · Material Honesty</p>
+          <h2 id="craft-title">Built to live on your desk.</h2>
+        </div>
+        <div id="material-cards">
+          <div class="mat-card" id="mc1">
+            <div class="swatch" style="background: #272B33;"></div>
+            <div>
+              <p class="mat-name">Obsidian Anodized 6061</p>
+              <p class="mat-sub">Weighted bead-blasted chassis for one-handed docking</p>
+            </div>
+          </div>
+          <div class="mat-card" id="mc2">
+            <div class="swatch" style="background: #B8431F;"></div>
+            <div>
+              <p class="mat-name">Terracotta Silicone Liner</p>
+              <p class="mat-sub">Removable dual pads with speaker pass-through slots</p>
+            </div>
+          </div>
+          <div class="mat-card" id="mc3">
+            <div class="swatch" style="background: #C89B54;"></div>
+            <div>
+              <p class="mat-name">Brushed Brass Lip Trim</p>
+              <p class="mat-sub">Recessed front fascia bars flanking the cable slot</p>
+            </div>
+          </div>
+        </div>
+        <div id="cad-right-wrap">
+          <svg id="cad-right" data-src="../cad/tono-dock-right-light.svg"></svg>
+          <span id="right-caption">SIDE PROFILE · 76 MM HIGH</span>
+        </div>
+      </div>
+
+      <!-- Scene 5: Outro Lockup (16 - 20s) -->
+      <div id="scene-outro" class="clip" data-start="16" data-duration="4" data-track-index="1" data-beat="outro" data-timeline-label="Lockup">
+        <div id="outro-pulse"></div>
+        <svg id="brand-logo" data-src="../brand/tono-logo-dark.svg"></svg>
+        <p id="outro-tagline" data-var-text="tagline">Warm sound. Quiet desk.</p>
+        <p id="outro-meta">TONO DOCK · 136 × 88 × 76 MM · $89</p>
+      </div>
+
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = anime.createTimeline({ autoplay: false });
+
+      // Global subtle progress bar across 20s
+      tl.add("#progress-fill", { scaleX: [0, 1], duration: 20000, ease: "linear" }, 0);
+
+      // Scene 1: Intro (0 - 4000ms) — readable immediately at t=0
+      tl.add("#intro-copy", { opacity: [1, 1], y: [12, 0], duration: 700, ease: "outExpo" }, 0)
+        .add("#r1", { scale: [0.9, 1.18], opacity: [0.55, 0.2], duration: 3600, ease: "inOutSine" }, 0)
+        .add("#r2", { scale: [0.85, 1.12], opacity: [0.35, 0.14], duration: 3600, ease: "inOutSine" }, 150)
+        .add("#r3", { scale: [0.88, 1.08], opacity: [0.22, 0.08], duration: 3600, ease: "inOutSine" }, 300)
+        .add("#intro-copy", { opacity: [1, 0], y: [0, -24], duration: 400, ease: "inQuad" }, 3650);
+
+      // Scene 2: Reveal (4000 - 8000ms)
+      tl.add("#reveal-left", { opacity: [0, 1], x: [-36, 0], duration: 750, ease: "outExpo" }, 4000)
+        .add("#reveal-accent-bar", { scaleX: [0, 1], transformOrigin: "left", duration: 600, ease: "outQuart" }, 4350)
+        .add("#cad-iso-wrap", { opacity: [0, 1], scale: [0.92, 1], y: [26, 0], duration: 850, ease: "outExpo" }, 4050)
+        .add("#iso-label", { opacity: [0, 1], duration: 500, ease: "outQuad" }, 4550)
+        .add("#reveal-left", { opacity: [1, 0], y: [0, -18], duration: 350, ease: "inQuad" }, 7700)
+        .add("#cad-iso-wrap", { opacity: [1, 0], scale: [1, 0.96], duration: 350, ease: "inQuad" }, 7700)
+        .add("#iso-label", { opacity: [1, 0], duration: 300, ease: "inQuad" }, 7700);
+
+      // Scene 3: Specs (8000 - 12000ms)
+      tl.add("#specs-title", { opacity: [0, 1], y: [24, 0], duration: 650, ease: "outExpo" }, 8000)
+        .add("#sr1", { opacity: [0, 1], x: [-20, 0], duration: 450, ease: "outExpo" }, 8250)
+        .add("#sr2", { opacity: [0, 1], x: [-20, 0], duration: 450, ease: "outExpo" }, 8420)
+        .add("#sr3", { opacity: [0, 1], x: [-20, 0], duration: 450, ease: "outExpo" }, 8590)
+        .add("#sr4", { opacity: [0, 1], x: [-20, 0], duration: 450, ease: "outExpo" }, 8760)
+        .add("#cad-front-wrap", { opacity: [0, 1], x: [34, 0], duration: 750, ease: "outExpo" }, 8100)
+        .add("#specs-left", { opacity: [1, 0], y: [0, -18], duration: 350, ease: "inQuad" }, 11700)
+        .add("#cad-front-wrap", { opacity: [1, 0], x: [0, 22], duration: 350, ease: "inQuad" }, 11700);
+
+      // Scene 4: Craft & Materials (12000 - 16000ms)
+      tl.add("#craft-header", { opacity: [0, 1], y: [24, 0], duration: 600, ease: "outExpo" }, 12000)
+        .add("#mc1", { opacity: [0, 1], x: [-26, 0], duration: 520, ease: "outExpo" }, 12220)
+        .add("#mc2", { opacity: [0, 1], x: [-26, 0], duration: 520, ease: "outExpo" }, 12440)
+        .add("#mc3", { opacity: [0, 1], x: [-26, 0], duration: 520, ease: "outExpo" }, 12660)
+        .add("#cad-right-wrap", { opacity: [0, 1], scale: [0.94, 1], y: [22, 0], duration: 750, ease: "outExpo" }, 12180)
+        .add("#craft-header", { opacity: [1, 0], duration: 350, ease: "inQuad" }, 15700)
+        .add("#material-cards", { opacity: [1, 0], y: [0, 16], duration: 350, ease: "inQuad" }, 15700)
+        .add("#cad-right-wrap", { opacity: [1, 0], scale: [1, 0.96], duration: 350, ease: "inQuad" }, 15700);
+
+      // Scene 5: Outro Lockup (16000 - 20000ms)
+      tl.add("#brand-logo", { opacity: [0, 1], scale: [0.9, 1], y: [18, 0], duration: 850, ease: "outExpo" }, 16000)
+        .add("#outro-pulse", { scale: [0.8, 2.35], opacity: [0.55, 0], duration: 2100, ease: "outQuart" }, 16050)
+        .add("#outro-tagline", { opacity: [0, 1], y: [16, 0], duration: 700, ease: "outExpo" }, 16450)
+        .add("#outro-meta", { opacity: [0, 1], y: [12, 0], duration: 600, ease: "outExpo" }, 16900);
+
+      window.__hfAnime = window.__hfAnime || [];
+      window.__hfAnime.push(tl);
+    </script>
+  </body>
+</html>

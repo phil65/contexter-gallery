@@ -1,0 +1,155 @@
+{
+  "type": "collection",
+  "version": 1,
+  "fields": [
+    {
+      "id": "title",
+      "name": "Decision",
+      "type": "text"
+    },
+    {
+      "id": "area",
+      "name": "Area",
+      "type": "select",
+      "options": [
+        { "id": "product", "label": "Product" },
+        { "id": "industrial", "label": "Industrial Design" },
+        { "id": "engineering", "label": "Engineering" },
+        { "id": "brand", "label": "Brand & Sound" },
+        { "id": "gtm", "label": "Go-to-Market" }
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "select",
+      "options": [
+        { "id": "decided", "label": "Decided" },
+        { "id": "validating", "label": "Validating in EVT" },
+        { "id": "proposed", "label": "Proposed" }
+      ]
+    },
+    {
+      "id": "date",
+      "name": "Date",
+      "type": "date"
+    },
+    {
+      "id": "alternatives",
+      "name": "Alternatives Rejected",
+      "type": "text"
+    },
+    {
+      "id": "rationale",
+      "name": "Rationale",
+      "type": "text"
+    },
+    {
+      "id": "tags",
+      "name": "Tags",
+      "type": "tags"
+    }
+  ],
+  "rows": [
+    {
+      "id": "dec-1",
+      "title": "Select Kalo Dial as flagship hardware product",
+      "area": "product",
+      "status": "decided",
+      "date": "2026-10-26",
+      "alternatives": "PuckBench espresso station, LoomRail desk rail, HexPod bit caddy",
+      "rationale": "Solves phone-timer distraction with a single tactile gesture, fits any desk as one universal SKU, and translates cleanly across CAD, brand, sound, and launch film.",
+      "tags": ["strategy", "sku-focus", "core"]
+    },
+    {
+      "id": "dec-2",
+      "title": "6061-T6 CNC anodized aluminum + frosted PC diffuser",
+      "area": "industrial",
+      "status": "decided",
+      "date": "2026-11-10",
+      "alternatives": "Injection-molded ABS enclosure, bead-blasted zinc die-cast body",
+      "rationale": "CNC 6061-T6 delivers weighted desktop presence and tight concentric tolerances without upfront aluminum tooling, while frosted polycarbonate gives uniform 360° amber light diffusion.",
+      "tags": ["dfm", "materials", "cnc"]
+    },
+    {
+      "id": "dec-3",
+      "title": "Screen-free 360° warm amber light arc",
+      "area": "product",
+      "status": "decided",
+      "date": "2026-11-12",
+      "alternatives": "Circular OLED countdown display, e-ink numeral face",
+      "rationale": "Eliminates numeric clock-watching and harsh blue light so remaining time reads peripherally, reinforcing the 'Turn to focus. Nothing else.' promise.",
+      "tags": ["ux", "screen-free", "optics"]
+    },
+    {
+      "id": "dec-4",
+      "title": "Rear flat USB-C landing facet on cylindrical base",
+      "area": "engineering",
+      "status": "validating",
+      "date": "2026-11-24",
+      "alternatives": "Curved wall recessed USB-C cutout, bottom-entry cable channel, magnetic pogo dock",
+      "rationale": "Machining a subtle rear flat lets a standard USB-C plug seat flush and strain-free without lifting the puck or requiring a proprietary charging cable.",
+      "tags": ["usb-c", "cad", "ergonomics"]
+    },
+    {
+      "id": "dec-5",
+      "title": "36-flute rotary crown with magnetic Hall-effect detents",
+      "area": "engineering",
+      "status": "validating",
+      "date": "2026-11-28",
+      "alternatives": "Smooth knurled barrel, mechanical carbon-track rotary encoder",
+      "rationale": "36 flutes give confident finger purchase and visual alignment while contactless magnetic sensing eliminates mechanical switch wear and enables crisp, repeatable 5–60 min steps.",
+      "tags": ["tactile", "encoder", "mechanics"]
+    },
+    {
+      "id": "dec-6",
+      "title": "Obsidian, chalk, and warm amber brand palette",
+      "area": "brand",
+      "status": "decided",
+      "date": "2026-11-18",
+      "alternatives": "Brushed silver + cool cyan tech palette, monochrome matte black",
+      "rationale": "Obsidian (#181A1F) and chalk (#F7F5F0) anchor architectural calm, while warm amber (#C84B11) directly mirrors the physical polycarbonate light-arc glow.",
+      "tags": ["brand", "visual-system", "color"]
+    },
+    {
+      "id": "dec-7",
+      "title": "D-major tactile-click & warm-chime sonic identity",
+      "area": "brand",
+      "status": "decided",
+      "date": "2026-12-04",
+      "alternatives": "Sharp piezo alarm beep, silent-only with no sonic brand mark",
+      "rationale": "An acoustic D-major harmonic motif echoes the precision detent click and pairs with subtle LRA haptic completion cues without startling users out of flow.",
+      "tags": ["audio", "brand", "haptics"]
+    },
+    {
+      "id": "dec-8",
+      "title": "Direct-to-studio pre-order launch before retail",
+      "area": "gtm",
+      "status": "decided",
+      "date": "2026-12-15",
+      "alternatives": "Crowdfunding campaign, immediate boutique retail wholesale",
+      "rationale": "Direct pre-orders preserve hardware margin during Batch 1, fund polycarbonate diffuser tooling with real demand signal, and build direct relationships with design studios and makers.",
+      "tags": ["launch", "pre-order", "pricing"]
+    }
+  ],
+  "views": [
+    {
+      "id": "all",
+      "name": "All Decisions",
+      "kind": "table",
+      "fields": ["title", "area", "status", "date", "alternatives", "rationale", "tags"]
+    },
+    {
+      "id": "by-area",
+      "name": "By Area",
+      "kind": "board",
+      "groupBy": "area"
+    },
+    {
+      "id": "by-status",
+      "name": "By Status",
+      "kind": "board",
+      "groupBy": "status"
+    }
+  ]
+}

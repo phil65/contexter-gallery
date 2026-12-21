@@ -1,0 +1,111 @@
+{
+  "type": "collection",
+  "version": 1,
+  "fields": [
+    { "id": "decision", "name": "Decision", "type": "text" },
+    {
+      "id": "category",
+      "name": "Category",
+      "type": "select",
+      "options": [
+        { "id": "product", "label": "Product" },
+        { "id": "cad", "label": "CAD & Mfg" },
+        { "id": "material", "label": "Material" },
+        { "id": "brand", "label": "Brand & Audio" },
+        { "id": "business", "label": "Pricing & GTM" }
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "type": "select",
+      "options": [
+        { "id": "locked", "label": "Locked" },
+        { "id": "validating", "label": "Validating" },
+        { "id": "proposed", "label": "Proposed" }
+      ]
+    },
+    { "id": "rationale", "name": "Rationale", "type": "text" },
+    { "id": "date", "name": "Date", "type": "date" }
+  ],
+  "rows": [
+    {
+      "id": "d1",
+      "decision": "Select Tono Dock over LumaDial, Faro, Bram, Nori, and Sill",
+      "category": "product",
+      "status": "locked",
+      "rationale": "Zero electronics/certs, clear everyday problem, strong CAD silhouette, and healthy DTC margin.",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "d2",
+      "decision": "Envelope fixed at 136 × 88 × 76 mm with 70° viewing angle",
+      "category": "cad",
+      "status": "locked",
+      "rationale": "Supports wide phones in portrait and landscape while keeping footprint compact on small desks.",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "d3",
+      "decision": "Twin flared front horn ports (34 × 10 mm) flanking central USB-C spine",
+      "category": "cad",
+      "status": "locked",
+      "rationale": "Works for both left- and right-bottom speaker layouts without colliding with charging cable.",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "d4",
+      "decision": "Bead-blasted anodized 6061 aluminum body + terracotta silicone liner + brass trim",
+      "category": "material",
+      "status": "locked",
+      "rationale": "Mass damps resonance and anchors one-handed docking; removable liner protects phone finish.",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "d5",
+      "decision": "Replaceable dual silicone pads instead of glued felt strip",
+      "category": "material",
+      "status": "validating",
+      "rationale": "Press-fit pockets simplify assembly and allow colorway swaps (Terracotta / Sage).",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "d6",
+      "decision": "4-note sonic motif D5–F#5–A5–B5 in D major (120 BPM jingle, 80 BPM logo)",
+      "category": "brand",
+      "status": "locked",
+      "rationale": "Bright Dmaj6 warmth mirrors acoustic clarity and ties sonic logo directly to launch film hook.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "d7",
+      "decision": "Launch retail price $89 USD targeting $21–$24 BOM at 500 units",
+      "category": "business",
+      "status": "proposed",
+      "rationale": "~73% gross DTC margin leaves room for packaging, fulfillment, and creator seeding.",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "d8",
+      "decision": "Check CNC undercut tooling for horizontal horn feed transition",
+      "category": "cad",
+      "status": "validating",
+      "rationale": "Confirm 3-axis + flip setup vs 2-piece bolted base plate before releasing EVT PO.",
+      "date": "2026-12-20"
+    }
+  ],
+  "views": [
+    {
+      "id": "all",
+      "name": "All Decisions",
+      "kind": "table",
+      "fields": ["decision", "category", "status", "date", "rationale"]
+    },
+    {
+      "id": "by-status",
+      "name": "By Status",
+      "kind": "board",
+      "groupBy": "status"
+    }
+  ]
+}

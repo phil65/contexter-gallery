@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 450">
+<title>Furrow · oblique projection of Furrow.scad</title>
+<defs><linearGradient id="cut" x1="0%" y1="0%" x2="100%" y2="0%" gradientTransform="rotate(45 .5 .5)"><stop stop-color="#AE4026"/><stop offset="1" stop-color="#F4BE72"/></linearGradient></defs>
+<g transform="translate(50 195) scale(10)" stroke="#123D37" stroke-width=".34" stroke-linejoin="round">
+<path fill="#123D37" d="M88 0l16 -16v16L88 16Z"/>
+<path fill="#FFF7E6" d="M0 0l16 -16h10L10 0Z M22 0l16 -16h16L38 0Z M50 0l16 -16h16L66 0Z M78 0l16 -16h10L88 0Z"/>
+<path fill="url(#cut)" d="M10 0l16 -16a6 6 0 0 0 12 0l-16 16a6 6 0 0 1 -12 0Z"/>
+<path fill="url(#cut)" d="M38 0l16 -16a6 6 0 0 0 12 0l-16 16a6 6 0 0 1 -12 0Z"/>
+<path fill="url(#cut)" d="M66 0l16 -16a6 6 0 0 0 12 0l-16 16a6 6 0 0 1 -12 0Z"/>
+<path fill="#F4BE72" d="M0 0h10a6 6 0 0 0 12 0h16a6 6 0 0 0 12 0h16a6 6 0 0 0 12 0h10v16H0Z"/>
+</g></svg>

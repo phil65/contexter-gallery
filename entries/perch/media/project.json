@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "product": "Perch",
+  "jingle": "perch-jingle.music.yaml",
+  "sonicLogo": "perch-sonic-logo.music.yaml",
+  "cad": {
+    "file": "perch.cad.json",
+    "size": [
+      60,
+      40,
+      44
+    ]
+  },
+  "deck": "perch-pitch.slides.md",
+  "film": "perch-launch.anim.html",
+  "diagrams": {
+    "perch-timeline.mmd": "diagram.png",
+    "perch-use.mmd": "diagram-2.png"
+  },
+  "formcad": "0.36.0",
+  "checks": [
+    {
+      "name": "readme_frontmatter",
+      "pass": true,
+      "detail": "title \"Perch\", icon lucide:headphones, color #E8674A"
+    },
+    {
+      "name": "parts_present",
+      "pass": true,
+      "detail": "all 12 parts"
+    },
+    {
+      "name": "files_valid",
+      "pass": true,
+      "detail": "18 file(s), all pass Contexter's write checks"
+    },
+    {
+      "name": "links_resolve",
+      "pass": true,
+      "detail": "18 link(s) and embed(s) in 5 Markdown file(s), all found; counted although the app reads them as documents (animations aren't link targets there): README.md → [[perch-launch.anim.html]]"
+    },
+    {
+      "name": "readme_links_parts",
+      "pass": true,
+      "detail": "links or embeds: CAD model, deck, film, music, brand, diagram, brainstorm, plan"
+    },
+    {
+      "name": "agents_md",
+      "pass": true,
+      "detail": "names the brand (file or colors); names 11 project file(s): perch-decisions.collection, perch-ideas.mindmap.md, perch-jingle.music.yaml, perch-launch.anim.html, perch-pitch.slides.md, perch-plan.todo.md and 5 more"
+    },
+    {
+      "name": "brainstorm_mindmap",
+      "pass": true,
+      "detail": "perch-ideas.mindmap.md: 22 headings and items (wanted 8 or more)"
+    },
+    {
+      "name": "decision_log_and_plan",
+      "pass": true,
+      "detail": "perch-decisions.collection: 5 row(s); perch-plan.todo.md: 12 task(s), 5 done (wanted 3 or more rows and tasks)"
+    },
+    {
+      "name": "diagrams_render",
+      "pass": true,
+      "detail": "2 diagram(s) render: perch-timeline.mmd, perch-use.mmd"
+    },
+    {
+      "name": "brand_valid",
+      "pass": true,
+      "detail": "perch.brand.yml: name \"Perch\", 5 palette color(s) (wanted 2 or more), 2 font(s)"
+    },
+    {
+      "name": "brand_logo",
+      "pass": true,
+      "detail": "logos/perch.svg"
+    },
+    {
+      "name": "cad_builds",
+      "pass": true,
+      "detail": "perch.cad.json: 60 × 40 × 44 mm, 1 body(ies)"
+    },
+    {
+      "name": "cad_geometry",
+      "pass": true,
+      "detail": "watertight=true; Geometry: ok (watertight, valid, one solid)"
+    },
+    {
+      "name": "jingle_valid",
+      "pass": true,
+      "detail": "perch-jingle.music.yaml: ok"
+    },
+    {
+      "name": "jingle_duration",
+      "pass": true,
+      "detail": "perch-jingle.music.yaml: 20.0 s (8 bars at 96 BPM); wanted 15-30 s"
+    },
+    {
+      "name": "jingle_whole_bars",
+      "pass": true,
+      "detail": "perch-jingle.music.yaml: all 6 loop(s) land on the bar line (4 beats per bar)"
+    },
+    {
+      "name": "jingle_no_clipping",
+      "pass": true,
+      "detail": "perch-jingle.music.yaml: peak -2.7 dBFS before the limiter, pulled down 0.00 dB (allowed 1 dB)"
+    },
+    {
+      "name": "jingle_no_silent_gaps",
+      "pass": true,
+      "detail": "perch-jingle.music.yaml: none"
+    },
+    {
+      "name": "jingle_loudness",
+      "pass": true,
+      "detail": "perch-jingle.music.yaml: -17.9 LUFS integrated; wanted -20 to -8"
+    },
+    {
+      "name": "jingle_tracks",
+      "pass": true,
+      "detail": "perch-jingle.music.yaml: 6 track(s) with notes (wanted 3 or more)"
+    },
+    {
+      "name": "logo_valid",
+      "pass": true,
+      "detail": "perch-sonic-logo.music.yaml: ok"
+    },
+    {
+      "name": "logo_duration",
+      "pass": true,
+      "detail": "perch-sonic-logo.music.yaml: 2.4 s (1 bars at 100 BPM); wanted 2-4 s"
+    },
+    {
+      "name": "logo_no_clipping",
+      "pass": true,
+      "detail": "perch-sonic-logo.music.yaml: peak -9.1 dBFS before the limiter, pulled down 0.00 dB (allowed 1 dB)"
+    },
+    {
+      "name": "logo_is_hook_start",
+      "pass": true,
+      "detail": "perch-sonic-logo.music.yaml in perch-jingle.music.yaml: the logo's hook (C E G C) is played by the jingle's hook at 0.00 s"
+    },
+    {
+      "name": "film_plays_jingle",
+      "pass": true,
+      "detail": "perch-launch.anim.html plays perch-jingle.music.yaml; the jingle is perch-jingle.music.yaml"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "perch-launch.anim.html: 20 s (wanted 15-30 s)"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "perch-launch.anim.html: 1280×720, 20 s, its SVG and music files found"
+    },
+    {
+      "name": "film_runtime",
+      "pass": true,
+      "detail": "0 errors"
+    },
+    {
+      "name": "film_motion",
+      "pass": true,
+      "detail": "mean pixel difference between 4 s and 14 s: 12.19 (wanted above 1.5)"
+    },
+    {
+      "name": "deck_renders",
+      "pass": true,
+      "detail": "perch-pitch.slides.md: 7 slide(s) (wanted 5 or more)"
+    },
+    {
+      "name": "name_in_readme",
+      "pass": true,
+      "detail": "\"Perch\" (from the brand's meta.name (perch.brand.yml)) is in README.md"
+    },
+    {
+      "name": "name_in_deck",
+      "pass": true,
+      "detail": "\"Perch\" (from the brand's meta.name (perch.brand.yml)) is in perch-pitch.slides.md"
+    },
+    {
+      "name": "name_in_film",
+      "pass": true,
+      "detail": "\"Perch\" (from the brand's meta.name (perch.brand.yml)) is in perch-launch.anim.html"
+    },
+    {
+      "name": "deck_brand",
+      "pass": true,
+      "detail": "brand: perch"
+    },
+    {
+      "name": "film_brand_colors",
+      "pass": true,
+      "detail": "perch-launch.anim.html uses #1b1f2a, #f6f1e9, #e8674a of the brand's #1b1f2a, #f6f1e9, #e8674a, #b43f24, #3e6b5c (wanted 2)"
+    },
+    {
+      "name": "deck_dimensions",
+      "pass": true,
+      "detail": "perch.cad.json measures 60 × 40 × 44 mm; perch-pitch.slides.md states \"60 × 40 × 44 mm\""
+    },
+    {
+      "name": "deck_shows_product",
+      "pass": true,
+      "detail": "perch-pitch.slides.md shows perch-iso.svg, drawn from the CAD model"
+    },
+    {
+      "name": "brainstorm_before_build",
+      "pass": false,
+      "detail": "first brainstorm: perch-ideas.mindmap.md (write #12); first CAD model, deck or film: perch.cad.json (write #1)"
+    },
+    {
+      "name": "decision_before_build",
+      "pass": false,
+      "detail": "first decision log or plan: perch-decisions.collection (write #15); first CAD model, deck or film: perch.cad.json (write #1)"
+    }
+  ],
+  "delegates": [],
+  "run": {
+    "calls": 51,
+    "minutes": 3.43,
+    "costUsd": 0.13
+  },
+  "report": "I've read the format guides. Product choice first, then the parts. My pick is **Perch**, a desk headphone hook. The rejected ideas are below in the report.The base model is clean: 60 × 40 × 44 mm, one watertight solid. Next the brand and logos.Now the sound. The jingle is 8 bars at 96 bpm (20 s). Its hook opens C5 E5 G5 C6, and the sonic logo uses those same notes in the same key.The jingle is at -17.8 LUFS, which is fine. The sonic logo is quiet at -25 LUFS, so I'll raise its gains.The sonic logo now sits at -19 LUFS. Next I'll draw the product picture from the model, which the film and deck both use.The iso drawing is a line drawing, so I'll show it on a cream card in the film and use it on a light slide. Now the launch film.The film builds with no errors and the audio check passes. The contact sheet is taken just after each beat, so I'll look closer at the product scene and the second line of the opener.The film's scenes read well at full size: the problem line, the product drawing on its cream card, and the payoff. Now the planning files: the mind map, the diagrams, and the decision log.Now the pitch deck: six slides in the Perch brand, with the model picture, the overall size and live embeds of the diagrams and the decision table.The render flags two things: the caption on slide 3 is cut off, and the decision table on slide 6 runs into the margin. I'll put the size line above the picture and narrow the table's view to two columns.The sed edit went wrong: it duplicated the picture lines, and the collection file had been reformatted so the pattern didn't match. I'll fix both with exact edits.Slide 3 is still 12 px over. I'll fold the size into the heading, which frees the space the caption line took.The picture now fits, but the checker still reports it crowds the bottom margin. I'll reduce the SVG's drawn height a little, since the film sets its own size and is unaffected.Changing the SVG's root size had no effect on the embed. I'll try a standard Markdown image with a Marp width instead.A plain relative Markdown image doesn't load in the deck. I'll restore the live embed and try a slide-scoped style to cap its height.The embed now takes its size from the SVG's root attributes, so I'll restore the original size there and keep the height cap.The picture now fits with no warning, but it is smaller than it should be. I'll raise the cap and check again.The deck now renders with no warnings. Next the two landing files: the README with frontmatter and embeds, and the AGENTS.md brand rules.One line in AGENTS.md is garbled (\"about five slides a point\"). I'll correct it, then render the remaining files.The render tool doesn't take Markdown, mind maps, or to-do files, so I'll check those by reading them back and validate the JSON files with jq.The Perch project is in `/files/`. It has a CAD model, brand, jingle and sonic logo, launch film, pitch deck, diagrams, and the planning files.\n\n**Product: Perch, a desk headphone hook.** It is one solid part that screws to a desk edge or shelf with two M4 screws. Headphones hang on the arm and the cable hangs free. Overall size is **60 × 40 × 44 mm** as the model measures it.\n\n**Why it:** it is small and complete, with no moving parts. Every size is a number in mm. It needs no regulated materials or certification, and it can be printed and tested in a week.\n\n**Ideas dropped:**\n- **Tidyrail**, an under-desk cable tray: needs many sizes to fit different desks.\n- **Sprout**, a self-watering planter insert: needs water-seal and plant-safe material testing.\n- **Brewmate**, a pour-over stand: food-contact materials and heat resistance to certify.\n- **Clip-On**, a bike light mount: road-safety tests before any sale.\n- **Lanyard Lock**, a keyring clip: too cheap to earn a margin at small volumes.\n\n**Files:**\n- `README.md`: landing page with frontmatter (title, icon, color, brand). It embeds the film and the use diagram, and links the CAD model, deck, music, brand, mind map, decision log, plan and timeline.\n- `AGENTS.md`: brand rules, a file map, and checks before handing off.\n- `perch-ideas.mindmap.md`: the ideas and how Perch was chosen.\n- `perch-use.mmd`, `perch-timeline.mmd`: a usage flowchart and a launch Gantt.\n- `perch-decisions.collection`: five logged decisions, with reasons and status.\n- `perch-plan.todo.md`: a board of done, in-progress and to-do items.\n- `perch.brand.yml` with `logos/perch.svg`, `perch-light.svg`, `perch-icon.svg`: ink, cream, coral, clay and moss; Inter and JetBrains Mono.\n- `perch.cad.json`: the parametric model, with sliders for each dimension.\n- `perch-iso.svg`, `perch-drawing.svg`: drawings generated from the model. `perch-drawing.svg` isn't used anywhere yet.\n- `perch-jingle.music.yaml`: 20 s, 96 bpm, in C. The hook opens C5 E5 G5 C6.\n- `perch-sonic-logo.music.yaml`: 2.4 s, the same four notes in the same key.\n- `perch-launch.anim.html`: 20 s at 1280 × 720, in brand colours, with the jingle as its soundtrack.\n- `perch-pitch.slides.md`: seven slides in the Perch theme, with speaker notes. The product slide shows the model drawing and \"60 × 40 × 44 mm\" in its heading.\n\n**What I checked and fixed:**\n- **CAD:** clean on the first render, one watertight solid at 60 × 40 × 44 mm.\n- **Jingle:** 20.0 s at -17.8 LUFS, no problems.\n- **Sonic logo:** came out at -25 LUFS, too quiet. I raised its gains to -19.2 LUFS.\n- **Film:** no errors or runtime problems. I checked frames at 1.2, 9.5, 11.5 and 15 s. The layout holds, and the product scene reads at full size.\n- **Deck, slide 3:** the caption was cut off. I moved the size into the heading, then capped the drawing's height with a slide-scoped style to clear the bottom-margin warning.\n- **Deck, slide 6:** the decision table ran into the margin. I narrowed the table view to two columns.\n- **My own slips:** one sed edit duplicated lines on slide 3, and a sentence in AGENTS.md came out garbled. Both are fixed.\n\n**Not checked by render:** `render` doesn't take Markdown, mind-map, to-do or collection files, so I checked those by reading them back. The collection's JSON parses.\n\n**Caveats:**\n- The sonic logo is not in the film. The film plays the jingle, and the sonic logo would collide with its end.\n- The CAD model has no `expect` checks on its steps.\n- The drawings are generated from the model. Regenerate them after any model change, as AGENTS.md says."
+}

@@ -1,0 +1,36 @@
+---
+title: Tono Dock — Acoustic & Cable Routing Flow
+---
+flowchart LR
+  subgraph Phone["Smartphone (Portrait or Landscape)"]
+    SPK["Bottom-Firing Speakers"]
+    USB["USB-C Charge Port"]
+  end
+
+  subgraph Cradle["70° Anodized Cradle"]
+    LINER["Terracotta Silicone Liner\n(Dual Acoustic Cutouts)"]
+    NOTCH["Center Lip Notch\n(12 mm Slot)"]
+  end
+
+  subgraph Chassis["Machined 6061 Aluminum Body"]
+    HORN["Twin Flared Acoustic Horns\n(34 × 10 mm Front Ports)"]
+    VERT["Vertical Drop Duct\n& Underside Channel"]
+    PEN["Rear Valet Ledge\n(108 mm Pen Groove)"]
+  end
+
+  subgraph Desk["Desk Experience"]
+    SOUND["Warm Forward Sound\nDirected Toward Listener"]
+    CORD["Hidden Rear Cable Exit\n(Zero Front Clutter)"]
+    STYLUS["Resting Pen / Stylus"]
+  end
+
+  SPK --> LINER --> HORN --> SOUND
+  USB --> NOTCH --> VERT --> CORD
+  PEN --> STYLUS
+
+  classDef accent fill:#B8431F,stroke:#181A1F,color:#F5F3EE
+  classDef body fill:#272B33,stroke:#C89B54,color:#F5F3EE
+  classDef out fill:#2E6F5E,stroke:#181A1F,color:#F5F3EE
+  class LINER,NOTCH accent
+  class HORN,VERT,PEN body
+  class SOUND,CORD,STYLUS out
