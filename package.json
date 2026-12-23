@@ -13,6 +13,9 @@
     "preview": "bun --bun astro preview",
     "import": "bun run scripts/import.ts",
     "typecheck": "bun --bun astro sync && bun check --runExternalCode",
+    "lint": "bun lint --no-script --max-warnings=0 src scripts test astro.config.mjs",
+    "fmt": "bun fmt --no-script src scripts test astro.config.mjs",
+    "fmt:check": "bun fmt --no-script --check src scripts test astro.config.mjs",
     "test": "bun test"
   },
   "dependencies": {

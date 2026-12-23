@@ -180,7 +180,9 @@ export function resolveProjectRef(target: string, from: string, files: ReadonlyS
   let t = target.trim();
   try {
     t = decodeURI(t);
-  } catch {}
+  } catch {
+    // not URI-encoded: keep it as written
+  }
   t = t.replace(/[#?].*$/, "");
   if (!t) return null;
   const candidates: string[] = [];

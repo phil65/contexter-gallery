@@ -331,7 +331,9 @@ export function copyProjectRun(
       const t = parseMusicJson(readFileSync(join(artifactsDir, timelineName), "utf8"));
       copyArtifact(timelineName);
       if (t.audio) copyArtifact(basename(t.audio));
-    } catch {}
+    } catch {
+      // no valid timeline: nothing to copy
+    }
   }
 
   // Diagrams: the eval renders the first three in sorted order as diagram.png, diagram-2.png, ...

@@ -46,8 +46,8 @@ export function recompressZip(input: Uint8Array): Uint8Array {
 
     let outMethod = method;
     let outData: Uint8Array = raw;
-    let outUncomp = compSize;
-    let outCrc = crc32(raw);
+    const outUncomp = compSize;
+    const outCrc = crc32(raw);
 
     if (method === 0 && raw.length > 64) {
       const deflated = deflateRawSync(raw, { level: 9 });

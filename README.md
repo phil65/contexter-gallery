@@ -46,6 +46,8 @@ bun run prepare:entries          # entries/ -> public/built/ + public/index.json
 bun run dev                      # local Astro dev server
 bun run build                    # prepare:entries + astro build -> dist/
 bun run typecheck                # astro sync + bun check (.astro files too)
+bun run lint                     # bun lint (own .ts files; .astro is not supported yet)
+bun run fmt                      # bun fmt, never on entries/ (fmt:check only checks)
 bun test                         # unit tests
 
 # Importers
