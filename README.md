@@ -45,7 +45,7 @@ bun install
 bun run prepare:entries          # entries/ -> public/built/ + public/index.json (cached in .cache/build/)
 bun run dev                      # local Astro dev server
 bun run build                    # prepare:entries + astro build -> dist/
-bun run typecheck                # astro check + tsc --noEmit
+bun run typecheck                # astro sync + bun check (.astro files too)
 bun test                         # unit tests
 
 # Importers

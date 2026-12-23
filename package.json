@@ -12,19 +12,18 @@
     "build:site": "bun --bun astro build",
     "preview": "bun --bun astro preview",
     "import": "bun run scripts/import.ts",
-    "typecheck": "bun --bun astro check && bun --bun tsc --noEmit",
+    "typecheck": "bun --bun astro sync && bun check --runExternalCode",
     "test": "bun test"
   },
   "dependencies": {
-    "astro": "^7.5.2",
-    "marked": "^18.4.2",
+    "astro": "^7.5.3",
+    "marked": "^18.4.4",
     "parse5": "^8.1.1",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@types/bun": "^1.4.5",
-    "playwright-core": "^1.66.0",
-    "typescript": "^6.0.0"
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@types/bun": "^1.5.0",
+    "playwright-core": "^1.66.1"
   }
 }
