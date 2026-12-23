@@ -110,7 +110,10 @@ export function readmeSummary(body: string): string | null {
     .find((b) => b && !/^(#|\||!\[|>|[-*+]\s|\d+[.)]\s|<)/.test(b));
   if (!block) return null;
   const plain = block
-    .replace(/!?\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g, (_a, target: string, alias?: string) => alias?.trim() || target.trim())
+    .replace(
+      /!?\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g,
+      (_a, target: string, alias?: string) => alias?.trim() || target.trim(),
+    )
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/[*_`]/g, "")
     .replace(/\s+/g, " ")
@@ -150,8 +153,7 @@ const COLOR_ROLES = [
   "dark",
 ] as const;
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 export function folderOf(path: string): string {
   const at = path.lastIndexOf("/");
@@ -214,7 +216,7 @@ export function parseBrand(text: string, file: string, files: ReadonlySet<string
   }
   const d = isRecord(doc) ? doc : {};
   const meta = isRecord(d.meta) ? d.meta : {};
-  const name = optStr(meta.name) ?? (isRecord(meta.name) ? optStr(meta.name.full) ?? optStr(meta.name.short) : null);
+  const name = optStr(meta.name) ?? (isRecord(meta.name) ? (optStr(meta.name.full) ?? optStr(meta.name.short)) : null);
 
   const color = isRecord(d.color) ? d.color : {};
   const palette = isRecord(color.palette) ? color.palette : {};
@@ -433,7 +435,9 @@ export function parseProjectManifest(input: string | unknown): ProjectManifest {
   }
   if (!isRecord(data)) throw new ProjectParseError("project.json: must be an object");
   if (data.format !== PROJECT_JSON_FORMAT) {
-    throw new ProjectParseError(`project.json: format must be ${PROJECT_JSON_FORMAT} (got ${JSON.stringify(data.format)})`);
+    throw new ProjectParseError(
+      `project.json: format must be ${PROJECT_JSON_FORMAT} (got ${JSON.stringify(data.format)})`,
+    );
   }
   const product = optStr(data.product);
   if (!product) throw new ProjectParseError("project.json: needs `product`");

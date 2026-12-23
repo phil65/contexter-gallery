@@ -345,7 +345,10 @@ export function copyProjectRun(
 
   const cadFile = checkedFile(checks, "cad_builds", fileSet) ?? (parts.cads.length === 1 ? parts.cads[0]! : null);
   const cadDetail = checks.find((c) => c.name === "cad_builds")?.detail ?? "";
-  const lastAnswer = [...(run.turns ?? [])].reverse().find((t) => t.answer?.trim())?.answer?.trim();
+  const lastAnswer = [...(run.turns ?? [])]
+    .reverse()
+    .find((t) => t.answer?.trim())
+    ?.answer?.trim();
   const manifest: ProjectManifest = {
     format: PROJECT_JSON_FORMAT,
     product: options.product,
@@ -408,7 +411,9 @@ export function importFromEval(
       // A project is judged as a whole: its failed checks are shown on the page, not a reason
       // to leave it out; a run that broke off (status error) is
       if (digest.status === "error" || checks.total === 0) {
-        console.log(`skip    [project] ${runDir}: the run ${digest.status === "error" ? "broke off" : "has no checks"}`);
+        console.log(
+          `skip    [project] ${runDir}: the run ${digest.status === "error" ? "broke off" : "has no checks"}`,
+        );
         continue;
       }
     } else if (digest.status !== "passed" || checks.total === 0 || checks.passed !== checks.total) continue;
@@ -563,7 +568,14 @@ if (import.meta.main) {
 
   const entriesDir = resolve(values.entries);
   if (values["from-slopables"]) {
-    const only = values.only ? new Set(values.only.split(",").map((s) => s.trim()).filter(Boolean)) : undefined;
+    const only = values.only
+      ? new Set(
+          values.only
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+        )
+      : undefined;
     const count = importFromSlopables(values["from-slopables"], entriesDir, only, values.overwrite);
     console.log(`imported ${count} CAD entries from ${values["from-slopables"]}`);
   } else if (values["from-eval"]) {

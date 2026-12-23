@@ -123,9 +123,7 @@ export function createZip(files: { name: string; data: Uint8Array }[]): Uint8Arr
     const crc = crc32(file.data);
     const deflated = deflateRawSync(file.data, { level: 9 });
     const useDeflate = deflated.length < file.data.length;
-    const data = useDeflate
-      ? new Uint8Array(deflated.buffer, deflated.byteOffset, deflated.byteLength)
-      : file.data;
+    const data = useDeflate ? new Uint8Array(deflated.buffer, deflated.byteOffset, deflated.byteLength) : file.data;
     const method = useDeflate ? 8 : 0;
 
     const lfh = new Uint8Array(30 + name.length);

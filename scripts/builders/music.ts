@@ -44,7 +44,9 @@ export async function buildMusicArtifacts(options: {
   if (timeline.audio) {
     const audioPath = join(mediaDir, basename(timeline.audio));
     if (!existsSync(audioPath)) {
-      throw new Error(`${where}: music.json names audio "${timeline.audio}", but media/ has no ${basename(timeline.audio)}`);
+      throw new Error(
+        `${where}: music.json names audio "${timeline.audio}", but media/ has no ${basename(timeline.audio)}`,
+      );
     }
     copyFileSync(audioPath, join(outDir, MUSIC_OUTPUTS.audio));
   }
@@ -57,7 +59,17 @@ export async function buildMusicArtifacts(options: {
   } else if (existsSync(join(mediaDir, "overview.png"))) {
     const overview = join(mediaDir, "overview.png");
     const ffmpeg = (args: string[]) => runCmd(["ffmpeg", "-v", "error", "-y", ...args], outDir, 120_000);
-    await ffmpeg(["-i", overview, "-vf", `scale=${THUMB_WIDTH}:-2:flags=lanczos`, "-c:v", "libwebp", "-quality", "84", MUSIC_OUTPUTS.thumb]);
+    await ffmpeg([
+      "-i",
+      overview,
+      "-vf",
+      `scale=${THUMB_WIDTH}:-2:flags=lanczos`,
+      "-c:v",
+      "libwebp",
+      "-quality",
+      "84",
+      MUSIC_OUTPUTS.thumb,
+    ]);
     await ffmpeg(["-i", overview, "-c:v", "libwebp", "-quality", "90", MUSIC_OUTPUTS.still]);
   }
   return timeline;

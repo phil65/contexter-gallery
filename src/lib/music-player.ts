@@ -85,8 +85,7 @@ export interface SourceSegments {
   tokenSpans: [number, number][];
 }
 
-const escapeHtml = (s: string): string =>
-  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const escapeHtml = (s: string): string => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 /**
  * Splits `text` at every token boundary so each token (`[from, to)`, possibly overlapping or

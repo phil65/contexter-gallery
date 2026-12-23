@@ -91,7 +91,10 @@ async function renderWithPlaywright(options: {
     const seek = async (t: number) => {
       await page.evaluate(async (time) => {
         const w = window as unknown as {
-          __player?: { renderSeek?: (sec: number, opts?: { exact?: boolean }) => Promise<void> | void; seek?: (sec: number) => void };
+          __player?: {
+            renderSeek?: (sec: number, opts?: { exact?: boolean }) => Promise<void> | void;
+            seek?: (sec: number) => void;
+          };
         };
         if (w.__player?.renderSeek) {
           await w.__player.renderSeek(time, { exact: true });
@@ -112,7 +115,7 @@ async function renderWithPlaywright(options: {
     const clipDuration = Math.min(duration, 12);
     const frameCount = Math.max(2, Math.round(clipDuration * videoFps));
     for (let i = 0; i < frameCount; i++) {
-      const t = Math.min(duration - 0.02, (i / videoFps));
+      const t = Math.min(duration - 0.02, i / videoFps);
       await seek(t);
       const name = `f-${String(i).padStart(5, "0")}.jpg`;
       await page.screenshot({ path: join(framesDir, name), type: "jpeg", quality: 90 });

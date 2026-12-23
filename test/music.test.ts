@@ -165,7 +165,12 @@ describe("music player helpers", () => {
       [3, 3],
     ]);
     // Plain text survives untouched when stripped of the spans
-    expect(seg.html.replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">")).toBe(text);
+    expect(
+      seg.html
+        .replace(/<[^>]+>/g, "")
+        .replaceAll("&lt;", "<")
+        .replaceAll("&gt;", ">"),
+    ).toBe(text);
   });
 
   test("formats clock times", () => {
@@ -188,7 +193,18 @@ function writeArtifacts(dir: string, overrides: Record<string, unknown> = {}): v
   writeFileSync(join(dir, "song.wav"), Buffer.from("RIFFfake"));
   writeFileSync(join(dir, "summary.md"), "# Song summary\n");
   if (hasFfmpeg()) {
-    spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x0f172a:s=120x48", "-frames:v", "1", join(dir, "overview.png")]);
+    spawnSync("ffmpeg", [
+      "-v",
+      "error",
+      "-y",
+      "-f",
+      "lavfi",
+      "-i",
+      "color=c=0x0f172a:s=120x48",
+      "-frames:v",
+      "1",
+      join(dir, "overview.png"),
+    ]);
   }
 }
 
@@ -226,12 +242,25 @@ describe("music import and build", () => {
     rmSync(join(badRun, "artifacts", "song.mp3"));
     writeFileSync(
       join(badRun, "digest.json"),
-      JSON.stringify({ experiment_id: "music", task_id: "music-brief", server_id: "local", variant_id: "haiku", repeat: 1, status: "passed", checks: { passed: 1, total: 1 } }),
+      JSON.stringify({
+        experiment_id: "music",
+        task_id: "music-brief",
+        server_id: "local",
+        variant_id: "haiku",
+        repeat: 1,
+        status: "passed",
+        checks: { passed: 1, total: 1 },
+      }),
     );
     mkdirSync(join(results, "judgments"), { recursive: true });
     writeFileSync(
       join(results, "judgments", "music-brief.json"),
-      JSON.stringify({ scores: { "local/sonnet/1": { score: 1, rank: 1, points: { total: 11.6 } }, "local/haiku/1": { score: -1, rank: 2 } } }),
+      JSON.stringify({
+        scores: {
+          "local/sonnet/1": { score: 1, rank: 1, points: { total: 11.6 } },
+          "local/haiku/1": { score: -1, rank: 2 },
+        },
+      }),
     );
 
     const entriesDir = join(root, "entries");
@@ -252,7 +281,14 @@ describe("music import and build", () => {
       kind: "music-brief",
       generator: "contexter@0.99.4",
       prompt: "Write a lo-fi track.",
-      source: { experiment: "music", task: "music-brief", server: "local", variant: "sonnet", repeat: 1, agent: "claude-code sonnet" },
+      source: {
+        experiment: "music",
+        task: "music-brief",
+        server: "local",
+        variant: "sonnet",
+        repeat: 1,
+        agent: "claude-code sonnet",
+      },
       judge: { score: 73, rank: 1, of: 2, points: 12 },
       checks: { passed: 14, total: 14 },
     });

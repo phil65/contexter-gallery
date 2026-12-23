@@ -9,9 +9,7 @@ const ROOT = process.cwd();
 export function loadGalleryIndex(): GalleryIndex {
   const indexPath = resolve(ROOT, "public/index.json");
   if (!existsSync(indexPath)) {
-    throw new Error(
-      `Missing ${indexPath}. Run \`bun run prepare:entries\` before building or developing the site.`,
-    );
+    throw new Error(`Missing ${indexPath}. Run \`bun run prepare:entries\` before building or developing the site.`);
   }
   return JSON.parse(readFileSync(indexPath, "utf8")) as GalleryIndex;
 }

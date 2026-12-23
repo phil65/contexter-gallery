@@ -7,8 +7,10 @@ export function isSafeUrl(url: string): boolean {
   const decoded = url
     .replace(/&#x([0-9a-f]+);?/gi, (_, h: string) => String.fromCodePoint(Number.parseInt(h, 16)))
     .replace(/&#(\d+);?/g, (_, d: string) => String.fromCodePoint(Number(d)))
-    .replace(/&(amp|quot|lt|gt|apos|colon|tab|newline);/gi, (_, n: string) =>
-      ({ amp: "&", quot: '"', lt: "<", gt: ">", apos: "'", colon: ":", tab: "", newline: "" })[n.toLowerCase()] ?? "",
+    .replace(
+      /&(amp|quot|lt|gt|apos|colon|tab|newline);/gi,
+      (_, n: string) =>
+        ({ amp: "&", quot: '"', lt: "<", gt: ">", apos: "'", colon: ":", tab: "", newline: "" })[n.toLowerCase()] ?? "",
     )
     // eslint-disable-next-line no-control-regex -- control characters can hide a scheme
     .replace(/[\u0000-\u0020\u007f-\u009f]/g, "");

@@ -52,7 +52,15 @@ export function parseAnimDetails(html: string): AnimDetails {
   let duration = 0;
   let fps = 30;
   const variables: AnimVariableInfo[] = [];
-  const rawClips: { el: Element; id: string; label: string; startRaw?: string; duration: number; track: number; beat?: string }[] = [];
+  const rawClips: {
+    el: Element;
+    id: string;
+    label: string;
+    startRaw?: string;
+    duration: number;
+    track: number;
+    beat?: string;
+  }[] = [];
   const svgRefs: string[] = [];
 
   const visit = (node: ParentNode) => {
@@ -100,7 +108,7 @@ export function parseAnimDetails(html: string): AnimDetails {
           startRaw: attr(el, "data-start"),
           duration: clipDur,
           track,
-          beat: beatRaw !== undefined ? (beatRaw || id) : undefined,
+          beat: beatRaw !== undefined ? beatRaw || id : undefined,
         });
       }
 
@@ -173,9 +181,8 @@ export function inlineLocalSvgs(html: string, sourceDir: string): string {
                 .join(" ");
               const srcAttrs = innerMatch[1] ?? "";
               const viewBox = /\bviewBox="([^"]+)"/i.exec(srcAttrs)?.[1];
-              const extraVb = viewBox && !el.attrs.some((a) => a.name.toLowerCase() === "viewbox")
-                ? ` viewBox="${viewBox}"`
-                : "";
+              const extraVb =
+                viewBox && !el.attrs.some((a) => a.name.toLowerCase() === "viewbox") ? ` viewBox="${viewBox}"` : "";
               const merged = `<svg ${wrapperAttrs}${extraVb}>${innerMatch[2] ?? ""}</svg>`;
               edits.push({
                 at: el.sourceCodeLocation.startOffset,

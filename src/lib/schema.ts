@@ -414,12 +414,13 @@ export function serializeEntry(meta: EntryMeta, description: string): string {
   return `${FENCE}\n${yamlText}\n${FENCE}\n\n${description.trim()}\n`;
 }
 
-const str = (v: unknown, fallback = ""): string =>
-  typeof v === "string" ? v : v == null ? fallback : String(v);
+const str = (v: unknown, fallback = ""): string => (typeof v === "string" ? v : v == null ? fallback : String(v));
 
 export function toMeta(data: Record<string, unknown>, where: string): EntryMeta {
   if (!isEntryType(data.type)) {
-    throw new Error(`${where}: frontmatter \`type\` must be one of ${ENTRY_TYPE_ORDER.join(", ")} (got "${String(data.type)}")`);
+    throw new Error(
+      `${where}: frontmatter \`type\` must be one of ${ENTRY_TYPE_ORDER.join(", ")} (got "${String(data.type)}")`,
+    );
   }
   for (const key of ["name", "generator"]) {
     if (typeof data[key] !== "string" || !data[key]) {

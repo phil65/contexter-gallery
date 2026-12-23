@@ -174,7 +174,9 @@ pre {
   color: var(--fg-secondary);
   font-size: 0.875rem;
   font-weight: 500;
-  transition: background 140ms ease, color 140ms ease;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
 }
 
 .nav-link:hover {
@@ -197,7 +199,10 @@ pre {
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 500;
-  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background 140ms ease;
 }
 
 .icon-btn:hover {
@@ -218,7 +223,10 @@ pre {
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    transform 120ms ease;
 }
 
 .btn:hover {

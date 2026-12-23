@@ -10,7 +10,16 @@
  * (GLB for the 3D viewer, STEP, 3MF; else the eval's `cad.png` stays the picture), fetches the
  * README's icon from Iconify, and zips the project.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { basename, join } from "node:path";
 import { checkSourceOffsets, type MusicTimeline, parseMusicJson } from "../../src/lib/music-parse.ts";
 import {
@@ -59,7 +68,9 @@ const THUMB_WIDTH = 560;
 export function readProjectManifest(mediaDir: string | undefined, where: string): ProjectManifest {
   const path = mediaDir ? join(mediaDir, PROJECT_MANIFEST) : undefined;
   if (!path || !existsSync(path)) {
-    throw new Error(`${where}: a project entry needs media/${PROJECT_MANIFEST} (written by \`bun run import --from-eval --type project\`)`);
+    throw new Error(
+      `${where}: a project entry needs media/${PROJECT_MANIFEST} (written by \`bun run import --from-eval --type project\`)`,
+    );
   }
   return parseProjectManifest(readFileSync(path, "utf8"));
 }
@@ -155,7 +166,17 @@ export async function buildProjectArtifacts(options: {
     await ffmpeg(["-sseof", "-1", "-i", join(media, "preview.mp4"), "-frames:v", "1", frame]);
   } else if (has("logo.png")) frame = join(media, "logo.png");
   if (frame) {
-    await ffmpeg(["-i", frame, "-vf", `scale=${THUMB_WIDTH}:-2:flags=lanczos`, "-c:v", "libwebp", "-quality", "84", PROJECT_OUTPUTS.thumb]);
+    await ffmpeg([
+      "-i",
+      frame,
+      "-vf",
+      `scale=${THUMB_WIDTH}:-2:flags=lanczos`,
+      "-c:v",
+      "libwebp",
+      "-quality",
+      "84",
+      PROJECT_OUTPUTS.thumb,
+    ]);
     await ffmpeg(["-i", frame, "-c:v", "libwebp", "-quality", "90", PROJECT_OUTPUTS.still]);
     if (frame.startsWith(outDir)) rmSync(frame, { force: true });
   }
@@ -183,7 +204,9 @@ export async function buildProjectArtifacts(options: {
         if (existsSync(join(cadDir, from))) renameSync(join(cadDir, from), join(outDir, to));
       }
     } catch (err) {
-      log(`warn    [project] ${slug}: CAD model didn't build, showing cad.png only: ${err instanceof Error ? err.message.split("\n")[0] : err}`);
+      log(
+        `warn    [project] ${slug}: CAD model didn't build, showing cad.png only: ${err instanceof Error ? err.message.split("\n")[0] : err}`,
+      );
     } finally {
       rmSync(cadDir, { recursive: true, force: true });
     }
@@ -206,7 +229,10 @@ export async function buildProjectArtifacts(options: {
   writeFileSync(
     join(outDir, PROJECT_OUTPUTS.zip),
     createZip(
-      sourceFiles.map((name) => ({ name: `${slug}/${name}`, data: new Uint8Array(readFileSync(join(sourceDir, name))) })),
+      sourceFiles.map((name) => ({
+        name: `${slug}/${name}`,
+        data: new Uint8Array(readFileSync(join(sourceDir, name))),
+      })),
     ),
   );
 }
@@ -217,7 +243,9 @@ function pickBrand(brands: BrandInfo[], readmeBrand: unknown): BrandInfo | null 
     const want = readmeBrand.trim().toLowerCase();
     const match = brands.find(
       (b) =>
-        basename(b.file).toLowerCase().replace(/\.brand\.ya?ml$/, "") === want || b.name?.toLowerCase() === want,
+        basename(b.file)
+          .toLowerCase()
+          .replace(/\.brand\.ya?ml$/, "") === want || b.name?.toLowerCase() === want,
     );
     if (match) return match;
   }

@@ -258,7 +258,9 @@ export async function buildEntries(options: {
           log,
         });
       }
-      const produced = readdirSync(tmp).filter((f) => f !== STAMP && !f.startsWith("_")).sort();
+      const produced = readdirSync(tmp)
+        .filter((f) => f !== STAMP && !f.startsWith("_"))
+        .sort();
       const ms = Math.round(performance.now() - started);
       const stamp: BuildStamp = {
         hash: p.hash,
@@ -339,21 +341,49 @@ export async function buildEntries(options: {
     const downloads: DownloadAsset[] = [];
     if (entry.meta.type === "cad") {
       if (step) downloads.push({ id: "step", label: "STEP", description: "Exact B-Rep for CAD apps", ...step });
-      if (threeMf) downloads.push({ id: "3mf", label: "3MF", description: "Ready for 3D printing slicers", ...threeMf });
+      if (threeMf)
+        downloads.push({ id: "3mf", label: "3MF", description: "Ready for 3D printing slicers", ...threeMf });
       if (glb) downloads.push({ id: "glb", label: "GLB", description: "3D mesh for viewers and the web", ...glb });
     } else if (entry.meta.type === "anim") {
-      if (video) downloads.push({ id: "mp4", label: "MP4 Video", description: "Rendered H.264 preview clip", ...video });
+      if (video)
+        downloads.push({ id: "mp4", label: "MP4 Video", description: "Rendered H.264 preview clip", ...video });
     } else if (entry.meta.type === "music") {
       if (audio) downloads.push({ id: "mp3", label: "MP3", description: "Rendered song, 48 kHz stereo", ...audio });
     } else if (project) {
       const a = project.assets;
-      if (a.zip) downloads.push({ id: "zip", label: "Project (ZIP)", description: `All ${project.files} project files`, ...a.zip });
-      if (video) downloads.push({ id: "mp4", label: "Launch film (MP4)", description: "With the jingle as its soundtrack", ...video });
-      if (audio) downloads.push({ id: "mp3", label: "Jingle (MP3)", description: project.jingle?.title ?? "The jingle", ...audio });
+      if (a.zip)
+        downloads.push({
+          id: "zip",
+          label: "Project (ZIP)",
+          description: `All ${project.files} project files`,
+          ...a.zip,
+        });
+      if (video)
+        downloads.push({
+          id: "mp4",
+          label: "Launch film (MP4)",
+          description: "With the jingle as its soundtrack",
+          ...video,
+        });
+      if (audio)
+        downloads.push({
+          id: "mp3",
+          label: "Jingle (MP3)",
+          description: project.jingle?.title ?? "The jingle",
+          ...audio,
+        });
       const sonic = project.sonicLogo?.audio;
-      if (sonic) downloads.push({ id: "sonic-mp3", label: "Sonic logo (MP3)", description: project.sonicLogo?.title ?? "The sonic logo", ...sonic });
-      if (a.cadStep) downloads.push({ id: "step", label: "CAD (STEP)", description: "Exact B-Rep for CAD apps", ...a.cadStep });
-      if (a.cad3mf) downloads.push({ id: "3mf", label: "CAD (3MF)", description: "Ready for 3D printing slicers", ...a.cad3mf });
+      if (sonic)
+        downloads.push({
+          id: "sonic-mp3",
+          label: "Sonic logo (MP3)",
+          description: project.sonicLogo?.title ?? "The sonic logo",
+          ...sonic,
+        });
+      if (a.cadStep)
+        downloads.push({ id: "step", label: "CAD (STEP)", description: "Exact B-Rep for CAD apps", ...a.cadStep });
+      if (a.cad3mf)
+        downloads.push({ id: "3mf", label: "CAD (3MF)", description: "Ready for 3D printing slicers", ...a.cad3mf });
     }
     const primarySource = sourceFiles.find((f) => f.primary)!;
     downloads.push({
@@ -392,9 +422,7 @@ export async function buildEntries(options: {
       group: entry.meta.group ?? null,
       featured: entry.meta.featured ?? false,
       rating: entry.meta.rating ?? null,
-      model: entry.meta.source
-        ? { variant: entry.meta.source.variant, agent: entry.meta.source.agent ?? null }
-        : null,
+      model: entry.meta.source ? { variant: entry.meta.source.variant, agent: entry.meta.source.agent ?? null } : null,
       source: entry.meta.source ?? null,
       judge: entry.meta.judge ?? null,
       checks: entry.meta.checks ?? null,
@@ -412,10 +440,10 @@ export async function buildEntries(options: {
         ...(project?.assets.cadModel
           ? { viewer: { ...project.assets.cadModel, kind: "glb" as const } }
           : glb
-          ? { viewer: { ...glb, kind: "glb" as const } }
-          : player
-            ? { viewer: { ...player, kind: "player" as const } }
-            : {}),
+            ? { viewer: { ...glb, kind: "glb" as const } }
+            : player
+              ? { viewer: { ...player, kind: "player" as const } }
+              : {}),
         ...(video ? { video } : {}),
         ...(audio ? { audio } : {}),
         ...(timeline ? { timeline } : {}),
@@ -431,9 +459,7 @@ export async function buildEntries(options: {
   // Sort deterministically: featured first, then judge score, then name
   builtEntries.sort(
     (a, b) =>
-      Number(b.featured) - Number(a.featured) ||
-      (b.score ?? -1) - (a.score ?? -1) ||
-      a.name.localeCompare(b.name),
+      Number(b.featured) - Number(a.featured) || (b.score ?? -1) - (a.score ?? -1) || a.name.localeCompare(b.name),
   );
 
   const typesSummary = Object.fromEntries(
@@ -458,7 +484,9 @@ export async function buildEntries(options: {
 
   mkdirSync(join(indexPath, ".."), { recursive: true });
   writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`);
-  log(`wrote ${indexPath} (${index.count} entries: ${ENTRY_TYPE_ORDER.map((t) => `${typesSummary[t].count} ${t}`).join(", ")})`);
+  log(
+    `wrote ${indexPath} (${index.count} entries: ${ENTRY_TYPE_ORDER.map((t) => `${typesSummary[t].count} ${t}`).join(", ")})`,
+  );
   return index;
 }
 

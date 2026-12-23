@@ -64,7 +64,9 @@ describe("project files", () => {
       "```",
     ].join("\n");
     const out = rewriteProjectLinks(md, "README.md", fileSet, (file, embed) =>
-      embed && file.endsWith(".svg") ? { kind: "image", src: `/src/${file}`, href: "#p-brand" } : { kind: "link", href: `#f:${file}` },
+      embed && file.endsWith(".svg")
+        ? { kind: "image", src: `/src/${file}`, href: "#p-brand" }
+        : { kind: "link", href: `#f:${file}` },
     );
     expect(out).toContain("[cad/nook.cad.json](#f:cad/nook.cad.json)");
     expect(out).toContain("[the plan](#f:plan/plan.todo.md)");

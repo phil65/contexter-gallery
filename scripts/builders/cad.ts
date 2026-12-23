@@ -71,7 +71,19 @@ export async function buildCadArtifacts(options: {
   const cli = await ensureFormcad(version, toolsDir);
   const outputs = RAW_OUTPUTS.flatMap((name) => ["-o", join(outDir, name)]);
   await runCmd(
-    ["bun", cli, "build", resolve(sourcePath), "--no-param-check", "--no-trace", ...outputs, "--view", "iso", "--layout", "single"],
+    [
+      "bun",
+      cli,
+      "build",
+      resolve(sourcePath),
+      "--no-param-check",
+      "--no-trace",
+      ...outputs,
+      "--view",
+      "iso",
+      "--layout",
+      "single",
+    ],
     outDir,
   );
 
@@ -79,7 +91,17 @@ export async function buildCadArtifacts(options: {
   if (!existsSync(join(outDir, "still.png"))) {
     throw new Error(`formcad wrote no still.png for ${sourcePath}`);
   }
-  await ffmpeg(["-i", "still.png", "-vf", `${UNFRAME},scale=${THUMB_WIDTH}:-2`, "-c:v", "libwebp", "-quality", "82", "thumb.webp"]);
+  await ffmpeg([
+    "-i",
+    "still.png",
+    "-vf",
+    `${UNFRAME},scale=${THUMB_WIDTH}:-2`,
+    "-c:v",
+    "libwebp",
+    "-quality",
+    "82",
+    "thumb.webp",
+  ]);
   await ffmpeg(["-i", "still.png", "-vf", UNFRAME, "-c:v", "libwebp", "-quality", "86", "still.webp"]);
   if (existsSync(join(outDir, "turntable.apng"))) {
     await ffmpeg([
