@@ -6,7 +6,7 @@
  *    via Playwright Chromium + ffmpeg (or reuses pre-rendered files from `media/` if present).
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { dirname, extname, join, resolve } from "node:path";
 import { buildPlayerHtml, parseAnimDetails } from "../../src/lib/anim-parse.ts";
 import { runCmd } from "./cad.ts";
 
@@ -166,7 +166,7 @@ export async function buildAnimArtifacts(options: {
   const details = parseAnimDetails(html);
 
   // Relative path from `public/built/<slug>/player.html` to `public/vendor/animation/`
-  const playerHtml = buildPlayerHtml(html, sourceDir, "../../vendor/animation/");
+  const playerHtml = buildPlayerHtml(html, sourceDir, "../../vendor/animation/", dirname(sourcePath));
   writeFileSync(join(outDir, "player.html"), playerHtml);
 
   // Reuse pre-rendered media from `entries/<slug>/media/` when provided

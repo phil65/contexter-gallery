@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildPlayerHtml, parseAnimDetails } from "../src/lib/anim-parse.ts";
+import { buildPlayerHtml, inlineLocalSvgs, parseAnimDetails } from "../src/lib/anim-parse.ts";
 import { parseCadDetails } from "../src/lib/cad-parse.ts";
 import { isSafeUrl, renderMarkdown, summarizeMarkdown } from "../src/lib/markdown.ts";
 import { parseFrontmatter, serializeEntry, slugify, toMeta } from "../src/lib/schema.ts";
@@ -98,6 +98,87 @@ describe("anim parser & player html", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  test("inlines SVGs like Contexter: prefixes ids, keeps root attrs and nested SVGs, resolves subfolders", () => {
+    const parent = mkdtempSync(join(tmpdir(), "cg-svg-"));
+    const dir = join(parent, "source");
+    try {
+      mkdirSync(join(dir, "brand"), { recursive: true });
+      mkdirSync(join(dir, "film"), { recursive: true });
+      writeFileSync(
+        join(dir, "clock.svg"),
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <defs><linearGradient id="g"><stop offset="0%" stop-color="#abc"/></linearGradient></defs>
+          <style>#ring { stroke: #def; fill: url(#g); }</style>
+          <circle id="ring" cx="12" cy="12" r="9" style="fill: url(#g)"/>
+          <use href="#ring" xlink:href="#ring"/>
+          <svg x="2"><path d="M0 0h4"/></svg>
+          <path id="hand" d="M12 7v5l3 3"/>
+        </svg>`,
+      );
+      writeFileSync(join(dir, "brand/logo.svg"), `<svg viewBox="0 0 9 9" fill="red"><rect id="b"/></svg>`);
+      writeFileSync(join(parent, "outside.svg"), `<svg viewBox="0 0 1 1"><rect id="bad"/></svg>`);
+
+      const html = `<!doctype html><body>
+        <svg id="clock" stroke-width="3" data-src="clock.svg"></svg>
+        <svg id="logo" data-src="brand/logo.svg"></svg>
+        <svg data-src="brand/logo.svg"></svg>
+        <svg data-src="../outside.svg"></svg>
+      </body>`;
+      const out = inlineLocalSvgs(html, dir);
+
+      // Root attributes preserved, wrapper wins on conflict
+      expect(out).toContain('viewBox="0 0 24 24"');
+      expect(out).toContain('fill="none"');
+      expect(out).toContain('stroke="currentColor"');
+      expect(out).toContain('stroke-width="3"');
+      expect(out).not.toContain('stroke-width="2"');
+
+      // Nested <svg> preserved and trailing sibling not truncated
+      expect(out).toContain('<svg x="2"><path d="M0 0h4"/></svg>');
+      expect(out).toContain('<path id="clock--hand" d="M12 7v5l3 3"/>');
+
+      // IDs and references (url, href, xlink:href, CSS selectors) prefixed; hex colours untouched
+      expect(out).toContain('id="clock--g"');
+      expect(out).toContain('id="clock--ring"');
+      expect(out).toContain('style="fill: url(#clock--g)"');
+      expect(out).toContain('href="#clock--ring"');
+      expect(out).toContain('xlink:href="#clock--ring"');
+      expect(out).toContain("#clock--ring { stroke: #def; fill: url(#clock--g); }");
+
+      // Subfolder resolved, and wrapper without id gets deduplicated filename prefix
+      expect(out).toContain('id="logo--b"');
+      expect(out).toContain('id="logo-2"');
+      expect(out).toContain('id="logo-2--b"');
+
+      // Path traversal outside sourceDir is refused
+      expect(out).not.toContain('id="outside--bad"');
+
+      // Relative resolution from a nested animation folder (`../brand/logo.svg`)
+      const nested = inlineLocalSvgs(
+        `<!doctype html><body><svg id="m" data-src="../brand/logo.svg"></svg></body>`,
+        dir,
+        join(dir, "film"),
+      );
+      expect(nested).toContain('id="m--b"');
+      expect(nested).toContain('fill="red"');
+    } finally {
+      rmSync(parent, { recursive: true, force: true });
+    }
+  });
+
+  test("geneva-mechanism-explainer selectors match its inlined SVG ids", () => {
+    const sourceDir = join(import.meta.dir, "..", "entries", "geneva-mechanism-explainer", "source");
+    const html = readFileSync(join(sourceDir, "geneva-explainer.anim.html"), "utf8");
+    const player = buildPlayerHtml(html, sourceDir, "../../vendor/animation/");
+    expect(player).toContain('id="diagram-svg--driver-crank"');
+    expect(player).toContain('id="diagram-svg--geneva-wheel"');
+    expect(player).toContain('fill="url(#diagram-svg--wheelGrad)"');
+    expect(player).toContain('fill="url(#diagram-svg--driverGrad)"');
+    expect(player).toContain('fill="none"');
+    expect(player).toContain('"#diagram-svg--driver-crank"');
+    expect(player).toContain('"#diagram-svg--geneva-wheel"');
   });
 });
 
