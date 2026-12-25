@@ -55,14 +55,17 @@ describe("project files", () => {
     expect(resolveProjectRef("nook-launch.anim.html", "README.md", fileSet)).toBe("film/nook-launch.anim.html");
     expect(resolveProjectRef("film/nook-launch.anim.html.md", "README.md", fileSet)).toBe("film/nook-launch.anim.html");
     expect(resolveProjectRef("../outside.md", "README.md", fileSet)).toBeNull();
-    expect(resolveProjectRef("AGENTS", "README.md", fileSet)).toBeNull();
+    expect(resolveProjectRef("AGENTS", "README.md", fileSet)).toBe("AGENTS.md");
+    expect(resolveProjectRef("plan/brainstorm.mindmap", "README.md", fileSet)).toBe("plan/brainstorm.mindmap.md");
+    expect(resolveProjectRef("brainstorm.mindmap", "README.md", fileSet)).toBe("plan/brainstorm.mindmap.md");
+    expect(resolveProjectRef("no-such-file", "README.md", fileSet)).toBeNull();
   });
 
   test("rewrites wiki links, embeds and relative links; unknown names stay plain", () => {
     const md = [
       "See [[cad/nook.cad.json]] and [[plan/plan.todo.md|the plan]].",
       "![[brand/nook-logo.svg]]",
-      "[deck](nook-pitch.slides.md) and [web](https://example.com) and [[AGENTS]]",
+      "[deck](nook-pitch.slides.md) and [web](https://example.com) and [[AGENTS]] and [[missing]]",
       "```",
       "[[cad/nook.cad.json]]",
       "```",
@@ -77,7 +80,7 @@ describe("project files", () => {
     expect(out).toContain("[![brand/nook-logo.svg](/src/brand/nook-logo.svg)](#p-brand)");
     expect(out).toContain("[deck](#f:nook-pitch.slides.md)");
     expect(out).toContain("[web](https://example.com)");
-    expect(out).toContain("and AGENTS");
+    expect(out).toContain("and [AGENTS](#f:AGENTS.md) and missing");
     // Fenced code is left alone
     expect(out).toContain("```\n[[cad/nook.cad.json]]\n```");
   });
