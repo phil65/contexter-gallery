@@ -65,7 +65,7 @@ const SOURCE_DESCRIPTIONS: Record<EntryType, string> = {
 };
 
 /** Bump whenever build output format/quality changes so cached entries rebuild. */
-export const BUILD_VERSION = 1;
+export const BUILD_VERSION = 2;
 
 const STAMP = "build.json";
 

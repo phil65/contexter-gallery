@@ -208,9 +208,9 @@
         .add("#engage-phase", { opacity: [0, 1], x: [-24, 0], duration: 600, ease: "outCubic" }, 1400)
         .add("#dwell-phase", { opacity: [0, 1], x: [-24, 0], duration: 600, ease: "outCubic" }, 4400)
         // Two full driver revolutions (720 deg) with two crisp 90 deg Geneva index steps
-        .add("#driver-crank", { rotate: [0, 720], duration: 7200, ease: "linear" }, 600)
-        .add("#geneva-wheel", { rotate: [0, -90], duration: 1050, ease: "inOutSine" }, 1450)
-        .add("#geneva-wheel", { rotate: [-90, -180], duration: 1050, ease: "inOutSine" }, 5050);
+        .add("#diagram-svg--driver-crank", { rotate: [0, 720], duration: 7200, ease: "linear" }, 600)
+        .add("#diagram-svg--geneva-wheel", { rotate: [0, -90], duration: 1050, ease: "inOutSine" }, 1450)
+        .add("#diagram-svg--geneva-wheel", { rotate: [-90, -180], duration: 1050, ease: "inOutSine" }, 5050);
 
       window.__hfAnime = window.__hfAnime || [];
       window.__hfAnime.push(tl);
