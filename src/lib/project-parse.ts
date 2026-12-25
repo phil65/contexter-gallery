@@ -176,7 +176,8 @@ export function joinPath(folder: string, rel: string): string | null {
 /**
  * The file a workspace reference names, if the project has it: an absolute `/files/...` path,
  * a path from the root, one relative to the referring file's folder, the same with `.md`
- * dropped (the app reads `[[x.anim.html]]` as a document), or a unique base name.
+ * added (Contexter links may omit `.md`) or dropped (the app reads `[[x.anim.html]]` as a
+ * document), or a unique base name.
  */
 export function resolveProjectRef(target: string, from: string, files: ReadonlySet<string>): string | null {
   let t = target.trim();
@@ -197,11 +198,20 @@ export function resolveProjectRef(target: string, from: string, files: ReadonlyS
   }
   for (const c of candidates) {
     if (c && files.has(c)) return c;
+  }
+  for (const c of candidates) {
+    if (!c) continue;
+    if (files.has(`${c}.md`)) return `${c}.md`;
     if (c.toLowerCase().endsWith(".md") && files.has(c.slice(0, -3))) return c.slice(0, -3);
   }
   if (!t.includes("/")) {
     const byBase = [...files].filter((f) => f === t || f.endsWith(`/${t}`));
     if (byBase.length === 1) return byBase[0]!;
+    if (byBase.length === 0) {
+      const tMd = `${t}.md`;
+      const byBaseMd = [...files].filter((f) => f === tMd || f.endsWith(`/${tMd}`));
+      if (byBaseMd.length === 1) return byBaseMd[0]!;
+    }
   }
   return null;
 }
