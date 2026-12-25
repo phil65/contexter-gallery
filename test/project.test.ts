@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
+import { buildEntries } from "../scripts/build-entries.ts";
 import { createZip } from "../scripts/builders/zip.ts";
 import {
   classifyProjectFiles,
@@ -197,5 +201,68 @@ describe("zip", () => {
     expect(new TextDecoder().decode(zip.subarray(30, 30 + nameLen))).toBe("p/a.txt");
     const data = inflateRawSync(zip.subarray(30 + nameLen, 30 + nameLen + compSize));
     expect(data.toString()).toBe(text);
+  });
+});
+
+describe("project build caching", () => {
+  test("logs HTTP error and retries icon fetch on the next build instead of caching a missing icon", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "cg-icon-"));
+    const origFetch = globalThis.fetch;
+    try {
+      const entryDir = join(dir, "entries", "demo");
+      mkdirSync(join(entryDir, "source"), { recursive: true });
+      mkdirSync(join(entryDir, "media"), { recursive: true });
+      writeFileSync(
+        join(entryDir, "entry.md"),
+        "---\ntype: project\nname: Demo\ngenerator: contexter@1.0.0\n---\n\nDemo project.\n",
+      );
+      writeFileSync(
+        join(entryDir, "source", "README.md"),
+        '---\ntitle: Demo\nicon: lucide:timer\ncolor: "#C84B11"\n---\n# Demo\n',
+      );
+      writeFileSync(join(entryDir, "media", "project.json"), JSON.stringify({ format: 1, product: "Demo" }));
+
+      let up = false;
+      let requests = 0;
+      globalThis.fetch = (async () => {
+        requests++;
+        return up
+          ? new Response('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"></svg>')
+          : new Response("busy", { status: 503 });
+      }) as unknown as typeof fetch;
+
+      const build = async () => {
+        const logs: string[] = [];
+        await buildEntries({
+          entriesDir: join(dir, "entries"),
+          outDir: join(dir, "out"),
+          indexPath: join(dir, "index.json"),
+          cacheDir: join(dir, "cache"),
+          toolsDir: join(dir, "tools"),
+          vendorDir: join(dir, "vendor"),
+          log: (line) => logs.push(line),
+        });
+        return logs;
+      };
+
+      const firstLogs = await build();
+      expect(existsSync(join(dir, "out", "demo", "icon.svg"))).toBe(false);
+      expect(requests).toBe(1);
+      expect(firstLogs.some((l) => l.includes("HTTP 503"))).toBe(true);
+
+      up = true;
+      const secondLogs = await build();
+      expect(existsSync(join(dir, "out", "demo", "icon.svg"))).toBe(true);
+      expect(requests).toBe(2);
+      expect(secondLogs.some((l) => l.includes("built"))).toBe(true);
+
+      const thirdLogs = await build();
+      expect(existsSync(join(dir, "out", "demo", "icon.svg"))).toBe(true);
+      expect(requests).toBe(2);
+      expect(thirdLogs.some((l) => l.includes("cached"))).toBe(true);
+    } finally {
+      globalThis.fetch = origFetch;
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
