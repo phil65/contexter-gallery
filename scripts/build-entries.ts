@@ -75,6 +75,8 @@ interface BuildStamp {
   generator: string;
   ms: number;
   files: string[];
+  /** Set when an optional step (e.g. icon download or CAD build) failed so the next build retries. */
+  incomplete?: boolean;
 }
 
 function listFilesRecursive(dir: string, base = dir): string[] {
@@ -123,6 +125,7 @@ function isCacheFresh(cacheEntryDir: string, hash: string): boolean {
     const stamp = JSON.parse(readFileSync(join(cacheEntryDir, STAMP), "utf8")) as Partial<BuildStamp>;
     return (
       stamp.hash === hash &&
+      stamp.incomplete !== true &&
       Array.isArray(stamp.files) &&
       stamp.files.length > 0 &&
       stamp.files.every((f) => typeof f === "string" && existsSync(join(cacheEntryDir, f)))
@@ -223,6 +226,7 @@ export async function buildEntries(options: {
     rmSync(tmp, { recursive: true, force: true });
     mkdirSync(tmp, { recursive: true });
     const started = performance.now();
+    let incomplete = false;
     try {
       if (p.entry.meta.type === "cad") {
         const { version } = splitGenerator(p.entry.meta.generator);
@@ -248,7 +252,7 @@ export async function buildEntries(options: {
           outDir: tmp,
         });
       } else if (p.entry.meta.type === "project") {
-        await buildProjectArtifacts({
+        ({ incomplete } = await buildProjectArtifacts({
           slug,
           sourceDir: p.entry.sourceDir,
           sourceFiles: p.allFiles,
@@ -256,7 +260,7 @@ export async function buildEntries(options: {
           outDir: tmp,
           toolsDir,
           log,
-        });
+        }));
       }
       const produced = readdirSync(tmp)
         .filter((f) => f !== STAMP && !f.startsWith("_"))
@@ -268,6 +272,7 @@ export async function buildEntries(options: {
         generator: p.entry.meta.generator,
         ms,
         files: produced,
+        ...(incomplete ? { incomplete: true } : {}),
       };
       writeFileSync(join(tmp, STAMP), `${JSON.stringify(stamp, null, 2)}\n`);
       rmSync(p.cacheEntryDir, { recursive: true, force: true });

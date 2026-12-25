@@ -99,13 +99,16 @@ function copySong(options: {
   }
 }
 
-async function fetchIcon(id: string, color: string | null): Promise<string | null> {
+async function fetchIcon(id: string, color: string | null): Promise<string> {
   const [prefix, name] = id.split(":");
   const url = `https://api.iconify.design/${prefix}/${name}.svg${color ? `?color=${encodeURIComponent(color)}` : ""}`;
   const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-  if (!res.ok) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const svg = (await res.text()).trim();
-  return svg.startsWith("<svg") && svg.length < 50_000 && !/<script|on[a-z]+=/i.test(svg) ? svg : null;
+  if (!svg.startsWith("<svg") || svg.length >= 50_000 || /<script|on[a-z]+=/i.test(svg)) {
+    throw new Error("unexpected icon SVG response");
+  }
+  return svg;
 }
 
 export async function buildProjectArtifacts(options: {
@@ -116,9 +119,10 @@ export async function buildProjectArtifacts(options: {
   outDir: string;
   toolsDir: string;
   log?: (line: string) => void;
-}): Promise<void> {
+}): Promise<{ incomplete: boolean }> {
   const { slug, sourceDir, sourceFiles, mediaDir, outDir, toolsDir } = options;
   const log = options.log ?? console.warn;
+  let incomplete = false;
   const manifest = readProjectManifest(mediaDir, slug);
   const media = mediaDir!;
   const has = (file: string) => existsSync(join(media, file));
@@ -204,6 +208,7 @@ export async function buildProjectArtifacts(options: {
         if (existsSync(join(cadDir, from))) renameSync(join(cadDir, from), join(outDir, to));
       }
     } catch (err) {
+      incomplete = true;
       log(
         `warn    [project] ${slug}: CAD model didn't build, showing cad.png only: ${err instanceof Error ? err.message.split("\n")[0] : err}`,
       );
@@ -219,8 +224,9 @@ export async function buildProjectArtifacts(options: {
     if (readme.icon) {
       try {
         const svg = await fetchIcon(readme.icon, readme.color);
-        if (svg) writeFileSync(join(outDir, PROJECT_OUTPUTS.icon), svg);
+        writeFileSync(join(outDir, PROJECT_OUTPUTS.icon), svg);
       } catch (err) {
+        incomplete = true;
         log(`warn    [project] ${slug}: icon ${readme.icon} not fetched: ${err instanceof Error ? err.message : err}`);
       }
     }
@@ -235,6 +241,7 @@ export async function buildProjectArtifacts(options: {
       })),
     ),
   );
+  return { incomplete };
 }
 
 /** The brand the README names (`brand:` = the file's stem or `meta.name`), else the first. */
