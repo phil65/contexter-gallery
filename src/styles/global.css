@@ -356,4 +356,10 @@ pre {
   .container {
     padding: 0 1rem;
   }
+  .nav-actions {
+    gap: 0.15rem;
+  }
+  .nav-link {
+    padding: 0.38rem 0.35rem;
+  }
 }
