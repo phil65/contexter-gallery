@@ -1,5 +1,6 @@
 ---
 import { assetUrl, entryUrl, formatDuration, shortModelLabel } from "../lib/gallery.ts";
+import { formatArea } from "../lib/house-parse.ts";
 import { formatClock } from "../lib/music-player.ts";
 import { formatSize } from "../lib/project-parse.ts";
 import { ENTRY_TYPES, type GalleryEntry } from "../lib/schema.ts";
@@ -85,6 +86,8 @@ const searchHaystack = [
         {entry.type === "music" && entry.music && (
           <span class="g-media-pill">♪ {formatClock(entry.music.duration, false)}</span>
         )}
+        {entry.house && <span class="g-media-pill">3D</span>}
+        {entry.house && entry.media.video && <span class="g-media-pill">▶ Flight</span>}
         {entry.project?.assets.cadModel && <span class="g-media-pill">3D</span>}
         {entry.project?.jingle && <span class="g-media-pill">♪</span>}
         {entry.type === "project" && entry.media.video && <span class="g-media-pill">▶ Film</span>}
@@ -119,6 +122,11 @@ const searchHaystack = [
       {entry.type === "music" && entry.music && (
         <span class="g-stat">
           {entry.music.bpm} BPM{entry.music.key ? ` · ${entry.music.key}` : ""}
+        </span>
+      )}
+      {entry.house && (
+        <span class="g-stat">
+          {formatArea(entry.house.livingArea)} · {entry.house.storeys} {entry.house.storeys === 1 ? "floor" : "floors"}
         </span>
       )}
       {entry.project && (
@@ -184,6 +192,10 @@ const searchHaystack = [
     background: var(--stage-anim);
   }
 
+  .g-stage-house {
+    background: var(--stage-house);
+  }
+
   .g-stage-music {
     background: var(--stage-music);
   }
@@ -206,6 +218,8 @@ const searchHaystack = [
 
   .g-stage-anim .g-thumb,
   .g-stage-anim .g-hover-video,
+  .g-stage-house .g-thumb,
+  .g-stage-house .g-hover-video,
   .g-stage-project .g-thumb,
   .g-stage-project .g-hover-video {
     object-fit: cover;

@@ -41,6 +41,7 @@ import {
 import { selectDefaults } from "../src/lib/select.ts";
 import { ANIM_HOMEPAGE, buildAnimArtifacts } from "./builders/anim.ts";
 import { buildCadArtifacts, CAD_HOMEPAGE, ensureFormcad } from "./builders/cad.ts";
+import { buildHouseArtifacts, HOUSE_HOMEPAGE, houseDetails } from "./builders/house.ts";
 import { buildMusicArtifacts, MUSIC_HOMEPAGE, MUSIC_OUTPUTS } from "./builders/music.ts";
 import {
   buildProjectArtifacts,
@@ -53,6 +54,7 @@ import {
 const HOMEPAGES: Record<EntryType, string> = {
   anim: ANIM_HOMEPAGE,
   cad: CAD_HOMEPAGE,
+  house: HOUSE_HOMEPAGE,
   music: MUSIC_HOMEPAGE,
   project: PROJECT_HOMEPAGE,
 };
@@ -60,6 +62,7 @@ const HOMEPAGES: Record<EntryType, string> = {
 const SOURCE_DESCRIPTIONS: Record<EntryType, string> = {
   anim: "HyperFrames HTML source (Contexter .anim.html)",
   cad: "Parametric formcad recipe (Contexter .cad.json)",
+  house: "The house as data (Contexter .house.json)",
   music: "Declarative multi-track song (Contexter .music.yaml)",
   project: "The project's landing page (Contexter README.md)",
 };
@@ -251,6 +254,8 @@ export async function buildEntries(options: {
           mediaDir: p.entry.mediaDir,
           outDir: tmp,
         });
+      } else if (p.entry.meta.type === "house") {
+        await buildHouseArtifacts({ slug, mediaDir: p.entry.mediaDir, outDir: tmp });
       } else if (p.entry.meta.type === "project") {
         ({ incomplete } = await buildProjectArtifacts({
           slug,
@@ -343,6 +348,11 @@ export async function buildEntries(options: {
           })
         : undefined;
 
+    const house =
+      entry.meta.type === "house"
+        ? houseDetails({ mediaDir: entry.mediaDir, destDir, relBase, slug: entry.slug })
+        : undefined;
+
     const downloads: DownloadAsset[] = [];
     if (entry.meta.type === "cad") {
       if (step) downloads.push({ id: "step", label: "STEP", description: "Exact B-Rep for CAD apps", ...step });
@@ -354,6 +364,16 @@ export async function buildEntries(options: {
         downloads.push({ id: "mp4", label: "MP4 Video", description: "Rendered H.264 preview clip", ...video });
     } else if (entry.meta.type === "music") {
       if (audio) downloads.push({ id: "mp3", label: "MP3", description: "Rendered song, 48 kHz stereo", ...audio });
+    } else if (house) {
+      if (video)
+        downloads.push({ id: "mp4", label: "Flight (MP4)", description: "Through and around the house", ...video });
+      for (const plan of house.plans)
+        downloads.push({
+          id: `plan-${plan.floor}`,
+          label: `Plan: ${plan.name}`,
+          description: "Measured, as SVG",
+          ...plan.image,
+        });
     } else if (project) {
       const a = project.assets;
       if (a.zip)
@@ -457,6 +477,7 @@ export async function buildEntries(options: {
       ...(cad ? { cad } : {}),
       ...(anim ? { anim } : {}),
       ...(music ? { music } : {}),
+      ...(house ? { house } : {}),
       ...(project ? { project } : {}),
     };
   });

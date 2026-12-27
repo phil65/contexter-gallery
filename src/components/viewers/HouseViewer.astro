@@ -1,0 +1,827 @@
+---
+/**
+ * House viewer: the pictures of the house (outside, from above, floor by floor) in one stage that
+ * turns into formhouse's 3D view on request, then what was counted in the house, the filmed
+ * flight, the rooms, the measured plans, and what the eval run left: checks, remarks, the agent's
+ * report. formhouse and three.js are loaded with the first click on "Look around in 3D" only.
+ */
+import { assetUrl } from "../../lib/gallery.ts";
+import { formatArea, sceneLabel } from "../../lib/house-parse.ts";
+import { renderMarkdown } from "../../lib/markdown.ts";
+import type { FileAsset, GalleryEntry, HouseView } from "../../lib/schema.ts";
+
+interface Props {
+  entry: GalleryEntry;
+}
+
+const { entry } = Astro.props;
+const h = entry.house;
+if (!h) throw new Error(`${entry.slug}: house entry without house details`);
+const base = import.meta.env.BASE_URL;
+const url = (asset: FileAsset) => assetUrl(base, asset.path);
+const source = (name: string) => entry.sourceFiles.find((f) => f.name === name);
+
+/** What the stage shows: a picture, and where the 3D view goes for the same. */
+interface Look {
+  label: string;
+  image: FileAsset;
+  /** `outside` or the id of a floor. */
+  view: string;
+  from?: "above" | HouseView;
+}
+const { pictures, views } = h;
+const looks: Look[] = [
+  ...(pictures.front
+    ? [{ label: views.front?.name || "Outside", image: pictures.front, view: "outside", from: views.front }]
+    : []),
+  ...(pictures.back
+    ? [{ label: views.back?.name || "Other side", image: pictures.back, view: "outside", from: views.back }]
+    : []),
+  ...(pictures.above
+    ? [{ label: "From above", image: pictures.above, view: "outside", from: "above" as const }]
+    : []),
+  ...pictures.floors.map(({ floor, name, image }) => ({ label: name, image, view: floor })),
+];
+if (looks.length === 0 && pictures.photo) looks.push({ label: "Outside", image: pictures.photo, view: "outside" });
+const first = looks[0];
+
+const houseFile = source(h.file);
+const files = Object.fromEntries(
+  Object.entries(h.files).flatMap(([name, path]) => {
+    const file = source(path);
+    return file ? [[name, url(file)]] : [];
+  }),
+);
+
+const video = entry.media.video;
+const failed = h.checks.filter((c) => !c.pass);
+const reportHtml = h.report ? renderMarkdown(h.report) : "";
+const metres = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(1));
+const inside = h.rooms.filter((r) => !r.open);
+const facts: [string, string][] = [
+  ["Living area", formatArea(h.livingArea)],
+  ["Floors", String(h.storeys)],
+  ["Rooms", String(inside.length)],
+  ...(h.footprint ? [["Outer walls", `${h.footprint.map(metres).join(" × ")} m`] as [string, string]] : []),
+  ["Things", `${h.things.inside} inside, ${h.things.outside} outside`],
+  ...(sceneLabel(h.scene) ? [["Light", sceneLabel(h.scene)] as [string, string]] : []),
+  ...(h.run
+    ? [
+        [
+          "Made with",
+          [
+            h.run.calls !== null ? `${h.run.calls} tool calls` : null,
+            h.run.minutes !== null ? `${h.run.minutes.toFixed(1)} min` : null,
+            h.run.costUsd !== null ? `$${h.run.costUsd.toFixed(2)}` : null,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        ] as [string, string],
+      ]
+    : []),
+];
+const roomsOf = (floor: string) => h.rooms.filter((r) => r.floor === floor);
+---
+
+<div class="hv">
+  <div class="hv-shell">
+    <div
+      class="hv-stage"
+      id="hv-stage"
+      data-house={houseFile ? url(houseFile) : undefined}
+      data-files={JSON.stringify(files)}
+    >
+      {first && <img id="hv-picture" src={url(first.image)} alt={`${entry.name}: ${first.label}`} />}
+      <div class="hv-3d" id="hv-3d" hidden></div>
+      {
+        houseFile && (
+          <button type="button" class="hv-start" id="hv-start">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+            </svg>
+            <span id="hv-start-label">Look around in 3D</span>
+          </button>
+        )
+      }
+      <p class="hv-hint" id="hv-hint" hidden><span class="hv-mouse">Drag to turn, scroll to zoom, right-drag to move</span><span class="hv-touch">Drag to turn, two fingers to zoom and move</span></p>
+    </div>
+
+    <div class="hv-bar" role="group" aria-label="What to look at">
+      {
+        looks.map((look, i) => (
+          <button
+            type="button"
+            class:list={["hv-tab", { "is-active": i === 0 }]}
+            aria-pressed={i === 0 ? "true" : "false"}
+            data-image={url(look.image)}
+            data-alt={`${entry.name}: ${look.label}`}
+            data-view={look.view}
+            data-from={look.from && JSON.stringify(look.from)}
+          >
+            {look.label}
+          </button>
+        ))
+      }
+      <button type="button" class="hv-tab hv-close" id="hv-close" hidden>Back to the pictures</button>
+    </div>
+  </div>
+
+  <dl class="hv-facts">
+    {
+      facts.map(([label, value]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  {
+    (video || pictures.photo) && (
+      <div class:list={["hv-pair", { "is-single": !(video && pictures.photo) }]}>
+        {video && (
+          <section class="hv-section" id="h-film">
+            <div class="hv-head">
+              <h2>The flight</h2>
+              {h.film && (
+                <span class="hv-muted">
+                  {metres(h.film.seconds)} s, {h.film.shots} {h.film.shots === 1 ? "shot" : "shots"}
+                </span>
+              )}
+            </div>
+            <video
+              class="hv-video"
+              src={url(video)}
+              poster={pictures.filmStill ? url(pictures.filmStill) : undefined}
+              controls
+              playsinline
+              preload="none"
+            >
+              <a href={url(video)}>Download the flight (MP4)</a>
+            </video>
+            {pictures.filmSheet && (
+              <details class="hv-fold hv-stills">
+                <summary>Stills</summary>
+                <img src={url(pictures.filmSheet)} alt={`${entry.name}: stills of the flight`} loading="lazy" />
+              </details>
+            )}
+          </section>
+        )}
+        {pictures.photo && (
+          <section class="hv-section">
+            <div class="hv-head">
+              <h2>Path traced</h2>
+              <span class="hv-muted">the same house, with light that bounces</span>
+            </div>
+            <a href={url(pictures.photo)} title="Open full size">
+              <img class="hv-photo" src={url(pictures.photo)} alt={`${entry.name}, path traced`} loading="lazy" />
+            </a>
+          </section>
+        )}
+      </div>
+    )
+  }
+
+  {
+    pictures.rooms.length > 0 && (
+      <section class="hv-section" id="h-rooms">
+        <div class="hv-head">
+          <h2>Inside</h2>
+        </div>
+        <div class="hv-rooms">
+          {pictures.rooms.map(({ room, name, image }) => {
+            const area = h.rooms.find((r) => r.id === room)?.area;
+            return (
+              <figure>
+                <a href={url(image)} title="Open full size">
+                  <img src={url(image)} alt={`${entry.name}: ${name}`} loading="lazy" width="1280" height="800" />
+                </a>
+                <figcaption>
+                  {name}
+                  {area ? <span class="hv-muted">{formatArea(area)}</span> : null}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    h.plans.length > 0 && (
+      <section class="hv-section" id="h-plans">
+        <div class="hv-head">
+          <h2>Plans</h2>
+          <span class="hv-muted">measured from the house file</span>
+        </div>
+        <div class="hv-plans">
+          {h.plans.map(({ floor, name, image }) => (
+            <figure>
+              <a href={url(image)} title="Open full size">
+                <img src={url(image)} alt={`Plan of ${entry.name}: ${name}`} loading="lazy" />
+              </a>
+              <figcaption>{name}</figcaption>
+              <ul class="hv-roomlist">
+                {roomsOf(floor).map((r) => (
+                  <li>
+                    <span>{r.name}</span>
+                    <span class="hv-muted">
+                      {r.area.toFixed(1)} m², {r.things} {r.things === 1 ? "thing" : "things"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    h.checks.length > 0 && (
+      <section class="hv-section" id="h-checks">
+        <details class="hv-fold" open={failed.length > 0}>
+          <summary>
+            <h2>Checks</h2>
+            <span class:list={["chip", { "hv-chip-bad": failed.length > 0 }]}>
+              {h.checks.length - failed.length} / {h.checks.length} passed
+            </span>
+          </summary>
+          <ul class="hv-checks">
+            {[...failed, ...h.checks.filter((c) => c.pass)].map((c) => (
+              <li class:list={{ "is-fail": !c.pass }}>
+                <span class="hv-mark">{c.pass ? "pass" : "FAIL"}</span>
+                <code>{c.name}</code>
+                <span class="hv-muted">{c.detail}</span>
+              </li>
+            ))}
+          </ul>
+          {h.warnings.length > 0 && (
+            <>
+              <h3>What Contexter remarks on the file</h3>
+              <ul class="hv-remarks">
+                {h.warnings.map((w) => <li>{w}</li>)}
+              </ul>
+            </>
+          )}
+        </details>
+      </section>
+    )
+  }
+
+  {
+    reportHtml && (
+      <section class="hv-section" id="h-report">
+        <details class="hv-fold">
+          <summary>
+            <h2>Agent's report</h2>
+            <span class="hv-muted">its closing message</span>
+          </summary>
+          <div class="prose hv-prose" set:html={reportHtml} />
+        </details>
+      </section>
+    )
+  }
+</div>
+
+<script>
+  import type { HouseView } from "formhouse/view";
+  import type { HouseView as Eye } from "../../lib/schema.ts";
+
+  type Tools = Pick<typeof import("formhouse/view"), "fitting" | "fly">;
+
+  const byId = (id: string) => document.getElementById(id);
+  const stage = byId("hv-stage");
+  const place = byId("hv-3d");
+  const picture = byId("hv-picture") as HTMLImageElement | null;
+  const start = byId("hv-start") as HTMLButtonElement | null;
+  const label = byId("hv-start-label");
+  const hint = byId("hv-hint");
+  const close = byId("hv-close");
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>(".hv-tab[data-view]")];
+  let active = tabs[0];
+  let view: HouseView | null = null;
+  let tools: Tools | null = null;
+
+  /** Where the 3D view goes for a tab: to where its picture was taken from. */
+  const look = (tab: HTMLButtonElement | undefined) => {
+    if (!view || !tools) return;
+    const { view: id = "outside", from } = tab?.dataset ?? {};
+    const eye = from ? (JSON.parse(from) as "above" | Eye) : undefined;
+    view.show({ view: id, ...(eye === "above" && { from: eye }) });
+    if (eye && eye !== "above") goTo(view, tools, eye);
+  };
+
+  /** Flies to where a picture was taken from, further away in a narrower stage and with this lens. */
+  const goTo = (shown: HouseView, { fitting, fly }: Tools, { position, target, lens }: Eye) => {
+    const { camera, controls } = shown;
+    // As if someone had taken hold of the house: ends the flight the view has begun itself
+    controls.dispatchEvent({ type: "start" });
+    const away = fitting(camera.aspect) / fitting(16 / 9, lens);
+    const goal = controls.target.clone().fromArray(target);
+    const eye = goal.clone().fromArray(position).sub(goal).multiplyScalar(away).add(goal);
+    const flight = {
+      from: { position: camera.position.clone(), target: controls.target.clone() },
+      to: { position: eye, target: goal },
+      start: performance.now(),
+    };
+    let held = false;
+    const hold = () => {
+      held = true;
+    };
+    controls.addEventListener("start", hold);
+    const step = (now: number) => {
+      const goesOn = !held && view === shown && fly(flight, now, camera, controls.target);
+      shown.draw();
+      if (goesOn) requestAnimationFrame(step);
+      else controls.removeEventListener("start", hold);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const choose = (tab: HTMLButtonElement) => {
+    active = tab;
+    for (const one of tabs) {
+      one.classList.toggle("is-active", one === tab);
+      one.setAttribute("aria-pressed", String(one === tab));
+    }
+    if (picture && tab.dataset.image) {
+      picture.src = tab.dataset.image;
+      picture.alt = tab.dataset.alt ?? "";
+    }
+    look(tab);
+  };
+  for (const tab of tabs) tab.addEventListener("click", () => choose(tab));
+
+  const open = async () => {
+    const address = stage?.dataset.house;
+    if (!address || !place || !start || !label) return;
+    start.disabled = true;
+    label.textContent = "Loading the house…";
+    try {
+      const [three, { readFiles }, answer] = await Promise.all([
+        import("formhouse/view"),
+        import("formhouse"),
+        fetch(address),
+      ]);
+      if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
+      const house = await answer.json();
+      const named = JSON.parse(stage.dataset.files ?? "{}") as Record<string, string>;
+      const files = await readFiles(house, async (name) => {
+        const file = named[name] ? await fetch(named[name]) : null;
+        return file?.ok ? file.text() : null;
+      });
+      place.hidden = false;
+      tools = three;
+      view = new three.HouseView(place, house, { files });
+      look(active);
+      stage.classList.add("is-3d");
+      start.hidden = true;
+      if (hint) hint.hidden = false;
+      if (close) close.hidden = false;
+      setTimeout(() => hint?.classList.add("is-gone"), 6000);
+    } catch (error) {
+      console.error(error);
+      place.hidden = true;
+      place.replaceChildren();
+      view = null;
+      start.disabled = false;
+      label.textContent = "3D doesn't work here. Try again";
+    }
+  };
+  start?.addEventListener("click", () => void open());
+
+  close?.addEventListener("click", () => {
+    view?.dispose();
+    view = null;
+    if (place) place.hidden = true;
+    stage?.classList.remove("is-3d");
+    close.hidden = true;
+    if (hint) hint.hidden = true;
+    if (start && label) {
+      start.hidden = false;
+      start.disabled = false;
+      label.textContent = "Look around in 3D";
+    }
+  });
+</script>
+
+<style>
+  .hv {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .hv-shell,
+  .hv-section,
+  .hv-facts {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hv-shell {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .hv-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 720px;
+    width: 100%;
+    background: var(--stage-house);
+  }
+
+  .hv-stage > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hv-stage.is-3d > img {
+    visibility: hidden;
+  }
+
+  .hv-3d {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .hv-3d :global(canvas) {
+    display: block;
+    cursor: grab;
+  }
+
+  .hv-3d :global(canvas:active) {
+    cursor: grabbing;
+  }
+
+  .hv-start {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.05rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.55);
+  }
+
+  :global([data-theme="dark"]) .hv-start {
+    color: #0b0f1a;
+  }
+
+  .hv-start:hover {
+    filter: brightness(1.08);
+  }
+
+  .hv-start:disabled {
+    cursor: progress;
+  }
+
+  .hv-start[hidden],
+  .hv-close[hidden] {
+    display: none;
+  }
+
+  .hv-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 0.9rem;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    margin: 0;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    font-size: 0.78rem;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 600ms ease;
+  }
+
+  .hv-touch {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .hv-mouse {
+      display: none;
+    }
+    .hv-touch {
+      display: inline;
+    }
+  }
+
+  .hv-hint.is-gone {
+    opacity: 0;
+  }
+
+  .hv-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .hv-tab {
+    padding: 0.38rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--fg-secondary);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .hv-tab:hover {
+    background: var(--bg-subtle);
+    color: var(--fg);
+  }
+
+  .hv-tab.is-active {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: var(--accent);
+  }
+
+  .hv-close {
+    margin-left: auto;
+  }
+
+  .hv-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0;
+    padding: 0.95rem 1.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hv-facts dt {
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+  }
+
+  .hv-facts dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hv-section {
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    min-width: 0;
+    scroll-margin-top: calc(var(--topbar-h) + 12px);
+  }
+
+  .hv-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .hv-pair.is-single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .hv h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .hv h3 {
+    margin: 1.1rem 0 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .hv-muted {
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+  }
+
+  .hv-video,
+  .hv-photo,
+  .hv-stills img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    background: #000;
+    object-fit: cover;
+  }
+
+  .hv-stills img {
+    aspect-ratio: auto;
+  }
+
+  .hv-rooms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .hv figure {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .hv-rooms img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .hv figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .hv-rooms figcaption .hv-muted {
+    font-weight: 400;
+  }
+
+  .hv-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1.25rem;
+  }
+
+  .hv-plans img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+
+  .hv-roomlist {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    font-size: 0.82rem;
+  }
+
+  .hv-roomlist li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.28rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hv-fold summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+
+  .hv-fold summary::after {
+    content: "Show";
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  .hv-fold[open] summary::after {
+    content: "Hide";
+  }
+
+  .hv-fold[open] summary {
+    margin-bottom: 0.85rem;
+  }
+
+  .hv-stills summary {
+    margin-top: 0.75rem;
+    font-size: 0.84rem;
+    color: var(--fg-secondary);
+  }
+
+  .hv-chip-bad {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+  }
+
+  .hv-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .hv-checks li {
+    display: grid;
+    grid-template-columns: 3rem 11.5rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  .hv-checks .hv-muted {
+    overflow-wrap: anywhere;
+  }
+
+  .hv-mark {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--cad-color);
+  }
+
+  .is-fail .hv-mark {
+    color: #dc2626;
+    font-weight: 700;
+  }
+
+  .hv-remarks {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.8rem;
+    color: var(--fg-secondary);
+  }
+
+  .hv-prose {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .hv-stage {
+      aspect-ratio: 4 / 3;
+    }
+    .hv-pair,
+    .hv-rooms {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hv-bar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .hv-tab {
+      flex-shrink: 0;
+    }
+    .hv-close {
+      margin-left: 0;
+    }
+    .hv-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+    }
+    .hv-facts > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    .hv-section {
+      padding: 1rem;
+    }
+    .hv-checks li {
+      grid-template-columns: 3rem minmax(0, 1fr);
+    }
+    .hv-checks .hv-muted {
+      grid-column: 2;
+    }
+  }
+</style>

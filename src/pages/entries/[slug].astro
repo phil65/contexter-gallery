@@ -2,6 +2,7 @@
 import SourceExplorer from "../../components/SourceExplorer.astro";
 import AnimViewer from "../../components/viewers/AnimViewer.astro";
 import CadViewer from "../../components/viewers/CadViewer.astro";
+import HouseViewer from "../../components/viewers/HouseViewer.astro";
 import MusicViewer from "../../components/viewers/MusicViewer.astro";
 import ProjectViewer from "../../components/viewers/ProjectViewer.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -34,8 +35,9 @@ const primaryDownloadUrl = primarySource ? assetUrl(base, primarySource.path) : 
 // A project downloads as a whole (ZIP), and copies in with its folders
 const projectZip = entry.project?.assets.zip;
 
+const hasFolders = entry.sourceFiles.some((f) => f.name.includes("/"));
 const contexterSnippet = primarySource
-  ? entry.type === "project"
+  ? entry.type === "project" || hasFolders
     ? `cp -r /gallery/${entry.slug}/source/* /files/`
     : entry.sourceFiles.length > 1
     ? `cp /gallery/${entry.slug}/source/* /files/`
@@ -112,6 +114,8 @@ const fmtParam = (v: unknown): string => {
         <CadViewer entry={entry} />
       ) : entry.type === "music" ? (
         <MusicViewer entry={entry} />
+      ) : entry.type === "house" ? (
+        <HouseViewer entry={entry} />
       ) : entry.type === "project" ? (
         <ProjectViewer entry={entry} />
       ) : (

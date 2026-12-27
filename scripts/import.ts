@@ -2,14 +2,15 @@
  * Importer for `contexter-gallery`:
  *   1. From `slopables` (CAD entries):
  *        bun run import --from-slopables ../slopables [--only slug1,slug2]
- *   2. From RepoDeck eval results (CAD, Animation, Music or a whole Project):
- *        bun run import --from-eval <results-dir> --type anim|cad|music|project [--add-all] [--generator tool@ver]
+ *   2. From RepoDeck eval results (CAD, Animation, Music, House or a whole Project):
+ *        bun run import --from-eval <results-dir> --type anim|cad|music|house|project [--add-all] [--generator tool@ver]
  *   3. From a bare artifacts folder of a music render (no RepoDeck run around it):
  *        bun run import --from-artifacts <artifacts-dir> --type music [--name N] [--slug S] [--generator tool@ver]
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { type HouseRecord, houseSummary, parseHouseJson, safePath } from "../src/lib/house-parse.ts";
 import { type MusicTimeline, parseMusicJson } from "../src/lib/music-parse.ts";
 import {
   classifyProjectFiles,
@@ -20,6 +21,7 @@ import {
   readmeSummary,
   sizeFromDetail,
 } from "../src/lib/project-parse.ts";
+import { HOUSE_JSON, housePictures } from "./builders/house.ts";
 import { PROJECT_DEFAULT_FORMCAD, PROJECT_MANIFEST } from "./builders/project.ts";
 import {
   type EntryMeta,
@@ -183,6 +185,7 @@ interface Judgments {
 const DEFAULT_TOOL: Record<EntryType, string> = {
   anim: "contexter-motion",
   cad: "formcad",
+  house: "contexter",
   music: "contexter",
   project: "contexter",
 };
@@ -251,6 +254,71 @@ interface RunFile {
   delegates?: RunDelegate[] | null;
   duration_ms?: number;
   cost_usd?: number;
+}
+
+/** Tool calls, minutes and cost of a run, rounded for reading. */
+const runStats = (run: RunFile) => ({
+  calls: run.tool_calls?.length ?? null,
+  minutes: typeof run.duration_ms === "number" ? Math.round(run.duration_ms / 600) / 100 : null,
+  costUsd: typeof run.cost_usd === "number" ? Math.round(run.cost_usd * 100) / 100 : null,
+});
+
+/** The agent's last message: its closing report. */
+const closingReport = (run: RunFile): string | null =>
+  [...(run.turns ?? [])]
+    .reverse()
+    .find((t) => t.answer?.trim())
+    ?.answer?.trim() ?? null;
+
+/** Reads the `house.json` of a house run, or says why the run can't become an entry. */
+export function readHouseArtifacts(artifactsDir: string): { record: HouseRecord } | { problem: string } {
+  const jsonPath = join(artifactsDir, HOUSE_JSON);
+  if (!existsSync(jsonPath)) return { problem: `no ${HOUSE_JSON} (the post_run pictures)` };
+  let record: HouseRecord;
+  try {
+    record = parseHouseJson(readFileSync(jsonPath, "utf8"));
+  } catch (err) {
+    return { problem: err instanceof Error ? err.message : String(err) };
+  }
+  const missing = [record.file, ...housePictures(record)].find((file) => !existsSync(join(artifactsDir, file)));
+  if (missing) return { problem: `no ${missing}` };
+  if (!record.pictures.front && !record.pictures.photo) return { problem: "no picture of the outside" };
+  return { record };
+}
+
+/**
+ * Copies a house run into an entry folder: the house, its film and the pictures it names (under
+ * the names it knows them by) to `source/`, what the eval drew to `media/`, and `house.json` with
+ * what only the run knows (calls, minutes, cost, the agent's report). The sheets made for the
+ * judge and `summary.md` stay behind.
+ */
+export function copyHouseRun(runDir: string, destDir: string): HouseRecord {
+  const artifactsDir = join(runDir, "artifacts");
+  const found = readHouseArtifacts(artifactsDir);
+  if ("problem" in found) throw new Error(`${runDir}: ${found.problem}`);
+  const { record } = found;
+  const copy = (from: string, folder: "source" | "media", to = from): boolean => {
+    if (!existsSync(join(artifactsDir, from))) return false;
+    const target = join(destDir, folder, to);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(artifactsDir, from), target);
+    return true;
+  };
+  copy(record.file, "source");
+  if (record.film) copy(record.film.file, "source");
+  const files: Record<string, string> = {};
+  for (const [name, file] of Object.entries(record.files)) {
+    const to = safePath(name) ?? file;
+    if (copy(file, "source", to)) files[name] = to;
+  }
+  for (const file of housePictures(record)) copy(file, "media");
+  if (record.film?.video) copy(record.film.video, "media");
+
+  const run = readJson<RunFile>(join(runDir, "run.json")) ?? {};
+  const raw = JSON.parse(readFileSync(join(artifactsDir, HOUSE_JSON), "utf8")) as Record<string, unknown>;
+  const house = { ...raw, files, run: runStats(run), report: closingReport(run) };
+  writeFileSync(join(destDir, "media", HOUSE_JSON), `${JSON.stringify(house, null, 2)}\n`);
+  return record;
 }
 
 /** Why a launch-project run can't become an entry, or null when it can. */
@@ -345,10 +413,6 @@ export function copyProjectRun(
 
   const cadFile = checkedFile(checks, "cad_builds", fileSet) ?? (parts.cads.length === 1 ? parts.cads[0]! : null);
   const cadDetail = checks.find((c) => c.name === "cad_builds")?.detail ?? "";
-  const lastAnswer = [...(run.turns ?? [])]
-    .reverse()
-    .find((t) => t.answer?.trim())
-    ?.answer?.trim();
   const manifest: ProjectManifest = {
     format: PROJECT_JSON_FORMAT,
     product: options.product,
@@ -373,12 +437,8 @@ export function copyProjectRun(
       durationMs: d.duration_ms ?? null,
       result: d.final_text?.trim() || null,
     })),
-    run: {
-      calls: run.tool_calls?.length ?? null,
-      minutes: typeof run.duration_ms === "number" ? Math.round(run.duration_ms / 600) / 100 : null,
-      costUsd: typeof run.cost_usd === "number" ? Math.round(run.cost_usd * 100) / 100 : null,
-    },
-    report: lastAnswer ?? null,
+    run: runStats(run),
+    report: closingReport(run),
   };
   writeFileSync(join(mediaDir, PROJECT_MANIFEST), `${JSON.stringify(manifest, null, 2)}\n`);
   return manifest;
@@ -388,7 +448,7 @@ export function importFromEval(
   resultPaths: string[],
   type: EntryType,
   entriesDir: string,
-  options: { addAll: boolean; generator?: string; formcad?: string },
+  options: { addAll: boolean; generator?: string; formcad?: string; group?: string },
 ): number {
   const ext = ENTRY_TYPES[type].extension;
   const existing = loadEntries(entriesDir);
@@ -402,17 +462,18 @@ export function importFromEval(
       }),
   );
 
+  const showsFailedChecks = type === "project" || type === "house";
   let added = 0;
   for (const runDir of findRunDirs(resultPaths)) {
     const digest = readJson<Digest>(join(runDir, "digest.json"));
     if (!digest) continue;
     const checks = digest.checks ?? { passed: 0, total: 0 };
-    if (type === "project") {
-      // A project is judged as a whole: its failed checks are shown on the page, not a reason
-      // to leave it out; a run that broke off (status error) is
+    if (showsFailedChecks) {
+      // Judged as a whole: its failed checks are shown on the page, not a reason to leave it
+      // out; a run that broke off (status error) is
       if (digest.status === "error" || checks.total === 0) {
         console.log(
-          `skip    [project] ${runDir}: the run ${digest.status === "error" ? "broke off" : "has no checks"}`,
+          `skip    [${type}] ${runDir}: the run ${digest.status === "error" ? "broke off" : "has no checks"}`,
         );
         continue;
       }
@@ -439,6 +500,11 @@ export function importFromEval(
         continue;
       }
     }
+    const house = type === "house" ? readHouseArtifacts(artifactsDir) : null;
+    if (house && "problem" in house) {
+      console.log(`skip    [house] ${sourceKey}: ${house.problem}`);
+      continue;
+    }
     if (type === "music") {
       const problem = musicArtifactsProblem(artifactsDir);
       if (problem) {
@@ -461,13 +527,15 @@ export function importFromEval(
       if (parsed?.name?.trim()) displayName = parsed.name.trim();
     } else if (type === "music") {
       displayName = readMusicTitle(artifactsDir) ?? displayName;
+    } else if (house) {
+      displayName = house.record.name;
     } else if (type === "project") {
       const workDir = join(runDir, "work");
       displayName = projectName(workDir, listProjectFiles(workDir)) ?? displayName;
     }
 
     if (!options.addAll) {
-      const extra = type === "project" ? `  checks ${checks.passed}/${checks.total}` : "";
+      const extra = showsFailedChecks ? `  checks ${checks.passed}/${checks.total}` : "";
       console.log(`candidate [${type}] ${judgeScore ?? "-"}  ${displayName}${extra}  (${sourceKey})`);
       continue;
     }
@@ -477,6 +545,9 @@ export function importFromEval(
     let description = `Generated during the \`${experiment}/${digest.task_id}\` evaluation run.`;
     if (type === "music") {
       copyMusicArtifacts(artifactsDir, destDir, slug);
+    } else if (house) {
+      copyHouseRun(runDir, destDir);
+      description = `${houseSummary(house.record)}\n\n${description}`;
     } else if (type === "project") {
       copyProjectRun(runDir, destDir, { product: displayName, formcad: options.formcad });
       const readme = classifyProjectFiles(listProjectFiles(join(destDir, "source"))).readme!;
@@ -527,7 +598,8 @@ export function importFromEval(
             },
           }
         : {}),
-      checks: type === "project" ? { passed: checks.passed, total: checks.total } : checks,
+      ...(options.group ? { group: options.group } : {}),
+      checks: showsFailedChecks ? { passed: checks.passed, total: checks.total } : checks,
     };
 
     writeFileSync(join(destDir, "entry.md"), serializeEntry(meta, description));
@@ -553,6 +625,7 @@ if (import.meta.main) {
       overwrite: { type: "boolean", default: false },
       generator: { type: "string" },
       formcad: { type: "string" },
+      group: { type: "string" },
       entries: { type: "string", default: "entries" },
       help: { type: "boolean", short: "h", default: false },
     },
@@ -561,7 +634,7 @@ if (import.meta.main) {
   if (values.help || (!values["from-slopables"] && !values["from-eval"] && !values["from-artifacts"])) {
     console.log(`Usage:
   bun run import --from-slopables <dir> [--only a,b] [--overwrite]
-  bun run import --from-eval --type cad|anim|music|project <results-dir>... [--add-all] [--generator tool@ver] [--formcad ver]
+  bun run import --from-eval --type cad|anim|music|house|project <results-dir>... [--add-all] [--group G] [--generator tool@ver] [--formcad ver]
   bun run import --from-artifacts <artifacts-dir> --type music [--name N] [--slug S] [--generator tool@ver] [--prompt P]`);
     process.exit(0);
   }
@@ -579,11 +652,12 @@ if (import.meta.main) {
     const count = importFromSlopables(values["from-slopables"], entriesDir, only, values.overwrite);
     console.log(`imported ${count} CAD entries from ${values["from-slopables"]}`);
   } else if (values["from-eval"]) {
-    if (!isEntryType(values.type)) throw new Error("--type must be cad, anim, music or project");
+    if (!isEntryType(values.type)) throw new Error("--type must be cad, anim, music, house or project");
     const count = importFromEval(positionals, values.type, entriesDir, {
       addAll: values["add-all"],
       generator: values.generator,
       formcad: values.formcad,
+      group: values.group,
     });
     if (values["add-all"]) console.log(`added ${count} ${values.type} entries`);
   } else if (values["from-artifacts"]) {

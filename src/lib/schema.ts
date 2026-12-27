@@ -7,7 +7,9 @@
  *                 (e.g. `part.cad.json`, or `scene.anim.html` + companion `*.svg`)
  *   media/        Optional pre-rendered previews (e.g. from eval `post_run`); music entries
  *                 need theirs (`music.json`, `song.mp3`, `overview.png`): the gallery can't
- *                 synthesize audio; project entries keep the eval's renders and `project.json`
+ *                 synthesize audio; project entries keep the eval's renders and `project.json`;
+ *                 houses their pictures, plans, film and `house.json`: a builder has no
+ *                 graphics card to draw them with
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -15,7 +17,7 @@ import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 
 export const INDEX_FORMAT = 1;
 
-export type EntryType = "cad" | "anim" | "music" | "project";
+export type EntryType = "cad" | "anim" | "music" | "house" | "project";
 
 export interface EntryTypeSpec {
   type: EntryType;
@@ -53,6 +55,14 @@ export const ENTRY_TYPES: Record<EntryType, EntryTypeSpec> = {
     tagline: "Multi-track songs as declarative YAML, synthesized to audio",
     contexterDir: "/files",
   },
+  house: {
+    type: "house",
+    label: "House",
+    plural: "Houses",
+    extension: ".house.json",
+    tagline: "Furnished houses as data, with plans, a 3D view and a filmed flight through them",
+    contexterDir: "/files",
+  },
   project: {
     type: "project",
     label: "Project",
@@ -64,7 +74,7 @@ export const ENTRY_TYPES: Record<EntryType, EntryTypeSpec> = {
   },
 };
 
-export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["project", "anim", "cad", "music"];
+export const ENTRY_TYPE_ORDER: readonly EntryType[] = ["project", "house", "anim", "cad", "music"];
 
 export function isEntryType(value: unknown): value is EntryType {
   return typeof value === "string" && Object.hasOwn(ENTRY_TYPES, value);
@@ -285,6 +295,83 @@ export interface ProjectDetails {
   };
 }
 
+export interface HouseFloorInfo {
+  /** The floor's id in the house, which the 3D view shows it by. */
+  id: string;
+  name: string;
+  /** m² of its rooms, without terraces, balconies and garages. */
+  area: number;
+}
+
+export interface HouseRoomInfo {
+  id: string;
+  name: string;
+  /** Id of its floor. */
+  floor: string;
+  /** m² */
+  area: number;
+  /** A terrace, balcony or the like. */
+  open: boolean;
+  /** Pieces of furniture and the like in it. */
+  things: number;
+}
+
+/** Where the camera of a picture stood, so that the 3D view can go there: metres in three's axes. */
+export interface HouseView {
+  name: string;
+  position: [number, number, number];
+  target: [number, number, number];
+  /** The lens from top to bottom, in degrees. */
+  lens: number;
+}
+
+/** A house (type `house`): what was counted in it, its pictures, plans and film, and the eval run. */
+export interface HouseDetails {
+  /** `.house.json` in `source/`. */
+  file: string;
+  /** m² without terraces, balconies and garages. */
+  livingArea: number;
+  /** Floors above the ground. */
+  storeys: number;
+  floors: HouseFloorInfo[];
+  rooms: HouseRoomInfo[];
+  /** Metres along x and y over the outer walls. */
+  footprint: [number, number] | null;
+  /** Metres from the ground to the highest eaves. */
+  eaves: number | null;
+  things: { inside: number; outside: number };
+  /** What stands in it and around it most often. */
+  types: { name: string; count: number }[];
+  /** The light it is shown in: `evening`, `autumn`. */
+  scene: { time: string | null; season: string | null };
+  film: { file: string; seconds: number; shots: number } | null;
+  pictures: {
+    /** Path traced; not every machine can. */
+    photo?: FileAsset;
+    front?: FileAsset;
+    back?: FileAsset;
+    above?: FileAsset;
+    /** Each floor cut open, from above. */
+    floors: { floor: string; name: string; image: FileAsset }[];
+    rooms: { room: string; name: string; image: FileAsset }[];
+    /** One from the middle of the film. */
+    filmStill?: FileAsset;
+    /** Stills of the film on one sheet. */
+    filmSheet?: FileAsset;
+  };
+  views: { front?: HouseView; back?: HouseView };
+  /** Measured plans as SVG. */
+  plans: { floor: string; name: string; image: FileAsset }[];
+  /** Pictures the house names (SVG), by that name: files in `source/`. */
+  files: Record<string, string>;
+  checks: { name: string; pass: boolean; detail: string }[];
+  /** What Contexter remarks on the house and the film. */
+  warnings: string[];
+  run: { calls: number | null; minutes: number | null; costUsd: number | null } | null;
+  /** The agent's closing report (Markdown). */
+  report: string | null;
+}
+
 export interface FileAsset {
   /** Path relative to the site root (no leading slash). */
   path: string;
@@ -342,7 +429,7 @@ export interface GalleryEntry {
   media: {
     thumbnail?: FileAsset;
     still?: FileAsset;
-    /** Hover preview: animated WebP for CAD, MP4 for animations and projects (the launch film). */
+    /** Hover preview: animated WebP for CAD, MP4 for animations, houses and projects (their films). */
     hover?: FileAsset & { kind: "image" | "video" };
     /** Interactive viewer asset: GLB for CAD, standalone player HTML for animations. */
     viewer?: FileAsset & { kind: "glb" | "player" };
@@ -360,6 +447,7 @@ export interface GalleryEntry {
   cad?: CadDetails;
   anim?: AnimDetails;
   music?: MusicDetails;
+  house?: HouseDetails;
   project?: ProjectDetails;
 }
 
