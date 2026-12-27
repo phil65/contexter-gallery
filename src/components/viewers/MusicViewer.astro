@@ -326,7 +326,7 @@ const clientJson = JSON.stringify(clientData).replace(/</g, "\\u003c");
 </div>
 
 <script>
-  import { ActiveNotes, formatClock } from "../../lib/music-player.ts";
+  import { ActiveNotes, formatClock, shouldIgnoreMusicShortcut } from "../../lib/music-player.ts";
 
   type ClientData = {
     duration: number;
@@ -555,8 +555,8 @@ const clientJson = JSON.stringify(clientData).replace(/</g, "\\u003c");
     document.addEventListener("keydown", (e) => {
       if (!audio || e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
+      if (shouldIgnoreMusicShortcut(target)) return;
       const tag = target?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) return;
       if (e.code === "Space") {
         // A focused button or link activates itself on Space
         if (tag === "BUTTON" || tag === "A" || tag === "SUMMARY") return;
