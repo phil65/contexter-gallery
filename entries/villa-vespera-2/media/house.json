@@ -1,0 +1,457 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "villa-vespera.house.json",
+  "files": {
+    "art/vespera-horizon.svg": "art/vespera-horizon.svg",
+    "art/vespera-arch.svg": "art/vespera-arch.svg",
+    "art/vespera-botanical.svg": "art/vespera-botanical.svg"
+  },
+  "facts": {
+    "name": "Villa Vespera",
+    "livingArea": 256.1,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground Floor",
+        "elevation": 0.15,
+        "height": 3,
+        "area": 149.5
+      },
+      {
+        "id": "upper",
+        "name": "Upper Floor",
+        "elevation": 3.4,
+        "height": 2.8,
+        "area": 106.6
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Grand Living Salon",
+        "floor": "ground",
+        "area": 37.1,
+        "open": false,
+        "garage": false,
+        "things": 15,
+        "reachable": true
+      },
+      {
+        "id": "library",
+        "name": "Library & Music Room",
+        "floor": "ground",
+        "area": 17.1,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "foyer",
+        "name": "Entry Foyer",
+        "floor": "ground",
+        "area": 21.1,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Courtyard Dining Hall",
+        "floor": "ground",
+        "area": 21.1,
+        "open": false,
+        "garage": false,
+        "things": 17,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Chef's Kitchen",
+        "floor": "ground",
+        "area": 20,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "conservatory",
+        "name": "Garden Conservatory",
+        "floor": "ground",
+        "area": 18.9,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "guest-bath",
+        "name": "Guest Bath",
+        "floor": "ground",
+        "area": 7.2,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "utility",
+        "name": "Pantry & Mudroom",
+        "floor": "ground",
+        "area": 7,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "master",
+        "name": "Master Bedroom",
+        "floor": "upper",
+        "area": 23.7,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "master-bath",
+        "name": "Master En-Suite Spa",
+        "floor": "upper",
+        "area": 10.5,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "gallery",
+        "name": "Upper Sky Gallery",
+        "floor": "upper",
+        "area": 17.1,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "atelier",
+        "name": "Sky Bridge Atelier",
+        "floor": "upper",
+        "area": 21.1,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "east-bedroom",
+        "name": "East Guest Suite",
+        "floor": "upper",
+        "area": 23.7,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      },
+      {
+        "id": "upper-bath",
+        "name": "Upper Bathroom",
+        "floor": "upper",
+        "area": 10.5,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "west-terrace",
+        "name": "Master Sky Terrace",
+        "floor": "upper",
+        "area": 20.4,
+        "open": true,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "east-terrace",
+        "name": "East Sun Terrace",
+        "floor": "upper",
+        "area": 20.4,
+        "open": true,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      17.3,
+      11.5
+    ],
+    "eaves": 6.2,
+    "things": {
+      "inside": 156,
+      "outside": 50,
+      "parts": 121
+    },
+    "garden": 44,
+    "zones": 8,
+    "types": [
+      {
+        "name": "Chair",
+        "count": 20
+      },
+      {
+        "name": "Potted plant",
+        "count": 18
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 15
+      },
+      {
+        "name": "Picture",
+        "count": 14
+      },
+      {
+        "name": "Rug",
+        "count": 14
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 9
+      },
+      {
+        "name": "Armchair",
+        "count": 8
+      },
+      {
+        "name": "Fir tree",
+        "count": 8
+      },
+      {
+        "name": "Shrub",
+        "count": 8
+      },
+      {
+        "name": "Floor lamp",
+        "count": 6
+      },
+      {
+        "name": "Hedge",
+        "count": 6
+      },
+      {
+        "name": "Lantern",
+        "count": 6
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.4
+      }
+    }
+  },
+  "film": {
+    "source": "villa-vespera.film.yaml",
+    "seconds": 27.6,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Villa Vespera — twin limestone wings embracing a quiet reflecting court",
+      "One uninterrupted sightline from arrival to water",
+      "Walnut and travertine beneath brushed brass",
+      "The Grand Living Salon and travertine hearth",
+      "The Sky Bridge Atelier floats above the water court",
+      "Golden autumn dusk at Villa Vespera"
+    ],
+    "indoors": 14,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground Floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper Floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Grand Living Salon",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Courtyard Dining Hall",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "conservatory",
+        "name": "Garden Conservatory",
+        "floor": "ground",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "master",
+        "name": "Master Bedroom",
+        "floor": "upper",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -9.175631900022822,
+        17.790809150983538,
+        29.015380858426756
+      ],
+      "target": [
+        8.5,
+        3.620019482157225,
+        -5.675
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -9.1756319000228,
+        17.790809150983538,
+        -40.36538085842676
+      ],
+      "target": [
+        8.5,
+        3.620019482157225,
+        -5.675
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground Floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper Floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "villa-vespera.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground Floor 149.5 m², Upper Floor 106.6 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "14 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "145 things in 14 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "256.1 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.4 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "44 things around the house (at least 5), 8 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "villa-vespera.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "27.6 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "14 s in the house, 13.6 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 45,
+    "minutes": 15.17,
+    "costUsd": null
+  },
+  "report": "I designed **Villa Vespera** ([villa-vespera.house.json](file:///files/villa-vespera.house.json)) and its 27.6-second architectural film ([villa-vespera.film.yaml](file:///files/villa-vespera.film.yaml)), along with three original gallery SVG artworks in `/files/art/` ([vespera-horizon.svg](file:///files/art/vespera-horizon.svg), [vespera-arch.svg](file:///files/art/vespera-arch.svg), [vespera-botanical.svg](file:///files/art/vespera-botanical.svg), displayed inside the framed pictures in the Contexter editor).\n\n### The House & Its Idea\n- **The architectural idea**: *Twin limestone wings embracing a quiet reflecting court, spanned overhead by a pale plaster Sky Bridge.* From outside, the U-shaped ground floor (`stone:#d5c9b6`) pushes south toward the garden while stepping up to two teak-decked **Sky Terraces** (`open: true`) and a wide-eaved dark zinc gable roof (`metal:#3b4147`) with skylights and a limestone chimney. Inside, the house is organized around one continuous north–south ceremonial axis: stepping under the cantilevered entry portico through the front door opens a direct sightline through the marble Entry Foyer and Courtyard Dining Hall out across the basalt water stele, reflecting pond, and cypress-lined garden walk to the cedar pergola.\n- **Size & layout (256.3 m² living space, excluding terraces)**:\n  - **Ground Floor (149.5 m²)**: Grand Living Salon (37.1 m²), Library & Music Room (17.1 m²), Entry Foyer with winding stairs (21.1 m²), Courtyard Dining Hall (21.1 m²), Chef's Kitchen (20.1 m²), Garden Conservatory (18.9 m²), Guest Bath (7.2 m²), and Pantry & Mudroom (7.0 m²).\n  - **Upper Floor (106.7 m² enclosed + 40.8 m² open sky terraces)**: Master Bedroom (23.7 m²), Master En-Suite Spa (10.5 m²), Upper Sky Gallery (17.1 m² excluding stair void), Sky Bridge Atelier (21.1 m²), East Guest Suite (23.7 m²), Upper Bathroom (10.5 m²), plus the Master Sky Terrace and East Sun Terrace (20.4 m² each).\n- **Furnishing & custom pieces**: Every room is furnished with rugs, pendants/floor lamps, mirrors, plants, and framed artwork. Ten bespoke multi-part custom pieces (`\"type\": \"custom\"`) anchor the design: the cantilevered zinc-and-cedar **Entry Portico Canopy**, twin **Travertine Hearth Benches** (with stacked firewood cradle and brass pillar candles), a **2.75 m Walnut & Travertine Dining Table** with centerpiece and glowing tapers, a **5-Globe Linear Brass Chandelier**, the **Architect's Drafting Desk** holding a miniature scale model of Villa Vespera itself, a monolithic **Freestanding Limestone Soaking Tub** with brass gooseneck filler, the **Courtyard Basalt Water Stele & Bollards**, a **Teak & Linen Terrace Lounge Suite**, and the **Cedar & Iron Garden Pergola** with hanging lanterns, bench, and glowing fire bowl.\n- **Light & garden**: Set in **October autumn evening light** (`18:24`), pairing low golden warmth with glowing interior windows, hearth, and garden lanterns across the arrival court, gravel side paths, timber south terrace, reflecting courtyard, flowerbeds, hedges, autumn trees, and cypresses.\n\n### The Film ([villa-vespera.film.yaml](file:///files/villa-vespera.film.yaml))\nA 27.6-second, four-shot tour (`0` warnings):\n1. **Exterior hero orbit** around the south garden, pergola, twin wings, and stepped terraces.\n2. **Continuous interior flight** through the north portico and `front-door` (opening automatically), straight down the foyer–dining axis under the brass chandelier, and smoothly west through the wide passage into the fireplace salon.\n3. **Upper-floor glide** from the Sky Gallery through the passage into the Sky Bridge Atelier, finishing on the drafting desk and miniature villa model.\n4. **Dusk finale** rising from low over the reflecting pool and pulling back past the glowing pergola as the sun deepens slightly (`18.22` → `18.54`).\n\n### What Changed After Visual Inspection (`render`)\n- **Calibrated living area & stairs**: Widened the structural grid from `16 × 11 m` (234 m² net) to `17 × 11.2 m` (256.3 m² net), and removed a foyer window that `main-stairs` partially overlapped.\n- **Settled every placement warning**: Lifted the cantilevered entry canopy cleanly above `front-door`; split the living-room hearth bench into south/north plinths flanking the fireplace; integrated the pergola bench into `garden-pergola`; shifted the courtyard fountain south of the dining glass doors; raised desk/armchair window sills; replaced indoor sofa/chairs on the south terrace with a bespoke outdoor teak-and-linen lounge suite; and spaced out door-adjacent consoles, wardrobes, plants, and conifers.\n- **Fixed close-up visual details**: Rotated `lib-desk` (`180°` → `0°`) so its kneehole faces the chair rather than the wall; added corner teak legs to the custom terrace lounge chairs and sofa so nothing floated above the deck; re-centered the rotated firewood logs inside the iron hearth cradle; shortened and aligned the rolled blueprints flat on top of `atelier-desk`; extended the spa tub's brass gooseneck filler further over the water; and moved the West Sky Terrace coffee table forward in front of the lounge chairs.\n- **Refined the film**: Smoothed the dining-to-living camera pan to eliminate an `89°/s` turn-rate warning, brought the Atelier close-up nearer to the scale model, and eased the final sunset hour from `18.65` to `18.54` so the stone facades and autumn foliage stay clearly legible while the windows and lanterns glow."
+}

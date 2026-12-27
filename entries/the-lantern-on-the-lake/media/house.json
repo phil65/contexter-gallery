@@ -1,0 +1,371 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "lantern.house.json",
+  "files": {},
+  "facts": {
+    "name": "The Lantern on the Lake",
+    "livingArea": 245.4,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.15,
+        "height": 2.9,
+        "area": 124
+      },
+      {
+        "id": "upper",
+        "name": "Upper floor",
+        "elevation": 3.3,
+        "height": 2.6,
+        "area": 121.4
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Living room",
+        "floor": "ground",
+        "area": 50,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "hall",
+        "name": "Hall",
+        "floor": "ground",
+        "area": 24.6,
+        "open": false,
+        "garage": false,
+        "things": 3,
+        "reachable": true
+      },
+      {
+        "id": "study",
+        "name": "Study",
+        "floor": "ground",
+        "area": 24.7,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen and dining",
+        "floor": "ground",
+        "area": 24.7,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      },
+      {
+        "id": "master",
+        "name": "Master bedroom",
+        "floor": "upper",
+        "area": 50.2,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      },
+      {
+        "id": "landing",
+        "name": "Landing",
+        "floor": "upper",
+        "area": 21.8,
+        "open": false,
+        "garage": false,
+        "things": 4,
+        "reachable": true
+      },
+      {
+        "id": "bathroom",
+        "name": "Bathroom",
+        "floor": "upper",
+        "area": 24.7,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "guest",
+        "name": "Guest room",
+        "floor": "upper",
+        "area": 24.7,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      15.3,
+      9.3
+    ],
+    "eaves": 5.9,
+    "things": {
+      "inside": 59,
+      "outside": 17,
+      "parts": 13
+    },
+    "garden": 16,
+    "zones": 5,
+    "types": [
+      {
+        "name": "Armchair",
+        "count": 6
+      },
+      {
+        "name": "Chair",
+        "count": 6
+      },
+      {
+        "name": "Potted plant",
+        "count": 6
+      },
+      {
+        "name": "Floor lamp",
+        "count": 4
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 4
+      },
+      {
+        "name": "Rug",
+        "count": 4
+      },
+      {
+        "name": "Bed",
+        "count": 2
+      },
+      {
+        "name": "Bookshelf",
+        "count": 2
+      },
+      {
+        "name": "Candle arch",
+        "count": 2
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 2
+      },
+      {
+        "name": "Desk",
+        "count": 2
+      },
+      {
+        "name": "Fir tree",
+        "count": 2
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "winter",
+      "sun": {
+        "month": 12,
+        "hour": 16.5
+      }
+    }
+  },
+  "film": {
+    "source": "lantern.film.yaml",
+    "seconds": 28.8,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "A house of stone and dark larch, on the lake",
+      "Come in",
+      "The lake, through the glass",
+      "Lit from within at dusk"
+    ],
+    "indoors": 17.8,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Living room",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "master",
+        "name": "Master bedroom",
+        "floor": "upper",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "kitchen",
+        "name": "Kitchen and dining",
+        "floor": "ground",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "guest",
+        "name": "Guest room",
+        "floor": "upper",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -8.961299027556738,
+        12.58282290550725,
+        27.807118405744582
+      ],
+      "target": [
+        7.5,
+        4.211743924230569,
+        -4.5
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -7.891469110253022,
+        8.374462697943306,
+        -34.707458970940635
+      ],
+      "target": [
+        7.5,
+        4.211743924230569,
+        -4.5
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "lakehouse/lantern.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor 124 m², Upper floor 121.4 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "8 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "59 things in 8 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "245.4 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 12 at 16.5 h, winter"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "16 things around the house (at least 5), 5 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "lakehouse/lantern.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "28.8 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "17.8 s in the house, 11 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 26,
+    "minutes": 6.28,
+    "costUsd": 0.19
+  },
+  "report": "Clean on the checker. Now let me look at it from outside and at the floors.The house and film are in `/files/lakehouse/`: `lantern.house.json` and `lantern.film.yaml`. `house show` reports no problems, and the film plays with two pacing hints left (below).\n\n**The house: The Lantern on the Lake**\n\nA two-storey house on a lake shore, in a winter evening. The ground floor is stone, carrying a dark larch upper floor under a steep tile roof, so it reads as heavy below and lit above. The lake lies to the south, with a terrace, a stepping-stone path down to a pier, and a bench facing the water. The front faces north, with a green door, a wreath, two lamp posts and a pair of hedges along the entry path.\n\n- **Size:** about 245 m² of rooms across both floors (ground 124 m², upper about 121 m², the stair opening takes some of the landing). Terraces, path and garden are not counted.\n- **Ground floor:** living room with a fireplace on the west wall, sofa, armchairs, a piano and a reading lamp; a hall with a stair and a custom oak console with a turned-leg frame and a ceramic vase; a study on the lake side with a desk, a window seat and a floor lamp; a kitchen and dining room with a table, four chairs and a pendant.\n- **Upper floor:** master bedroom with a bed, a patchwork cover, a wardrobe, a dresser and a custom oak bedside table with a lamp; a landing with an armchair and a skylight; a bathroom with a tub, basin, toilet and mirror; a guest room with a bed, a desk under the window and a dresser.\n- **Garden:** a gardentable and parasol on the terrace, a bench on the shore, trees, conifers, hedges, a garden shed, a bird house and streetlamps.\n- **Light:** evening on 16 December at 16:30, with the windows and the eaves lights already on.\n\n**Changes after looking at it**\n\n- Two zone outlines ran clockwise and wouldn't load; I reversed them.\n- The first version was only about 231 m², so I widened the east block by a metre to bring it to about 245 m².\n- The guest wardrobe blocked the guest door, so I removed it and put a dresser under the north window.\n- A plant sat on the bedside table and a streetlamp overlapped a hedge; I moved both.\n- Camera turns and speeds were too sharp in the first cut. I lengthened the keys, aimed the look along the walking direction through the doors, and eased the passage keys.\n- The final window shot looked at a wall, so I moved the camera to look through the window at the lake.\n\n**The film**\n\nAbout 29 seconds, four shots: round the house from the lake to the front door; in through the front door, along the hall, through the passage to the living room and out to the lake through the glass door; up the stairs, through the master door and to the bedroom window; then back outside to the lit house. Every door on the way is opened by the camera, and no keys go through a wall.\n\n**Left open:** the film has two craft hints, a fast swing around the south-east corner in the opening orbit (9 m/s) and one turn of about 70°/s upstairs. I judged them acceptable for a fly-through, but they can be smoothed with more seconds on those keys."
+}

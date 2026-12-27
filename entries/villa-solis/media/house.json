@@ -1,0 +1,426 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "villa-solis.house.json",
+  "files": {},
+  "facts": {
+    "name": "Villa Solis",
+    "livingArea": 244.2,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.15,
+        "height": 3,
+        "area": 160.5
+      },
+      {
+        "id": "upper",
+        "name": "Upper floor",
+        "elevation": 3.4,
+        "height": 2.75,
+        "area": 83.7
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Living Pavilion",
+        "floor": "ground",
+        "area": 41.9,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Dining Gallery",
+        "floor": "ground",
+        "area": 28.1,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 28.9,
+        "open": false,
+        "garage": false,
+        "things": 14,
+        "reachable": true
+      },
+      {
+        "id": "library",
+        "name": "Library & Music Study",
+        "floor": "ground",
+        "area": 22.7,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "foyer",
+        "name": "Entrance & Stair Hall",
+        "floor": "ground",
+        "area": 17.5,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "east-hall",
+        "name": "Garden Passage",
+        "floor": "ground",
+        "area": 2.9,
+        "open": false,
+        "garage": false,
+        "things": 3,
+        "reachable": true
+      },
+      {
+        "id": "guest-bath",
+        "name": "Guest Bath",
+        "floor": "ground",
+        "area": 4.9,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "guest-suite",
+        "name": "Guest Suite",
+        "floor": "ground",
+        "area": 13.6,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "upper-gallery",
+        "name": "Upper Gallery",
+        "floor": "upper",
+        "area": 20.6,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "atelier",
+        "name": "North Atelier",
+        "floor": "upper",
+        "area": 16.1,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      },
+      {
+        "id": "master-bedroom",
+        "name": "Primary Suite",
+        "floor": "upper",
+        "area": 33.6,
+        "open": false,
+        "garage": false,
+        "things": 14,
+        "reachable": true
+      },
+      {
+        "id": "master-bath",
+        "name": "Primary Bath",
+        "floor": "upper",
+        "area": 13.4,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "roof-terrace",
+        "name": "Roof Terrace",
+        "floor": "upper",
+        "area": 9.3,
+        "open": true,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      17.6,
+      10.7
+    ],
+    "eaves": 6.2,
+    "things": {
+      "inside": 127,
+      "outside": 38,
+      "parts": 70
+    },
+    "garden": 35,
+    "zones": 5,
+    "types": [
+      {
+        "name": "Chair",
+        "count": 14
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 14
+      },
+      {
+        "name": "Potted plant",
+        "count": 13
+      },
+      {
+        "name": "Rug",
+        "count": 12
+      },
+      {
+        "name": "Picture",
+        "count": 9
+      },
+      {
+        "name": "Armchair",
+        "count": 8
+      },
+      {
+        "name": "Floor lamp",
+        "count": 6
+      },
+      {
+        "name": "Bookshelf",
+        "count": 5
+      },
+      {
+        "name": "Flower bed",
+        "count": 5
+      },
+      {
+        "name": "Lantern",
+        "count": 4
+      },
+      {
+        "name": "Mirror",
+        "count": 4
+      },
+      {
+        "name": "Round table",
+        "count": 4
+      }
+    ],
+    "scene": {
+      "time": "day",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 16.6
+      }
+    }
+  },
+  "film": {
+    "source": "villa-solis.film.yaml",
+    "seconds": 27.5,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Villa Solis — anchored by a fieldstone spine",
+      "Light-filled living pavilion",
+      "Flowing into the dining gallery",
+      "The stone entrance & stair hall",
+      "Upstairs to the private suite",
+      "Opening onto the roof terrace",
+      "Warm autumn twilight at Villa Solis"
+    ],
+    "indoors": 15.5,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Living Pavilion",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "master-bedroom",
+        "name": "Primary Suite",
+        "floor": "upper",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Dining Gallery",
+        "floor": "ground",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -9.266954115170472,
+        17.186786348099997,
+        28.39391396868319
+      ],
+      "target": [
+        7.85,
+        3.4638961052499724,
+        -5.2
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -8.09637044830811,
+        11.573117999829497,
+        -36.496514166526424
+      ],
+      "target": [
+        7.85,
+        3.4638961052499724,
+        -5.2
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "villa-solis.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "1 about 1 thing (at most 33 of 165), most about lib-desk (1): line 824: note: Architects Oak & Brass Library Desk (lib-desk) (1.17 m high) covers part of the window win-lib-n (sill 0.7 m)"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor 160.5 m², Upper floor 83.7 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "12 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "120 things in 12 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "244.2 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 16.6 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "35 things around the house (at least 5), 5 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "villa-solis.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "27.5 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "15.5 s in the house, 12 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [
+    "note: Architects Oak & Brass Library Desk (lib-desk) (1.17 m high) covers part of the window win-lib-n (sill 0.7 m)"
+  ],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 47,
+    "minutes": 8.02,
+    "costUsd": null
+  },
+  "report": "I designed **Villa Solis** in [villa-solis.house.json](file:///files/villa-solis.house.json) and its walkthrough film in [villa-solis.film.yaml](file:///files/villa-solis.film.yaml).\n\n### The House & Its Architectural Idea\n- **Concept (\"The Stone-Spine Pavilion\"):** An east–west fieldstone spine wall (`y = 6.2`) divides the house into two contrasting halves and projects out into the west and east gardens (`spine-wall-w`, `spine-wall-e`) so the idea is readable from outside and felt inside:\n  - **North of the spine:** A sheltered, stone-clad two-storey core housing the *Library & Music Study* (`22.67 m²`), *Entrance & Stair Hall* (`17.47 m²`, with `cornerstairs` `stairs-main`), *Garden Passage* (`2.87 m²`), *Guest Bath* (`4.87 m²`), and *Guest Suite* (`13.64 m²`) downstairs, plus the *Upper Gallery* (`20.65 m²` + `2.94 m²` stair opening) and skylit *North Atelier* (`16.1 m²`) upstairs under a pitched slate-tile gable roof.\n  - **South of the spine:** A sunlit, plaster-and-timber garden wing opening onto the limestone terrace and pond—featuring a single-storey *Living Pavilion* (`41.9 m²`) under a shed roof with a hearth anchored directly into the stone spine, flowing through wide passages into the *Dining Gallery* (`28.14 m²`) and *Kitchen* (`28.88 m²`). Above the dining and bath sits the *Primary Bath* (`13.37 m²`), *Primary Suite* (`33.59 m²`), and a `9.28 m²` open *Roof Terrace* (`open: true`) overlooking the pond.\n- **Living space:** **247.09 m²** of enclosed rooms (`160.44 m²` ground + `86.65 m²` upper including the stair opening; `244.15 m²` without the stair opening), excluding the `9.28 m²` open roof terrace.\n- **Light & season:** Late golden October afternoon (`season: \"autumn\"`, `time: \"day\"`, `sun: { month: 10, hour: 16.6 }`).\n- **Furnishings & custom pieces:** All 13 spaces are furnished with rugs, pendants/floor lamps, and wall art/mirrors, alongside bespoke `\"type\": \"custom\"` pieces: an oak-and-brass library desk with banker's lamp (`lib-desk`), a travertine & walnut entry console with ceramic amphora (`foy-console`), an artist's A-frame easel, painted canvas & tripod stool (`atel-easel`), teak roof-terrace loungers (`ter-lounger-1`, `ter-lounger-2`), outdoor teak terrace lounge chairs (`gar-terrace-ch1`, `gar-terrace-ch2`), and a limestone & corten steel firebowl (`gar-firebowl`).\n- **Garden:** Gravel arrival court, entrance walk, west garden path, raised limestone south terrace (`zone-terrace`), pond promenade, reflecting pond (`gar-pond`), outdoor dining set with parasol, benches, greenhouse, shed, car, bicycles, streetlamps, autumn trees, conifers, flowerbeds, bushes, and hedges.\n\n### The Film (`27.5 s`)\n- **Shot 1 (0–6 s):** Sweeping south-west to south-east exterior orbit around the garden, pond, and stone-spine pavilion.\n- **Shot 2 (6–18.1 s):** Approach from the south terrace firebowl through the glass door `gd-liv-s` across the *Living Pavilion*, through `pass-liv-din` into the *Dining Gallery*, and through `pass-foy-din` into the *Entrance & Stair Hall*.\n- **Shot 3 (18.1–25.3 s):** Upstairs from the *Upper Gallery* through `door-gal-mbed` across the *Primary Suite* and out `gd-mbed-ter` onto the *Roof Terrace* overlooking the pond.\n- **Shot 4 (24.3–27.5 s, blended):** Pull-back over the house as the sun shifts continuously from `hour: 16.8` into warm glowing twilight (`hour: 18.65`).\n\n### What Changed After Checking `house show` & `render`\n- **Living area & massing:** Expanded the footprint slightly (`living` west to `-0.8`, `y_north` to `10.4`, `x_east` to `16.5`) after `house show` reported net interior areas of `225.78 m²`, bringing net enclosed living space to `~247 m²`.\n- **Stairs, skylights & roof edges:** Adjusted `stairs-main` clearance from `g-w-foy-n` and moved `win-foy-n2` clear of the stairs; shifted `sky-gallery` and `sky-atelier` off the ridge onto the north slope of `roof-north`; moved `chimney-spine` onto `roof-living` directly above `liv-fireplace`.\n- **Furnishing & custom geometry:** Fixed pendant hanging heights (`lift`), separated overlapping shelves/seating/plants, swapped indoor terrace armchairs (`gar-terrace-ch1`/`2`) for custom outdoor lounge chairs, lowered `gar-firebowl`'s plinth from `z = 0.14` to `z = 0` so it rests flush on the terrace, corrected `atel-easel` paint-layer offsets and `ter-lounger` backrest pivots, and raised `win-atel-e`'s sill to `0.8 m`. One non-mistake `note` remains on `lib-desk` (`1.17 m` banker's lamp standing in front of the `0.7 m` sill of `win-lib-n`).\n- **Film path & pacing:** Moved `mbed-floorlamp` clear of the `gd-mbed-ter` doorway path and smoothed camera look-targets across *Dining Gallery* and *Primary Suite* so `render` reported zero collisions, turn-rate warnings, or speed warnings (`\"Nothing in the way, nothing too fast\"`)."
+}

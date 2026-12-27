@@ -1,0 +1,42 @@
+version: 1
+show: villa-vesper.house.json
+size: [1920, 1080]
+in: 1.0
+out: 1.5
+
+shots:
+  # Shot 1: Grand dusk orbit from south-west to south-east over the entry walk and reflecting pool
+  - keys:
+      - { at: [-8.2, -13.2, 6.2], look: [8.5, 3.8, 2.8], lens: 32 }
+      - { orbit: 62, distance: 17.5, height: 5.4, seconds: 7.5, say: "Villa Vesper: limestone, charred cedar, and a glass lantern core" }
+
+  # Shot 2: Approach along the limestone walk, through the oak front door, into the Lantern Foyer and Great Room
+  - blend: 0.9
+    keys:
+      - { at: [8.25, -4.8, 1.8], look: [8.25, 2.6, 1.7], lens: 24 }
+      - { at: [8.25, -1.2, 1.65], look: [8.25, 3.4, 1.65], seconds: 2.3, say: "Through the oak pivot door into the Lantern Foyer" }
+      - { at: [8.25, 1.2, 1.65], look: [10.8, 3.0, 1.65], seconds: 1.6 }
+      - { at: [9.0, 2.75, 1.65], look: [13.5, 4.4, 1.6], seconds: 1.5 }
+      - { at: [11.7, 2.8, 1.65], look: [14.3, 6.6, 1.55], seconds: 1.9, say: "The Great Room opens to the limestone hearth and water court" }
+
+  # Shot 3: From the upper Lantern Gallery straight through the glass doors onto the roof terrace
+  - blend: 0.9
+    keys:
+      - { at: [8.2, 2.6, 5.2], look: [13.5, 2.75, 5.05], lens: 20 }
+      - { at: [9.5, 2.6, 5.2], look: [14.0, 2.75, 5.0], seconds: 1.5, say: "Upstairs, the Lantern Gallery flows straight onto the roof terrace" }
+      - { at: [11.6, 2.55, 5.2], look: [14.25, 2.85, 4.95], seconds: 1.6 }
+      - { at: [13.4, 1.85, 5.25], look: [14.8, 3.6, 4.85], seconds: 1.9, hold: 0.6 }
+
+  # Shot 4: Hero pull-back over the reflecting pool and firebowl as October dusk deepens
+  - blend: 1.0
+    keys:
+      - { at: [20.4, -1.4, 4.0], look: [12.0, 3.4, 2.9], lens: 28 }
+      - { at: [18.8, -11.4, 6.8], look: [9.5, 3.8, 2.8], seconds: 5.8, hold: 0.8, say: "Villa Vesper at autumn dusk" }
+
+things:
+  # Let the October twilight deepen gently while staying within evening light (18.3 - 19.2)
+  - what: scene
+    shot: 1
+    keys:
+      - { sun: { month: 10, hour: 18.35 } }
+      - { sun: { month: 10, hour: 18.95 }, seconds: 24 }

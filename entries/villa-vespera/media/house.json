@@ -1,0 +1,451 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "villa-vespera.house.json",
+  "files": {},
+  "facts": {
+    "name": "Villa Vespera",
+    "livingArea": 249.5,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.15,
+        "height": 3.1,
+        "area": 144.6
+      },
+      {
+        "id": "upper",
+        "name": "Upper Lantern",
+        "elevation": 3.5,
+        "height": 2.8,
+        "area": 104.9
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Grand Salon",
+        "floor": "ground",
+        "area": 33.7,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "library",
+        "name": "Library & Music Room",
+        "floor": "ground",
+        "area": 18.8,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "foyer",
+        "name": "Entry Gallery",
+        "floor": "ground",
+        "area": 28.8,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "wc",
+        "name": "Powder Room",
+        "floor": "ground",
+        "area": 6.2,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "utility",
+        "name": "Pantry & Laundry",
+        "floor": "ground",
+        "area": 7.7,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 26.1,
+        "open": false,
+        "garage": false,
+        "things": 14,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Garden Dining Pavilion",
+        "floor": "ground",
+        "area": 23.3,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "master",
+        "name": "Primary Suite",
+        "floor": "upper",
+        "area": 26.2,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "master-bath",
+        "name": "Primary Bath",
+        "floor": "upper",
+        "area": 8.3,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "dressing",
+        "name": "Dressing Room",
+        "floor": "upper",
+        "area": 6,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "gallery",
+        "name": "Upper Gallery",
+        "floor": "upper",
+        "area": 25.1,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "guest",
+        "name": "Terrace Bedroom",
+        "floor": "upper",
+        "area": 18.5,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      },
+      {
+        "id": "upper-bath",
+        "name": "Family Bath",
+        "floor": "upper",
+        "area": 6.2,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "atelier",
+        "name": "Architect's Atelier",
+        "floor": "upper",
+        "area": 14.6,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "terrace-upper",
+        "name": "Rooftop Sunset Terrace",
+        "floor": "upper",
+        "area": 25.1,
+        "open": true,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "balcony-west",
+        "name": "West Sunset Balcony",
+        "floor": "upper",
+        "area": 7,
+        "open": true,
+        "garage": false,
+        "things": 3,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      16.5,
+      13.3
+    ],
+    "eaves": 6.3,
+    "things": {
+      "inside": 142,
+      "outside": 47,
+      "parts": 97
+    },
+    "garden": 40,
+    "zones": 8,
+    "types": [
+      {
+        "name": "Hanging lamp",
+        "count": 16
+      },
+      {
+        "name": "Picture",
+        "count": 15
+      },
+      {
+        "name": "Rug",
+        "count": 15
+      },
+      {
+        "name": "Potted plant",
+        "count": 13
+      },
+      {
+        "name": "Chair",
+        "count": 11
+      },
+      {
+        "name": "Armchair",
+        "count": 7
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 6
+      },
+      {
+        "name": "Floor lamp",
+        "count": 6
+      },
+      {
+        "name": "Mirror",
+        "count": 6
+      },
+      {
+        "name": "Shrub",
+        "count": 6
+      },
+      {
+        "name": "Bookshelf",
+        "count": 5
+      },
+      {
+        "name": "Hedge",
+        "count": 5
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.5
+      }
+    }
+  },
+  "film": {
+    "source": "villa-vespera.film.yaml",
+    "seconds": 27.5,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Villa Vespera — a stone cloister crowned by a warm autumn lantern",
+      "Through the entry gallery into the firelit Grand Salon",
+      "The dining pavilion opens straight onto the cedar terrace",
+      "Upstairs, the timber lantern opens to the autumn dusk"
+    ],
+    "indoors": 13,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper Lantern",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "living",
+        "name": "Grand Salon",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Garden Dining Pavilion",
+        "floor": "ground",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "master",
+        "name": "Primary Suite",
+        "floor": "upper",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -10.935941923799803,
+        13.448786494540645,
+        30.44991128683966
+      ],
+      "target": [
+        8.100000000000001,
+        3.768422079778188,
+        -6.9102283149957655
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -10.935941923799781,
+        13.448786494540645,
+        -44.2703679168312
+      ],
+      "target": [
+        8.100000000000001,
+        3.768422079778188,
+        -6.9102283149957655
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper Lantern",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "villa-vespera.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor 144.6 m², Upper Lantern 104.9 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "14 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "132 things in 14 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "249.5 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.5 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "40 things around the house (at least 5), 8 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "villa-vespera.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "27.5 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "13 s in the house, 14.5 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 55,
+    "minutes": 14.52,
+    "costUsd": null
+  },
+  "report": "I have designed **Villa Vespera** ([villa-vespera.house.json](file:///files/villa-vespera.house.json)) and its accompanying 27.5-second architectural fly-through ([villa-vespera.film.yaml](file:///files/villa-vespera.film.yaml)).\n\n### The Idea: A Stone Cloister Crowned by a Warm Autumn Lantern\n- **Architecture & Massing:** An L-shaped limestone ground storey (`3.1 m` ceiling height) embraces a sheltered south-west cedar terrace and reflecting pond, while the recessed plaster upper volume (`2.8 m` height, topped by a `24°` charcoal-slate gable roof with deep `0.72 m` eaves, skylights, and a limestone chimney) glows like a lantern above it. Setting the upper volume back creates both a private west sunset balcony off the primary suite and a `25.1 m²` rooftop sunset terrace over the projecting Garden Dining Pavilion.\n- **Axial Sightline:** From the cantilevered north entrance canopy and stone bollard lanterns, the Entry Gallery leads straight through floor-to-ceiling south glass doors to the reflecting pond and a custom bronze garden monolith, with the oak-and-iron feature staircase rising toward the south garden light.\n- **Living Space (`249.5 m²` net enclosed, excluding `32.1 m²` of open upper terraces):**\n  - **Ground floor (`144.6 m²`):** Grand Salon (`33.7 m²`), Library & Music Room (`18.8 m²`), Entry Gallery (`28.8 m²`), Powder Room (`6.2 m²`), Pantry & Laundry (`7.7 m²`), Kitchen (`26.1 m²`), and Garden Dining Pavilion (`23.3 m²`).\n  - **Upper Lantern (`104.9 m²`):** Primary Suite (`26.2 m²`), Primary Bath (`8.3 m²`), Dressing Room (`6.0 m²`), Upper Gallery (`25.1 m²`), Terrace Bedroom (`18.5 m²`), Family Bath (`6.2 m²`), and Architect's Atelier (`14.6 m²`), plus the Rooftop Sunset Terrace (`25.1 m²`) and West Sunset Balcony (`7.0 m²`).\n- **Furnishings & Bespoke Custom Pieces:** Every room is furnished with rugs, ceiling pendants/floor lamps, artwork or mirrors, and room-specific furniture, including custom-built pieces designed from parts: a **Travertine & Fluted Walnut Coffee Table**, **Linear Brass & 5-Globe Opal Chandelier**, **Walnut & Leather Piano Bench**, **Oak Gallery Console with Bronze Vessel**, **Walnut & Iron Kitchen Bar Stools**, **Gallery Velvet Window Daybed**, **Floating Walnut Nightstands with Linen Lamps**, **Architect's Angled Drafting Table with Brass Task Lamp**, **Entry Stone Bollard Lanterns**, **Solstice Bronze Monolith**, and an integrated **Cedar & Iron Pergola Lounge Pavilion**.\n- **Light & Garden:** Set in **October golden dusk** (`time: \"evening\"`, `season: \"autumn\"`, `sun: { month: 10, hour: 18.5 }`), with an arrival court, stone promenade, cedar terrace, water-court coping, gravel orchard walk, reflecting pond, perimeter hedges and fencing, autumn trees, conifers, flowerbeds, benches, outdoor dining, and glowing garden lamps.\n\n### The Film (`27.5 s`)\n- **Shot 1:** Exterior hero orbit from the south-west as the October sun drops from `17.7` to `18.65`, lighting up the windows, chandelier, pergola globes, and bollard lanterns.\n- **Shot 2:** Glide along the north promenade through the opening front door (`op-front-door`), down the Entry Gallery, and through the wide passage into the firelit Grand Salon.\n- **Shot 3:** Flow from the Kitchen island through the Garden Dining Pavilion and out the terrace glass doors (`op-dining-gd`) overlooking the cedar terrace, pergola, and reflecting pond.\n- **Shot 4:** Glide from the upper Terrace Bedroom through the glass doors (`op-guest-terrace`) over the Rooftop Sunset Terrace, rising into the dusk sky.\n\n### What Was Changed After Inspecting & Rendering\n1. **Footprint scaled to hit ~250 m² net area:** The first structural render showed `222.2 m²` net interior area once wall thicknesses and the stair cutout were deducted; the grid was expanded cleanly to bring enclosed living space to **`249.5 m²`**.\n2. **Custom part geometry & clearances:** Checking computed bounds caught rotated cylinders protruding on the gallery daybed bolsters and the atelier's rolled blueprint; both were rebuilt with `tube` paths for exact dimensions. The library north window sills, upper gallery sill, and family bath window were adjusted so no furniture or shower overlaps glazing.\n3. **Integrated pergola lounge pavilion & garden spacing:** Separate outdoor lounge pieces inside the pergola triggered overlap and indoor-furniture-outside warnings; they were rebuilt as one unified custom pergola lounge pavilion, and the mailbox, north entry bushes, and west boundary tree/hedges were repositioned to eliminate every overlap warning.\n4. **Camera pacing & garden sightlines:** Keyframe spacing in Shot 2 and look-target angles in Shot 3 were smoothed to eliminate a speed jerk and fast pan warning; the terrace dining set/parasol and south-west perimeter trees were shifted so the Shot 1 orbit and Shot 3 terrace glide remain completely unobstructed. Both files now validate and render with **no errors or warnings**."
+}

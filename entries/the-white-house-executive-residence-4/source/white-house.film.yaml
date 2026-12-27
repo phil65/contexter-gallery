@@ -1,0 +1,102 @@
+version: 1
+show: white-house.house.json
+size: [1920, 1080]
+in: 0.7
+out: 1.0
+
+shots:
+  # Shot 1: Sweeping South Lawn reveal of the curved South Bow, 6-column South Portico, Truman Balcony, and South Fountain
+  - keys:
+      - at: [-18, -58, 12.5]
+        look: [0, -13, 9.5]
+        lens: 32
+        say: The White House — South Portico and Truman Balcony
+      - at: [18, -58, 12.5]
+        look: [0, -13, 9.5]
+        lens: 32
+        seconds: 4.0
+
+  # Shot 2: Sweeping North Lawn approach over the North Fountain and semicircular drive toward the North Portico
+  - blend: 0.6
+    keys:
+      - at: [16, 56, 12.5]
+        look: [0, 14, 9.5]
+        lens: 32
+        say: North Lawn and North Portico
+      - at: [0, 34, 8.8]
+        look: [0, 13, 7.8]
+        lens: 28
+        seconds: 3.8
+
+  # Shot 3: Enter through the North Front Door into the Entrance Hall and through the marble colonnade into the Cross Hall
+  - blend: 0.6
+    keys:
+      - at: [0, 13.8, 5.7]
+        look: [0, 2.0, 5.7]
+        lens: 20
+      - at: [0, 10.6, 5.7]
+        look: [0, -2.0, 5.7]
+        seconds: 2.3
+        say: Entrance Hall
+      - at: [0, 5.8, 5.7]
+        look: [1.5, -2.0, 5.7]
+        seconds: 3.1
+      - at: [0, 1.0, 5.7]
+        look: [8.0, -1.2, 5.7]
+        seconds: 3.3
+        say: Cross Hall
+
+  # Shot 4: Pass the gilded Steinway and enter the East Room through the Cross Hall portal
+  - blend: 0.6
+    keys:
+      - at: [13.0, -1.2, 5.7]
+        look: [20.5, -1.2, 5.7]
+        lens: 18
+      - at: [16.4, -1.2, 5.7]
+        look: [21.5, -3.2, 5.7]
+        seconds: 2.4
+        say: East Room
+      - at: [18.6, -3.2, 5.7]
+        look: [22.0, -6.8, 5.7]
+        seconds: 2.2
+
+  # Shot 5: Glide along the South Enfilade from the Green Room through the doorway into the oval Blue Room
+  - blend: 0.6
+    keys:
+      - at: [8.8, -9.6, 5.7]
+        look: [2.5, -9.0, 5.7]
+        lens: 18
+        say: Green Room
+      - at: [5.1, -9.6, 5.7]
+        look: [-0.4, -10.8, 5.7]
+        seconds: 2.6
+      - at: [1.6, -9.6, 5.7]
+        look: [-1.2, -13.0, 5.7]
+        seconds: 2.6
+        say: Blue Room
+
+  # Shot 6: Continue west from the Red Room through the enfilade doorway into the State Dining Room
+  - blend: 0.6
+    keys:
+      - at: [-11.2, -9.6, 5.7]
+        look: [-17.5, -8.2, 5.7]
+        lens: 18
+        say: Red Room
+      - at: [-14.6, -9.6, 5.7]
+        look: [-19.8, -6.4, 5.65]
+        seconds: 2.5
+      - at: [-17.4, -9.2, 5.7]
+        look: [-20.8, -5.2, 5.5]
+        seconds: 2.3
+        hold: 0.5
+        say: State Dining Room
+
+things:
+  - what: scene
+    shot: 1
+    keys:
+      - sun: { month: 6, hour: 10.5 }
+      - sun: { month: 6, hour: 12.2 }
+        seconds: 27
+
+

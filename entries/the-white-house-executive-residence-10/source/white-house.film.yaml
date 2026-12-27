@@ -1,0 +1,35 @@
+version: 1
+show: white-house.house.json
+size: [1920, 1080]
+in: 1
+out: 1.5
+
+shots:
+  # 1. Over the South Lawn, past the fountain, to the South Portico; then up and round the east side
+  - keys:
+      - { at: [25.6, -84, 14], look: [25.6, 0, 9], lens: 35 }
+      - { at: [25.6, -46, 8.5], look: [25.6, -2, 10], seconds: 2.4, say: The White House }
+      - { orbit: 115, around: house, look: house, distance: 56, height: 22, seconds: 6.0 }
+
+  # 2. The North Portico, and in through the front door
+  - blend: 1
+    keys:
+      - { at: [10, 75, 11], look: [25.6, 26, 10], lens: 30 }
+      - { at: [25.6, 42.5, 6.2], look: [25.6, 26, 9.6], seconds: 2.6, say: North Portico }
+      - { at: [25.6, 28.6, 6.1], look: ahead, lens: 22, seconds: 1.8 }
+      - { at: [25.6, 22.6, 6.1], look: [25.6, 9, 6.4], seconds: 3.9, say: Entrance Hall and Cross Hall }
+
+  # 3. The East Room under its three chandeliers
+  - fade: 0.6
+    keys:
+      - { at: [41.2, 17.6, 6.1], look: [46.5, 4, 7.2], lens: 20 }
+      - { at: [41.6, 12.6, 6.3], look: [47, 3, 7.4], seconds: 4.0, say: East Room }
+
+  # 4. Through the enfilade of the south rooms: Green Room, Blue Room, Red Room
+  - fade: 0.6
+    keys:
+      - { at: [35.4, 3.0, 6.1], look: [30.6, 1.6, 6.1], lens: 20, say: Green Room }
+      - { at: [31.7, 1.55, 6.1], look: ahead, seconds: 2.7 }
+      - { at: [28.6, 1.5, 6.1], look: [25.6, -3, 6.6], seconds: 2.0, say: Blue Room }
+      - { at: [22.4, 1.55, 6.1], look: [18, 1.6, 6.1], seconds: 3.1 }
+      - { at: [19.0, 2.2, 6.1], look: [12.3, 4.6, 6.0], seconds: 2.2, say: Red Room }

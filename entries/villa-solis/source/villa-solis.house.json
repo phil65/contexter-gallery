@@ -1,0 +1,1988 @@
+{
+  "version": 1,
+  "name": "Villa Solis",
+  "scene": {
+    "time": "day",
+    "sun": { "month": 10, "hour": 16.6 },
+    "season": "autumn",
+    "snowfall": false,
+    "ground": "grass:#6e7d4f",
+    "plot": [-8, -11, 24, 17],
+    "zones": [
+      {
+        "id": "zone-court",
+        "name": "Arrival Court",
+        "outline": [[2.5, 10.4], [15.5, 10.4], [15.5, 16.5], [2.5, 16.5]],
+        "surface": "gravel:#b9b1a3",
+        "elevation": 0.02
+      },
+      {
+        "id": "zone-entry-path",
+        "name": "Entrance Walk",
+        "outline": [[8.1, 10.2], [10.4, 10.2], [10.4, 16.5], [8.1, 16.5]],
+        "surface": "paving:#9e9587",
+        "elevation": 0.04
+      },
+      {
+        "id": "zone-west-walk",
+        "name": "West Garden Path",
+        "outline": [[-3.4, -4.0], [-1.7, -4.0], [-1.7, 11.8], [2.6, 11.8], [2.6, 10.4], [-3.4, 10.4]],
+        "surface": "paving:#9e9587",
+        "elevation": 0.03
+      },
+      {
+        "id": "zone-terrace",
+        "name": "South Stone Terrace",
+        "outline": [[-1.8, -4.0], [17.0, -4.0], [17.0, 0.2], [-1.8, 0.2]],
+        "surface": "stone:#d4cab9",
+        "elevation": 0.14
+      },
+      {
+        "id": "zone-garden-walk",
+        "name": "Pond Promenade",
+        "outline": [[7.4, -9.4], [9.2, -9.4], [9.2, -4.0], [7.4, -4.0]],
+        "surface": "paving:#9e9587",
+        "elevation": 0.03
+      }
+    ]
+  },
+  "materials": {},
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Ground floor",
+      "height": 3.0,
+      "walls": [
+        {
+          "id": "g-w-liv-s", "from": [-0.8, 0.0], "to": [6.5, 0.0], "thickness": 0.3, "exterior": true, "surface": "plaster:#ebe3d3",
+          "openings": [
+            { "id": "gd-liv-s", "type": "glassdoor", "at": 3.65, "width": 3.4, "height": 2.5, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-din-s", "from": [6.5, 0.0], "to": [11.4, 0.0], "thickness": 0.3, "exterior": true, "surface": "plaster:#ebe3d3",
+          "openings": [
+            { "id": "win-din-s", "type": "window", "at": 2.45, "width": 3.2, "height": 2.1, "sill": 0.4, "panes": 3, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-kit-s", "from": [11.4, 0.0], "to": [16.5, 0.0], "thickness": 0.3, "exterior": true, "surface": "plaster:#ebe3d3",
+          "openings": [
+            { "id": "gd-kit-s", "type": "glassdoor", "at": 2.55, "width": 2.1, "height": 2.4, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-kit-e", "from": [16.5, 0.0], "to": [16.5, 6.2], "thickness": 0.3, "exterior": true, "surface": "plaster:#ebe3d3",
+          "openings": [
+            { "id": "win-kit-e", "type": "window", "at": 3.1, "width": 1.8, "height": 1.2, "sill": 1.0, "panes": 2, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-guest-e", "from": [16.5, 6.2], "to": [16.5, 10.4], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374",
+          "openings": [
+            { "id": "win-guest-e", "type": "window", "at": 2.1, "width": 1.6, "height": 1.5, "sill": 0.7, "panes": 2, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-guest-n", "from": [16.5, 10.4], "to": [12.8, 10.4], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374",
+          "openings": [
+            { "id": "win-guest-n", "type": "window", "at": 1.85, "width": 1.5, "height": 1.5, "sill": 0.7, "panes": 2, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-gbath-n",
+          "from": [12.8, 10.4],
+          "to": [10.6, 10.4],
+          "thickness": 0.3,
+          "exterior": true,
+          "surface": "stone:#8c8374",
+          "openings": [
+            { "id": "win-gbath-n", "type": "window", "at": 1.55, "width": 0.9, "height": 1, "sill": 1.2, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-foy-n", "from": [10.6, 10.4], "to": [6.0, 10.4], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374",
+          "openings": [
+            { "id": "front-door", "type": "door", "at": 1.35, "width": 1.2, "height": 2.35, "sill": 0, "surface": "wood:#593820" },
+            { "id": "win-foy-n1", "type": "window", "at": 0.45, "width": 0.5, "height": 2.2, "sill": 0.15, "surface": "wood:#593820" },
+            { "id": "win-foy-n2", "type": "window", "at": 2.25, "width": 0.5, "height": 2.2, "sill": 0.15, "surface": "wood:#593820" }
+          ]
+        },
+        {
+          "id": "g-w-lib-n", "from": [6.0, 10.4], "to": [0.0, 10.4], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374",
+          "openings": [
+            { "id": "win-lib-n", "type": "window", "at": 3.0, "width": 2.4, "height": 1.6, "sill": 0.7, "panes": 3, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-w-lib-w", "from": [0.0, 10.4], "to": [0.0, 6.2], "thickness": 0.3, "exterior": true, "surface": "wood:#9e6d43",
+          "openings": [
+            { "id": "win-lib-w", "type": "window", "at": 2.1, "width": 1.6, "height": 1.6, "sill": 0.7, "panes": 2, "surface": "wood:#593820" }
+          ]
+        },
+        {
+          "id": "g-w-liv-nw", "from": [0.0, 6.2], "to": [-0.8, 6.2], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374",
+          "openings": []
+        },
+        {
+          "id": "g-w-liv-w", "from": [-0.8, 6.2], "to": [-0.8, 0.0], "thickness": 0.3, "exterior": true, "surface": "wood:#9e6d43",
+          "openings": [
+            { "id": "win-liv-w", "type": "window", "at": 3.1, "width": 2.8, "height": 2.2, "sill": 0.3, "panes": 3, "surface": "wood:#593820" }
+          ]
+        },
+        {
+          "id": "g-i-liv-lib", "from": [0.0, 6.2], "to": [6.0, 6.2], "thickness": 0.25, "exterior": false,
+          "openings": [
+            { "id": "door-liv-lib", "type": "door", "at": 1.3, "width": 1.0, "height": 2.2, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-i-liv-foy", "from": [6.0, 6.2], "to": [6.5, 6.2], "thickness": 0.25, "exterior": false, "openings": []
+        },
+        {
+          "id": "g-i-din-foy", "from": [6.5, 6.2], "to": [10.6, 6.2], "thickness": 0.25, "exterior": false,
+          "openings": [
+            { "id": "pass-foy-din", "type": "passage", "at": 2.5, "width": 2.0, "height": 2.4, "sill": 0 }
+          ]
+        },
+        {
+          "id": "g-i-din-ehall", "from": [10.6, 6.2], "to": [11.4, 6.2], "thickness": 0.25, "exterior": false, "openings": []
+        },
+        {
+          "id": "g-i-kit-ehall", "from": [11.4, 6.2], "to": [12.8, 6.2], "thickness": 0.25, "exterior": false,
+          "openings": [
+            { "id": "door-kit-ehall", "type": "door", "at": 0.7, "width": 0.9, "height": 2.15, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-i-kit-guest", "from": [12.8, 6.2], "to": [16.5, 6.2], "thickness": 0.25, "exterior": false, "openings": []
+        },
+        {
+          "id": "g-i-liv-din", "from": [6.5, 0.0], "to": [6.5, 6.2], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "pass-liv-din", "type": "passage", "at": 3.1, "width": 3.0, "height": 2.5, "sill": 0 }
+          ]
+        },
+        {
+          "id": "g-i-din-kit", "from": [11.4, 0.0], "to": [11.4, 6.2], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "pass-din-kit", "type": "passage", "at": 2.9, "width": 2.3, "height": 2.4, "sill": 0 }
+          ]
+        },
+        {
+          "id": "g-i-lib-foy", "from": [6.0, 6.2], "to": [6.0, 10.4], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "door-foy-lib", "type": "door", "at": 0.85, "width": 0.95, "height": 2.2, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-i-foy-ehall", "from": [10.6, 6.2], "to": [10.6, 7.8], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "pass-foy-ehall", "type": "passage", "at": 0.8, "width": 1.0, "height": 2.2, "sill": 0 }
+          ]
+        },
+        {
+          "id": "g-i-foy-gbath", "from": [10.6, 7.8], "to": [10.6, 10.4], "thickness": 0.15, "exterior": false, "openings": []
+        },
+        {
+          "id": "g-i-ehall-gbath", "from": [10.6, 7.8], "to": [12.8, 7.8], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "door-ehall-gbath", "type": "door", "at": 1.1, "width": 0.85, "height": 2.15, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-i-ehall-guest", "from": [12.8, 6.2], "to": [12.8, 7.8], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "door-ehall-guest", "type": "door", "at": 0.8, "width": 0.9, "height": 2.15, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "g-i-gbath-guest", "from": [12.8, 7.8], "to": [12.8, 10.4], "thickness": 0.15, "exterior": false, "openings": []
+        }
+      ],
+      "rooms": [
+        { "id": "living", "name": "Living Pavilion", "outline": [[-0.8, 0.0], [6.5, 0.0], [6.5, 6.2], [-0.8, 6.2]], "floor": "parquet:#b5895a", "walls": "#f2ece1" },
+        { "id": "dining", "name": "Dining Gallery", "outline": [[6.5, 0.0], [11.4, 0.0], [11.4, 6.2], [6.5, 6.2]], "floor": "parquet:#b5895a", "walls": "#f2ece1" },
+        { "id": "kitchen", "name": "Kitchen", "outline": [[11.4, 0.0], [16.5, 0.0], [16.5, 6.2], [11.4, 6.2]], "floor": "tiles:#dcd5c7", "walls": "#f5f1e8" },
+        { "id": "library", "name": "Library & Music Study", "outline": [[0.0, 6.2], [6.0, 6.2], [6.0, 10.4], [0.0, 10.4]], "floor": "planks:#8d623e", "walls": "#e6dfd1" },
+        { "id": "foyer", "name": "Entrance & Stair Hall", "outline": [[6.0, 6.2], [10.6, 6.2], [10.6, 10.4], [6.0, 10.4]], "floor": "stone:#cec5b4", "walls": "#efe9de" },
+        { "id": "east-hall", "name": "Garden Passage", "outline": [[10.6, 6.2], [12.8, 6.2], [12.8, 7.8], [10.6, 7.8]], "floor": "stone:#cec5b4", "walls": "#efe9de" },
+        { "id": "guest-bath", "name": "Guest Bath", "outline": [[10.6, 7.8], [12.8, 7.8], [12.8, 10.4], [10.6, 10.4]], "floor": "tiles:#c9c4ba", "walls": "#e9e5dc" },
+        { "id": "guest-suite", "name": "Guest Suite", "outline": [[12.8, 6.2], [16.5, 6.2], [16.5, 10.4], [12.8, 10.4]], "floor": "parquet:#b5895a", "walls": "#ece6da" }
+      ]
+    },
+    {
+      "id": "upper",
+      "name": "Upper floor",
+      "height": 2.75,
+      "walls": [
+        {
+          "id": "u-w-gal-w", "from": [6.0, 10.4], "to": [6.0, 6.2], "thickness": 0.3, "exterior": true, "surface": "wood:#9e6d43",
+          "openings": [
+            { "id": "win-ugal-w", "type": "window", "at": 2.1, "width": 1.6, "height": 1.4, "sill": 0.8, "panes": 2, "surface": "wood:#593820" }
+          ]
+        },
+        {
+          "id": "u-w-gal-sw", "from": [6.0, 6.2], "to": [6.5, 6.2], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374", "openings": []
+        },
+        {
+          "id": "u-w-mbath-w", "from": [6.5, 6.2], "to": [6.5, 2.5], "thickness": 0.3, "exterior": true, "surface": "wood:#9e6d43", "openings": []
+        },
+        {
+          "id": "u-w-mbath-s", "from": [6.5, 2.5], "to": [10.6, 2.5], "thickness": 0.3, "exterior": true, "surface": "plaster:#ebe3d3",
+          "openings": [
+            { "id": "win-mbath-s", "type": "window", "at": 2.05, "width": 1.8, "height": 1.3, "sill": 0.9, "panes": 2, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-w-mbed-ter", "from": [10.6, 2.5], "to": [10.6, 0.0], "thickness": 0.3, "exterior": true, "surface": "wood:#9e6d43",
+          "openings": [
+            { "id": "gd-mbed-ter", "type": "glassdoor", "at": 1.25, "width": 1.6, "height": 2.2, "sill": 0, "surface": "wood:#593820" }
+          ]
+        },
+        {
+          "id": "u-w-mbed-s", "from": [10.6, 0.0], "to": [16.5, 0.0], "thickness": 0.3, "exterior": true, "surface": "plaster:#ebe3d3",
+          "openings": [
+            { "id": "win-mbed-s", "type": "window", "at": 2.95, "width": 2.8, "height": 1.8, "sill": 0.4, "panes": 3, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-w-mbed-e", "from": [16.5, 0.0], "to": [16.5, 6.2], "thickness": 0.3, "exterior": true, "surface": "plaster:#ebe3d3",
+          "openings": [
+            { "id": "win-mbed-e", "type": "window", "at": 3.1, "width": 1.8, "height": 1.5, "sill": 0.7, "panes": 2, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-w-atel-e",
+          "from": [16.5, 6.2],
+          "to": [16.5, 10.4],
+          "thickness": 0.3,
+          "exterior": true,
+          "surface": "stone:#8c8374",
+          "openings": [
+            {
+              "id": "win-atel-e",
+              "type": "window",
+              "at": 2.1,
+              "width": 1.8,
+              "height": 1.4,
+              "sill": 0.8,
+              "panes": 2,
+              "surface": "wood:#6e472b"
+            }
+          ]
+        },
+        {
+          "id": "u-w-atel-n", "from": [16.5, 10.4], "to": [12.2, 10.4], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374",
+          "openings": [
+            { "id": "win-atel-n", "type": "window", "at": 2.15, "width": 2.3, "height": 1.6, "sill": 0.6, "panes": 3, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-w-gal-n", "from": [12.2, 10.4], "to": [6.0, 10.4], "thickness": 0.3, "exterior": true, "surface": "stone:#8c8374",
+          "openings": [
+            { "id": "win-ugal-n", "type": "window", "at": 3.1, "width": 2.0, "height": 1.5, "sill": 0.7, "panes": 2, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-i-gal-mbath", "from": [6.5, 6.2], "to": [10.6, 6.2], "thickness": 0.2, "exterior": false,
+          "openings": [
+            { "id": "door-gal-mbath", "type": "door", "at": 2.05, "width": 0.9, "height": 2.1, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-i-gal-mbed", "from": [10.6, 6.2], "to": [12.2, 6.2], "thickness": 0.2, "exterior": false,
+          "openings": [
+            { "id": "door-gal-mbed", "type": "door", "at": 0.8, "width": 0.9, "height": 2.1, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-i-atel-mbed", "from": [12.2, 6.2], "to": [16.5, 6.2], "thickness": 0.2, "exterior": false, "openings": []
+        },
+        {
+          "id": "u-i-gal-atel", "from": [12.2, 6.2], "to": [12.2, 10.4], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "door-gal-atel", "type": "door", "at": 2.1, "width": 1.0, "height": 2.1, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        },
+        {
+          "id": "u-i-mbath-mbed", "from": [10.6, 2.5], "to": [10.6, 6.2], "thickness": 0.15, "exterior": false,
+          "openings": [
+            { "id": "door-mbath-mbed", "type": "door", "at": 1.85, "width": 0.85, "height": 2.1, "sill": 0, "surface": "wood:#6e472b" }
+          ]
+        }
+      ],
+      "rooms": [
+        { "id": "upper-gallery", "name": "Upper Gallery", "outline": [[6.0, 6.2], [12.2, 6.2], [12.2, 10.4], [6.0, 10.4]], "floor": "parquet:#b5895a", "walls": "#f2ece1" },
+        { "id": "atelier", "name": "North Atelier", "outline": [[12.2, 6.2], [16.5, 6.2], [16.5, 10.4], [12.2, 10.4]], "floor": "planks:#9e7853", "walls": "#f5f2eb" },
+        { "id": "master-bedroom", "name": "Primary Suite", "outline": [[10.6, 0.0], [16.5, 0.0], [16.5, 6.2], [10.6, 6.2]], "floor": "parquet:#b5895a", "walls": "#ebe3d5" },
+        { "id": "master-bath", "name": "Primary Bath", "outline": [[6.5, 2.5], [10.6, 2.5], [10.6, 6.2], [6.5, 6.2]], "floor": "marble:#dcd8cf", "walls": "#ebe8e0" },
+        { "id": "roof-terrace", "name": "Roof Terrace", "outline": [[6.5, 0.0], [10.6, 0.0], [10.6, 2.5], [6.5, 2.5]], "floor": "planks:#8b6443", "walls": "#ebe3d3", "open": true }
+      ]
+    }
+  ],
+  "roofs": [
+    {
+      "id": "roof-living",
+      "type": "shed",
+      "rect": [-0.95, -0.15, 6.10, 6.05],
+      "eaves": 3.15,
+      "pitch": 13,
+      "fall": "south",
+      "overhang": 0.25,
+      "surface": "rooftiles:#3d4045",
+      "items": [
+        { "id": "sky-living", "type": "skylight", "position": [2.8, 3.0], "size": [1.8, 1.2] },
+        { "id": "chimney-spine", "type": "chimney", "position": [2.78, 5.2], "size": [0.75, 0.75], "surface": "stone:#8c8374" }
+      ]
+    },
+    {
+      "id": "roof-library", "type": "flat", "rect": [-0.15, 6.10, 5.65, 10.55], "eaves": 3.15, "pitch": 0, "overhang": 0.2, "surface": "metal:#4a4e54",
+      "items": [
+        { "id": "sky-library", "type": "skylight", "position": [3.0, 8.3], "size": [1.4, 1.4] }
+      ]
+    },
+    {
+      "id": "roof-north",
+      "type": "gable",
+      "rect": [5.85, 6.05, 16.65, 10.55],
+      "ridge": "x",
+      "eaves": 6.15,
+      "pitch": 24,
+      "overhang": 0.35,
+      "surface": "rooftiles:#3d4045",
+      "items": [
+        { "id": "sky-gallery", "type": "skylight", "position": [9.4, 9.45], "size": [1.6, 1.0] },
+        { "id": "sky-atelier", "type": "skylight", "position": [14.3, 9.45], "size": [1.8, 1.0] }
+      ]
+    },
+    {
+      "id": "roof-east", "type": "gable", "rect": [10.45, -0.15, 16.65, 6.15], "ridge": "y", "eaves": 6.15, "pitch": 24, "overhang": 0.35, "surface": "rooftiles:#3d4045",
+      "items": []
+    },
+    {
+      "id": "roof-mbath", "type": "flat", "rect": [6.35, 2.35, 10.25, 5.95], "eaves": 6.15, "pitch": 0, "overhang": 0.2, "surface": "metal:#4a4e54",
+      "items": []
+    }
+  ],
+  "objects": [
+    { "id": "stairs-main", "type": "cornerstairs", "floor": "ground", "position": [7.08, 8.98], "rotation": 180, "turn": -90, "size": [1.85, 2.25, 3.25], "surface": "wood:#6e472b" },
+    {
+      "id": "liv-fireplace",
+      "type": "fireplace",
+      "size": [1.5, 0.55, 1.35],
+      "surface": "stone:#6f685d",
+      "accent": "#ff7b29",
+      "on": true,
+      "position": [2.78, 5.76],
+      "rotation": 0,
+      "floor": "ground"
+    },
+    {
+      "id": "liv-art-hearth",
+      "type": "picture",
+      "size": [1.3, 0.05, 0.85],
+      "surface": "wood:#593820",
+      "accent": "#c87b42",
+      "position": [2.78, 6.02],
+      "rotation": 0,
+      "floor": "ground",
+      "lift": 1.5
+    },
+    {
+      "id": "liv-shelf-e",
+      "type": "shelf",
+      "size": [1.1, 0.34, 2.1],
+      "surface": "wood:#593820",
+      "position": [5.04, 5.86],
+      "rotation": 0,
+      "floor": "ground"
+    },
+    {
+      "id": "liv-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [3, 3.1],
+      "rotation": 0,
+      "size": [4, 3, 0.02],
+      "surface": "#d9ceb9",
+      "accent": "#8a5a3c"
+    },
+    {
+      "id": "liv-sofa",
+      "type": "sofa",
+      "floor": "ground",
+      "position": [3, 1.8],
+      "rotation": 180,
+      "size": [2.6, 0.98, 0.85],
+      "surface": "fabric:#5b6b5c",
+      "accent": "knit:#d48c46"
+    },
+    {
+      "id": "liv-coffee",
+      "type": "coffeetable",
+      "floor": "ground",
+      "position": [3, 3.15],
+      "rotation": 0,
+      "size": [1.35, 0.72, 0.42],
+      "surface": "wood:#593820",
+      "accent": "marble:#e5dfd5"
+    },
+    {
+      "id": "liv-armchair-w",
+      "type": "armchair",
+      "floor": "ground",
+      "position": [1, 3.3],
+      "rotation": 90,
+      "surface": "leather:#7c4d30",
+      "accent": "#e5dfd5"
+    },
+    {
+      "id": "liv-armchair-e",
+      "type": "armchair",
+      "floor": "ground",
+      "position": [5, 3.3],
+      "rotation": 270,
+      "surface": "leather:#7c4d30",
+      "accent": "#e5dfd5"
+    },
+    {
+      "id": "liv-floorlamp",
+      "type": "floorlamp",
+      "floor": "ground",
+      "position": [0.45, 4.5],
+      "rotation": 0,
+      "surface": "brass",
+      "accent": "#ffe7b3",
+      "on": true
+    },
+    {
+      "id": "liv-pendant",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [3, 3.15],
+      "rotation": 0,
+      "lift": 0.3,
+      "size": [0.65, 0.65, 0.6],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "liv-plant-sw",
+      "type": "plant",
+      "floor": "ground",
+      "position": [-0.1, 0.7],
+      "rotation": 0,
+      "size": [0.65, 0.65, 1.3],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "liv-plant-nw",
+      "type": "plant",
+      "floor": "ground",
+      "position": [-0.15, 5.45],
+      "rotation": 0,
+      "size": [0.55, 0.55, 1.1],
+      "accent": "ceramic:#d4cab9"
+    },
+    { "id": "liv-cat", "type": "cat", "floor": "ground", "position": [2.1, 4.9], "rotation": 35, "surface": "#c97b3e" },
+    { "id": "liv-switch", "type": "lightswitch", "lift": 1.1, "position": [0.23, 6.03], "rotation": 0, "floor": "ground" },
+    {
+      "id": "din-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [8.95, 2.95],
+      "rotation": 0,
+      "size": [3.4, 2.4, 0.02],
+      "surface": "#d9d0be",
+      "accent": "#7a5b43"
+    },
+    {
+      "id": "din-table",
+      "type": "table",
+      "floor": "ground",
+      "position": [8.95, 2.95],
+      "rotation": 0,
+      "size": [2.5, 1.05, 0.76],
+      "surface": "wood:#593820"
+    },
+    {
+      "id": "din-ch-n1",
+      "type": "chair",
+      "floor": "ground",
+      "position": [8.15, 3.7],
+      "rotation": 0,
+      "surface": "wood:#593820",
+      "accent": "fabric:#c9bda6"
+    },
+    {
+      "id": "din-ch-n2",
+      "type": "chair",
+      "floor": "ground",
+      "position": [8.95, 3.7],
+      "rotation": 0,
+      "surface": "wood:#593820",
+      "accent": "fabric:#c9bda6"
+    },
+    {
+      "id": "din-ch-n3",
+      "type": "chair",
+      "floor": "ground",
+      "position": [9.75, 3.7],
+      "rotation": 0,
+      "surface": "wood:#593820",
+      "accent": "fabric:#c9bda6"
+    },
+    {
+      "id": "din-ch-s1",
+      "type": "chair",
+      "floor": "ground",
+      "position": [8.15, 2.2],
+      "rotation": 180,
+      "surface": "wood:#593820",
+      "accent": "fabric:#c9bda6"
+    },
+    {
+      "id": "din-ch-s2",
+      "type": "chair",
+      "floor": "ground",
+      "position": [8.95, 2.2],
+      "rotation": 180,
+      "surface": "wood:#593820",
+      "accent": "fabric:#c9bda6"
+    },
+    {
+      "id": "din-ch-s3",
+      "type": "chair",
+      "floor": "ground",
+      "position": [9.75, 2.2],
+      "rotation": 180,
+      "surface": "wood:#593820",
+      "accent": "fabric:#c9bda6"
+    },
+    { "id": "din-candles", "type": "candles", "surface": "brass", "position": [8.95, 2.95], "rotation": 0, "floor": "ground", "lift": 0.76 },
+    {
+      "id": "din-pendant",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [8.95, 2.95],
+      "rotation": 0,
+      "lift": 0.3,
+      "size": [0.9, 0.45, 0.75],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "din-dresser",
+      "type": "dresser",
+      "size": [1.1, 0.45, 0.85],
+      "surface": "wood:#593820",
+      "position": [11.08, 4.8],
+      "rotation": 270,
+      "floor": "ground"
+    },
+    {
+      "id": "din-art",
+      "type": "picture",
+      "size": [0.9, 0.04, 0.7],
+      "surface": "brass",
+      "accent": "#5b6b5c",
+      "position": [11.3, 4.8],
+      "rotation": 270,
+      "floor": "ground",
+      "lift": 1.3
+    },
+    {
+      "id": "din-plant",
+      "type": "plant",
+      "floor": "ground",
+      "position": [10.85, 0.65],
+      "rotation": 0,
+      "size": [0.6, 0.6, 1.2],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "kit-counter-main",
+      "type": "kitchen",
+      "size": [2.6, 0.65, 2.1],
+      "surface": "wood:#6e472b",
+      "accent": "marble:#e8e3da",
+      "position": [14.25, 5.73],
+      "rotation": 0,
+      "floor": "ground"
+    },
+    {
+      "id": "kit-stove",
+      "type": "stove",
+      "size": [0.65, 0.65, 0.92],
+      "surface": "metal:#2c2d30",
+      "position": [16.01, 4.27],
+      "rotation": 270,
+      "floor": "ground"
+    },
+    {
+      "id": "kit-fridge",
+      "type": "fridge",
+      "size": [0.75, 0.7, 2],
+      "surface": "metal:#bfc2c6",
+      "position": [15.98, 5.23],
+      "rotation": 270,
+      "floor": "ground"
+    },
+    {
+      "id": "kit-island",
+      "type": "counter",
+      "floor": "ground",
+      "position": [13.7, 3],
+      "rotation": 0,
+      "size": [2.2, 0.95, 0.92],
+      "surface": "wood:#6e472b",
+      "accent": "marble:#e8e3da"
+    },
+    {
+      "id": "kit-stool-1",
+      "type": "chair",
+      "floor": "ground",
+      "position": [13.2, 2.2],
+      "rotation": 180,
+      "size": [0.42, 0.42, 0.75],
+      "surface": "wood:#593820",
+      "accent": "leather:#7c4d30"
+    },
+    {
+      "id": "kit-stool-2",
+      "type": "chair",
+      "floor": "ground",
+      "position": [14.2, 2.2],
+      "rotation": 180,
+      "size": [0.42, 0.42, 0.75],
+      "surface": "wood:#593820",
+      "accent": "leather:#7c4d30"
+    },
+    {
+      "id": "kit-pendant-1",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [13.2, 3],
+      "rotation": 0,
+      "lift": 0.35,
+      "size": [0.35, 0.35, 0.7],
+      "surface": "copper",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "kit-pendant-2",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [14.2, 3],
+      "rotation": 0,
+      "lift": 0.35,
+      "size": [0.35, 0.35, 0.7],
+      "surface": "copper",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "kit-btable",
+      "type": "roundtable",
+      "floor": "ground",
+      "position": [15.4, 1.3],
+      "rotation": 0,
+      "size": [0.95, 0.95, 0.75],
+      "surface": "wood:#6e472b"
+    },
+    {
+      "id": "kit-bch-1",
+      "type": "chair",
+      "floor": "ground",
+      "position": [14.75, 1.3],
+      "rotation": 90,
+      "surface": "wood:#6e472b",
+      "accent": "cane"
+    },
+    {
+      "id": "kit-bch-2",
+      "type": "chair",
+      "floor": "ground",
+      "position": [15.4, 1.95],
+      "rotation": 0,
+      "surface": "wood:#6e472b",
+      "accent": "cane"
+    },
+    {
+      "id": "kit-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [13.7, 4.35],
+      "rotation": 0,
+      "size": [2.4, 0.9, 0.02],
+      "surface": "#cfc4b2",
+      "accent": "#6e472b"
+    },
+    { "id": "kit-clock", "type": "clock", "lift": 1.6, "surface": "brass", "position": [16.32, 1.72], "rotation": 270, "floor": "ground" },
+    {
+      "id": "kit-plant",
+      "type": "plant",
+      "floor": "ground",
+      "position": [11.9, 0.6],
+      "rotation": 0,
+      "size": [0.45, 0.45, 0.95],
+      "accent": "ceramic:#d4cab9"
+    },
+    { "id": "lib-piano", "type": "piano", "surface": "lacquer:#262322", "position": [5.61, 8.82], "rotation": 270, "floor": "ground" },
+    {
+      "id": "lib-pianochair",
+      "type": "chair",
+      "size": [0.55, 0.42, 0.52],
+      "surface": "wood:#332822",
+      "accent": "leather:#5e3a24",
+      "position": [4.75, 8.82],
+      "rotation": 90,
+      "floor": "ground"
+    },
+    {
+      "id": "lib-shelf-1",
+      "type": "shelf",
+      "size": [1.3, 0.35, 2.2],
+      "surface": "wood:#593820",
+      "position": [3.31, 6.52],
+      "rotation": 180,
+      "floor": "ground"
+    },
+    {
+      "id": "lib-shelf-2",
+      "type": "shelf",
+      "size": [1.3, 0.35, 2.2],
+      "surface": "wood:#593820",
+      "position": [4.65, 6.52],
+      "rotation": 180,
+      "floor": "ground"
+    },
+    {
+      "id": "lib-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [3, 8.2],
+      "rotation": 0,
+      "size": [3.2, 2.4, 0.02],
+      "surface": "#8c4a38",
+      "accent": "#d4b483"
+    },
+    {
+      "id": "lib-armchair",
+      "type": "armchair",
+      "floor": "ground",
+      "position": [1, 7.6],
+      "rotation": 45,
+      "surface": "velvet:#3a5248",
+      "accent": "#d4b483"
+    },
+    {
+      "id": "lib-floorlamp",
+      "type": "floorlamp",
+      "floor": "ground",
+      "position": [0.5, 7],
+      "rotation": 0,
+      "surface": "brass",
+      "accent": "#ffe7b3",
+      "on": true
+    },
+    {
+      "id": "lib-pendant",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [3, 8.3],
+      "rotation": 0,
+      "lift": 0.25,
+      "size": [0.5, 0.5, 0.65],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "lib-art",
+      "type": "picture",
+      "size": [0.9, 0.04, 0.7],
+      "surface": "wood:#593820",
+      "accent": "#9e6d43",
+      "position": [1.28, 10.22],
+      "rotation": 0,
+      "floor": "ground"
+    },
+    {
+      "id": "lib-plant",
+      "type": "plant",
+      "floor": "ground",
+      "position": [0.5, 9.7],
+      "rotation": 0,
+      "size": [0.5, 0.5, 1],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "lib-desk",
+      "type": "custom",
+      "name": "Architects Oak & Brass Library Desk",
+      "parts": [
+        {
+          "name": "leg-fl",
+          "shape": "turned",
+          "size": [0.055, 0.055, 0.72],
+          "at": [-0.66, -0.3, 0],
+          "mirror": "xy",
+          "profile": [[0.45, 0], [0.75, 0.08], [0.55, 0.2], [0.85, 0.7], [0.95, 1]],
+          "surface": "wood:#593820"
+        },
+        {
+          "name": "stretcher-l",
+          "shape": "box",
+          "size": [0.04, 0.56, 0.035],
+          "at": [-0.66, 0, 0.16],
+          "mirror": "x",
+          "round": 0.006,
+          "surface": "wood:#593820"
+        },
+        { "name": "stretcher-c", "shape": "box", "size": [1.3, 0.04, 0.035], "at": [0, 0, 0.16], "round": 0.006, "surface": "wood:#593820" },
+        { "name": "apron", "shape": "box", "size": [1.28, 0.56, 0.13], "at": [0, 0, 0.59], "round": 0.008, "surface": "wood:#593820" },
+        {
+          "name": "drawer-face",
+          "shape": "box",
+          "size": [0.56, 0.018, 0.095],
+          "at": [0.32, -0.285, 0.608],
+          "mirror": "x",
+          "round": 0.005,
+          "surface": "wood:#734b2c"
+        },
+        { "name": "knob", "shape": "sphere", "size": [0.024, 0.024, 0.024], "at": [0.32, -0.302, 0.652], "mirror": "x", "surface": "brass" },
+        { "name": "top", "shape": "box", "size": [1.5, 0.74, 0.038], "at": [0, 0, 0.72], "round": 0.012, "surface": "wood:#593820" },
+        {
+          "name": "blotter",
+          "shape": "box",
+          "size": [0.68, 0.42, 0.008],
+          "at": [0, -0.05, 0.758],
+          "round": 0.004,
+          "surface": "leather:#3a5248"
+        },
+        {
+          "name": "lamp-base",
+          "shape": "turned",
+          "size": [0.14, 0.14, 0.04],
+          "at": [-0.52, 0.16, 0.758],
+          "profile": [[1, 0], [0.8, 0.5], [0.45, 1]],
+          "surface": "brass"
+        },
+        {
+          "name": "lamp-arm",
+          "shape": "tube",
+          "path": [[-0.52, 0.16, 0.79], [-0.55, 0.18, 0.98], [-0.46, 0.12, 1.12]],
+          "thick": 0.018,
+          "surface": "brass"
+        },
+        {
+          "name": "lamp-shade",
+          "shape": "cone",
+          "size": [0.22, 0.16, 0.1],
+          "at": [-0.44, 0.1, 1.05],
+          "rotate": [15, 0, -25],
+          "surface": "glass:#4d825a",
+          "glow": true
+        },
+        {
+          "name": "book-1",
+          "shape": "box",
+          "size": [0.22, 0.16, 0.035],
+          "at": [0.5, 0.14, 0.758],
+          "rotate": 12,
+          "round": 0.004,
+          "surface": "#8c4a38"
+        },
+        {
+          "name": "book-2",
+          "shape": "box",
+          "size": [0.2, 0.15, 0.03],
+          "at": [0.51, 0.14, 0.793],
+          "rotate": -6,
+          "round": 0.004,
+          "surface": "#3a5248"
+        }
+      ],
+      "position": [3, 9.86],
+      "rotation": 0,
+      "floor": "ground"
+    },
+    {
+      "id": "lib-deskchair",
+      "type": "chair",
+      "surface": "wood:#593820",
+      "accent": "leather:#3a5248",
+      "position": [3, 8.99],
+      "rotation": 180,
+      "floor": "ground"
+    },
+    {
+      "id": "foy-console",
+      "type": "custom",
+      "name": "Travertine & Walnut Entry Console",
+      "parts": [
+        {
+          "name": "leg-l",
+          "shape": "box",
+          "size": [0.08, 0.34, 0.78],
+          "at": [-0.52, 0, 0],
+          "mirror": "x",
+          "round": 0.015,
+          "surface": "wood:#593820"
+        },
+        { "name": "stretcher", "shape": "box", "size": [1.04, 0.08, 0.05], "at": [0, 0, 0.18], "round": 0.01, "surface": "wood:#593820" },
+        { "name": "top", "shape": "box", "size": [1.3, 0.42, 0.045], "at": [0, 0, 0.78], "round": 0.012, "surface": "stone:#d9d0be" },
+        {
+          "name": "vase",
+          "shape": "body",
+          "sections": [[0, 0.08, 0.08], [0.12, 0.16, 0.16], [0.26, 0.13, 0.13], [0.34, 0.07, 0.07], [0.38, 0.09, 0.09]],
+          "hollow": 0.012,
+          "at": [-0.36, 0.02, 0.825],
+          "surface": "ceramic:#b56b45"
+        },
+        {
+          "name": "branch-1",
+          "shape": "tube",
+          "path": [[-0.36, 0.02, 0.95], [-0.4, 0.04, 1.22], [-0.48, 0.06, 1.38]],
+          "thick": 0.012,
+          "surface": "bark:#5c4532"
+        },
+        {
+          "name": "branch-2",
+          "shape": "tube",
+          "path": [[-0.36, 0.02, 0.95], [-0.3, -0.01, 1.2], [-0.24, -0.02, 1.34]],
+          "thick": 0.01,
+          "surface": "bark:#5c4532"
+        },
+        { "name": "tray", "shape": "box", "size": [0.24, 0.16, 0.018], "at": [0.05, -0.04, 0.825], "round": 0.008, "surface": "brass" },
+        {
+          "name": "lamp-base",
+          "shape": "turned",
+          "size": [0.15, 0.15, 0.24],
+          "at": [0.4, 0.02, 0.825],
+          "profile": [[0.8, 0], [1, 0.35], [0.6, 0.75], [0.35, 1]],
+          "surface": "ceramic:#e5dfd3"
+        },
+        {
+          "name": "lamp-shade",
+          "shape": "cone",
+          "size": [0.28, 0.28, 0.2],
+          "top": 0.72,
+          "at": [0.4, 0.02, 1.04],
+          "surface": "fabric:#f3eadb",
+          "glow": true
+        }
+      ],
+      "position": [10.3, 8.87],
+      "rotation": 270,
+      "floor": "ground"
+    },
+    {
+      "id": "foy-mirror",
+      "type": "mirror",
+      "size": [0.72, 0.04, 1.05],
+      "surface": "brass",
+      "position": [10.5, 8.87],
+      "rotation": 270,
+      "floor": "ground",
+      "lift": 1.53
+    },
+    {
+      "id": "foy-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [9.25, 8.6],
+      "rotation": 0,
+      "size": [1.8, 2.5, 0.02],
+      "surface": "#c9bca4",
+      "accent": "#6e472b"
+    },
+    {
+      "id": "foy-pendant",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [9.1, 8.3],
+      "rotation": 0,
+      "lift": 0.15,
+      "size": [0.55, 0.55, 0.7],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "foy-plant",
+      "type": "plant",
+      "floor": "ground",
+      "position": [10.05, 9.8],
+      "rotation": 0,
+      "size": [0.5, 0.5, 1.1],
+      "accent": "ceramic:#d4cab9"
+    },
+    { "id": "foy-switch", "type": "lightswitch", "lift": 1.1, "position": [10.51, 9.9], "rotation": 270, "floor": "ground" },
+    {
+      "id": "ehall-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [11.7, 7],
+      "rotation": 0,
+      "size": [1.5, 0.9, 0.02],
+      "surface": "#c9bca4",
+      "accent": "#6e472b"
+    },
+    {
+      "id": "ehall-pendant",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [11.7, 7],
+      "rotation": 0,
+      "lift": 0.25,
+      "size": [0.35, 0.35, 0.5],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "gbath-shower",
+      "type": "shower",
+      "size": [0.95, 0.95, 2.05],
+      "surface": "glass",
+      "accent": "tiles:#d9d4ca",
+      "position": [12.15, 9.75],
+      "rotation": 0,
+      "floor": "ground"
+    },
+    {
+      "id": "gbath-basin",
+      "type": "basin",
+      "size": [0.8, 0.5, 0.85],
+      "surface": "wood:#6e472b",
+      "accent": "ceramic",
+      "position": [10.95, 9.14],
+      "rotation": 90,
+      "floor": "ground"
+    },
+    {
+      "id": "gbath-mirror",
+      "type": "mirror",
+      "size": [0.7, 0.04, 0.85],
+      "surface": "wood:#593820",
+      "position": [10.71, 9.14],
+      "rotation": 90,
+      "floor": "ground",
+      "lift": 1
+    },
+    { "id": "gbath-toilet", "type": "toilet", "position": [12.38, 8.56], "rotation": 270, "floor": "ground" },
+    { "id": "gbath-washer", "type": "washer", "position": [11, 8.39], "rotation": 90, "floor": "ground" },
+    {
+      "id": "gbath-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [11.65, 9.1],
+      "rotation": 0,
+      "size": [0.9, 0.6, 0.02],
+      "surface": "#d9d0be",
+      "accent": "#7a5b43"
+    },
+    {
+      "id": "gbath-pendant",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [11.7, 9.1],
+      "rotation": 0,
+      "lift": 0.25,
+      "size": [0.35, 0.35, 0.5],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "guest-bed",
+      "type": "bed",
+      "size": [1.55, 2, 0.95],
+      "surface": "wood:#6e472b",
+      "accent": "fabric:#b57b52",
+      "position": [14.71, 7.35],
+      "rotation": 180,
+      "floor": "ground"
+    },
+    {
+      "id": "guest-art",
+      "type": "picture",
+      "size": [1, 0.04, 0.7],
+      "surface": "wood:#593820",
+      "accent": "#7a8f6a",
+      "position": [14.71, 6.36],
+      "rotation": 180,
+      "floor": "ground",
+      "lift": 1.3
+    },
+    {
+      "id": "guest-rug",
+      "type": "rug",
+      "floor": "ground",
+      "position": [14.7, 7.6],
+      "rotation": 0,
+      "size": [2.2, 1.5, 0.02],
+      "surface": "#dfd5c3",
+      "accent": "#8a5a3c"
+    },
+    {
+      "id": "guest-wardrobe",
+      "type": "wardrobe",
+      "size": [1.5, 0.58, 2.1],
+      "surface": "wood:#6e472b",
+      "position": [13.19, 8.92],
+      "rotation": 90,
+      "floor": "ground"
+    },
+    {
+      "id": "guest-desk",
+      "type": "desk",
+      "size": [1.1, 0.6, 0.75],
+      "surface": "wood:#6e472b",
+      "position": [14.65, 9.93],
+      "rotation": 0,
+      "floor": "ground"
+    },
+    {
+      "id": "guest-chair",
+      "type": "chair",
+      "surface": "wood:#593820",
+      "accent": "fabric:#c9bda6",
+      "position": [14.65, 9.18],
+      "rotation": 180,
+      "floor": "ground"
+    },
+    {
+      "id": "guest-lamp",
+      "type": "floorlamp",
+      "floor": "ground",
+      "position": [15.9, 6.7],
+      "rotation": 0,
+      "surface": "brass",
+      "accent": "#ffe7b3",
+      "on": true
+    },
+    {
+      "id": "guest-pendant",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [14.65, 8.3],
+      "rotation": 0,
+      "lift": 0.25,
+      "size": [0.45, 0.45, 0.55],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "guest-plant",
+      "type": "plant",
+      "floor": "ground",
+      "position": [15.9, 9.8],
+      "rotation": 0,
+      "size": [0.45, 0.45, 0.95],
+      "accent": "ceramic:#d4cab9"
+    },
+    {
+      "id": "ugal-rug",
+      "type": "rug",
+      "floor": "upper",
+      "position": [9.7, 8],
+      "rotation": 0,
+      "size": [2.4, 1.7, 0.02],
+      "surface": "#d9ceb9",
+      "accent": "#8a5a3c"
+    },
+    {
+      "id": "ugal-armchair-1",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [9, 8.6],
+      "rotation": 330,
+      "surface": "velvet:#a86c44",
+      "accent": "#e5dfd5"
+    },
+    {
+      "id": "ugal-armchair-2",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [10.4, 8.6],
+      "rotation": 30,
+      "surface": "velvet:#a86c44",
+      "accent": "#e5dfd5"
+    },
+    {
+      "id": "ugal-coffee",
+      "type": "roundtable",
+      "floor": "upper",
+      "position": [9.7, 7.7],
+      "rotation": 0,
+      "size": [0.85, 0.85, 0.45],
+      "surface": "wood:#593820"
+    },
+    {
+      "id": "ugal-floorlamp",
+      "type": "floorlamp",
+      "floor": "upper",
+      "position": [11.65, 9.6],
+      "rotation": 0,
+      "surface": "brass",
+      "accent": "#ffe7b3",
+      "on": true
+    },
+    {
+      "id": "ugal-shelf",
+      "type": "shelf",
+      "size": [1.3, 0.34, 2],
+      "surface": "wood:#593820",
+      "position": [10.82, 10.06],
+      "rotation": 0,
+      "floor": "upper"
+    },
+    {
+      "id": "ugal-art-1",
+      "type": "picture",
+      "size": [0.85, 0.04, 0.65],
+      "surface": "brass",
+      "accent": "#c87b42",
+      "position": [12.1, 9.28],
+      "rotation": 270,
+      "floor": "upper"
+    },
+    {
+      "id": "ugal-art-2",
+      "type": "picture",
+      "size": [0.95, 0.04, 0.65],
+      "surface": "wood:#593820",
+      "accent": "#5b6b5c",
+      "position": [7.33, 10.22],
+      "rotation": 0,
+      "floor": "upper"
+    },
+    {
+      "id": "ugal-pendant-1",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [7.2, 8.3],
+      "rotation": 0,
+      "lift": 0.1,
+      "size": [0.55, 0.55, 0.75],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "ugal-pendant-2",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [10.4, 8.2],
+      "rotation": 0,
+      "lift": 0.2,
+      "size": [0.45, 0.45, 0.6],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "ugal-plant",
+      "type": "plant",
+      "floor": "upper",
+      "position": [6.6, 6.7],
+      "rotation": 0,
+      "size": [0.5, 0.5, 1.1],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "atel-easel",
+      "type": "custom",
+      "name": "Studio Artists Easel & Canvas",
+      "floor": "upper",
+      "position": [13.8, 8.8],
+      "rotation": 195,
+      "parts": [
+        {
+          "name": "leg-l",
+          "shape": "tube",
+          "path": [[-0.32, -0.22, 0], [-0.06, 0.02, 1.82]],
+          "thick": [0.04, 0.04],
+          "surface": "wood:#7a5333"
+        },
+        {
+          "name": "leg-r",
+          "shape": "tube",
+          "path": [[0.32, -0.22, 0], [0.06, 0.02, 1.82]],
+          "thick": [0.04, 0.04],
+          "surface": "wood:#7a5333"
+        },
+        { "name": "leg-back", "shape": "tube", "path": [[0, 0.48, 0], [0, 0.04, 1.72]], "thick": [0.04, 0.04], "surface": "wood:#7a5333" },
+        { "name": "ledge", "shape": "box", "size": [0.84, 0.08, 0.04], "at": [0, -0.14, 0.72], "round": 0.008, "surface": "wood:#7a5333" },
+        {
+          "name": "mast",
+          "shape": "box",
+          "size": [0.05, 0.04, 1.15],
+          "at": [0, -0.04, 0.72],
+          "rotate": [-10, 0, 0],
+          "round": 0.006,
+          "surface": "wood:#593820"
+        },
+        {
+          "name": "canvas-frame",
+          "shape": "box",
+          "size": [0.78, 0.032, 0.96],
+          "at": [0, -0.11, 0.76],
+          "rotate": [-10, 0, 0],
+          "round": 0.005,
+          "surface": "#efe8da"
+        },
+        {
+          "name": "paint-sky",
+          "shape": "box",
+          "size": [0.7, 0.006, 0.42],
+          "at": [0, -0.046, 1.23],
+          "rotate": [-10, 0, 0],
+          "surface": "#486b8a"
+        },
+        { "name": "paint-sun", "shape": "sphere", "size": [0.16, 0.012, 0.16], "at": [0.14, -0.022, 1.37], "surface": "#d9883b" },
+        {
+          "name": "paint-hills",
+          "shape": "box",
+          "size": [0.7, 0.006, 0.42],
+          "at": [0, -0.115, 0.84],
+          "rotate": [-10, 0, 0],
+          "surface": "#a85a38"
+        },
+        { "name": "stool-seat", "shape": "cylinder", "size": [0.34, 0.34, 0.04], "at": [0.58, -0.35, 0.62], "surface": "wood:#593820" },
+        { "name": "stool-leg1", "shape": "tube", "path": [[0.46, -0.46, 0], [0.55, -0.37, 0.62]], "thick": 0.03, "surface": "wood:#593820" },
+        { "name": "stool-leg2", "shape": "tube", "path": [[0.7, -0.46, 0], [0.61, -0.37, 0.62]], "thick": 0.03, "surface": "wood:#593820" },
+        { "name": "stool-leg3", "shape": "tube", "path": [[0.58, -0.2, 0], [0.58, -0.32, 0.62]], "thick": 0.03, "surface": "wood:#593820" }
+      ]
+    },
+    {
+      "id": "atel-desk",
+      "type": "desk",
+      "size": [1.5, 0.72, 0.75],
+      "surface": "wood:#8c6340",
+      "position": [15.97, 8.3],
+      "rotation": 270,
+      "floor": "upper"
+    },
+    {
+      "id": "atel-chair",
+      "type": "chair",
+      "surface": "wood:#593820",
+      "accent": "leather:#7c4d30",
+      "position": [15.16, 8.3],
+      "rotation": 90,
+      "floor": "upper"
+    },
+    {
+      "id": "atel-shelf",
+      "type": "shelf",
+      "size": [1.4, 0.34, 2],
+      "surface": "wood:#6e472b",
+      "position": [14.31, 6.49],
+      "rotation": 180,
+      "floor": "upper"
+    },
+    {
+      "id": "atel-rug",
+      "type": "rug",
+      "floor": "upper",
+      "position": [14.1, 8.2],
+      "rotation": 0,
+      "size": [2.4, 1.8, 0.02],
+      "surface": "#d9d0be",
+      "accent": "#486b8a"
+    },
+    {
+      "id": "atel-armchair",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [13.3, 7.2],
+      "rotation": 135,
+      "surface": "fabric:#6f7d65",
+      "accent": "#e5dfd5"
+    },
+    {
+      "id": "atel-floorlamp",
+      "type": "floorlamp",
+      "floor": "upper",
+      "position": [12.55, 6.65],
+      "rotation": 0,
+      "surface": "brass",
+      "accent": "#ffe7b3",
+      "on": true
+    },
+    {
+      "id": "atel-pendant",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [14.3, 8.2],
+      "rotation": 0,
+      "lift": 0.25,
+      "size": [0.45, 0.45, 0.55],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "atel-art",
+      "type": "picture",
+      "size": [0.9, 0.04, 0.7],
+      "surface": "wood:#593820",
+      "accent": "#c87b42",
+      "position": [12.31, 7.3],
+      "rotation": 90,
+      "floor": "upper"
+    },
+    {
+      "id": "atel-plant",
+      "type": "plant",
+      "floor": "upper",
+      "position": [15.8, 9.7],
+      "rotation": 0,
+      "size": [0.5, 0.5, 1.1],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "mbed-bed",
+      "type": "bed",
+      "size": [1.85, 2.15, 1.05],
+      "surface": "wood:#593820",
+      "accent": "patchwork:#8c6343",
+      "position": [13.85, 5.01],
+      "rotation": 0,
+      "floor": "upper"
+    },
+    {
+      "id": "mbed-art",
+      "type": "picture",
+      "size": [1.35, 0.04, 0.8],
+      "surface": "brass",
+      "accent": "#c87b42",
+      "position": [13.85, 6.07],
+      "rotation": 0,
+      "floor": "upper",
+      "lift": 1.3
+    },
+    {
+      "id": "mbed-rug",
+      "type": "rug",
+      "floor": "upper",
+      "position": [13.9, 4.3],
+      "rotation": 0,
+      "size": [3.2, 2.4, 0.02],
+      "surface": "#dfd5c3",
+      "accent": "#8a5a3c"
+    },
+    {
+      "id": "mbed-shelf-l",
+      "type": "wallshelf",
+      "lift": 0.45,
+      "size": [0.5, 0.35, 0.25],
+      "surface": "wood:#593820",
+      "position": [12.28, 5.92],
+      "rotation": 0,
+      "floor": "upper"
+    },
+    {
+      "id": "mbed-shelf-r",
+      "type": "wallshelf",
+      "lift": 0.45,
+      "size": [0.5, 0.35, 0.25],
+      "surface": "wood:#593820",
+      "position": [15.18, 5.92],
+      "rotation": 0,
+      "floor": "upper"
+    },
+    {
+      "id": "mbed-wardrobe",
+      "type": "wardrobe",
+      "size": [2, 0.6, 2.15],
+      "surface": "wood:#593820",
+      "position": [16.03, 4.51],
+      "rotation": 270,
+      "floor": "upper"
+    },
+    {
+      "id": "mbed-dresser",
+      "type": "dresser",
+      "size": [1.2, 0.46, 0.85],
+      "surface": "wood:#593820",
+      "position": [16.1, 1.51],
+      "rotation": 270,
+      "floor": "upper"
+    },
+    {
+      "id": "mbed-mirror",
+      "type": "mirror",
+      "size": [0.85, 0.04, 0.85],
+      "surface": "brass",
+      "position": [16.32, 1.51],
+      "rotation": 270,
+      "floor": "upper",
+      "lift": 1
+    },
+    {
+      "id": "mbed-armchair-1",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [12, 1.35],
+      "rotation": 145,
+      "surface": "velvet:#5b6b5c",
+      "accent": "#e5dfd5"
+    },
+    {
+      "id": "mbed-armchair-2",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [14, 1.35],
+      "rotation": 215,
+      "surface": "velvet:#5b6b5c",
+      "accent": "#e5dfd5"
+    },
+    {
+      "id": "mbed-table",
+      "type": "roundtable",
+      "floor": "upper",
+      "position": [13, 1.45],
+      "rotation": 0,
+      "size": [0.65, 0.65, 0.52],
+      "surface": "wood:#593820"
+    },
+    {
+      "id": "mbed-floorlamp",
+      "type": "floorlamp",
+      "floor": "upper",
+      "position": [10.95, 2.75],
+      "rotation": 0,
+      "surface": "brass",
+      "accent": "#ffe7b3",
+      "on": true
+    },
+    {
+      "id": "mbed-pendant",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [13.6, 3.6],
+      "rotation": 0,
+      "lift": 0.2,
+      "size": [0.55, 0.55, 0.6],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "mbed-plant",
+      "type": "plant",
+      "floor": "upper",
+      "position": [11.1, 0.55],
+      "rotation": 0,
+      "size": [0.55, 0.55, 1.15],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "mbath-tub",
+      "type": "bathtub",
+      "size": [1.75, 0.82, 0.6],
+      "surface": "ceramic",
+      "accent": "brass",
+      "position": [8.55, 3.08],
+      "rotation": 180,
+      "floor": "upper"
+    },
+    {
+      "id": "mbath-shower",
+      "type": "shower",
+      "size": [1.05, 1, 2.1],
+      "surface": "glass",
+      "accent": "marble:#dcd8cf",
+      "position": [7.17, 5.14],
+      "rotation": 90,
+      "floor": "upper"
+    },
+    {
+      "id": "mbath-basin",
+      "type": "basin",
+      "size": [1.15, 0.52, 0.85],
+      "surface": "wood:#593820",
+      "accent": "marble:#e8e3da",
+      "position": [9.68, 5.82],
+      "rotation": 0,
+      "floor": "upper"
+    },
+    {
+      "id": "mbath-mirror",
+      "type": "mirror",
+      "size": [1.05, 0.04, 0.85],
+      "surface": "brass",
+      "position": [9.68, 6.07],
+      "rotation": 0,
+      "floor": "upper",
+      "lift": 1
+    },
+    { "id": "mbath-toilet", "type": "toilet", "position": [7, 3.33], "rotation": 90, "floor": "upper" },
+    {
+      "id": "mbath-rug",
+      "type": "rug",
+      "floor": "upper",
+      "position": [8.6, 4.3],
+      "rotation": 0,
+      "size": [1.6, 1, 0.02],
+      "surface": "#e5dfd5",
+      "accent": "#8a5a3c"
+    },
+    {
+      "id": "mbath-pendant",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [8.6, 4.3],
+      "rotation": 0,
+      "lift": 0.25,
+      "size": [0.45, 0.45, 0.55],
+      "surface": "brass",
+      "accent": "#fff0cc",
+      "on": true
+    },
+    {
+      "id": "mbath-plant",
+      "type": "plant",
+      "floor": "upper",
+      "position": [10, 3.1],
+      "rotation": 0,
+      "size": [0.45, 0.45, 0.95],
+      "accent": "ceramic:#d4cab9"
+    },
+    {
+      "id": "ter-lounger-1",
+      "type": "custom",
+      "name": "Teak Sun Lounger",
+      "floor": "upper",
+      "position": [7.8, 1.15],
+      "rotation": 8,
+      "parts": [
+        {
+          "name": "leg-f",
+          "shape": "box",
+          "size": [0.05, 0.05, 0.28],
+          "at": [-0.3, -0.75, 0],
+          "mirror": "xy",
+          "round": 0.008,
+          "surface": "wood:#7a5333"
+        },
+        { "name": "frame", "shape": "box", "size": [0.72, 1.85, 0.06], "at": [0, 0, 0.28], "round": 0.012, "surface": "wood:#7a5333" },
+        { "name": "cushion-seat", "shape": "cushion", "size": [0.66, 1.15, 0.1], "at": [0, -0.32, 0.34], "surface": "fabric:#ede4d3" },
+        {
+          "name": "backrest",
+          "shape": "box",
+          "size": [0.68, 0.72, 0.05],
+          "at": [0, 0.58, 0.52],
+          "rotate": [32, 0, 0],
+          "round": 0.01,
+          "surface": "wood:#7a5333"
+        },
+        {
+          "name": "cushion-back",
+          "shape": "cushion",
+          "size": [0.64, 0.68, 0.09],
+          "at": [0, 0.54, 0.57],
+          "rotate": [32, 0, 0],
+          "surface": "fabric:#ede4d3"
+        },
+        {
+          "name": "armrest",
+          "shape": "tube",
+          "path": [[-0.35, -0.5, 0.28], [-0.35, -0.45, 0.48], [-0.35, 0.35, 0.48], [-0.35, 0.4, 0.28]],
+          "thick": [0.04, 0.03],
+          "mirror": "x",
+          "surface": "wood:#7a5333"
+        },
+        {
+          "name": "throw",
+          "shape": "cushion",
+          "size": [0.46, 0.28, 0.08],
+          "at": [0, 0.48, 0.65],
+          "rotate": [32, 0, 0],
+          "surface": "knit:#b56b45"
+        }
+      ]
+    },
+    {
+      "id": "ter-lounger-2",
+      "type": "custom",
+      "name": "Teak Sun Lounger",
+      "floor": "upper",
+      "position": [9.3, 1.15],
+      "rotation": 352,
+      "parts": [
+        {
+          "name": "leg-f",
+          "shape": "box",
+          "size": [0.05, 0.05, 0.28],
+          "at": [-0.3, -0.75, 0],
+          "mirror": "xy",
+          "round": 0.008,
+          "surface": "wood:#7a5333"
+        },
+        { "name": "frame", "shape": "box", "size": [0.72, 1.85, 0.06], "at": [0, 0, 0.28], "round": 0.012, "surface": "wood:#7a5333" },
+        { "name": "cushion-seat", "shape": "cushion", "size": [0.66, 1.15, 0.1], "at": [0, -0.32, 0.34], "surface": "fabric:#ede4d3" },
+        {
+          "name": "backrest",
+          "shape": "box",
+          "size": [0.68, 0.72, 0.05],
+          "at": [0, 0.58, 0.52],
+          "rotate": [32, 0, 0],
+          "round": 0.01,
+          "surface": "wood:#7a5333"
+        },
+        {
+          "name": "cushion-back",
+          "shape": "cushion",
+          "size": [0.64, 0.68, 0.09],
+          "at": [0, 0.54, 0.57],
+          "rotate": [32, 0, 0],
+          "surface": "fabric:#ede4d3"
+        },
+        {
+          "name": "armrest",
+          "shape": "tube",
+          "path": [[-0.35, -0.5, 0.28], [-0.35, -0.45, 0.48], [-0.35, 0.35, 0.48], [-0.35, 0.4, 0.28]],
+          "thick": [0.04, 0.03],
+          "mirror": "x",
+          "surface": "wood:#7a5333"
+        },
+        {
+          "name": "throw",
+          "shape": "cushion",
+          "size": [0.46, 0.28, 0.08],
+          "at": [0, 0.48, 0.65],
+          "rotate": [32, 0, 0],
+          "surface": "knit:#5b6b5c"
+        }
+      ]
+    },
+    {
+      "id": "ter-table",
+      "type": "roundtable",
+      "floor": "upper",
+      "position": [8.55, 1.15],
+      "rotation": 0,
+      "size": [0.5, 0.5, 0.46],
+      "surface": "wood:#7a5333"
+    },
+    {
+      "id": "ter-plant-1",
+      "type": "plant",
+      "floor": "upper",
+      "position": [6.85, 1.95],
+      "rotation": 0,
+      "size": [0.5, 0.5, 1],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "ter-plant-2",
+      "type": "plant",
+      "floor": "upper",
+      "position": [10, 2],
+      "rotation": 0,
+      "size": [0.5, 0.5, 1],
+      "accent": "ceramic:#b56b45"
+    },
+    {
+      "id": "spine-wall-w",
+      "type": "custom",
+      "name": "West Fieldstone Spine Wall",
+      "position": [-2.08, 6.2],
+      "rotation": 0,
+      "parts": [
+        { "name": "wall", "shape": "box", "size": [2.2, 0.34, 2.45], "at": [0, 0, 0], "round": 0.01, "surface": "stone:#8c8374" },
+        { "name": "coping", "shape": "box", "size": [2.3, 0.42, 0.1], "at": [0, 0, 2.45], "round": 0.015, "surface": "stone:#d4cab9" }
+      ]
+    },
+    {
+      "id": "spine-wall-e",
+      "type": "custom",
+      "name": "East Fieldstone Spine Wall",
+      "position": [17.85, 6.2],
+      "rotation": 0,
+      "parts": [
+        { "name": "wall", "shape": "box", "size": [2.2, 0.34, 2.45], "at": [0, 0, 0], "round": 0.01, "surface": "stone:#8c8374" },
+        { "name": "coping", "shape": "box", "size": [2.3, 0.42, 0.1], "at": [0, 0, 2.45], "round": 0.015, "surface": "stone:#d4cab9" }
+      ]
+    },
+    {
+      "id": "gar-firebowl",
+      "type": "custom",
+      "name": "Limestone & Corten Firebowl",
+      "position": [2.8, -2.05],
+      "rotation": 0,
+      "parts": [
+        {
+          "name": "plinth",
+          "shape": "turned",
+          "size": [0.58, 0.58, 0.32],
+          "at": [0, 0, 0],
+          "profile": [[1, 0], [0.88, 0.25], [0.72, 0.65], [0.85, 1]],
+          "surface": "stone:#c4baa7"
+        },
+        {
+          "name": "bowl",
+          "shape": "body",
+          "sections": [[0, 0.45, 0.45], [0.08, 0.85, 0.85], [0.18, 1.1, 1.1]],
+          "hollow": 0.04,
+          "at": [0, 0, 0.31],
+          "surface": "metal:#8f4a2b"
+        },
+        { "name": "ember-1", "shape": "sphere", "size": [0.22, 0.22, 0.14], "at": [0, 0, 0.38], "surface": "#ff6e24", "glow": true },
+        { "name": "ember-2", "shape": "sphere", "size": [0.16, 0.16, 0.11], "at": [0.12, 0.08, 0.37], "surface": "#ff9233", "glow": true },
+        { "name": "ember-3", "shape": "sphere", "size": [0.15, 0.15, 0.1], "at": [-0.11, -0.07, 0.37], "surface": "#ff5514", "glow": true }
+      ]
+    },
+    { "id": "gar-terrace-bench", "type": "bench", "position": [2.8, -3.3], "rotation": 180, "surface": "wood:#6e472b" },
+    { "id": "gar-dining", "type": "gardentable", "position": [13.9, -2.05], "rotation": 0, "surface": "wood:#6e472b" },
+    { "id": "gar-parasol", "type": "parasol", "position": [15.4, -2.6], "rotation": 0, "surface": "#d9ceb9" },
+    { "id": "gar-pond", "type": "pond", "position": [3.5, -6.5], "rotation": 0, "size": [4.4, 2.5, 0.12] },
+    { "id": "gar-pond-bench", "type": "bench", "position": [3.5, -8.5], "rotation": 180, "surface": "wood:#6e472b" },
+    { "id": "gar-prom-bench", "type": "bench", "position": [10.3, -6.5], "rotation": 270, "surface": "wood:#6e472b" },
+    { "id": "gar-greenhouse", "type": "greenhouse", "position": [20, -4.5], "rotation": 0 },
+    {
+      "id": "gar-shed",
+      "type": "gardenshed",
+      "position": [20.5, 8.8],
+      "rotation": 270,
+      "surface": "wood:#6e472b",
+      "accent": "rooftiles:#3d4045"
+    },
+    { "id": "gar-car", "type": "car", "position": [12.5, 13.6], "rotation": 180, "surface": "#3f4c54" },
+    { "id": "gar-bike-1", "type": "bicycle", "position": [4.6, 11.4], "rotation": 90, "surface": "#8c4a38" },
+    { "id": "gar-bike-2", "type": "bicycle", "position": [4.6, 12.1], "rotation": 90, "surface": "#5b6b5c" },
+    { "id": "gar-mailbox", "type": "mailbox", "position": [10.8, 16], "rotation": 180, "surface": "#3d4045" },
+    { "id": "gar-lamp-n1", "type": "streetlamp", "position": [7.7, 13.2], "rotation": 0, "on": true },
+    { "id": "gar-lamp-n2", "type": "streetlamp", "position": [10.8, 13.2], "rotation": 0, "on": true },
+    { "id": "gar-lamp-s1", "type": "streetlamp", "position": [6.9, -4.6], "rotation": 0, "on": true },
+    { "id": "gar-lamp-s2", "type": "streetlamp", "position": [9.7, -7.8], "rotation": 0, "on": true },
+    { "id": "gar-tree-sw", "type": "tree", "position": [-4.5, -5.5], "rotation": 0, "size": [4.4, 4.4, 6.8], "surface": "#c97a36" },
+    { "id": "gar-tree-nw", "type": "tree", "position": [-4.8, 12.8], "rotation": 40, "size": [4, 4, 6.2], "surface": "#b55d35" },
+    { "id": "gar-tree-se", "type": "tree", "position": [18.5, -8.2], "rotation": 90, "size": [4.2, 4.2, 6.5], "surface": "#d48e3b" },
+    { "id": "gar-tree-ne", "type": "tree", "position": [19.8, 13.8], "rotation": 20, "size": [3.8, 3.8, 5.8], "surface": "#c97a36" },
+    { "id": "gar-conifer-1", "type": "conifer", "position": [-5, 2], "rotation": 0, "size": [2.8, 2.8, 6.5] },
+    { "id": "gar-conifer-2", "type": "conifer", "position": [1.5, 14.5], "rotation": 30, "size": [2.6, 2.6, 6] },
+    { "id": "gar-conifer-3", "type": "conifer", "position": [21.5, 1.5], "rotation": 60, "size": [2.8, 2.8, 6.4] },
+    { "id": "gar-bed-s1", "type": "flowerbed", "position": [1.2, -4.5], "rotation": 0, "size": [2.4, 0.75, 0.35], "accent": "#c96a38" },
+    { "id": "gar-bed-s2", "type": "flowerbed", "position": [5.2, -4.5], "rotation": 0, "size": [2.4, 0.75, 0.35], "accent": "#d9a03b" },
+    { "id": "gar-bed-s3", "type": "flowerbed", "position": [12.5, -4.5], "rotation": 0, "size": [2.6, 0.75, 0.35], "accent": "#b55d35" },
+    { "id": "gar-bed-n1", "type": "flowerbed", "position": [6.5, 10.9], "rotation": 0, "size": [2, 0.7, 0.35], "accent": "#d9a03b" },
+    { "id": "gar-bed-n2", "type": "flowerbed", "position": [14.2, 10.9], "rotation": 0, "size": [2.2, 0.7, 0.35], "accent": "#c96a38" },
+    { "id": "gar-bush-1", "type": "bush", "position": [0.4, -6.5], "rotation": 0, "accent": "#d48e3b" },
+    { "id": "gar-bush-2", "type": "bush", "position": [6.3, -6.8], "rotation": 45, "accent": "#c96a38" },
+    { "id": "gar-bush-3", "type": "bush", "position": [17.6, -1.8], "rotation": 20, "accent": "#d9a03b" },
+    { "id": "gar-hedge-w", "type": "hedge", "position": [-4.5, 6.2], "rotation": 90, "size": [5, 0.65, 1.2] },
+    { "id": "gar-hedge-n", "type": "hedge", "position": [14, 16.3], "rotation": 0, "size": [4, 0.65, 1.2] },
+    {
+      "id": "gar-terrace-ch1",
+      "type": "custom",
+      "name": "Teak Terrace Lounge Chair",
+      "position": [1.35, -2.05],
+      "rotation": 90,
+      "parts": [
+        {
+          "name": "leg",
+          "shape": "box",
+          "size": [0.055, 0.055, 0.34],
+          "at": [-0.34, -0.34, 0],
+          "mirror": "xy",
+          "round": 0.008,
+          "surface": "wood:#6e472b"
+        },
+        { "name": "seat-frame", "shape": "box", "size": [0.76, 0.76, 0.06], "at": [0, 0, 0.32], "round": 0.012, "surface": "wood:#6e472b" },
+        { "name": "seat-cushion", "shape": "cushion", "size": [0.7, 0.7, 0.12], "at": [0, -0.02, 0.38], "surface": "fabric:#ede4d3" },
+        {
+          "name": "back-frame",
+          "shape": "box",
+          "size": [0.76, 0.06, 0.48],
+          "at": [0, 0.35, 0.36],
+          "rotate": [14, 0, 0],
+          "round": 0.012,
+          "surface": "wood:#6e472b"
+        },
+        {
+          "name": "back-cushion",
+          "shape": "cushion",
+          "size": [0.68, 0.14, 0.42],
+          "at": [0, 0.28, 0.46],
+          "rotate": [14, 0, 0],
+          "surface": "fabric:#ede4d3"
+        },
+        {
+          "name": "arm",
+          "shape": "tube",
+          "path": [[-0.37, -0.34, 0.34], [-0.37, -0.34, 0.56], [-0.37, 0.34, 0.56], [-0.37, 0.34, 0.34]],
+          "thick": [0.045, 0.035],
+          "mirror": "x",
+          "surface": "wood:#6e472b"
+        }
+      ]
+    },
+    {
+      "id": "gar-terrace-ch2",
+      "type": "custom",
+      "name": "Teak Terrace Lounge Chair",
+      "position": [4.25, -2.05],
+      "rotation": 270,
+      "parts": [
+        {
+          "name": "leg",
+          "shape": "box",
+          "size": [0.055, 0.055, 0.34],
+          "at": [-0.34, -0.34, 0],
+          "mirror": "xy",
+          "round": 0.008,
+          "surface": "wood:#6e472b"
+        },
+        { "name": "seat-frame", "shape": "box", "size": [0.76, 0.76, 0.06], "at": [0, 0, 0.32], "round": 0.012, "surface": "wood:#6e472b" },
+        { "name": "seat-cushion", "shape": "cushion", "size": [0.7, 0.7, 0.12], "at": [0, -0.02, 0.38], "surface": "fabric:#ede4d3" },
+        {
+          "name": "back-frame",
+          "shape": "box",
+          "size": [0.76, 0.06, 0.48],
+          "at": [0, 0.35, 0.36],
+          "rotate": [14, 0, 0],
+          "round": 0.012,
+          "surface": "wood:#6e472b"
+        },
+        {
+          "name": "back-cushion",
+          "shape": "cushion",
+          "size": [0.68, 0.14, 0.42],
+          "at": [0, 0.28, 0.46],
+          "rotate": [14, 0, 0],
+          "surface": "fabric:#ede4d3"
+        },
+        {
+          "name": "arm",
+          "shape": "tube",
+          "path": [[-0.37, -0.34, 0.34], [-0.37, -0.34, 0.56], [-0.37, 0.34, 0.56], [-0.37, 0.34, 0.34]],
+          "thick": [0.045, 0.035],
+          "mirror": "x",
+          "surface": "wood:#6e472b"
+        }
+      ]
+    },
+    {
+      "id": "ehall-art",
+      "type": "picture",
+      "size": [0.7, 0.04, 0.55],
+      "surface": "wood:#593820",
+      "accent": "#c87b42",
+      "position": [11.23, 6.36],
+      "rotation": 180,
+      "floor": "ground"
+    }
+  ]
+}

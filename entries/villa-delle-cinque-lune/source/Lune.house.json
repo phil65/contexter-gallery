@@ -1,0 +1,7954 @@
+{
+  "version": 1,
+  "name": "Villa delle Cinque Lune",
+  "scene": {
+    "time": "evening",
+    "sun": {
+      "month": 10,
+      "hour": 18.4
+    },
+    "season": "autumn",
+    "snowfall": false,
+    "ground": "grass:#859055",
+    "plot": [
+      -10,
+      -15,
+      25,
+      18
+    ],
+    "zones": [
+      {
+        "id": "zone-145",
+        "name": "Loggia",
+        "outline": [
+          [
+            -1,
+            -4
+          ],
+          [
+            16,
+            -4
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "surface": "tiles:#d79769",
+        "elevation": 0.15
+      },
+      {
+        "id": "zone-146",
+        "name": "Processional walk",
+        "outline": [
+          [
+            6.4,
+            -15
+          ],
+          [
+            8.6,
+            -15
+          ],
+          [
+            8.6,
+            -4
+          ],
+          [
+            6.4,
+            -4
+          ]
+        ],
+        "surface": "paving:#ebcfa7",
+        "elevation": 0.06
+      },
+      {
+        "id": "zone-147",
+        "name": "Orchard court",
+        "outline": [
+          [
+            2,
+            9.3
+          ],
+          [
+            13,
+            9.3
+          ],
+          [
+            13,
+            12.4
+          ],
+          [
+            2,
+            12.4
+          ]
+        ],
+        "surface": "gravel:#dac096",
+        "elevation": 0.14
+      },
+      {
+        "id": "zone-148",
+        "name": "Orchard walk",
+        "outline": [
+          [
+            6.6,
+            12.4
+          ],
+          [
+            8.4,
+            12.4
+          ],
+          [
+            8.4,
+            18
+          ],
+          [
+            6.6,
+            18
+          ]
+        ],
+        "surface": "gravel"
+      },
+      {
+        "id": "zone-149",
+        "name": "West walk",
+        "outline": [
+          [
+            -3,
+            -6
+          ],
+          [
+            -1,
+            -6
+          ],
+          [
+            -1,
+            12
+          ],
+          [
+            -3,
+            12
+          ]
+        ],
+        "surface": "gravel"
+      },
+      {
+        "id": "zone-150",
+        "name": "Cross walk",
+        "outline": [
+          [
+            -3,
+            -6
+          ],
+          [
+            18,
+            -6
+          ],
+          [
+            18,
+            -4
+          ],
+          [
+            -3,
+            -4
+          ]
+        ],
+        "surface": "gravel:#cfa981"
+      },
+      {
+        "id": "zone-151",
+        "name": "Return",
+        "outline": [
+          [
+            -3,
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            -3,
+            12
+          ]
+        ],
+        "surface": "gravel"
+      },
+      {
+        "id": "zone-155",
+        "name": "Water garden",
+        "outline": [
+          [
+            1.82,
+            -12
+          ],
+          [
+            4.98,
+            -12
+          ],
+          [
+            4.98,
+            -6.5
+          ],
+          [
+            1.82,
+            -6.5
+          ]
+        ],
+        "surface": "stone:#cead84",
+        "elevation": 0.12
+      },
+      {
+        "id": "zone-156",
+        "name": "Reflecting pool",
+        "outline": [
+          [
+            2.08,
+            -11.74
+          ],
+          [
+            4.72,
+            -11.74
+          ],
+          [
+            4.72,
+            -6.76
+          ],
+          [
+            2.08,
+            -6.76
+          ]
+        ],
+        "surface": "#388a88",
+        "elevation": 0.13
+      },
+      {
+        "id": "zone-161",
+        "name": "Water garden",
+        "outline": [
+          [
+            10.02,
+            -12
+          ],
+          [
+            13.18,
+            -12
+          ],
+          [
+            13.18,
+            -6.5
+          ],
+          [
+            10.02,
+            -6.5
+          ]
+        ],
+        "surface": "stone:#cead84",
+        "elevation": 0.12
+      },
+      {
+        "id": "zone-162",
+        "name": "Reflecting pool",
+        "outline": [
+          [
+            10.28,
+            -11.74
+          ],
+          [
+            12.92,
+            -11.74
+          ],
+          [
+            12.92,
+            -6.76
+          ],
+          [
+            10.28,
+            -6.76
+          ]
+        ],
+        "surface": "#388a88",
+        "elevation": 0.13
+      }
+    ]
+  },
+  "materials": {},
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Garden floor",
+      "height": 3.2,
+      "walls": [
+        {
+          "id": "wall-5",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            15,
+            0
+          ],
+          "openings": [
+            {
+              "id": "light-1",
+              "at": 1.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-2",
+              "at": 4.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "portal",
+              "at": 7.5,
+              "width": 1.8,
+              "height": 2.45,
+              "sill": 0,
+              "type": "glassdoor",
+              "surface": "wood:#293b37",
+              "open": true
+            },
+            {
+              "id": "light-3",
+              "at": 10.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-4",
+              "at": 13.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-9",
+          "from": [
+            0,
+            9.3
+          ],
+          "to": [
+            15,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "light-6",
+              "at": 2.7,
+              "width": 2.6,
+              "sill": 0.95,
+              "height": 1.6,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "orchard",
+              "at": 7.5,
+              "width": 1.65,
+              "height": 2.45,
+              "sill": 0,
+              "type": "glassdoor",
+              "surface": "wood:#293b37"
+            },
+            {
+              "id": "light-7",
+              "at": 11,
+              "width": 1.65,
+              "sill": 1,
+              "height": 1.5,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-8",
+              "at": 13.8,
+              "width": 1.28,
+              "sill": 1.6,
+              "height": 0.89,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-12",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "light-10",
+              "at": 2,
+              "width": 2,
+              "sill": 0.45,
+              "height": 2.1,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-11",
+              "at": 7.2,
+              "width": 1.6,
+              "sill": 0.6,
+              "height": 1.9,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-15",
+          "from": [
+            15,
+            0
+          ],
+          "to": [
+            15,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "light-13",
+              "at": 2,
+              "width": 2,
+              "sill": 0.45,
+              "height": 2.1,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-14",
+              "at": 7.2,
+              "width": 1.6,
+              "sill": 1.52,
+              "height": 1,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-18",
+          "from": [
+            5.5,
+            0
+          ],
+          "to": [
+            5.5,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "door-16",
+              "at": 2.65,
+              "width": 2.9,
+              "height": 2.45,
+              "sill": 0,
+              "type": "passage",
+              "surface": "wood:#293b37"
+            },
+            {
+              "id": "door-17",
+              "at": 6.95,
+              "width": 1.9,
+              "height": 2.45,
+              "sill": 0,
+              "type": "passage",
+              "surface": "wood:#293b37"
+            }
+          ],
+          "exterior": false,
+          "thickness": 0.16
+        },
+        {
+          "id": "wall-21",
+          "from": [
+            9.5,
+            0
+          ],
+          "to": [
+            9.5,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "door-19",
+              "at": 1.19,
+              "width": 1.45,
+              "height": 2.45,
+              "sill": 0,
+              "type": "passage",
+              "surface": "wood:#293b37"
+            },
+            {
+              "id": "door-20",
+              "at": 7.46,
+              "width": 1.43,
+              "height": 2.45,
+              "sill": 0,
+              "type": "passage",
+              "surface": "wood:#293b37"
+            }
+          ],
+          "exterior": false,
+          "thickness": 0.16
+        },
+        {
+          "id": "wall-23",
+          "from": [
+            12.5,
+            6
+          ],
+          "to": [
+            15,
+            6
+          ],
+          "openings": [
+            {
+              "id": "door-22",
+              "at": 1.15,
+              "width": 0.88,
+              "height": 2.45,
+              "sill": 0,
+              "type": "door",
+              "surface": "wood:#293b37"
+            }
+          ],
+          "exterior": false,
+          "thickness": 0.16
+        },
+        {
+          "id": "wall-24",
+          "from": [
+            12.5,
+            6
+          ],
+          "to": [
+            12.5,
+            9.3
+          ],
+          "openings": [],
+          "exterior": false,
+          "thickness": 0.16
+        }
+      ],
+      "rooms": [
+        {
+          "id": "atrium",
+          "name": "Arcade hall",
+          "outline": [
+            [
+              5.5,
+              0
+            ],
+            [
+              9.5,
+              0
+            ],
+            [
+              9.5,
+              9.3
+            ],
+            [
+              5.5,
+              9.3
+            ]
+          ],
+          "floor": "tiles:#e2c29d",
+          "walls": "plaster:#ffe1b4"
+        },
+        {
+          "id": "salon",
+          "name": "Music salon",
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              5.5,
+              0
+            ],
+            [
+              5.5,
+              9.3
+            ],
+            [
+              0,
+              9.3
+            ]
+          ],
+          "floor": "parquet:#c69162",
+          "walls": "plaster:#f4daba"
+        },
+        {
+          "id": "cucina",
+          "name": "Kitchen and long table",
+          "outline": [
+            [
+              9.5,
+              0
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              15,
+              6
+            ],
+            [
+              12.5,
+              6
+            ],
+            [
+              12.5,
+              9.3
+            ],
+            [
+              9.5,
+              9.3
+            ]
+          ],
+          "floor": "tiles:#e2c29d",
+          "walls": "plaster:#f4daba"
+        },
+        {
+          "id": "wash",
+          "name": "Cloakroom",
+          "outline": [
+            [
+              12.5,
+              6
+            ],
+            [
+              15,
+              6
+            ],
+            [
+              15,
+              9.3
+            ],
+            [
+              12.5,
+              9.3
+            ]
+          ],
+          "floor": "tiles:#e2c29d",
+          "walls": "#87a69a"
+        }
+      ]
+    },
+    {
+      "id": "upper",
+      "name": "Sleeping gallery",
+      "height": 3.2,
+      "walls": [
+        {
+          "id": "wall-77",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            15,
+            0
+          ],
+          "openings": [
+            {
+              "id": "light-72",
+              "at": 1.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-73",
+              "at": 4.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-74",
+              "at": 7.5,
+              "width": 1.48,
+              "sill": 0.55,
+              "height": 2.06,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-75",
+              "at": 10.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-76",
+              "at": 13.5,
+              "width": 1.48,
+              "sill": 0.36,
+              "height": 2.25,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-82",
+          "from": [
+            0,
+            9.3
+          ],
+          "to": [
+            15,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "light-78",
+              "at": 2.7,
+              "width": 2.6,
+              "sill": 0.89,
+              "height": 1.66,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-79",
+              "at": 7.5,
+              "width": 2.3,
+              "sill": 0.45,
+              "height": 2.1,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-80",
+              "at": 11,
+              "width": 1.65,
+              "sill": 1,
+              "height": 1.5,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-81",
+              "at": 13.8,
+              "width": 1.28,
+              "sill": 1.6,
+              "height": 0.89,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-85",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            0,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "light-83",
+              "at": 2,
+              "width": 2,
+              "sill": 0.45,
+              "height": 2.1,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-84",
+              "at": 7.2,
+              "width": 1.6,
+              "sill": 0.6,
+              "height": 1.9,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-88",
+          "from": [
+            15,
+            0
+          ],
+          "to": [
+            15,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "light-86",
+              "at": 2,
+              "width": 2,
+              "sill": 0.45,
+              "height": 2.1,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            },
+            {
+              "id": "light-87",
+              "at": 7.2,
+              "width": 1.6,
+              "sill": 1.52,
+              "height": 1,
+              "type": "window",
+              "surface": "#204746",
+              "panes": 2
+            }
+          ],
+          "exterior": true,
+          "thickness": 0.3,
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "id": "wall-91",
+          "from": [
+            5.5,
+            0
+          ],
+          "to": [
+            5.5,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "door-89",
+              "at": 2.5,
+              "width": 1,
+              "height": 2.45,
+              "sill": 0,
+              "type": "door",
+              "surface": "wood:#293b37"
+            },
+            {
+              "id": "door-90",
+              "at": 6.9,
+              "width": 1,
+              "height": 2.45,
+              "sill": 0,
+              "type": "door",
+              "surface": "wood:#293b37"
+            }
+          ],
+          "exterior": false,
+          "thickness": 0.16
+        },
+        {
+          "id": "wall-94",
+          "from": [
+            9.5,
+            0
+          ],
+          "to": [
+            9.5,
+            9.3
+          ],
+          "openings": [
+            {
+              "id": "door-92",
+              "at": 1.19,
+              "width": 1.45,
+              "height": 2.45,
+              "sill": 0,
+              "type": "door",
+              "surface": "wood:#293b37"
+            },
+            {
+              "id": "door-93",
+              "at": 7.46,
+              "width": 1.43,
+              "height": 2.45,
+              "sill": 0,
+              "type": "door",
+              "surface": "wood:#293b37"
+            }
+          ],
+          "exterior": false,
+          "thickness": 0.16
+        },
+        {
+          "id": "wall-95",
+          "from": [
+            0,
+            4.6
+          ],
+          "to": [
+            5.5,
+            4.6
+          ],
+          "openings": [],
+          "exterior": false,
+          "thickness": 0.16
+        },
+        {
+          "id": "wall-96",
+          "from": [
+            9.5,
+            5
+          ],
+          "to": [
+            15,
+            5
+          ],
+          "openings": [],
+          "exterior": false,
+          "thickness": 0.16
+        }
+      ],
+      "rooms": [
+        {
+          "id": "gallery",
+          "name": "Print gallery",
+          "outline": [
+            [
+              5.5,
+              0
+            ],
+            [
+              9.5,
+              0
+            ],
+            [
+              9.5,
+              9.3
+            ],
+            [
+              5.5,
+              9.3
+            ]
+          ],
+          "floor": "tiles:#e2c29d",
+          "walls": "plaster:#ffe1b4"
+        },
+        {
+          "id": "guest",
+          "name": "Saffron room",
+          "outline": [
+            [
+              0,
+              0
+            ],
+            [
+              5.5,
+              0
+            ],
+            [
+              5.5,
+              4.6
+            ],
+            [
+              0,
+              4.6
+            ]
+          ],
+          "floor": "parquet:#c69162",
+          "walls": "plaster:#f4daba"
+        },
+        {
+          "id": "library",
+          "name": "Writers study",
+          "outline": [
+            [
+              0,
+              4.6
+            ],
+            [
+              5.5,
+              4.6
+            ],
+            [
+              5.5,
+              9.3
+            ],
+            [
+              0,
+              9.3
+            ]
+          ],
+          "floor": "parquet:#c69162",
+          "walls": "#8ba69a"
+        },
+        {
+          "id": "suite",
+          "name": "Lagoon room",
+          "outline": [
+            [
+              9.5,
+              0
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              9.5,
+              5
+            ]
+          ],
+          "floor": "parquet:#c69162",
+          "walls": "#a3b6a4"
+        },
+        {
+          "id": "bath",
+          "name": "Bathing room",
+          "outline": [
+            [
+              9.5,
+              5
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              15,
+              9.3
+            ],
+            [
+              9.5,
+              9.3
+            ]
+          ],
+          "floor": "tiles:#629189",
+          "walls": "plaster:#ffe1b4"
+        }
+      ]
+    }
+  ],
+  "roofs": [
+    {
+      "id": "cotto",
+      "type": "hip",
+      "rect": [
+        -0.15,
+        -2.45,
+        15.15,
+        9.45
+      ],
+      "eaves": 6.8,
+      "pitch": 21,
+      "overhang": 0.55,
+      "surface": "rooftiles:#91412e",
+      "items": [
+        {
+          "type": "chimney",
+          "id": "flue",
+          "position": [
+            0.8,
+            4.25
+          ],
+          "size": [
+            0.8,
+            0.72
+          ],
+          "surface": "plaster:#ffe1b4"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "stairs-25",
+      "type": "stairs",
+      "floor": "ground",
+      "position": [
+        8.67,
+        4.27
+      ],
+      "rotation": 0,
+      "size": [
+        1.26,
+        4.5,
+        3.45
+      ],
+      "surface": "wood:#71432e",
+      "accent": "brass"
+    },
+    {
+      "id": "rug-26",
+      "type": "rug",
+      "floor": "ground",
+      "position": [
+        7.1,
+        4.3
+      ],
+      "rotation": 0,
+      "size": [
+        1.36,
+        6.8,
+        0.022
+      ],
+      "surface": "velvet:#286060",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "pendant-27",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        7,
+        2
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "pendant-28",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        7,
+        6.55
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "custom-29",
+      "type": "custom",
+      "floor": "ground",
+      "position": [
+        5.68,
+        5.05
+      ],
+      "rotation": 90,
+      "lift": 0.88,
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            1.36,
+            0.046,
+            1.75
+          ],
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "surface": "wood:#293b37"
+        },
+        {
+          "shape": "box",
+          "size": [
+            1.29,
+            0.02,
+            1.68
+          ],
+          "at": [
+            0,
+            -0.027,
+            0.035
+          ],
+          "surface": "#f6dfbb"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.54,
+              0.12
+            ],
+            [
+              0.54,
+              0.12
+            ],
+            [
+              0.54,
+              0.97
+            ],
+            [
+              0.5354,
+              1.0405
+            ],
+            [
+              0.5216,
+              1.1098
+            ],
+            [
+              0.4989,
+              1.1766
+            ],
+            [
+              0.4677,
+              1.24
+            ],
+            [
+              0.4284,
+              1.2987
+            ],
+            [
+              0.3818,
+              1.3518
+            ],
+            [
+              0.3287,
+              1.3984
+            ],
+            [
+              0.27,
+              1.4377
+            ],
+            [
+              0.2066,
+              1.4689
+            ],
+            [
+              0.1398,
+              1.4916
+            ],
+            [
+              0.0705,
+              1.5054
+            ],
+            [
+              0,
+              1.51
+            ],
+            [
+              -0.0705,
+              1.5054
+            ],
+            [
+              -0.1398,
+              1.4916
+            ],
+            [
+              -0.2066,
+              1.4689
+            ],
+            [
+              -0.27,
+              1.4377
+            ],
+            [
+              -0.3287,
+              1.3984
+            ],
+            [
+              -0.3818,
+              1.3518
+            ],
+            [
+              -0.4284,
+              1.2987
+            ],
+            [
+              -0.4677,
+              1.24
+            ],
+            [
+              -0.4989,
+              1.1766
+            ],
+            [
+              -0.5216,
+              1.1098
+            ],
+            [
+              -0.5354,
+              1.0405
+            ],
+            [
+              -0.54,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.043,
+            0
+          ],
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.428,
+              0.12
+            ],
+            [
+              0.428,
+              0.12
+            ],
+            [
+              0.428,
+              0.97
+            ],
+            [
+              0.4243,
+              1.0259
+            ],
+            [
+              0.4134,
+              1.0808
+            ],
+            [
+              0.3954,
+              1.1338
+            ],
+            [
+              0.3707,
+              1.184
+            ],
+            [
+              0.3396,
+              1.2305
+            ],
+            [
+              0.3026,
+              1.2726
+            ],
+            [
+              0.2605,
+              1.3096
+            ],
+            [
+              0.214,
+              1.3407
+            ],
+            [
+              0.1638,
+              1.3654
+            ],
+            [
+              0.1108,
+              1.3834
+            ],
+            [
+              0.0559,
+              1.3943
+            ],
+            [
+              0,
+              1.398
+            ],
+            [
+              -0.0559,
+              1.3943
+            ],
+            [
+              -0.1108,
+              1.3834
+            ],
+            [
+              -0.1638,
+              1.3654
+            ],
+            [
+              -0.214,
+              1.3407
+            ],
+            [
+              -0.2605,
+              1.3096
+            ],
+            [
+              -0.3026,
+              1.2726
+            ],
+            [
+              -0.3396,
+              1.2305
+            ],
+            [
+              -0.3707,
+              1.184
+            ],
+            [
+              -0.3954,
+              1.1338
+            ],
+            [
+              -0.4134,
+              1.0808
+            ],
+            [
+              -0.4243,
+              1.0259
+            ],
+            [
+              -0.428,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.054,
+            0
+          ],
+          "surface": "#dda14f"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.316,
+              0.12
+            ],
+            [
+              0.316,
+              0.12
+            ],
+            [
+              0.316,
+              0.97
+            ],
+            [
+              0.3133,
+              1.0112
+            ],
+            [
+              0.3052,
+              1.0518
+            ],
+            [
+              0.2919,
+              1.0909
+            ],
+            [
+              0.2737,
+              1.128
+            ],
+            [
+              0.2507,
+              1.1624
+            ],
+            [
+              0.2234,
+              1.1934
+            ],
+            [
+              0.1924,
+              1.2207
+            ],
+            [
+              0.158,
+              1.2437
+            ],
+            [
+              0.1209,
+              1.2619
+            ],
+            [
+              0.0818,
+              1.2752
+            ],
+            [
+              0.0412,
+              1.2833
+            ],
+            [
+              0,
+              1.286
+            ],
+            [
+              -0.0412,
+              1.2833
+            ],
+            [
+              -0.0818,
+              1.2752
+            ],
+            [
+              -0.1209,
+              1.2619
+            ],
+            [
+              -0.158,
+              1.2437
+            ],
+            [
+              -0.1924,
+              1.2207
+            ],
+            [
+              -0.2234,
+              1.1934
+            ],
+            [
+              -0.2507,
+              1.1624
+            ],
+            [
+              -0.2737,
+              1.128
+            ],
+            [
+              -0.2919,
+              1.0909
+            ],
+            [
+              -0.3052,
+              1.0518
+            ],
+            [
+              -0.3133,
+              1.0112
+            ],
+            [
+              -0.316,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.065,
+            0
+          ],
+          "surface": "#f6dfbb"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.204,
+              0.12
+            ],
+            [
+              0.204,
+              0.12
+            ],
+            [
+              0.204,
+              0.97
+            ],
+            [
+              0.2023,
+              0.9966
+            ],
+            [
+              0.197,
+              1.0228
+            ],
+            [
+              0.1885,
+              1.0481
+            ],
+            [
+              0.1767,
+              1.072
+            ],
+            [
+              0.1618,
+              1.0942
+            ],
+            [
+              0.1442,
+              1.1142
+            ],
+            [
+              0.1242,
+              1.1318
+            ],
+            [
+              0.102,
+              1.1467
+            ],
+            [
+              0.0781,
+              1.1585
+            ],
+            [
+              0.0528,
+              1.167
+            ],
+            [
+              0.0266,
+              1.1723
+            ],
+            [
+              0,
+              1.174
+            ],
+            [
+              -0.0266,
+              1.1723
+            ],
+            [
+              -0.0528,
+              1.167
+            ],
+            [
+              -0.0781,
+              1.1585
+            ],
+            [
+              -0.102,
+              1.1467
+            ],
+            [
+              -0.1242,
+              1.1318
+            ],
+            [
+              -0.1442,
+              1.1142
+            ],
+            [
+              -0.1618,
+              1.0942
+            ],
+            [
+              -0.1767,
+              1.072
+            ],
+            [
+              -0.1885,
+              1.0481
+            ],
+            [
+              -0.197,
+              1.0228
+            ],
+            [
+              -0.2023,
+              0.9966
+            ],
+            [
+              -0.204,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.076,
+            0
+          ],
+          "surface": "#204746"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.25,
+            0.04,
+            0.25
+          ],
+          "at": [
+            0,
+            -0.094,
+            0.77
+          ],
+          "surface": "#dda14f"
+        }
+      ],
+      "name": "Moon gate • relief"
+    },
+    {
+      "id": "plant-30",
+      "type": "plant",
+      "floor": "ground",
+      "position": [
+        6.06,
+        0.68
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "plant-31",
+      "type": "plant",
+      "floor": "ground",
+      "position": [
+        6,
+        8.64
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "fireplace-32",
+      "type": "fireplace",
+      "floor": "ground",
+      "position": [
+        0.5,
+        4.3
+      ],
+      "rotation": 90,
+      "size": [
+        1.65,
+        0.66,
+        1.25
+      ],
+      "surface": "stone:#ab7559"
+    },
+    {
+      "id": "picture-33",
+      "type": "picture",
+      "floor": "ground",
+      "position": [
+        0.175,
+        4.3
+      ],
+      "rotation": 90,
+      "size": [
+        1.56,
+        0.04,
+        0.94
+      ],
+      "surface": "wood:#71432e",
+      "accent": "#204746",
+      "lift": 1.47
+    },
+    {
+      "id": "rug-34",
+      "type": "rug",
+      "floor": "ground",
+      "position": [
+        2.64,
+        4.35
+      ],
+      "rotation": 0,
+      "size": [
+        3.45,
+        3.92,
+        0.022
+      ],
+      "surface": "fabric:#ba5338",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "sofa-35",
+      "type": "sofa",
+      "floor": "ground",
+      "position": [
+        4.45,
+        4.38
+      ],
+      "rotation": 270,
+      "size": [
+        2.65,
+        1,
+        0.9
+      ],
+      "surface": "velvet:#286060",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "coffeetable-36",
+      "type": "coffeetable",
+      "floor": "ground",
+      "position": [
+        2.73,
+        4.3
+      ],
+      "rotation": 0,
+      "size": [
+        1.36,
+        0.77,
+        0.44
+      ],
+      "surface": "marble",
+      "accent": "wood:#71432e"
+    },
+    {
+      "id": "armchair-37",
+      "type": "armchair",
+      "floor": "ground",
+      "position": [
+        1.75,
+        2.34
+      ],
+      "rotation": 150,
+      "surface": "leather:#bc683e",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "armchair-38",
+      "type": "armchair",
+      "floor": "ground",
+      "position": [
+        1.75,
+        6.18
+      ],
+      "rotation": 30,
+      "surface": "leather:#bc683e",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "floorlamp-39",
+      "type": "floorlamp",
+      "floor": "ground",
+      "position": [
+        0.64,
+        5.54
+      ],
+      "rotation": 0,
+      "surface": "brass"
+    },
+    {
+      "id": "pendant-40",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        2.72,
+        4.3
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.1
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "plant-41",
+      "type": "plant",
+      "floor": "ground",
+      "position": [
+        0.75,
+        0.74
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "plant-42",
+      "type": "plant",
+      "floor": "ground",
+      "position": [
+        4.79,
+        8.57
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "piano-43",
+      "type": "piano",
+      "floor": "ground",
+      "position": [
+        2.66,
+        0.59
+      ],
+      "rotation": 180,
+      "surface": "wood:#293b37"
+    },
+    {
+      "id": "chair-44",
+      "type": "chair",
+      "floor": "ground",
+      "position": [
+        2.65,
+        1.35
+      ],
+      "rotation": 0,
+      "surface": "wood:#71432e",
+      "accent": "velvet:#286060"
+    },
+    {
+      "id": "shelf-45",
+      "type": "shelf",
+      "floor": "ground",
+      "position": [
+        0.83,
+        8.95
+      ],
+      "rotation": 0,
+      "size": [
+        1.18,
+        0.34,
+        2.4
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "dresser-46",
+      "type": "dresser",
+      "floor": "ground",
+      "position": [
+        2.8,
+        8.88
+      ],
+      "rotation": 0,
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "pendant-47",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        3,
+        7.25
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "kitchen-48",
+      "type": "kitchen",
+      "floor": "ground",
+      "position": [
+        9.94,
+        5.02
+      ],
+      "rotation": 90,
+      "size": [
+        2.65,
+        0.66,
+        2.28
+      ],
+      "surface": "#204746",
+      "accent": "marble"
+    },
+    {
+      "id": "stove-49",
+      "type": "stove",
+      "floor": "ground",
+      "position": [
+        9.94,
+        3.35
+      ],
+      "rotation": 90
+    },
+    {
+      "id": "fridge-50",
+      "type": "fridge",
+      "floor": "ground",
+      "position": [
+        9.97,
+        2.57
+      ],
+      "rotation": 90,
+      "surface": "#f6dfbb"
+    },
+    {
+      "id": "counter-51",
+      "type": "counter",
+      "floor": "ground",
+      "position": [
+        11.75,
+        4.6
+      ],
+      "rotation": 90,
+      "size": [
+        2.26,
+        0.84,
+        0.93
+      ],
+      "surface": "wood:#71432e",
+      "accent": "marble"
+    },
+    {
+      "id": "pendant-52",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        11.75,
+        4
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.12
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "pendant-53",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        11.75,
+        5.2
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.12
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "rug-54",
+      "type": "rug",
+      "floor": "ground",
+      "position": [
+        12.68,
+        1.83
+      ],
+      "rotation": 0,
+      "size": [
+        3.65,
+        2.65,
+        0.022
+      ],
+      "surface": "#d39054",
+      "accent": "#204746"
+    },
+    {
+      "id": "table-55",
+      "type": "table",
+      "floor": "ground",
+      "position": [
+        12.68,
+        1.82
+      ],
+      "rotation": 0,
+      "size": [
+        2.42,
+        0.97,
+        0.77
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "chair-56",
+      "type": "chair",
+      "floor": "ground",
+      "position": [
+        11.84,
+        0.96
+      ],
+      "rotation": 180,
+      "surface": "wood:#293b37",
+      "accent": "cane"
+    },
+    {
+      "id": "chair-57",
+      "type": "chair",
+      "floor": "ground",
+      "position": [
+        11.84,
+        2.68
+      ],
+      "rotation": 0,
+      "surface": "wood:#293b37",
+      "accent": "cane"
+    },
+    {
+      "id": "chair-58",
+      "type": "chair",
+      "floor": "ground",
+      "position": [
+        12.68,
+        0.96
+      ],
+      "rotation": 180,
+      "surface": "wood:#293b37",
+      "accent": "cane"
+    },
+    {
+      "id": "chair-59",
+      "type": "chair",
+      "floor": "ground",
+      "position": [
+        12.68,
+        2.68
+      ],
+      "rotation": 0,
+      "surface": "wood:#293b37",
+      "accent": "cane"
+    },
+    {
+      "id": "chair-60",
+      "type": "chair",
+      "floor": "ground",
+      "position": [
+        13.52,
+        0.96
+      ],
+      "rotation": 180,
+      "surface": "wood:#293b37",
+      "accent": "cane"
+    },
+    {
+      "id": "chair-61",
+      "type": "chair",
+      "floor": "ground",
+      "position": [
+        13.52,
+        2.68
+      ],
+      "rotation": 0,
+      "surface": "wood:#293b37",
+      "accent": "cane"
+    },
+    {
+      "id": "pendant-62",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        12.68,
+        1.82
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.3
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "custom-63",
+      "type": "custom",
+      "floor": "ground",
+      "position": [
+        14.76,
+        4.47
+      ],
+      "rotation": 270,
+      "lift": 0.88,
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            1.36,
+            0.046,
+            1.75
+          ],
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "surface": "wood:#293b37"
+        },
+        {
+          "shape": "box",
+          "size": [
+            1.29,
+            0.02,
+            1.68
+          ],
+          "at": [
+            0,
+            -0.027,
+            0.035
+          ],
+          "surface": "#f6dfbb"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.54,
+              0.12
+            ],
+            [
+              0.54,
+              0.12
+            ],
+            [
+              0.54,
+              0.97
+            ],
+            [
+              0.5354,
+              1.0405
+            ],
+            [
+              0.5216,
+              1.1098
+            ],
+            [
+              0.4989,
+              1.1766
+            ],
+            [
+              0.4677,
+              1.24
+            ],
+            [
+              0.4284,
+              1.2987
+            ],
+            [
+              0.3818,
+              1.3518
+            ],
+            [
+              0.3287,
+              1.3984
+            ],
+            [
+              0.27,
+              1.4377
+            ],
+            [
+              0.2066,
+              1.4689
+            ],
+            [
+              0.1398,
+              1.4916
+            ],
+            [
+              0.0705,
+              1.5054
+            ],
+            [
+              0,
+              1.51
+            ],
+            [
+              -0.0705,
+              1.5054
+            ],
+            [
+              -0.1398,
+              1.4916
+            ],
+            [
+              -0.2066,
+              1.4689
+            ],
+            [
+              -0.27,
+              1.4377
+            ],
+            [
+              -0.3287,
+              1.3984
+            ],
+            [
+              -0.3818,
+              1.3518
+            ],
+            [
+              -0.4284,
+              1.2987
+            ],
+            [
+              -0.4677,
+              1.24
+            ],
+            [
+              -0.4989,
+              1.1766
+            ],
+            [
+              -0.5216,
+              1.1098
+            ],
+            [
+              -0.5354,
+              1.0405
+            ],
+            [
+              -0.54,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.043,
+            0
+          ],
+          "surface": "plaster:#bd5840"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.428,
+              0.12
+            ],
+            [
+              0.428,
+              0.12
+            ],
+            [
+              0.428,
+              0.97
+            ],
+            [
+              0.4243,
+              1.0259
+            ],
+            [
+              0.4134,
+              1.0808
+            ],
+            [
+              0.3954,
+              1.1338
+            ],
+            [
+              0.3707,
+              1.184
+            ],
+            [
+              0.3396,
+              1.2305
+            ],
+            [
+              0.3026,
+              1.2726
+            ],
+            [
+              0.2605,
+              1.3096
+            ],
+            [
+              0.214,
+              1.3407
+            ],
+            [
+              0.1638,
+              1.3654
+            ],
+            [
+              0.1108,
+              1.3834
+            ],
+            [
+              0.0559,
+              1.3943
+            ],
+            [
+              0,
+              1.398
+            ],
+            [
+              -0.0559,
+              1.3943
+            ],
+            [
+              -0.1108,
+              1.3834
+            ],
+            [
+              -0.1638,
+              1.3654
+            ],
+            [
+              -0.214,
+              1.3407
+            ],
+            [
+              -0.2605,
+              1.3096
+            ],
+            [
+              -0.3026,
+              1.2726
+            ],
+            [
+              -0.3396,
+              1.2305
+            ],
+            [
+              -0.3707,
+              1.184
+            ],
+            [
+              -0.3954,
+              1.1338
+            ],
+            [
+              -0.4134,
+              1.0808
+            ],
+            [
+              -0.4243,
+              1.0259
+            ],
+            [
+              -0.428,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.054,
+            0
+          ],
+          "surface": "#dda14f"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.316,
+              0.12
+            ],
+            [
+              0.316,
+              0.12
+            ],
+            [
+              0.316,
+              0.97
+            ],
+            [
+              0.3133,
+              1.0112
+            ],
+            [
+              0.3052,
+              1.0518
+            ],
+            [
+              0.2919,
+              1.0909
+            ],
+            [
+              0.2737,
+              1.128
+            ],
+            [
+              0.2507,
+              1.1624
+            ],
+            [
+              0.2234,
+              1.1934
+            ],
+            [
+              0.1924,
+              1.2207
+            ],
+            [
+              0.158,
+              1.2437
+            ],
+            [
+              0.1209,
+              1.2619
+            ],
+            [
+              0.0818,
+              1.2752
+            ],
+            [
+              0.0412,
+              1.2833
+            ],
+            [
+              0,
+              1.286
+            ],
+            [
+              -0.0412,
+              1.2833
+            ],
+            [
+              -0.0818,
+              1.2752
+            ],
+            [
+              -0.1209,
+              1.2619
+            ],
+            [
+              -0.158,
+              1.2437
+            ],
+            [
+              -0.1924,
+              1.2207
+            ],
+            [
+              -0.2234,
+              1.1934
+            ],
+            [
+              -0.2507,
+              1.1624
+            ],
+            [
+              -0.2737,
+              1.128
+            ],
+            [
+              -0.2919,
+              1.0909
+            ],
+            [
+              -0.3052,
+              1.0518
+            ],
+            [
+              -0.3133,
+              1.0112
+            ],
+            [
+              -0.316,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.065,
+            0
+          ],
+          "surface": "#f6dfbb"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.204,
+              0.12
+            ],
+            [
+              0.204,
+              0.12
+            ],
+            [
+              0.204,
+              0.97
+            ],
+            [
+              0.2023,
+              0.9966
+            ],
+            [
+              0.197,
+              1.0228
+            ],
+            [
+              0.1885,
+              1.0481
+            ],
+            [
+              0.1767,
+              1.072
+            ],
+            [
+              0.1618,
+              1.0942
+            ],
+            [
+              0.1442,
+              1.1142
+            ],
+            [
+              0.1242,
+              1.1318
+            ],
+            [
+              0.102,
+              1.1467
+            ],
+            [
+              0.0781,
+              1.1585
+            ],
+            [
+              0.0528,
+              1.167
+            ],
+            [
+              0.0266,
+              1.1723
+            ],
+            [
+              0,
+              1.174
+            ],
+            [
+              -0.0266,
+              1.1723
+            ],
+            [
+              -0.0528,
+              1.167
+            ],
+            [
+              -0.0781,
+              1.1585
+            ],
+            [
+              -0.102,
+              1.1467
+            ],
+            [
+              -0.1242,
+              1.1318
+            ],
+            [
+              -0.1442,
+              1.1142
+            ],
+            [
+              -0.1618,
+              1.0942
+            ],
+            [
+              -0.1767,
+              1.072
+            ],
+            [
+              -0.1885,
+              1.0481
+            ],
+            [
+              -0.197,
+              1.0228
+            ],
+            [
+              -0.2023,
+              0.9966
+            ],
+            [
+              -0.204,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.076,
+            0
+          ],
+          "surface": "#204746"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.25,
+            0.04,
+            0.25
+          ],
+          "at": [
+            0,
+            -0.094,
+            0.77
+          ],
+          "surface": "#dda14f"
+        }
+      ],
+      "name": "Moon gate • relief"
+    },
+    {
+      "id": "dresser-64",
+      "type": "dresser",
+      "floor": "ground",
+      "position": [
+        11,
+        8.87
+      ],
+      "rotation": 0,
+      "size": [
+        1.86,
+        0.48,
+        0.86
+      ],
+      "surface": "#204746"
+    },
+    {
+      "id": "pendant-65",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        11,
+        7.3
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "plant-66",
+      "type": "plant",
+      "floor": "ground",
+      "position": [
+        14.34,
+        5.41
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "toilet-67",
+      "type": "toilet",
+      "floor": "ground",
+      "position": [
+        14.29,
+        8.77
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "basin-68",
+      "type": "basin",
+      "floor": "ground",
+      "position": [
+        13.08,
+        8.45
+      ],
+      "rotation": 90
+    },
+    {
+      "id": "mirror-69",
+      "type": "mirror",
+      "floor": "ground",
+      "position": [
+        12.69,
+        8.45
+      ],
+      "rotation": 90,
+      "surface": "brass",
+      "lift": 1.12
+    },
+    {
+      "id": "rug-70",
+      "type": "rug",
+      "floor": "ground",
+      "position": [
+        13.85,
+        7.12
+      ],
+      "rotation": 0,
+      "size": [
+        0.8,
+        1,
+        0.022
+      ],
+      "surface": "velvet:#286060",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "pendant-71",
+      "type": "pendant",
+      "floor": "ground",
+      "position": [
+        13.76,
+        7.4
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "rug-97",
+      "type": "rug",
+      "floor": "upper",
+      "position": [
+        6.86,
+        4.27
+      ],
+      "rotation": 0,
+      "size": [
+        1.47,
+        5.8,
+        0.022
+      ],
+      "surface": "fabric:#ba5338",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "pendant-98",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        7,
+        1.6
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "pendant-99",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        7,
+        7.22
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "custom-100",
+      "type": "custom",
+      "floor": "upper",
+      "position": [
+        5.68,
+        4.68
+      ],
+      "rotation": 90,
+      "lift": 0.88,
+      "parts": [
+        {
+          "shape": "box",
+          "size": [
+            1.36,
+            0.046,
+            1.75
+          ],
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "surface": "wood:#293b37"
+        },
+        {
+          "shape": "box",
+          "size": [
+            1.29,
+            0.02,
+            1.68
+          ],
+          "at": [
+            0,
+            -0.027,
+            0.035
+          ],
+          "surface": "#f6dfbb"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.54,
+              0.12
+            ],
+            [
+              0.54,
+              0.12
+            ],
+            [
+              0.54,
+              0.97
+            ],
+            [
+              0.5354,
+              1.0405
+            ],
+            [
+              0.5216,
+              1.1098
+            ],
+            [
+              0.4989,
+              1.1766
+            ],
+            [
+              0.4677,
+              1.24
+            ],
+            [
+              0.4284,
+              1.2987
+            ],
+            [
+              0.3818,
+              1.3518
+            ],
+            [
+              0.3287,
+              1.3984
+            ],
+            [
+              0.27,
+              1.4377
+            ],
+            [
+              0.2066,
+              1.4689
+            ],
+            [
+              0.1398,
+              1.4916
+            ],
+            [
+              0.0705,
+              1.5054
+            ],
+            [
+              0,
+              1.51
+            ],
+            [
+              -0.0705,
+              1.5054
+            ],
+            [
+              -0.1398,
+              1.4916
+            ],
+            [
+              -0.2066,
+              1.4689
+            ],
+            [
+              -0.27,
+              1.4377
+            ],
+            [
+              -0.3287,
+              1.3984
+            ],
+            [
+              -0.3818,
+              1.3518
+            ],
+            [
+              -0.4284,
+              1.2987
+            ],
+            [
+              -0.4677,
+              1.24
+            ],
+            [
+              -0.4989,
+              1.1766
+            ],
+            [
+              -0.5216,
+              1.1098
+            ],
+            [
+              -0.5354,
+              1.0405
+            ],
+            [
+              -0.54,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.043,
+            0
+          ],
+          "surface": "velvet:#286060"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.428,
+              0.12
+            ],
+            [
+              0.428,
+              0.12
+            ],
+            [
+              0.428,
+              0.97
+            ],
+            [
+              0.4243,
+              1.0259
+            ],
+            [
+              0.4134,
+              1.0808
+            ],
+            [
+              0.3954,
+              1.1338
+            ],
+            [
+              0.3707,
+              1.184
+            ],
+            [
+              0.3396,
+              1.2305
+            ],
+            [
+              0.3026,
+              1.2726
+            ],
+            [
+              0.2605,
+              1.3096
+            ],
+            [
+              0.214,
+              1.3407
+            ],
+            [
+              0.1638,
+              1.3654
+            ],
+            [
+              0.1108,
+              1.3834
+            ],
+            [
+              0.0559,
+              1.3943
+            ],
+            [
+              0,
+              1.398
+            ],
+            [
+              -0.0559,
+              1.3943
+            ],
+            [
+              -0.1108,
+              1.3834
+            ],
+            [
+              -0.1638,
+              1.3654
+            ],
+            [
+              -0.214,
+              1.3407
+            ],
+            [
+              -0.2605,
+              1.3096
+            ],
+            [
+              -0.3026,
+              1.2726
+            ],
+            [
+              -0.3396,
+              1.2305
+            ],
+            [
+              -0.3707,
+              1.184
+            ],
+            [
+              -0.3954,
+              1.1338
+            ],
+            [
+              -0.4134,
+              1.0808
+            ],
+            [
+              -0.4243,
+              1.0259
+            ],
+            [
+              -0.428,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.054,
+            0
+          ],
+          "surface": "#dda14f"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.316,
+              0.12
+            ],
+            [
+              0.316,
+              0.12
+            ],
+            [
+              0.316,
+              0.97
+            ],
+            [
+              0.3133,
+              1.0112
+            ],
+            [
+              0.3052,
+              1.0518
+            ],
+            [
+              0.2919,
+              1.0909
+            ],
+            [
+              0.2737,
+              1.128
+            ],
+            [
+              0.2507,
+              1.1624
+            ],
+            [
+              0.2234,
+              1.1934
+            ],
+            [
+              0.1924,
+              1.2207
+            ],
+            [
+              0.158,
+              1.2437
+            ],
+            [
+              0.1209,
+              1.2619
+            ],
+            [
+              0.0818,
+              1.2752
+            ],
+            [
+              0.0412,
+              1.2833
+            ],
+            [
+              0,
+              1.286
+            ],
+            [
+              -0.0412,
+              1.2833
+            ],
+            [
+              -0.0818,
+              1.2752
+            ],
+            [
+              -0.1209,
+              1.2619
+            ],
+            [
+              -0.158,
+              1.2437
+            ],
+            [
+              -0.1924,
+              1.2207
+            ],
+            [
+              -0.2234,
+              1.1934
+            ],
+            [
+              -0.2507,
+              1.1624
+            ],
+            [
+              -0.2737,
+              1.128
+            ],
+            [
+              -0.2919,
+              1.0909
+            ],
+            [
+              -0.3052,
+              1.0518
+            ],
+            [
+              -0.3133,
+              1.0112
+            ],
+            [
+              -0.316,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.065,
+            0
+          ],
+          "surface": "#f6dfbb"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -0.204,
+              0.12
+            ],
+            [
+              0.204,
+              0.12
+            ],
+            [
+              0.204,
+              0.97
+            ],
+            [
+              0.2023,
+              0.9966
+            ],
+            [
+              0.197,
+              1.0228
+            ],
+            [
+              0.1885,
+              1.0481
+            ],
+            [
+              0.1767,
+              1.072
+            ],
+            [
+              0.1618,
+              1.0942
+            ],
+            [
+              0.1442,
+              1.1142
+            ],
+            [
+              0.1242,
+              1.1318
+            ],
+            [
+              0.102,
+              1.1467
+            ],
+            [
+              0.0781,
+              1.1585
+            ],
+            [
+              0.0528,
+              1.167
+            ],
+            [
+              0.0266,
+              1.1723
+            ],
+            [
+              0,
+              1.174
+            ],
+            [
+              -0.0266,
+              1.1723
+            ],
+            [
+              -0.0528,
+              1.167
+            ],
+            [
+              -0.0781,
+              1.1585
+            ],
+            [
+              -0.102,
+              1.1467
+            ],
+            [
+              -0.1242,
+              1.1318
+            ],
+            [
+              -0.1442,
+              1.1142
+            ],
+            [
+              -0.1618,
+              1.0942
+            ],
+            [
+              -0.1767,
+              1.072
+            ],
+            [
+              -0.1885,
+              1.0481
+            ],
+            [
+              -0.197,
+              1.0228
+            ],
+            [
+              -0.2023,
+              0.9966
+            ],
+            [
+              -0.204,
+              0.97
+            ]
+          ],
+          "thick": 0.012,
+          "at": [
+            0,
+            -0.076,
+            0
+          ],
+          "surface": "#204746"
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.25,
+            0.04,
+            0.25
+          ],
+          "at": [
+            0,
+            -0.094,
+            0.77
+          ],
+          "surface": "#dda14f"
+        }
+      ],
+      "name": "Moon gate • relief"
+    },
+    {
+      "id": "bench-101",
+      "type": "bench",
+      "floor": "upper",
+      "position": [
+        7.5,
+        0.57
+      ],
+      "rotation": 180,
+      "surface": "wood:#71432e",
+      "size": [
+        1.6,
+        0.55,
+        0.47
+      ]
+    },
+    {
+      "id": "plant-102",
+      "type": "plant",
+      "floor": "upper",
+      "position": [
+        6.16,
+        0.65
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "plant-103",
+      "type": "plant",
+      "floor": "upper",
+      "position": [
+        8.83,
+        0.65
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "bed-104",
+      "type": "bed",
+      "floor": "upper",
+      "position": [
+        2.68,
+        3.38
+      ],
+      "rotation": 0,
+      "size": [
+        1.94,
+        2.2,
+        1.04
+      ],
+      "surface": "wood:#71432e",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "rug-105",
+      "type": "rug",
+      "floor": "upper",
+      "position": [
+        2.68,
+        2.6
+      ],
+      "rotation": 0,
+      "size": [
+        3.46,
+        2.65,
+        0.022
+      ],
+      "surface": "#dda14f",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "dresser-106",
+      "type": "dresser",
+      "floor": "upper",
+      "position": [
+        1.34,
+        4.16
+      ],
+      "rotation": 0,
+      "size": [
+        0.58,
+        0.53,
+        0.53
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "pendant-107",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        1.34,
+        4.16
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.78
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "dresser-108",
+      "type": "dresser",
+      "floor": "upper",
+      "position": [
+        4.02,
+        4.16
+      ],
+      "rotation": 0,
+      "size": [
+        0.58,
+        0.53,
+        0.53
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "pendant-109",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        4.02,
+        4.16
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.78
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "picture-110",
+      "type": "picture",
+      "floor": "upper",
+      "position": [
+        2.68,
+        4.495
+      ],
+      "rotation": 0,
+      "size": [
+        1.65,
+        0.04,
+        0.94
+      ],
+      "surface": "wood:#71432e",
+      "accent": "#dda14f",
+      "lift": 1.45
+    },
+    {
+      "id": "pendant-111",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        2.68,
+        1.48
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "wardrobe-112",
+      "type": "wardrobe",
+      "floor": "upper",
+      "position": [
+        5.06,
+        3.56
+      ],
+      "rotation": 270,
+      "size": [
+        1.62,
+        0.63,
+        2.43
+      ],
+      "surface": "wood:#293b37"
+    },
+    {
+      "id": "plant-113",
+      "type": "plant",
+      "floor": "upper",
+      "position": [
+        0.64,
+        0.64
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "armchair-114",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [
+        1,
+        1.66
+      ],
+      "rotation": 134,
+      "surface": "wicker",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "bed-115",
+      "type": "bed",
+      "floor": "upper",
+      "position": [
+        12.5,
+        3.78
+      ],
+      "rotation": 0,
+      "size": [
+        1.94,
+        2.2,
+        1.04
+      ],
+      "surface": "wood:#71432e",
+      "accent": "velvet:#286060"
+    },
+    {
+      "id": "rug-116",
+      "type": "rug",
+      "floor": "upper",
+      "position": [
+        12.5,
+        3
+      ],
+      "rotation": 0,
+      "size": [
+        3.46,
+        2.65,
+        0.022
+      ],
+      "surface": "velvet:#286060",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "dresser-117",
+      "type": "dresser",
+      "floor": "upper",
+      "position": [
+        11.16,
+        4.56
+      ],
+      "rotation": 0,
+      "size": [
+        0.58,
+        0.53,
+        0.53
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "pendant-118",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        11.16,
+        4.56
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.78
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "dresser-119",
+      "type": "dresser",
+      "floor": "upper",
+      "position": [
+        13.84,
+        4.56
+      ],
+      "rotation": 0,
+      "size": [
+        0.58,
+        0.53,
+        0.53
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "pendant-120",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        13.84,
+        4.56
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        1.78
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "picture-121",
+      "type": "picture",
+      "floor": "upper",
+      "position": [
+        12.5,
+        4.895
+      ],
+      "rotation": 0,
+      "size": [
+        1.65,
+        0.04,
+        0.94
+      ],
+      "surface": "wood:#71432e",
+      "accent": "velvet:#286060",
+      "lift": 1.45
+    },
+    {
+      "id": "pendant-122",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        12.5,
+        1.48
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "wardrobe-123",
+      "type": "wardrobe",
+      "floor": "upper",
+      "position": [
+        9.94,
+        3.96
+      ],
+      "rotation": 90,
+      "size": [
+        1.62,
+        0.63,
+        2.43
+      ],
+      "surface": "wood:#293b37"
+    },
+    {
+      "id": "plant-124",
+      "type": "plant",
+      "floor": "upper",
+      "position": [
+        14.37,
+        0.64
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "armchair-125",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [
+        14,
+        1.66
+      ],
+      "rotation": 222,
+      "surface": "wicker",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "shelf-126",
+      "type": "shelf",
+      "floor": "upper",
+      "position": [
+        1,
+        4.91
+      ],
+      "rotation": 180,
+      "size": [
+        1.21,
+        0.38,
+        2.3
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "shelf-127",
+      "type": "shelf",
+      "floor": "upper",
+      "position": [
+        2.27,
+        4.91
+      ],
+      "rotation": 180,
+      "size": [
+        1.21,
+        0.38,
+        2.3
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "shelf-128",
+      "type": "shelf",
+      "floor": "upper",
+      "position": [
+        3.54,
+        4.91
+      ],
+      "rotation": 180,
+      "size": [
+        1.21,
+        0.38,
+        2.3
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "desk-129",
+      "type": "desk",
+      "floor": "upper",
+      "position": [
+        2.64,
+        8.63
+      ],
+      "rotation": 180,
+      "size": [
+        1.94,
+        0.76,
+        0.76
+      ],
+      "surface": "wood:#71432e"
+    },
+    {
+      "id": "chair-130",
+      "type": "chair",
+      "floor": "upper",
+      "position": [
+        2.64,
+        7.14
+      ],
+      "rotation": 180,
+      "surface": "wood:#71432e",
+      "accent": "velvet:#286060"
+    },
+    {
+      "id": "rug-131",
+      "type": "rug",
+      "floor": "upper",
+      "position": [
+        2.62,
+        6.69
+      ],
+      "rotation": 0,
+      "size": [
+        3.3,
+        2.4,
+        0.022
+      ],
+      "surface": "#cb854c",
+      "accent": "#204746"
+    },
+    {
+      "id": "pendant-132",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        2.65,
+        6.68
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "armchair-133",
+      "type": "armchair",
+      "floor": "upper",
+      "position": [
+        0.88,
+        5.97
+      ],
+      "rotation": 110,
+      "surface": "fabric:#ba5338"
+    },
+    {
+      "id": "floorlamp-134",
+      "type": "floorlamp",
+      "floor": "upper",
+      "position": [
+        0.45,
+        6.84
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "plant-135",
+      "type": "plant",
+      "floor": "upper",
+      "position": [
+        4.82,
+        8.66
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "picture-136",
+      "type": "picture",
+      "floor": "upper",
+      "position": [
+        5.39,
+        5.64
+      ],
+      "rotation": 270,
+      "size": [
+        1.27,
+        0.04,
+        0.94
+      ],
+      "surface": "wood:#71432e",
+      "accent": "fabric:#ba5338",
+      "lift": 1.3
+    },
+    {
+      "id": "shower-137",
+      "type": "shower",
+      "floor": "upper",
+      "position": [
+        10.35,
+        5.86
+      ],
+      "rotation": 0,
+      "size": [
+        1.37,
+        1.4,
+        2.28
+      ]
+    },
+    {
+      "id": "bathtub-138",
+      "type": "bathtub",
+      "floor": "upper",
+      "position": [
+        13.64,
+        8.5
+      ],
+      "rotation": 0,
+      "size": [
+        2.04,
+        1,
+        0.64
+      ]
+    },
+    {
+      "id": "toilet-139",
+      "type": "toilet",
+      "floor": "upper",
+      "position": [
+        14.37,
+        5.55
+      ],
+      "rotation": 180
+    },
+    {
+      "id": "basin-140",
+      "type": "basin",
+      "floor": "upper",
+      "position": [
+        12.42,
+        5.46
+      ],
+      "rotation": 180,
+      "size": [
+        1.85,
+        0.64,
+        0.86
+      ],
+      "surface": "#f6dfbb"
+    },
+    {
+      "id": "mirror-141",
+      "type": "mirror",
+      "floor": "upper",
+      "position": [
+        12.42,
+        5.105
+      ],
+      "rotation": 180,
+      "size": [
+        1.78,
+        0.04,
+        1.16
+      ],
+      "surface": "brass",
+      "lift": 1.14
+    },
+    {
+      "id": "plant-142",
+      "type": "plant",
+      "floor": "upper",
+      "position": [
+        11.85,
+        8.7
+      ],
+      "rotation": 0,
+      "size": [
+        0.66,
+        0.66,
+        1.5
+      ],
+      "surface": "#466644",
+      "accent": "#b65434"
+    },
+    {
+      "id": "rug-143",
+      "type": "rug",
+      "floor": "upper",
+      "position": [
+        12.72,
+        6.69
+      ],
+      "rotation": 0,
+      "size": [
+        2.43,
+        0.88,
+        0.022
+      ],
+      "surface": "#f6dfbb",
+      "accent": "#204746"
+    },
+    {
+      "id": "pendant-144",
+      "type": "pendant",
+      "floor": "upper",
+      "position": [
+        12.5,
+        6.68
+      ],
+      "rotation": 0,
+      "size": [
+        0.54,
+        0.54,
+        0.82
+      ],
+      "surface": "brass",
+      "accent": "#ffe2a0"
+    },
+    {
+      "id": "custom-152",
+      "type": "custom",
+      "position": [
+        7.5,
+        -2.16
+      ],
+      "rotation": 0,
+      "lift": 0.15,
+      "name": "Five moons • limestone arcade",
+      "parts": [
+        {
+          "shape": "box",
+          "at": [
+            -7.5,
+            0,
+            0
+          ],
+          "size": [
+            0.62,
+            0.65,
+            0.32
+          ],
+          "surface": "stone:#b37550"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.4,
+            0.45,
+            4.51
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.5,
+            0,
+            3.2
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.5,
+            0,
+            4.71
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.5,
+            0,
+            4.84
+          ],
+          "size": [
+            0.61,
+            0.6,
+            0.18
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.5,
+            0,
+            0
+          ],
+          "size": [
+            0.62,
+            0.65,
+            0.32
+          ],
+          "surface": "stone:#b37550"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.4,
+            0.45,
+            4.51
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.5,
+            0,
+            3.2
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.5,
+            0,
+            4.71
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.5,
+            0,
+            4.84
+          ],
+          "size": [
+            0.61,
+            0.6,
+            0.18
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.5,
+            0,
+            0
+          ],
+          "size": [
+            0.62,
+            0.65,
+            0.32
+          ],
+          "surface": "stone:#b37550"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.4,
+            0.45,
+            4.51
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.5,
+            0,
+            3.2
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.5,
+            0,
+            4.71
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.5,
+            0,
+            4.84
+          ],
+          "size": [
+            0.61,
+            0.6,
+            0.18
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.5,
+            0,
+            0
+          ],
+          "size": [
+            0.62,
+            0.65,
+            0.32
+          ],
+          "surface": "stone:#b37550"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.4,
+            0.45,
+            4.51
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.5,
+            0,
+            3.2
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.5,
+            0,
+            4.71
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.5,
+            0,
+            4.84
+          ],
+          "size": [
+            0.61,
+            0.6,
+            0.18
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.5,
+            0,
+            0
+          ],
+          "size": [
+            0.62,
+            0.65,
+            0.32
+          ],
+          "surface": "stone:#b37550"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.4,
+            0.45,
+            4.51
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.5,
+            0,
+            3.2
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.5,
+            0,
+            4.71
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.5,
+            0,
+            4.84
+          ],
+          "size": [
+            0.61,
+            0.6,
+            0.18
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.5,
+            0,
+            0
+          ],
+          "size": [
+            0.62,
+            0.65,
+            0.32
+          ],
+          "surface": "stone:#b37550"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.4,
+            0.45,
+            4.51
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.5,
+            0,
+            0.32
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.5,
+            0,
+            3.2
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.5,
+            0,
+            4.71
+          ],
+          "size": [
+            0.5,
+            0.55,
+            0.13
+          ],
+          "surface": "#db9862"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.5,
+            0,
+            4.84
+          ],
+          "size": [
+            0.61,
+            0.6,
+            0.18
+          ],
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -1.3,
+              5
+            ],
+            [
+              -1.2937,
+              5.1274
+            ],
+            [
+              -1.275,
+              5.2536
+            ],
+            [
+              -1.244,
+              5.3774
+            ],
+            [
+              -1.201,
+              5.4975
+            ],
+            [
+              -1.1465,
+              5.6128
+            ],
+            [
+              -1.0809,
+              5.7222
+            ],
+            [
+              -1.0049,
+              5.8247
+            ],
+            [
+              -0.9192,
+              5.9192
+            ],
+            [
+              -0.8247,
+              6.0049
+            ],
+            [
+              -0.7222,
+              6.0809
+            ],
+            [
+              -0.6128,
+              6.1465
+            ],
+            [
+              -0.4975,
+              6.201
+            ],
+            [
+              -0.3774,
+              6.244
+            ],
+            [
+              -0.2536,
+              6.275
+            ],
+            [
+              -0.1274,
+              6.2937
+            ],
+            [
+              0,
+              6.3
+            ],
+            [
+              0.1274,
+              6.2937
+            ],
+            [
+              0.2536,
+              6.275
+            ],
+            [
+              0.3774,
+              6.244
+            ],
+            [
+              0.4975,
+              6.201
+            ],
+            [
+              0.6128,
+              6.1465
+            ],
+            [
+              0.7222,
+              6.0809
+            ],
+            [
+              0.8247,
+              6.0049
+            ],
+            [
+              0.9192,
+              5.9192
+            ],
+            [
+              1.0049,
+              5.8247
+            ],
+            [
+              1.0809,
+              5.7222
+            ],
+            [
+              1.1465,
+              5.6128
+            ],
+            [
+              1.201,
+              5.4975
+            ],
+            [
+              1.244,
+              5.3774
+            ],
+            [
+              1.275,
+              5.2536
+            ],
+            [
+              1.2937,
+              5.1274
+            ],
+            [
+              1.3,
+              5
+            ],
+            [
+              1.5,
+              5
+            ],
+            [
+              1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              5
+            ]
+          ],
+          "at": [
+            -6,
+            0,
+            0
+          ],
+          "thick": 0.45,
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "tube",
+          "path": [
+            [
+              -7.37,
+              -0.23,
+              5
+            ],
+            [
+              -7.3583,
+              -0.23,
+              5.1788
+            ],
+            [
+              -7.3233,
+              -0.23,
+              5.3546
+            ],
+            [
+              -7.2657,
+              -0.23,
+              5.5243
+            ],
+            [
+              -7.1865,
+              -0.23,
+              5.685
+            ],
+            [
+              -7.0869,
+              -0.23,
+              5.834
+            ],
+            [
+              -6.9687,
+              -0.23,
+              5.9687
+            ],
+            [
+              -6.834,
+              -0.23,
+              6.0869
+            ],
+            [
+              -6.685,
+              -0.23,
+              6.1865
+            ],
+            [
+              -6.5243,
+              -0.23,
+              6.2657
+            ],
+            [
+              -6.3546,
+              -0.23,
+              6.3233
+            ],
+            [
+              -6.1788,
+              -0.23,
+              6.3583
+            ],
+            [
+              -6,
+              -0.23,
+              6.37
+            ],
+            [
+              -5.8212,
+              -0.23,
+              6.3583
+            ],
+            [
+              -5.6454,
+              -0.23,
+              6.3233
+            ],
+            [
+              -5.4757,
+              -0.23,
+              6.2657
+            ],
+            [
+              -5.315,
+              -0.23,
+              6.1865
+            ],
+            [
+              -5.166,
+              -0.23,
+              6.0869
+            ],
+            [
+              -5.0313,
+              -0.23,
+              5.9687
+            ],
+            [
+              -4.9131,
+              -0.23,
+              5.834
+            ],
+            [
+              -4.8135,
+              -0.23,
+              5.685
+            ],
+            [
+              -4.7343,
+              -0.23,
+              5.5243
+            ],
+            [
+              -4.6767,
+              -0.23,
+              5.3546
+            ],
+            [
+              -4.6417,
+              -0.23,
+              5.1788
+            ],
+            [
+              -4.63,
+              -0.23,
+              5
+            ]
+          ],
+          "thick": 0.077,
+          "surface": "#d48d55"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -1.3,
+              5
+            ],
+            [
+              -1.2937,
+              5.1274
+            ],
+            [
+              -1.275,
+              5.2536
+            ],
+            [
+              -1.244,
+              5.3774
+            ],
+            [
+              -1.201,
+              5.4975
+            ],
+            [
+              -1.1465,
+              5.6128
+            ],
+            [
+              -1.0809,
+              5.7222
+            ],
+            [
+              -1.0049,
+              5.8247
+            ],
+            [
+              -0.9192,
+              5.9192
+            ],
+            [
+              -0.8247,
+              6.0049
+            ],
+            [
+              -0.7222,
+              6.0809
+            ],
+            [
+              -0.6128,
+              6.1465
+            ],
+            [
+              -0.4975,
+              6.201
+            ],
+            [
+              -0.3774,
+              6.244
+            ],
+            [
+              -0.2536,
+              6.275
+            ],
+            [
+              -0.1274,
+              6.2937
+            ],
+            [
+              0,
+              6.3
+            ],
+            [
+              0.1274,
+              6.2937
+            ],
+            [
+              0.2536,
+              6.275
+            ],
+            [
+              0.3774,
+              6.244
+            ],
+            [
+              0.4975,
+              6.201
+            ],
+            [
+              0.6128,
+              6.1465
+            ],
+            [
+              0.7222,
+              6.0809
+            ],
+            [
+              0.8247,
+              6.0049
+            ],
+            [
+              0.9192,
+              5.9192
+            ],
+            [
+              1.0049,
+              5.8247
+            ],
+            [
+              1.0809,
+              5.7222
+            ],
+            [
+              1.1465,
+              5.6128
+            ],
+            [
+              1.201,
+              5.4975
+            ],
+            [
+              1.244,
+              5.3774
+            ],
+            [
+              1.275,
+              5.2536
+            ],
+            [
+              1.2937,
+              5.1274
+            ],
+            [
+              1.3,
+              5
+            ],
+            [
+              1.5,
+              5
+            ],
+            [
+              1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              5
+            ]
+          ],
+          "at": [
+            -3,
+            0,
+            0
+          ],
+          "thick": 0.45,
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "tube",
+          "path": [
+            [
+              -4.37,
+              -0.23,
+              5
+            ],
+            [
+              -4.3583,
+              -0.23,
+              5.1788
+            ],
+            [
+              -4.3233,
+              -0.23,
+              5.3546
+            ],
+            [
+              -4.2657,
+              -0.23,
+              5.5243
+            ],
+            [
+              -4.1865,
+              -0.23,
+              5.685
+            ],
+            [
+              -4.0869,
+              -0.23,
+              5.834
+            ],
+            [
+              -3.9687,
+              -0.23,
+              5.9687
+            ],
+            [
+              -3.834,
+              -0.23,
+              6.0869
+            ],
+            [
+              -3.685,
+              -0.23,
+              6.1865
+            ],
+            [
+              -3.5243,
+              -0.23,
+              6.2657
+            ],
+            [
+              -3.3546,
+              -0.23,
+              6.3233
+            ],
+            [
+              -3.1788,
+              -0.23,
+              6.3583
+            ],
+            [
+              -3,
+              -0.23,
+              6.37
+            ],
+            [
+              -2.8212,
+              -0.23,
+              6.3583
+            ],
+            [
+              -2.6454,
+              -0.23,
+              6.3233
+            ],
+            [
+              -2.4757,
+              -0.23,
+              6.2657
+            ],
+            [
+              -2.315,
+              -0.23,
+              6.1865
+            ],
+            [
+              -2.166,
+              -0.23,
+              6.0869
+            ],
+            [
+              -2.0313,
+              -0.23,
+              5.9687
+            ],
+            [
+              -1.9131,
+              -0.23,
+              5.834
+            ],
+            [
+              -1.8135,
+              -0.23,
+              5.685
+            ],
+            [
+              -1.7343,
+              -0.23,
+              5.5243
+            ],
+            [
+              -1.6767,
+              -0.23,
+              5.3546
+            ],
+            [
+              -1.6417,
+              -0.23,
+              5.1788
+            ],
+            [
+              -1.63,
+              -0.23,
+              5
+            ]
+          ],
+          "thick": 0.077,
+          "surface": "#d48d55"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -1.3,
+              5
+            ],
+            [
+              -1.2937,
+              5.1274
+            ],
+            [
+              -1.275,
+              5.2536
+            ],
+            [
+              -1.244,
+              5.3774
+            ],
+            [
+              -1.201,
+              5.4975
+            ],
+            [
+              -1.1465,
+              5.6128
+            ],
+            [
+              -1.0809,
+              5.7222
+            ],
+            [
+              -1.0049,
+              5.8247
+            ],
+            [
+              -0.9192,
+              5.9192
+            ],
+            [
+              -0.8247,
+              6.0049
+            ],
+            [
+              -0.7222,
+              6.0809
+            ],
+            [
+              -0.6128,
+              6.1465
+            ],
+            [
+              -0.4975,
+              6.201
+            ],
+            [
+              -0.3774,
+              6.244
+            ],
+            [
+              -0.2536,
+              6.275
+            ],
+            [
+              -0.1274,
+              6.2937
+            ],
+            [
+              0,
+              6.3
+            ],
+            [
+              0.1274,
+              6.2937
+            ],
+            [
+              0.2536,
+              6.275
+            ],
+            [
+              0.3774,
+              6.244
+            ],
+            [
+              0.4975,
+              6.201
+            ],
+            [
+              0.6128,
+              6.1465
+            ],
+            [
+              0.7222,
+              6.0809
+            ],
+            [
+              0.8247,
+              6.0049
+            ],
+            [
+              0.9192,
+              5.9192
+            ],
+            [
+              1.0049,
+              5.8247
+            ],
+            [
+              1.0809,
+              5.7222
+            ],
+            [
+              1.1465,
+              5.6128
+            ],
+            [
+              1.201,
+              5.4975
+            ],
+            [
+              1.244,
+              5.3774
+            ],
+            [
+              1.275,
+              5.2536
+            ],
+            [
+              1.2937,
+              5.1274
+            ],
+            [
+              1.3,
+              5
+            ],
+            [
+              1.5,
+              5
+            ],
+            [
+              1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              5
+            ]
+          ],
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "thick": 0.45,
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "tube",
+          "path": [
+            [
+              -1.37,
+              -0.23,
+              5
+            ],
+            [
+              -1.3583,
+              -0.23,
+              5.1788
+            ],
+            [
+              -1.3233,
+              -0.23,
+              5.3546
+            ],
+            [
+              -1.2657,
+              -0.23,
+              5.5243
+            ],
+            [
+              -1.1865,
+              -0.23,
+              5.685
+            ],
+            [
+              -1.0869,
+              -0.23,
+              5.834
+            ],
+            [
+              -0.9687,
+              -0.23,
+              5.9687
+            ],
+            [
+              -0.834,
+              -0.23,
+              6.0869
+            ],
+            [
+              -0.685,
+              -0.23,
+              6.1865
+            ],
+            [
+              -0.5243,
+              -0.23,
+              6.2657
+            ],
+            [
+              -0.3546,
+              -0.23,
+              6.3233
+            ],
+            [
+              -0.1788,
+              -0.23,
+              6.3583
+            ],
+            [
+              0,
+              -0.23,
+              6.37
+            ],
+            [
+              0.1788,
+              -0.23,
+              6.3583
+            ],
+            [
+              0.3546,
+              -0.23,
+              6.3233
+            ],
+            [
+              0.5243,
+              -0.23,
+              6.2657
+            ],
+            [
+              0.685,
+              -0.23,
+              6.1865
+            ],
+            [
+              0.834,
+              -0.23,
+              6.0869
+            ],
+            [
+              0.9687,
+              -0.23,
+              5.9687
+            ],
+            [
+              1.0869,
+              -0.23,
+              5.834
+            ],
+            [
+              1.1865,
+              -0.23,
+              5.685
+            ],
+            [
+              1.2657,
+              -0.23,
+              5.5243
+            ],
+            [
+              1.3233,
+              -0.23,
+              5.3546
+            ],
+            [
+              1.3583,
+              -0.23,
+              5.1788
+            ],
+            [
+              1.37,
+              -0.23,
+              5
+            ]
+          ],
+          "thick": 0.077,
+          "surface": "#d48d55"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -1.3,
+              5
+            ],
+            [
+              -1.2937,
+              5.1274
+            ],
+            [
+              -1.275,
+              5.2536
+            ],
+            [
+              -1.244,
+              5.3774
+            ],
+            [
+              -1.201,
+              5.4975
+            ],
+            [
+              -1.1465,
+              5.6128
+            ],
+            [
+              -1.0809,
+              5.7222
+            ],
+            [
+              -1.0049,
+              5.8247
+            ],
+            [
+              -0.9192,
+              5.9192
+            ],
+            [
+              -0.8247,
+              6.0049
+            ],
+            [
+              -0.7222,
+              6.0809
+            ],
+            [
+              -0.6128,
+              6.1465
+            ],
+            [
+              -0.4975,
+              6.201
+            ],
+            [
+              -0.3774,
+              6.244
+            ],
+            [
+              -0.2536,
+              6.275
+            ],
+            [
+              -0.1274,
+              6.2937
+            ],
+            [
+              0,
+              6.3
+            ],
+            [
+              0.1274,
+              6.2937
+            ],
+            [
+              0.2536,
+              6.275
+            ],
+            [
+              0.3774,
+              6.244
+            ],
+            [
+              0.4975,
+              6.201
+            ],
+            [
+              0.6128,
+              6.1465
+            ],
+            [
+              0.7222,
+              6.0809
+            ],
+            [
+              0.8247,
+              6.0049
+            ],
+            [
+              0.9192,
+              5.9192
+            ],
+            [
+              1.0049,
+              5.8247
+            ],
+            [
+              1.0809,
+              5.7222
+            ],
+            [
+              1.1465,
+              5.6128
+            ],
+            [
+              1.201,
+              5.4975
+            ],
+            [
+              1.244,
+              5.3774
+            ],
+            [
+              1.275,
+              5.2536
+            ],
+            [
+              1.2937,
+              5.1274
+            ],
+            [
+              1.3,
+              5
+            ],
+            [
+              1.5,
+              5
+            ],
+            [
+              1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              5
+            ]
+          ],
+          "at": [
+            3,
+            0,
+            0
+          ],
+          "thick": 0.45,
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "tube",
+          "path": [
+            [
+              1.63,
+              -0.23,
+              5
+            ],
+            [
+              1.6417,
+              -0.23,
+              5.1788
+            ],
+            [
+              1.6767,
+              -0.23,
+              5.3546
+            ],
+            [
+              1.7343,
+              -0.23,
+              5.5243
+            ],
+            [
+              1.8135,
+              -0.23,
+              5.685
+            ],
+            [
+              1.9131,
+              -0.23,
+              5.834
+            ],
+            [
+              2.0313,
+              -0.23,
+              5.9687
+            ],
+            [
+              2.166,
+              -0.23,
+              6.0869
+            ],
+            [
+              2.315,
+              -0.23,
+              6.1865
+            ],
+            [
+              2.4757,
+              -0.23,
+              6.2657
+            ],
+            [
+              2.6454,
+              -0.23,
+              6.3233
+            ],
+            [
+              2.8212,
+              -0.23,
+              6.3583
+            ],
+            [
+              3,
+              -0.23,
+              6.37
+            ],
+            [
+              3.1788,
+              -0.23,
+              6.3583
+            ],
+            [
+              3.3546,
+              -0.23,
+              6.3233
+            ],
+            [
+              3.5243,
+              -0.23,
+              6.2657
+            ],
+            [
+              3.685,
+              -0.23,
+              6.1865
+            ],
+            [
+              3.834,
+              -0.23,
+              6.0869
+            ],
+            [
+              3.9687,
+              -0.23,
+              5.9687
+            ],
+            [
+              4.0869,
+              -0.23,
+              5.834
+            ],
+            [
+              4.1865,
+              -0.23,
+              5.685
+            ],
+            [
+              4.2657,
+              -0.23,
+              5.5243
+            ],
+            [
+              4.3233,
+              -0.23,
+              5.3546
+            ],
+            [
+              4.3583,
+              -0.23,
+              5.1788
+            ],
+            [
+              4.37,
+              -0.23,
+              5
+            ]
+          ],
+          "thick": 0.077,
+          "surface": "#d48d55"
+        },
+        {
+          "shape": "outline",
+          "outline": [
+            [
+              -1.3,
+              5
+            ],
+            [
+              -1.2937,
+              5.1274
+            ],
+            [
+              -1.275,
+              5.2536
+            ],
+            [
+              -1.244,
+              5.3774
+            ],
+            [
+              -1.201,
+              5.4975
+            ],
+            [
+              -1.1465,
+              5.6128
+            ],
+            [
+              -1.0809,
+              5.7222
+            ],
+            [
+              -1.0049,
+              5.8247
+            ],
+            [
+              -0.9192,
+              5.9192
+            ],
+            [
+              -0.8247,
+              6.0049
+            ],
+            [
+              -0.7222,
+              6.0809
+            ],
+            [
+              -0.6128,
+              6.1465
+            ],
+            [
+              -0.4975,
+              6.201
+            ],
+            [
+              -0.3774,
+              6.244
+            ],
+            [
+              -0.2536,
+              6.275
+            ],
+            [
+              -0.1274,
+              6.2937
+            ],
+            [
+              0,
+              6.3
+            ],
+            [
+              0.1274,
+              6.2937
+            ],
+            [
+              0.2536,
+              6.275
+            ],
+            [
+              0.3774,
+              6.244
+            ],
+            [
+              0.4975,
+              6.201
+            ],
+            [
+              0.6128,
+              6.1465
+            ],
+            [
+              0.7222,
+              6.0809
+            ],
+            [
+              0.8247,
+              6.0049
+            ],
+            [
+              0.9192,
+              5.9192
+            ],
+            [
+              1.0049,
+              5.8247
+            ],
+            [
+              1.0809,
+              5.7222
+            ],
+            [
+              1.1465,
+              5.6128
+            ],
+            [
+              1.201,
+              5.4975
+            ],
+            [
+              1.244,
+              5.3774
+            ],
+            [
+              1.275,
+              5.2536
+            ],
+            [
+              1.2937,
+              5.1274
+            ],
+            [
+              1.3,
+              5
+            ],
+            [
+              1.5,
+              5
+            ],
+            [
+              1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              6.6
+            ],
+            [
+              -1.5,
+              5
+            ]
+          ],
+          "at": [
+            6,
+            0,
+            0
+          ],
+          "thick": 0.45,
+          "surface": "plaster:#ffe1b4"
+        },
+        {
+          "shape": "tube",
+          "path": [
+            [
+              4.63,
+              -0.23,
+              5
+            ],
+            [
+              4.6417,
+              -0.23,
+              5.1788
+            ],
+            [
+              4.6767,
+              -0.23,
+              5.3546
+            ],
+            [
+              4.7343,
+              -0.23,
+              5.5243
+            ],
+            [
+              4.8135,
+              -0.23,
+              5.685
+            ],
+            [
+              4.9131,
+              -0.23,
+              5.834
+            ],
+            [
+              5.0313,
+              -0.23,
+              5.9687
+            ],
+            [
+              5.166,
+              -0.23,
+              6.0869
+            ],
+            [
+              5.315,
+              -0.23,
+              6.1865
+            ],
+            [
+              5.4757,
+              -0.23,
+              6.2657
+            ],
+            [
+              5.6454,
+              -0.23,
+              6.3233
+            ],
+            [
+              5.8212,
+              -0.23,
+              6.3583
+            ],
+            [
+              6,
+              -0.23,
+              6.37
+            ],
+            [
+              6.1788,
+              -0.23,
+              6.3583
+            ],
+            [
+              6.3546,
+              -0.23,
+              6.3233
+            ],
+            [
+              6.5243,
+              -0.23,
+              6.2657
+            ],
+            [
+              6.685,
+              -0.23,
+              6.1865
+            ],
+            [
+              6.834,
+              -0.23,
+              6.0869
+            ],
+            [
+              6.9687,
+              -0.23,
+              5.9687
+            ],
+            [
+              7.0869,
+              -0.23,
+              5.834
+            ],
+            [
+              7.1865,
+              -0.23,
+              5.685
+            ],
+            [
+              7.2657,
+              -0.23,
+              5.5243
+            ],
+            [
+              7.3233,
+              -0.23,
+              5.3546
+            ],
+            [
+              7.3583,
+              -0.23,
+              5.1788
+            ],
+            [
+              7.37,
+              -0.23,
+              5
+            ]
+          ],
+          "thick": 0.077,
+          "surface": "#d48d55"
+        },
+        {
+          "shape": "box",
+          "at": [
+            0,
+            0,
+            6.52
+          ],
+          "size": [
+            15.65,
+            0.69,
+            0.13
+          ],
+          "surface": "wood:#71432e"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.5,
+            -0.25,
+            2.28
+          ],
+          "size": [
+            0.13,
+            0.14,
+            0.42
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -7.5,
+            -0.41,
+            2.18
+          ],
+          "size": [
+            0.23,
+            0.23,
+            0.61
+          ],
+          "surface": "#ffe4a8",
+          "glow": true
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -7.5,
+            -0.41,
+            2.11
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -7.5,
+            -0.41,
+            2.78
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.605,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -7.395,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.5,
+            -0.25,
+            2.28
+          ],
+          "size": [
+            0.13,
+            0.14,
+            0.42
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -4.5,
+            -0.41,
+            2.18
+          ],
+          "size": [
+            0.23,
+            0.23,
+            0.61
+          ],
+          "surface": "#ffe4a8",
+          "glow": true
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -4.5,
+            -0.41,
+            2.11
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -4.5,
+            -0.41,
+            2.78
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.605,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -4.395,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.5,
+            -0.25,
+            2.28
+          ],
+          "size": [
+            0.13,
+            0.14,
+            0.42
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -1.5,
+            -0.41,
+            2.18
+          ],
+          "size": [
+            0.23,
+            0.23,
+            0.61
+          ],
+          "surface": "#ffe4a8",
+          "glow": true
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -1.5,
+            -0.41,
+            2.11
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            -1.5,
+            -0.41,
+            2.78
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.605,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            -1.395,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.5,
+            -0.25,
+            2.28
+          ],
+          "size": [
+            0.13,
+            0.14,
+            0.42
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            1.5,
+            -0.41,
+            2.18
+          ],
+          "size": [
+            0.23,
+            0.23,
+            0.61
+          ],
+          "surface": "#ffe4a8",
+          "glow": true
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            1.5,
+            -0.41,
+            2.11
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            1.5,
+            -0.41,
+            2.78
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.395,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            1.605,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.5,
+            -0.25,
+            2.28
+          ],
+          "size": [
+            0.13,
+            0.14,
+            0.42
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            4.5,
+            -0.41,
+            2.18
+          ],
+          "size": [
+            0.23,
+            0.23,
+            0.61
+          ],
+          "surface": "#ffe4a8",
+          "glow": true
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            4.5,
+            -0.41,
+            2.11
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            4.5,
+            -0.41,
+            2.78
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.395,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            4.605,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.5,
+            -0.25,
+            2.28
+          ],
+          "size": [
+            0.13,
+            0.14,
+            0.42
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            7.5,
+            -0.41,
+            2.18
+          ],
+          "size": [
+            0.23,
+            0.23,
+            0.61
+          ],
+          "surface": "#ffe4a8",
+          "glow": true
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            7.5,
+            -0.41,
+            2.11
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            7.5,
+            -0.41,
+            2.78
+          ],
+          "size": [
+            0.29,
+            0.29,
+            0.08
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.395,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        },
+        {
+          "shape": "box",
+          "at": [
+            7.605,
+            -0.47,
+            2.18
+          ],
+          "size": [
+            0.02,
+            0.024,
+            0.62
+          ],
+          "surface": "iron"
+        }
+      ]
+    },
+    {
+      "id": "bench-153",
+      "type": "bench",
+      "position": [
+        1.5,
+        -0.73
+      ],
+      "rotation": 0,
+      "surface": "wood:#293b37",
+      "lift": 0.15
+    },
+    {
+      "id": "bench-154",
+      "type": "bench",
+      "position": [
+        13.5,
+        -0.73
+      ],
+      "rotation": 0,
+      "surface": "wood:#293b37",
+      "lift": 0.15
+    },
+    {
+      "id": "flowerbed-157",
+      "type": "flowerbed",
+      "position": [
+        1.42,
+        -9.24
+      ],
+      "rotation": 90,
+      "size": [
+        5.45,
+        0.64,
+        0.48
+      ],
+      "surface": "#577149",
+      "accent": "#da917b"
+    },
+    {
+      "id": "bush-158",
+      "type": "bush",
+      "position": [
+        2.17,
+        -12.78
+      ],
+      "rotation": 0,
+      "size": [
+        1.12,
+        1.12,
+        1.1
+      ],
+      "surface": "#506238",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "flowerbed-159",
+      "type": "flowerbed",
+      "position": [
+        5.38,
+        -9.24
+      ],
+      "rotation": 90,
+      "size": [
+        5.45,
+        0.64,
+        0.48
+      ],
+      "surface": "#577149",
+      "accent": "#da917b"
+    },
+    {
+      "id": "bush-160",
+      "type": "bush",
+      "position": [
+        4.63,
+        -12.78
+      ],
+      "rotation": 0,
+      "size": [
+        1.12,
+        1.12,
+        1.1
+      ],
+      "surface": "#506238",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "flowerbed-163",
+      "type": "flowerbed",
+      "position": [
+        9.62,
+        -9.24
+      ],
+      "rotation": 90,
+      "size": [
+        5.45,
+        0.64,
+        0.48
+      ],
+      "surface": "#577149",
+      "accent": "#da917b"
+    },
+    {
+      "id": "bush-164",
+      "type": "bush",
+      "position": [
+        10.37,
+        -12.78
+      ],
+      "rotation": 0,
+      "size": [
+        1.12,
+        1.12,
+        1.1
+      ],
+      "surface": "#506238",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "flowerbed-165",
+      "type": "flowerbed",
+      "position": [
+        13.58,
+        -9.24
+      ],
+      "rotation": 90,
+      "size": [
+        5.45,
+        0.64,
+        0.48
+      ],
+      "surface": "#577149",
+      "accent": "#da917b"
+    },
+    {
+      "id": "bush-166",
+      "type": "bush",
+      "position": [
+        12.83,
+        -12.78
+      ],
+      "rotation": 0,
+      "size": [
+        1.12,
+        1.12,
+        1.1
+      ],
+      "surface": "#506238",
+      "accent": "#f6dfbb"
+    },
+    {
+      "id": "conifer-167",
+      "type": "conifer",
+      "position": [
+        -0.7,
+        -11
+      ],
+      "rotation": 0,
+      "size": [
+        1.6,
+        1.6,
+        6
+      ],
+      "surface": "#304f3f"
+    },
+    {
+      "id": "conifer-168",
+      "type": "conifer",
+      "position": [
+        -0.7,
+        -7
+      ],
+      "rotation": 0,
+      "size": [
+        1.6,
+        1.6,
+        4.5
+      ],
+      "surface": "#304f3f"
+    },
+    {
+      "id": "conifer-169",
+      "type": "conifer",
+      "position": [
+        -0.7,
+        13.6
+      ],
+      "rotation": 0,
+      "size": [
+        1.6,
+        1.6,
+        5.7
+      ],
+      "surface": "#304f3f"
+    },
+    {
+      "id": "streetlamp-170",
+      "type": "streetlamp",
+      "position": [
+        -0.7,
+        -4.6
+      ],
+      "rotation": 0,
+      "surface": "iron",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "streetlamp-171",
+      "type": "streetlamp",
+      "position": [
+        -0.7,
+        10.7
+      ],
+      "rotation": 0,
+      "surface": "iron",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "conifer-172",
+      "type": "conifer",
+      "position": [
+        15.7,
+        -11
+      ],
+      "rotation": 0,
+      "size": [
+        1.6,
+        1.6,
+        6
+      ],
+      "surface": "#304f3f"
+    },
+    {
+      "id": "conifer-173",
+      "type": "conifer",
+      "position": [
+        15.7,
+        -7
+      ],
+      "rotation": 0,
+      "size": [
+        1.6,
+        1.6,
+        4.5
+      ],
+      "surface": "#304f3f"
+    },
+    {
+      "id": "conifer-174",
+      "type": "conifer",
+      "position": [
+        15.7,
+        13.6
+      ],
+      "rotation": 0,
+      "size": [
+        1.6,
+        1.6,
+        5.7
+      ],
+      "surface": "#304f3f"
+    },
+    {
+      "id": "streetlamp-175",
+      "type": "streetlamp",
+      "position": [
+        15.7,
+        -4.6
+      ],
+      "rotation": 0,
+      "surface": "iron",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "streetlamp-176",
+      "type": "streetlamp",
+      "position": [
+        15.7,
+        10.7
+      ],
+      "rotation": 0,
+      "surface": "iron",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "tree-177",
+      "type": "tree",
+      "position": [
+        -7,
+        -10
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        6.544
+      ]
+    },
+    {
+      "id": "tree-178",
+      "type": "tree",
+      "position": [
+        -7,
+        -2
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        5.0907
+      ]
+    },
+    {
+      "id": "tree-179",
+      "type": "tree",
+      "position": [
+        -7,
+        5
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        5.0411
+      ]
+    },
+    {
+      "id": "tree-180",
+      "type": "tree",
+      "position": [
+        -7,
+        14
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        6.9906
+      ]
+    },
+    {
+      "id": "hedge-181",
+      "type": "hedge",
+      "position": [
+        -5,
+        3
+      ],
+      "rotation": 90,
+      "size": [
+        20,
+        0.82,
+        1.14
+      ],
+      "surface": "#546139"
+    },
+    {
+      "id": "tree-182",
+      "type": "tree",
+      "position": [
+        22,
+        -10
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        6.544
+      ]
+    },
+    {
+      "id": "tree-183",
+      "type": "tree",
+      "position": [
+        22,
+        -2
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        5.0907
+      ]
+    },
+    {
+      "id": "tree-184",
+      "type": "tree",
+      "position": [
+        22,
+        5
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        5.0411
+      ]
+    },
+    {
+      "id": "tree-185",
+      "type": "tree",
+      "position": [
+        22,
+        14
+      ],
+      "rotation": 0,
+      "size": [
+        5,
+        5,
+        6.9906
+      ]
+    },
+    {
+      "id": "hedge-186",
+      "type": "hedge",
+      "position": [
+        20,
+        3
+      ],
+      "rotation": 90,
+      "size": [
+        20,
+        0.82,
+        1.14
+      ],
+      "surface": "#546139"
+    },
+    {
+      "id": "tree-187",
+      "type": "tree",
+      "position": [
+        3,
+        15.42
+      ],
+      "rotation": 0,
+      "size": [
+        2.92,
+        2.92,
+        4.33
+      ]
+    },
+    {
+      "id": "tree-188",
+      "type": "tree",
+      "position": [
+        6,
+        15.42
+      ],
+      "rotation": 0,
+      "size": [
+        2.92,
+        2.92,
+        4.33
+      ]
+    },
+    {
+      "id": "tree-189",
+      "type": "tree",
+      "position": [
+        9,
+        15.42
+      ],
+      "rotation": 0,
+      "size": [
+        2.92,
+        2.92,
+        4.33
+      ]
+    },
+    {
+      "id": "tree-190",
+      "type": "tree",
+      "position": [
+        12,
+        15.42
+      ],
+      "rotation": 0,
+      "size": [
+        2.92,
+        2.92,
+        4.33
+      ]
+    },
+    {
+      "id": "gardentable-191",
+      "type": "gardentable",
+      "position": [
+        4,
+        11.13
+      ],
+      "rotation": 0,
+      "surface": "wood:#71432e",
+      "accent": "#f6dfbb",
+      "lift": 0.14
+    },
+    {
+      "id": "parasol-192",
+      "type": "parasol",
+      "position": [
+        5.65,
+        11.38
+      ],
+      "rotation": 0,
+      "surface": "#f6dfbb",
+      "accent": "wood:#71432e",
+      "lift": 0.14
+    },
+    {
+      "id": "bench-193",
+      "type": "bench",
+      "position": [
+        11,
+        11.76
+      ],
+      "rotation": 0,
+      "surface": "wood:#71432e",
+      "lift": 0.14
+    },
+    {
+      "id": "flowerbed-194",
+      "type": "flowerbed",
+      "position": [
+        1,
+        9.93
+      ],
+      "rotation": 0,
+      "surface": "#637c44",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "flowerbed-195",
+      "type": "flowerbed",
+      "position": [
+        14,
+        9.93
+      ],
+      "rotation": 0,
+      "surface": "#637c44",
+      "accent": "#dda14f"
+    },
+    {
+      "id": "guard",
+      "name": "Gallery balustrade",
+      "type": "custom",
+      "position": [
+        7.97,
+        4.27
+      ],
+      "floor": "upper",
+      "rotation": 0,
+      "parts": [
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -2.25,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -2.109375,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -1.96875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -1.828125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -1.6875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -1.546875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -1.40625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -1.265625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -1.125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -0.984375,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -0.84375,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -0.703125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -0.5625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -0.421875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -0.28125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            -0.140625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0.140625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0.28125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0.421875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0.5625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0.703125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0.84375,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0.984375,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            1.125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            1.265625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            1.40625,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            1.546875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            1.6875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            1.828125,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            1.96875,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            2.109375,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            2.25,
+            0
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.99
+          ],
+          "surface": "brass"
+        },
+        {
+          "shape": "box",
+          "at": [
+            0,
+            0,
+            0.97
+          ],
+          "size": [
+            0.08,
+            4.58,
+            0.075
+          ],
+          "surface": "wood:#70412b"
+        }
+      ]
+    },
+    {
+      "type": "custom",
+      "floor": "ground",
+      "id": "tea",
+      "name": "Citrus on celadon",
+      "position": [
+        2.73,
+        4.3
+      ],
+      "rotation": 0,
+      "lift": 0.44,
+      "parts": [
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.22,
+            0.22,
+            0.077
+          ],
+          "surface": "ceramic:#469084",
+          "top": 1.75
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0,
+            0.112,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ffba33"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0.09698378046423616,
+            0.05601916035487185,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ed8922"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0.09701696338656667,
+            -0.05596167273455631,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ffba33"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0.00006637719817113883,
+            -0.11199998033065704,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ed8922"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            -0.09695056347749065,
+            -0.056076628299114584,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ffba33"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            -0.09705011223282708,
+            0.055904165458359786,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ed8922"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0,
+            0,
+            0.117
+          ],
+          "size": [
+            0.12,
+            0.12,
+            0.115
+          ],
+          "surface": "#e78421"
+        }
+      ]
+    },
+    {
+      "type": "custom",
+      "floor": "ground",
+      "id": "fruit",
+      "name": "Citrus on celadon",
+      "position": [
+        12.68,
+        1.82
+      ],
+      "rotation": 0,
+      "lift": 0.77,
+      "parts": [
+        {
+          "shape": "cylinder",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.22,
+            0.22,
+            0.077
+          ],
+          "surface": "ceramic:#469084",
+          "top": 1.75
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0,
+            0.112,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ffba33"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0.09698378046423616,
+            0.05601916035487185,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ed8922"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0.09701696338656667,
+            -0.05596167273455631,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ffba33"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0.00006637719817113883,
+            -0.11199998033065704,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ed8922"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            -0.09695056347749065,
+            -0.056076628299114584,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ffba33"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            -0.09705011223282708,
+            0.055904165458359786,
+            0.068
+          ],
+          "size": [
+            0.106,
+            0.102,
+            0.107
+          ],
+          "surface": "#ed8922"
+        },
+        {
+          "shape": "sphere",
+          "at": [
+            0,
+            0,
+            0.117
+          ],
+          "size": [
+            0.12,
+            0.12,
+            0.115
+          ],
+          "surface": "#e78421"
+        }
+      ]
+    }
+  ]
+}

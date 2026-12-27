@@ -1,0 +1,386 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "Tuning-Fork.house.json",
+  "files": {},
+  "facts": {
+    "name": "The Tuning Fork",
+    "livingArea": 248.3,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Music and supper",
+        "elevation": 0.15,
+        "height": 3.15,
+        "area": 127.1
+      },
+      {
+        "id": "loft",
+        "name": "Sleeping galleries",
+        "elevation": 3.55,
+        "height": 2.95,
+        "area": 121.2
+      }
+    ],
+    "rooms": [
+      {
+        "id": "ground-bridge",
+        "name": "Stair hall",
+        "floor": "ground",
+        "area": 20.9,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "music",
+        "name": "Recital room",
+        "floor": "ground",
+        "area": 53.6,
+        "open": false,
+        "garage": false,
+        "things": 18,
+        "reachable": true
+      },
+      {
+        "id": "supper",
+        "name": "Kitchen and dining",
+        "floor": "ground",
+        "area": 34.1,
+        "open": false,
+        "garage": false,
+        "things": 19,
+        "reachable": true
+      },
+      {
+        "id": "wash",
+        "name": "Laundry",
+        "floor": "ground",
+        "area": 10.1,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "wc",
+        "name": "Cloakroom",
+        "floor": "ground",
+        "area": 8.4,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "loft-bridge",
+        "name": "Book landing",
+        "floor": "loft",
+        "area": 15.2,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "suite",
+        "name": "West bedroom",
+        "floor": "loft",
+        "area": 30.9,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "bath",
+        "name": "Bath house",
+        "floor": "loft",
+        "area": 22.1,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "guest",
+        "name": "East bedroom",
+        "floor": "loft",
+        "area": 25.6,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "study",
+        "name": "Writing room",
+        "floor": "loft",
+        "area": 27.4,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      14.2,
+      10.6
+    ],
+    "eaves": 6.5,
+    "things": {
+      "inside": 105,
+      "outside": 66,
+      "parts": 239
+    },
+    "garden": 62,
+    "zones": 11,
+    "types": [
+      {
+        "name": "Shrub",
+        "count": 24
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 19
+      },
+      {
+        "name": "Tree",
+        "count": 12
+      },
+      {
+        "name": "Potted plant",
+        "count": 11
+      },
+      {
+        "name": "Rug",
+        "count": 11
+      },
+      {
+        "name": "Chair",
+        "count": 8
+      },
+      {
+        "name": "Flower bed",
+        "count": 8
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 6
+      },
+      {
+        "name": "Picture",
+        "count": 6
+      },
+      {
+        "name": "Armchair",
+        "count": 5
+      },
+      {
+        "name": "Bookshelf",
+        "count": 4
+      },
+      {
+        "name": "Floor lamp",
+        "count": 4
+      }
+    ],
+    "scene": {
+      "time": "day",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 17.6
+      }
+    }
+  },
+  "film": {
+    "source": "Tuning-Fork.film.yaml",
+    "seconds": 29.3,
+    "shots": 5,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [],
+    "indoors": 14,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Music and supper",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "loft",
+        "name": "Sleeping galleries",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "music",
+        "name": "Recital room",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "supper",
+        "name": "Kitchen and dining",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "suite",
+        "name": "West bedroom",
+        "floor": "loft",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "guest",
+        "name": "East bedroom",
+        "floor": "loft",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -11.048083756591051,
+        18.5875841027332,
+        30.273858785816536
+      ],
+      "target": [
+        7,
+        4.118194816589356,
+        -5.14749999910593
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -11.048083756591033,
+        18.5875841027332,
+        -40.56885878402841
+      ],
+      "target": [
+        7,
+        4.118194816589356,
+        -5.14749999910593
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Music and supper",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "loft",
+      "name": "Sleeping galleries",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "Tuning-Fork.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Music and supper 127.1 m², Sleeping galleries 121.2 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "10 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "105 things in 10 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "248.3 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 17.6 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "62 things around the house (at least 5), 11 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "Tuning-Fork.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "29.3 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "14 s in the house, 15.3 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 47,
+    "minutes": 5.66,
+    "costUsd": null
+  },
+  "report": "I’ll read both Contexter skills and their references first, then build the house and check the design and camera route in renders.I’m designing a pair of tall gabled wings joined by a recessed stair hall. Timber frames will trace the rooflines outside and repeat in the furniture and wall art. The plan comes to 254 m² across two floors before wall thickness and the stair opening.The ground floor now has a piano salon and a kitchen with a six-seat dining table. I’ve kept the centre of the entrance clear so the camera can fly in from the garden and turn through the salon doorway. I’ll check that turn in the film stills.The first renders showed a chair crowding a cabinet, a print over the bathroom door, and two low windows behind furniture. I’ll fix those placements, add a guard around the stair opening, and carry the timber pattern onto the plainer orchard façade.The house now passes Contexter’s checks. The film preview caught the upstairs camera clipping a reading lamp, and the opening frame cropped the chimney. I’ll move the lamp beside the chair, widen the first shot, and check the doorway crossings again.Contexter measures 230.5 m² of usable room area after deducting walls and the stair opening. I’ll deepen the orchard end of both wings to bring that closer to 250 m², then recheck the rooms and film.Created **The Tuning Fork**, a 248.3 m² house in the late afternoon light of October.\n\n- [House — Tuning-Fork.house.json](</files/Tuning-Fork.house.json>)\n- [Film — Tuning-Fork.film.yaml](</files/Tuning-Fork.film.yaml>) · 29.3 seconds\n\nTwo monumental timber gables frame a recessed stair hall. Their rhythm continues inside through the piano salon, brass pendants, geometric rugs and custom mountain artwork. Outside, twin reflecting pools lead to a furnished terrace and an autumn orchard.\n\nAfter reviewing the renders, I enlarged the orchard-facing rooms, refined the timber screens, corrected furniture and artwork placements, and adjusted the camera route and door hinges.\n\n**Both files pass Contexter’s checks without warnings.**"
+}

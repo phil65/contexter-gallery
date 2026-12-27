@@ -1,0 +1,1569 @@
+{
+  "version": 1,
+  "name": "The White House — Executive Residence",
+  "scene": {
+    "time": "day",
+    "sun": { "month": 6, "hour": 10.5 },
+    "season": "summer",
+    "snowfall": false,
+    "ground": "grass:#5d8045",
+    "plot": [-68, -78, 68, 78],
+    "zones": [
+      {
+        "id": "north-lawn",
+        "name": "North Lawn",
+        "outline": [
+          [-68, 15.2], [68, 15.2], [68, 78], [-68, 78]
+        ],
+        "surface": "grass:#5d8045",
+        "elevation": 3.1
+      },
+      {
+        "id": "north-portico-bridge",
+        "name": "North Portico Approach",
+        "outline": [
+          [-12, 13.0], [12, 13.0], [12, 16.0], [-12, 16.0]
+        ],
+        "surface": "paving:#cfc9bc",
+        "elevation": 3.12
+      },
+      {
+        "id": "north-drive",
+        "name": "North Semicircular Drive",
+        "outline": [
+          [-42, 60], [-36, 44], [-27, 30], [-16, 20], [-10, 17], [10, 17], [16, 20], [27, 30], [36, 44], [42, 60],
+          [44, 78], [37, 78],
+          [35, 62], [30, 48], [22, 36], [13, 28], [6, 25], [-6, 25], [-13, 28], [-22, 36], [-30, 48], [-35, 62],
+          [-37, 78], [-44, 78]
+        ],
+        "surface": "paving:#cfc9bc",
+        "elevation": 3.14
+      },
+      {
+        "id": "north-drive-apron",
+        "name": "North Porte-Cochere",
+        "outline": [
+          [-13, 14.0], [13, 14.0], [15, 24.0], [10, 26.0], [-10, 26.0], [-15, 24.0]
+        ],
+        "surface": "paving:#cfc9bc",
+        "elevation": 3.15
+      },
+      {
+        "id": "north-center-island",
+        "name": "North Fountain Lawn",
+        "outline": [
+          [-24, 52], [-17, 39], [-8, 33], [8, 33], [17, 39], [24, 52], [20, 65], [10, 72], [-10, 72], [-20, 65]
+        ],
+        "surface": "grass:#638849",
+        "elevation": 3.16
+      },
+      {
+        "id": "south-drive-arc",
+        "name": "South Lawn Oval Drive",
+        "outline": [
+          [-44, -30], [-37, -48], [-24, -61], [-10, -67], [10, -67], [24, -61], [37, -48], [44, -30],
+          [46, -10], [40, -10],
+          [38, -28], [32, -44], [20, -56], [8, -61], [-8, -61], [-20, -56], [-32, -44], [-38, -28],
+          [-40, -10], [-46, -10]
+        ],
+        "surface": "paving:#d4cec2",
+        "elevation": 0.04
+      },
+      {
+        "id": "south-portico-apron",
+        "name": "South Portico Forecourt",
+        "outline": [
+          [-14, -22.0], [-9, -25.0], [9, -25.0], [14, -22.0], [14, -13.0], [-14, -13.0]
+        ],
+        "surface": "paving:#d8d2c6",
+        "elevation": 0.04
+      },
+      {
+        "id": "south-walk-east",
+        "name": "East Garden Path",
+        "outline": [
+          [13.5, -21.0], [39, -21.0], [39, -18.5], [13.5, -18.5]
+        ],
+        "surface": "paving:#d8d2c6",
+        "elevation": 0.04
+      },
+      {
+        "id": "south-walk-west",
+        "name": "West Garden Path",
+        "outline": [
+          [-39, -21.0], [-13.5, -21.0], [-13.5, -18.5], [-39, -18.5]
+        ],
+        "surface": "paving:#d8d2c6",
+        "elevation": 0.04
+      },
+      {
+        "id": "south-fountain-pad",
+        "name": "South Fountain Plaza",
+        "outline": [
+          [-8.5, -45.5], [-5.5, -48.5], [5.5, -48.5], [8.5, -45.5], [8.5, -34.5], [5.5, -31.5], [-5.5, -31.5], [-8.5, -34.5]
+        ],
+        "surface": "paving:#dbd5ca",
+        "elevation": 0.05
+      }
+    ]
+  },
+  "materials": {},
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Ground Floor",
+      "height": 3.6,
+      "elevation": 0.15,
+      "walls": [
+        {
+          "id": "gf-sw", "from": [-25.35, -12.75], "to": [-5.1, -12.75], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-s-w1", "type": "window", "at": 3.35, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-s-w2", "type": "window", "at": 7.75, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-s-w3", "type": "window", "at": 12.15, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-s-w4", "type": "window", "at": 16.55, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" }
+          ]
+        },
+        { "id": "gf-bow1", "from": [-5.1, -12.75], "to": [-3.95, -14.55], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0", "openings": [] },
+        {
+          "id": "gf-bow2", "from": [-3.95, -14.55], "to": [-1.5, -15.95], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-bow-w1", "type": "window", "at": 1.41, "width": 1.55, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" }
+          ]
+        },
+        {
+          "id": "gf-bow3", "from": [-1.5, -15.95], "to": [1.5, -15.95], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-bow-door", "type": "glassdoor", "at": 1.5, "width": 1.7, "height": 2.6, "sill": 0, "surface": "#f5f2eb" }
+          ]
+        },
+        {
+          "id": "gf-bow4", "from": [1.5, -15.95], "to": [3.95, -14.55], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-bow-w3", "type": "window", "at": 1.41, "width": 1.55, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" }
+          ]
+        },
+        { "id": "gf-bow5", "from": [3.95, -14.55], "to": [5.1, -12.75], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0", "openings": [] },
+        {
+          "id": "gf-se", "from": [5.1, -12.75], "to": [25.35, -12.75], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-s-w8", "type": "window", "at": 3.7, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-s-w9", "type": "window", "at": 8.1, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-s-w10", "type": "window", "at": 12.5, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-s-w11", "type": "window", "at": 16.9, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" }
+          ]
+        },
+        {
+          "id": "gf-east", "from": [25.35, -12.75], "to": [25.35, 12.75], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-e-w1", "type": "window", "at": 3.95, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-e-w2", "type": "window", "at": 8.35, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-e-w3", "type": "door", "at": 12.75, "width": 1.9, "height": 2.5, "sill": 0, "surface": "#e8e3d8" },
+            { "id": "gf-e-w4", "type": "window", "at": 17.15, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-e-w5", "type": "window", "at": 21.55, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" }
+          ]
+        },
+        {
+          "id": "gf-north", "from": [25.35, 12.75], "to": [-25.35, 12.75], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-n-w11", "type": "window", "at": 3.35, "width": 1.6, "height": 1.9, "sill": 0.9, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-n-w10", "type": "window", "at": 7.75, "width": 1.6, "height": 1.9, "sill": 0.9, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-n-w9", "type": "window", "at": 12.15, "width": 1.6, "height": 1.9, "sill": 0.9, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-n-w3", "type": "window", "at": 38.55, "width": 1.6, "height": 1.9, "sill": 0.9, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-n-w2", "type": "window", "at": 42.95, "width": 1.6, "height": 1.9, "sill": 0.9, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-n-w1", "type": "window", "at": 47.35, "width": 1.6, "height": 1.9, "sill": 0.9, "panes": 2, "surface": "#f5f2eb" }
+          ]
+        },
+        {
+          "id": "gf-west", "from": [-25.35, 12.75], "to": [-25.35, -12.75], "thickness": 0.5, "exterior": true, "surface": "stone:#eeeae0",
+          "openings": [
+            { "id": "gf-w-w1", "type": "window", "at": 3.95, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-w-w2", "type": "window", "at": 8.35, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-w-w3", "type": "door", "at": 12.75, "width": 1.9, "height": 2.5, "sill": 0, "surface": "#e8e3d8" },
+            { "id": "gf-w-w4", "type": "window", "at": 17.15, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" },
+            { "id": "gf-w-w5", "type": "window", "at": 21.55, "width": 1.65, "height": 2.1, "sill": 0.8, "panes": 2, "surface": "#f5f2eb" }
+          ]
+        }
+      ],
+      "rooms": [
+        {
+          "id": "ground-hall",
+          "name": "Ground Floor",
+          "outline": [
+            [-25.35, -12.75], [-5.1, -12.75], [-3.95, -14.55], [-1.5, -15.95], [1.5, -15.95], [3.95, -14.55], [5.1, -12.75],
+            [25.35, -12.75], [25.35, 12.75], [-25.35, 12.75]
+          ],
+          "floor": "marble:#e4dfd4",
+          "walls": "#ede8dc"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "name": "State Floor",
+      "height": 5.7,
+      "elevation": 4.0,
+      "walls": [
+        {
+          "id": "st-sw", "from": [-25.35, -12.75], "to": [-5.1, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-s-w1", "type": "window", "at": 3.35, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-s-w2", "type": "window", "at": 7.75, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-s-w3", "type": "window", "at": 12.15, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-s-w4", "type": "window", "at": 16.55, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        { "id": "st-bow1", "from": [-5.1, -12.75], "to": [-3.95, -14.55], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec", "openings": [] },
+        {
+          "id": "st-bow2", "from": [-3.95, -14.55], "to": [-1.5, -15.95], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-bow-w1", "type": "window", "at": 1.41, "width": 1.65, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "st-bow3", "from": [-1.5, -15.95], "to": [1.5, -15.95], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-bow-door", "type": "glassdoor", "at": 1.5, "width": 1.75, "height": 3.8, "sill": 0, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "st-bow4", "from": [1.5, -15.95], "to": [3.95, -14.55], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-bow-w3", "type": "window", "at": 1.41, "width": 1.65, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        { "id": "st-bow5", "from": [3.95, -14.55], "to": [5.1, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec", "openings": [] },
+        {
+          "id": "st-se", "from": [5.1, -12.75], "to": [25.35, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-s-w8", "type": "window", "at": 3.7, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-s-w9", "type": "window", "at": 8.1, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-s-w10", "type": "window", "at": 12.5, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-s-w11", "type": "window", "at": 16.9, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "st-east", "from": [25.35, -12.75], "to": [25.35, 12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-e-w1", "type": "window", "at": 3.95, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-e-w2", "type": "window", "at": 8.35, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-e-w3", "type": "window", "at": 12.75, "width": 2.1, "height": 3.75, "sill": 0.65, "panes": 3, "surface": "#f8f6f0" },
+            { "id": "st-e-w4", "type": "window", "at": 17.15, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-e-w5", "type": "window", "at": 21.55, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "st-north", "from": [25.35, 12.75], "to": [-25.35, 12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-n-w11", "type": "window", "at": 3.35, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w10", "type": "window", "at": 7.75, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w9", "type": "window", "at": 12.15, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w8", "type": "window", "at": 16.55, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w7", "type": "window", "at": 20.95, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "north-front-door", "type": "glassdoor", "at": 25.35, "width": 2.4, "height": 3.9, "sill": 0, "surface": "#3a2d24", "open": true },
+            { "id": "st-n-w5", "type": "window", "at": 29.75, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w4", "type": "window", "at": 34.15, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w3", "type": "window", "at": 38.55, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w2", "type": "window", "at": 42.95, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-n-w1", "type": "window", "at": 47.35, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "st-west", "from": [-25.35, 12.75], "to": [-25.35, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "st-w-w1", "type": "window", "at": 3.95, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-w-w2", "type": "window", "at": 8.35, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-w-w3", "type": "window", "at": 12.75, "width": 2.1, "height": 3.75, "sill": 0.65, "panes": 3, "surface": "#f8f6f0" },
+            { "id": "st-w-w4", "type": "window", "at": 17.15, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "st-w-w5", "type": "window", "at": 21.55, "width": 1.7, "height": 3.45, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+
+        {
+          "id": "st-w-east-s", "from": [14.6, -12.75], "to": [14.6, -4.1], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-green-east", "type": "door", "at": 3.15, "width": 1.8, "height": 3.2, "sill": 0, "surface": "#f3eee3", "open": true }
+          ]
+        },
+        {
+          "id": "st-w-east-m", "from": [14.6, -4.1], "to": [14.6, 1.7], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-cross-east", "type": "passage", "at": 2.9, "width": 2.6, "height": 3.6, "sill": 0, "surface": "#f3eee3" }
+          ]
+        },
+        {
+          "id": "st-w-east-n", "from": [14.6, 1.7], "to": [14.6, 12.75], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-foyer-east", "type": "door", "at": 4.9, "width": 1.4, "height": 2.9, "sill": 0, "surface": "#f3eee3" }
+          ]
+        },
+
+        {
+          "id": "st-w-west-s", "from": [-14.6, -12.75], "to": [-14.6, -4.1], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-dining-red", "type": "door", "at": 3.15, "width": 1.8, "height": 3.2, "sill": 0, "surface": "#f3eee3", "open": true }
+          ]
+        },
+        {
+          "id": "st-w-west-m", "from": [-14.6, -4.1], "to": [-14.6, 1.7], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-cross-dining", "type": "passage", "at": 2.9, "width": 2.6, "height": 3.6, "sill": 0, "surface": "#f3eee3" }
+          ]
+        },
+        { "id": "st-w-west-n1", "from": [-14.6, 1.7], "to": [-14.6, 2.2], "thickness": 0.3, "exterior": false, "openings": [] },
+        {
+          "id": "st-w-west-n2", "from": [-14.6, 2.2], "to": [-14.6, 12.75], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-family-stair", "type": "door", "at": 4.4, "width": 1.4, "height": 2.9, "sill": 0, "surface": "#f3eee3" }
+          ]
+        },
+        {
+          "id": "st-w-dining-n", "from": [-25.35, 2.2], "to": [-14.6, 2.2], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-dining-family", "type": "door", "at": 5.55, "width": 1.5, "height": 3.0, "sill": 0, "surface": "#f3eee3" }
+          ]
+        },
+
+        {
+          "id": "st-w-ch-sw", "from": [-14.6, -4.1], "to": [-5.1, -4.1], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-cross-red", "type": "door", "at": 4.75, "width": 1.7, "height": 3.2, "sill": 0, "surface": "#f3eee3", "open": true }
+          ]
+        },
+        { "id": "st-w-ch-spw", "from": [-5.1, -4.1], "to": [-2.0, -4.1], "thickness": 0.3, "exterior": false, "openings": [] },
+        {
+          "id": "st-w-ch-blue", "from": [-2.0, -4.1], "to": [2.0, -4.1], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-cross-blue", "type": "door", "at": 2.0, "width": 2.0, "height": 3.4, "sill": 0, "surface": "#f3eee3", "open": true }
+          ]
+        },
+        { "id": "st-w-ch-spe", "from": [2.0, -4.1], "to": [5.1, -4.1], "thickness": 0.3, "exterior": false, "openings": [] },
+        {
+          "id": "st-w-ch-se", "from": [5.1, -4.1], "to": [14.6, -4.1], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-cross-green", "type": "door", "at": 4.75, "width": 1.7, "height": 3.2, "sill": 0, "surface": "#f3eee3", "open": true }
+          ]
+        },
+
+        {
+          "id": "st-w-ch-nw", "from": [-14.6, 1.7], "to": [-6.6, 1.7], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "passage-cross-stair", "type": "passage", "at": 4.0, "width": 4.6, "height": 4.2, "sill": 0 }
+          ]
+        },
+        {
+          "id": "st-w-ch-eh", "from": [-6.6, 1.7], "to": [6.6, 1.7], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "passage-eh-w", "type": "passage", "at": 2.4, "width": 2.8, "height": 4.6, "sill": 0 },
+            { "id": "passage-eh-center", "type": "passage", "at": 6.6, "width": 4.2, "height": 4.6, "sill": 0 },
+            { "id": "passage-eh-e", "type": "passage", "at": 10.8, "width": 2.8, "height": 4.6, "sill": 0 }
+          ]
+        },
+        {
+          "id": "st-w-ch-ne", "from": [6.6, 1.7], "to": [14.6, 1.7], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-cross-foyer", "type": "door", "at": 4.0, "width": 1.6, "height": 3.1, "sill": 0, "surface": "#f3eee3" }
+          ]
+        },
+
+        {
+          "id": "st-w-eh-w", "from": [-6.6, 1.7], "to": [-6.6, 12.75], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "passage-eh-stair", "type": "passage", "at": 3.5, "width": 3.4, "height": 4.2, "sill": 0 }
+          ]
+        },
+        {
+          "id": "st-w-eh-e", "from": [6.6, 1.7], "to": [6.6, 12.75], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-eh-foyer", "type": "door", "at": 5.5, "width": 1.5, "height": 3.0, "sill": 0, "surface": "#f3eee3" }
+          ]
+        },
+
+        {
+          "id": "st-w-bg-s", "from": [5.1, -12.75], "to": [5.1, -8.2], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-blue-green", "type": "door", "at": 3.15, "width": 1.8, "height": 3.2, "sill": 0, "surface": "#f3eee3", "open": true }
+          ]
+        },
+        { "id": "st-w-bg-n", "from": [5.1, -8.2], "to": [5.1, -4.1], "thickness": 0.3, "exterior": false, "openings": [] },
+        { "id": "st-w-blue-ne1", "from": [5.1, -8.2], "to": [4.25, -6.0], "thickness": 0.25, "exterior": false, "openings": [] },
+        { "id": "st-w-blue-ne2", "from": [4.25, -6.0], "to": [2.0, -4.1], "thickness": 0.25, "exterior": false, "openings": [] },
+
+        {
+          "id": "st-w-rb-s", "from": [-5.1, -12.75], "to": [-5.1, -8.2], "thickness": 0.3, "exterior": false,
+          "openings": [
+            { "id": "door-red-blue", "type": "door", "at": 3.15, "width": 1.8, "height": 3.2, "sill": 0, "surface": "#f3eee3", "open": true }
+          ]
+        },
+        { "id": "st-w-rb-n", "from": [-5.1, -8.2], "to": [-5.1, -4.1], "thickness": 0.3, "exterior": false, "openings": [] },
+        { "id": "st-w-blue-nw1", "from": [-5.1, -8.2], "to": [-4.25, -6.0], "thickness": 0.25, "exterior": false, "openings": [] },
+        { "id": "st-w-blue-nw2", "from": [-4.25, -6.0], "to": [-2.0, -4.1], "thickness": 0.25, "exterior": false, "openings": [] }
+      ],
+      "rooms": [
+        {
+          "id": "east-room",
+          "name": "East Room",
+          "outline": [
+            [14.6, -12.75], [25.35, -12.75], [25.35, 12.75], [14.6, 12.75]
+          ],
+          "floor": "parquet:#bc935e",
+          "walls": "#f4efe2"
+        },
+        {
+          "id": "green-room",
+          "name": "Green Room",
+          "outline": [
+            [5.1, -12.75], [14.6, -12.75], [14.6, -4.1], [5.1, -4.1]
+          ],
+          "floor": "parquet:#7e5635",
+          "walls": "#3d704e"
+        },
+        {
+          "id": "blue-room",
+          "name": "Blue Room",
+          "outline": [
+            [-5.1, -12.75], [-3.95, -14.55], [-1.5, -15.95], [1.5, -15.95], [3.95, -14.55], [5.1, -12.75],
+            [5.1, -8.2], [4.25, -6.0], [2.0, -4.1], [-2.0, -4.1], [-4.25, -6.0], [-5.1, -8.2]
+          ],
+          "floor": "parquet:#775132",
+          "walls": "#395c8c"
+        },
+        {
+          "id": "red-room",
+          "name": "Red Room",
+          "outline": [
+            [-14.6, -12.75], [-5.1, -12.75], [-5.1, -4.1], [-14.6, -4.1]
+          ],
+          "floor": "parquet:#764f30",
+          "walls": "#932835"
+        },
+        {
+          "id": "state-dining-room",
+          "name": "State Dining Room",
+          "outline": [
+            [-25.35, -12.75], [-14.6, -12.75], [-14.6, 2.2], [-25.35, 2.2]
+          ],
+          "floor": "parquet:#8a603a",
+          "walls": "#eee7d8"
+        },
+        {
+          "id": "cross-hall",
+          "name": "Cross Hall",
+          "outline": [
+            [-14.6, -4.1], [14.6, -4.1], [14.6, 1.7], [-14.6, 1.7]
+          ],
+          "floor": "marble:#e8e3d9",
+          "walls": "#f2ede3"
+        },
+        {
+          "id": "entrance-hall",
+          "name": "Entrance Hall",
+          "outline": [
+            [-6.6, 1.7], [6.6, 1.7], [6.6, 12.75], [-6.6, 12.75]
+          ],
+          "floor": "marble:#e8e3d9",
+          "walls": "#f2ede3"
+        },
+        {
+          "id": "grand-staircase-hall",
+          "name": "Grand Staircase",
+          "outline": [
+            [-14.6, 1.7], [-6.6, 1.7], [-6.6, 12.75], [-14.6, 12.75]
+          ],
+          "floor": "marble:#e6e1d7",
+          "walls": "#f2ede3"
+        },
+        {
+          "id": "family-dining-room",
+          "name": "Old Family Dining Room",
+          "outline": [
+            [-25.35, 2.2], [-14.6, 2.2], [-14.6, 12.75], [-25.35, 12.75]
+          ],
+          "floor": "parquet:#8c633d",
+          "walls": "#e7e1d1"
+        },
+        {
+          "id": "east-foyer",
+          "name": "Usher's Office",
+          "outline": [
+            [6.6, 1.7], [14.6, 1.7], [14.6, 12.75], [6.6, 12.75]
+          ],
+          "floor": "parquet:#9b7449",
+          "walls": "#eee9dd"
+        },
+        {
+          "id": "alcove-ne",
+          "name": "East Alcove",
+          "outline": [
+            [5.1, -8.2], [5.1, -4.1], [2.0, -4.1], [4.25, -6.0]
+          ],
+          "floor": "parquet:#7e5635",
+          "walls": "#eee9dd"
+        },
+        {
+          "id": "alcove-nw",
+          "name": "West Alcove",
+          "outline": [
+            [-5.1, -8.2], [-4.25, -6.0], [-2.0, -4.1], [-5.1, -4.1]
+          ],
+          "floor": "parquet:#7e5635",
+          "walls": "#eee9dd"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "name": "Second Floor",
+      "height": 4.8,
+      "elevation": 9.95,
+      "walls": [
+        {
+          "id": "s2-sw", "from": [-25.35, -12.75], "to": [-5.1, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-s-w1", "type": "window", "at": 3.35, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-s-w2", "type": "window", "at": 7.75, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-s-w3", "type": "window", "at": 12.15, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-s-w4", "type": "window", "at": 16.55, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        { "id": "s2-bow1", "from": [-5.1, -12.75], "to": [-3.95, -14.55], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec", "openings": [] },
+        {
+          "id": "s2-bow2", "from": [-3.95, -14.55], "to": [-1.5, -15.95], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-bow-w1", "type": "window", "at": 1.41, "width": 1.6, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "s2-bow3", "from": [-1.5, -15.95], "to": [1.5, -15.95], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-bow-door", "type": "glassdoor", "at": 1.5, "width": 1.7, "height": 3.1, "sill": 0, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "s2-bow4", "from": [1.5, -15.95], "to": [3.95, -14.55], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-bow-w3", "type": "window", "at": 1.41, "width": 1.6, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        { "id": "s2-bow5", "from": [3.95, -14.55], "to": [5.1, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec", "openings": [] },
+        {
+          "id": "s2-se", "from": [5.1, -12.75], "to": [25.35, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-s-w8", "type": "window", "at": 3.7, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-s-w9", "type": "window", "at": 8.1, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-s-w10", "type": "window", "at": 12.5, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-s-w11", "type": "window", "at": 16.9, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "s2-east", "from": [25.35, -12.75], "to": [25.35, 12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-e-w1", "type": "window", "at": 3.95, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-e-w2", "type": "window", "at": 8.35, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-e-w3", "type": "window", "at": 12.75, "width": 1.9, "height": 2.9, "sill": 0.8, "panes": 3, "surface": "#f8f6f0" },
+            { "id": "s2-e-w4", "type": "window", "at": 17.15, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-e-w5", "type": "window", "at": 21.55, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "s2-north", "from": [25.35, 12.75], "to": [-25.35, 12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-n-w11", "type": "window", "at": 3.35, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w10", "type": "window", "at": 7.75, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w9", "type": "window", "at": 12.15, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w8", "type": "window", "at": 16.55, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w7", "type": "window", "at": 20.95, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w6", "type": "window", "at": 25.35, "width": 2.0, "height": 3.0, "sill": 0.75, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w5", "type": "window", "at": 29.75, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w4", "type": "window", "at": 34.15, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w3", "type": "window", "at": 38.55, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w2", "type": "window", "at": 42.95, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-n-w1", "type": "window", "at": 47.35, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "s2-west", "from": [-25.35, 12.75], "to": [-25.35, -12.75], "thickness": 0.5, "exterior": true, "surface": "plaster:#f6f3ec",
+          "openings": [
+            { "id": "s2-w-w1", "type": "window", "at": 3.95, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-w-w2", "type": "window", "at": 8.35, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-w-w3", "type": "window", "at": 12.75, "width": 1.9, "height": 2.9, "sill": 0.8, "panes": 3, "surface": "#f8f6f0" },
+            { "id": "s2-w-w4", "type": "window", "at": 17.15, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "s2-w-w5", "type": "window", "at": 21.55, "width": 1.65, "height": 2.7, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        }
+      ],
+      "rooms": [
+        {
+          "id": "second-residence",
+          "name": "Second Floor Residence",
+          "outline": [
+            [-25.35, -12.75], [-5.1, -12.75], [-3.95, -14.55], [-1.5, -15.95], [1.5, -15.95], [3.95, -14.55], [5.1, -12.75],
+            [25.35, -12.75], [25.35, 12.75], [-25.35, 12.75]
+          ],
+          "floor": "parquet:#a67e4f",
+          "walls": "#f2ece0"
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "name": "Third Floor",
+      "height": 2.9,
+      "elevation": 15.0,
+      "walls": [
+        {
+          "id": "t3-south", "from": [-22.6, -10.2], "to": [22.6, -10.2], "thickness": 0.4, "exterior": true, "surface": "plaster:#f3f0e8",
+          "openings": [
+            { "id": "t3-s-w1", "type": "window", "at": 5.0, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-s-w2", "type": "window", "at": 11.5, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-s-w3", "type": "window", "at": 18.0, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-s-w4", "type": "window", "at": 22.6, "width": 1.6, "height": 1.45, "sill": 0.85, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-s-w5", "type": "window", "at": 27.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-s-w6", "type": "window", "at": 33.7, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-s-w7", "type": "window", "at": 40.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "t3-east", "from": [22.6, -10.2], "to": [22.6, 10.2], "thickness": 0.4, "exterior": true, "surface": "plaster:#f3f0e8",
+          "openings": [
+            { "id": "t3-e-w1", "type": "window", "at": 5.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-e-w2", "type": "window", "at": 10.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-e-w3", "type": "window", "at": 15.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "t3-north", "from": [22.6, 10.2], "to": [-22.6, 10.2], "thickness": 0.4, "exterior": true, "surface": "plaster:#f3f0e8",
+          "openings": [
+            { "id": "t3-n-w1", "type": "window", "at": 5.0, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-n-w2", "type": "window", "at": 11.5, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-n-w3", "type": "window", "at": 18.0, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-n-w4", "type": "window", "at": 22.6, "width": 1.6, "height": 1.45, "sill": 0.85, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-n-w5", "type": "window", "at": 27.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-n-w6", "type": "window", "at": 33.7, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-n-w7", "type": "window", "at": 40.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        },
+        {
+          "id": "t3-west", "from": [-22.6, 10.2], "to": [-22.6, -10.2], "thickness": 0.4, "exterior": true, "surface": "plaster:#f3f0e8",
+          "openings": [
+            { "id": "t3-w-w1", "type": "window", "at": 5.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-w-w2", "type": "window", "at": 10.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" },
+            { "id": "t3-w-w3", "type": "window", "at": 15.2, "width": 1.3, "height": 1.35, "sill": 0.9, "panes": 2, "surface": "#f8f6f0" }
+          ]
+        }
+      ],
+      "rooms": [
+        {
+          "id": "third-floor-rooms",
+          "name": "Third Floor",
+          "outline": [
+            [-22.6, -10.2], [22.6, -10.2], [22.6, 10.2], [-22.6, 10.2]
+          ],
+          "floor": "planks:#b89a6e",
+          "walls": "#f2ede2"
+        }
+      ]
+    }
+  ],
+  "roofs": [
+    {
+      "id": "main-flat-deck",
+      "type": "flat",
+      "rect": [-25.6, -13.0, 25.6, 13.0],
+      "eaves": 14.75,
+      "pitch": 0,
+      "thickness": 0.3,
+      "overhang": 0.25,
+      "surface": "#686e74",
+      "items": []
+    },
+    {
+      "id": "third-hip-roof",
+      "type": "hip",
+      "rect": [-22.8, -10.4, 22.8, 10.4],
+      "eaves": 17.9,
+      "pitch": 17,
+      "thickness": 0.25,
+      "overhang": 0.35,
+      "surface": "#5d646b",
+      "items": [
+        { "id": "chimney-nw", "type": "chimney", "position": [-12.5, 4.0], "size": [1.8, 1.3], "surface": "plaster:#f3efe6" },
+        { "id": "chimney-sw", "type": "chimney", "position": [-12.5, -4.0], "size": [1.8, 1.3], "surface": "plaster:#f3efe6" },
+        { "id": "chimney-ne", "type": "chimney", "position": [12.5, 4.0], "size": [1.8, 1.3], "surface": "plaster:#f3efe6" },
+        { "id": "chimney-se", "type": "chimney", "position": [12.5, -4.0], "size": [1.8, 1.3], "surface": "plaster:#f3efe6" }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "north-portico",
+      "type": "custom",
+      "name": "North Portico",
+      "position": [0, 18.4],
+      "rotation": 0,
+      "lift": 3.15,
+      "parts": [
+        { "name": "deck-main", "shape": "box", "size": [15.4, 9.9, 0.85], "at": [0, -0.35, 0.0], "surface": "stone:#e9e4da" },
+        { "name": "step-1", "shape": "box", "size": [16.8, 0.5, 0.17], "at": [0, 4.95, 0.0], "surface": "stone:#ede9df" },
+        { "name": "step-2", "shape": "box", "size": [16.4, 0.5, 0.34], "at": [0, 4.55, 0.0], "surface": "stone:#ede9df" },
+        { "name": "step-3", "shape": "box", "size": [16.0, 0.5, 0.51], "at": [0, 4.15, 0.0], "surface": "stone:#ede9df" },
+        { "name": "step-4", "shape": "box", "size": [15.6, 0.5, 0.68], "at": [0, 3.75, 0.0], "surface": "stone:#ede9df" },
+
+        { "name": "col-f-outer-plinth", "shape": "box", "size": [1.25, 1.25, 0.55], "at": [6.6, 3.7, 0.85], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "col-f-outer-base", "shape": "turned", "size": [1.1, 1.1, 0.45], "at": [6.6, 3.7, 1.4], "mirror": "x", "profile": [[1.0, 0], [0.95, 0.3], [0.85, 0.6], [0.9, 0.8], [0.78, 1.0]], "surface": "plaster:#f6f3ec" },
+        { "name": "col-f-outer-shaft", "shape": "cylinder", "size": [0.92, 0.92, 8.75], "at": [6.6, 3.7, 1.85], "top": 0.87, "mirror": "x", "surface": "plaster:#f7f4ed" },
+        { "name": "col-f-outer-cap", "shape": "box", "size": [1.24, 1.06, 0.32], "at": [6.6, 3.7, 10.6], "round": 0.04, "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "col-f-outer-vol-l", "shape": "sphere", "size": [0.34, 0.94, 0.34], "at": [6.04, 3.7, 10.42], "mirror": "x", "surface": "plaster:#f2eee6" },
+        { "name": "col-f-outer-vol-r", "shape": "sphere", "size": [0.34, 0.94, 0.34], "at": [7.16, 3.7, 10.42], "mirror": "x", "surface": "plaster:#f2eee6" },
+
+        { "name": "col-f-inner-plinth", "shape": "box", "size": [1.25, 1.25, 0.55], "at": [2.25, 3.7, 0.85], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "col-f-inner-base", "shape": "turned", "size": [1.1, 1.1, 0.45], "at": [2.25, 3.7, 1.4], "mirror": "x", "profile": [[1.0, 0], [0.95, 0.3], [0.85, 0.6], [0.9, 0.8], [0.78, 1.0]], "surface": "plaster:#f6f3ec" },
+        { "name": "col-f-inner-shaft", "shape": "cylinder", "size": [0.92, 0.92, 8.75], "at": [2.25, 3.7, 1.85], "top": 0.87, "mirror": "x", "surface": "plaster:#f7f4ed" },
+        { "name": "col-f-inner-cap", "shape": "box", "size": [1.24, 1.06, 0.32], "at": [2.25, 3.7, 10.6], "round": 0.04, "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "col-f-inner-vol-l", "shape": "sphere", "size": [0.34, 0.94, 0.34], "at": [1.69, 3.7, 10.42], "mirror": "x", "surface": "plaster:#f2eee6" },
+        { "name": "col-f-inner-vol-r", "shape": "sphere", "size": [0.34, 0.94, 0.34], "at": [2.81, 3.7, 10.42], "mirror": "x", "surface": "plaster:#f2eee6" },
+
+        { "name": "col-s1-plinth", "shape": "box", "size": [1.25, 1.25, 0.55], "at": [6.6, 0.55, 0.85], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "col-s1-base", "shape": "turned", "size": [1.1, 1.1, 0.45], "at": [6.6, 0.55, 1.4], "mirror": "x", "profile": [[1.0, 0], [0.95, 0.3], [0.85, 0.6], [0.9, 0.8], [0.78, 1.0]], "surface": "plaster:#f6f3ec" },
+        { "name": "col-s1-shaft", "shape": "cylinder", "size": [0.92, 0.92, 8.75], "at": [6.6, 0.55, 1.85], "top": 0.87, "mirror": "x", "surface": "plaster:#f7f4ed" },
+        { "name": "col-s1-cap", "shape": "box", "size": [1.06, 1.24, 0.32], "at": [6.6, 0.55, 10.6], "round": 0.04, "mirror": "x", "surface": "plaster:#f6f3ec" },
+
+        { "name": "col-s2-plinth", "shape": "box", "size": [1.25, 1.25, 0.55], "at": [6.6, -2.55, 0.85], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "col-s2-base", "shape": "turned", "size": [1.1, 1.1, 0.45], "at": [6.6, -2.55, 1.4], "mirror": "x", "profile": [[1.0, 0], [0.95, 0.3], [0.85, 0.6], [0.9, 0.8], [0.78, 1.0]], "surface": "plaster:#f6f3ec" },
+        { "name": "col-s2-shaft", "shape": "cylinder", "size": [0.92, 0.92, 8.75], "at": [6.6, -2.55, 1.85], "top": 0.87, "mirror": "x", "surface": "plaster:#f7f4ed" },
+        { "name": "col-s2-cap", "shape": "box", "size": [1.06, 1.24, 0.32], "at": [6.6, -2.55, 10.6], "round": 0.04, "mirror": "x", "surface": "plaster:#f6f3ec" },
+
+        { "name": "pilaster-outer", "shape": "box", "size": [1.0, 0.35, 10.1], "at": [6.6, -5.15, 0.85], "mirror": "x", "surface": "plaster:#f5f2eb" },
+        { "name": "pilaster-inner", "shape": "box", "size": [0.9, 0.3, 10.1], "at": [2.25, -5.15, 0.85], "mirror": "x", "surface": "plaster:#f5f2eb" },
+
+        { "name": "entablature-architrave", "shape": "box", "size": [14.8, 10.1, 0.65], "at": [0, -0.25, 10.92], "surface": "plaster:#f5f2eb" },
+        { "name": "entablature-frieze", "shape": "box", "size": [14.6, 9.9, 0.55], "at": [0, -0.35, 11.57], "surface": "plaster:#f7f4ed" },
+        { "name": "entablature-cornice", "shape": "box", "size": [15.2, 10.5, 0.38], "at": [0, -0.05, 12.12], "round": 0.03, "surface": "plaster:#f8f6f0" },
+
+        { "name": "pediment-front", "shape": "outline", "outline": [[-7.55, 12.5], [7.55, 12.5], [0, 15.0]], "thick": 1.0, "at": [0, 4.35, 0], "surface": "plaster:#f5f2eb" },
+        { "name": "pediment-mid1", "shape": "outline", "outline": [[-7.55, 12.5], [7.55, 12.5], [0, 15.0]], "thick": 3.0, "at": [0, 2.35, 0], "surface": "plaster:#f5f2eb" },
+        { "name": "pediment-mid2", "shape": "outline", "outline": [[-7.55, 12.5], [7.55, 12.5], [0, 15.0]], "thick": 3.0, "at": [0, -0.65, 0], "surface": "plaster:#f5f2eb" },
+        { "name": "pediment-back", "shape": "outline", "outline": [[-7.55, 12.5], [7.55, 12.5], [0, 15.0]], "thick": 3.1, "at": [0, -3.7, 0], "surface": "plaster:#f5f2eb" },
+        { "name": "pediment-tympanum", "shape": "outline", "outline": [[-6.2, 12.7], [6.2, 12.7], [0, 14.6]], "thick": 0.24, "at": [0, 4.82, 0], "surface": "plaster:#ede9df" },
+        { "name": "pediment-rake-l", "shape": "box", "size": [8.15, 10.6, 0.32], "at": [-3.85, -0.05, 13.65], "rotate": [0, -18.3, 0], "surface": "plaster:#f9f7f2" },
+        { "name": "pediment-rake-r", "shape": "box", "size": [8.15, 10.6, 0.32], "at": [3.85, -0.05, 13.65], "rotate": [0, 18.3, 0], "surface": "plaster:#f9f7f2" },
+
+        { "name": "portico-lantern-chain", "shape": "cylinder", "size": [0.06, 0.06, 3.6], "at": [0, -0.9, 7.3], "surface": "brass:#b59449" },
+        { "name": "portico-lantern-crown", "shape": "cone", "size": [0.7, 0.7, 0.45], "at": [0, -0.9, 7.0], "surface": "brass:#b59449" },
+        { "name": "portico-lantern-glass", "shape": "cylinder", "size": [0.65, 0.65, 0.95], "at": [0, -0.9, 6.05], "surface": "#fff2cc", "glow": true },
+        { "name": "portico-lantern-base", "shape": "cone", "size": [0.5, 0.5, 0.3], "at": [0, -0.9, 5.75], "rotate": [180, 0, 0], "surface": "brass:#b59449" },
+
+        { "name": "door-fanlight-frame", "shape": "box", "size": [3.1, 0.24, 0.35], "at": [0, -5.2, 4.8], "surface": "plaster:#f8f6f0" },
+        { "name": "door-pilaster", "shape": "box", "size": [0.35, 0.24, 4.1], "at": [1.45, -5.2, 0.85], "mirror": "x", "surface": "plaster:#f8f6f0" }
+      ]
+    },
+    {
+      "id": "south-portico",
+      "type": "custom",
+      "name": "South Portico and Truman Balcony",
+      "position": [0, -16.8],
+      "rotation": 0,
+      "parts": [
+        { "name": "arcade-pier-1", "shape": "box", "size": [1.45, 1.45, 3.78], "at": [7.3, 2.0, 0], "mirror": "x", "surface": "stone:#ebe6dc" },
+        { "name": "arcade-pier-2", "shape": "box", "size": [1.45, 1.45, 3.78], "at": [5.25, -1.15, 0], "rotate": [0, 0, 32], "mirror": "x", "surface": "stone:#ebe6dc" },
+        { "name": "arcade-pier-3", "shape": "box", "size": [1.45, 1.45, 3.78], "at": [1.9, -2.85, 0], "rotate": [0, 0, 14], "mirror": "x", "surface": "stone:#ebe6dc" },
+        { "name": "arcade-spandrel", "shape": "outline", "flat": true, "smooth": true, "outline": [[-8.05, 3.7], [-7.55, 0.5], [-5.3, -2.1], [-2.05, -3.45], [2.05, -3.45], [5.3, -2.1], [7.55, 0.5], [8.05, 3.7]], "holes": [[[-6.3, 3.2], [-5.8, 0.8], [-4.0, -1.2], [-1.5, -2.1], [1.5, -2.1], [4.0, -1.2], [5.8, 0.8], [6.3, 3.2]]], "thick": 1.15, "at": [0, 0, 2.75], "surface": "stone:#ebe6dc" },
+        { "name": "base-deck-slab", "shape": "outline", "flat": true, "smooth": true, "outline": [[-8.2, 3.7], [-7.7, 0.4], [-5.4, -2.25], [-2.08, -3.6], [2.08, -3.6], [5.4, -2.25], [7.7, 0.4], [8.2, 3.7]], "thick": 0.34, "at": [0, 0, 3.72], "surface": "plaster:#f6f3ec" },
+
+        { "name": "sp-col1-plinth", "shape": "box", "size": [1.2, 1.2, 0.55], "at": [7.25, 2.1, 4.0], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "sp-col1-base", "shape": "turned", "size": [1.05, 1.05, 0.42], "at": [7.25, 2.1, 4.55], "mirror": "x", "profile": [[1.0, 0], [0.95, 0.3], [0.85, 0.65], [0.78, 1.0]], "surface": "plaster:#f6f3ec" },
+        { "name": "sp-col1-shaft", "shape": "cylinder", "size": [0.88, 0.88, 8.8], "at": [7.25, 2.1, 4.97], "top": 0.87, "mirror": "x", "surface": "plaster:#f7f4ed" },
+        { "name": "sp-col1-cap", "shape": "box", "size": [1.18, 1.18, 0.34], "at": [7.25, 2.1, 13.77], "round": 0.04, "mirror": "x", "surface": "plaster:#f6f3ec" },
+
+        { "name": "sp-col2-plinth", "shape": "box", "size": [1.2, 1.2, 0.55], "at": [5.2, -1.1, 4.0], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "sp-col2-base", "shape": "turned", "size": [1.05, 1.05, 0.42], "at": [5.2, -1.1, 4.55], "mirror": "x", "profile": [[1.0, 0], [0.95, 0.3], [0.85, 0.65], [0.78, 1.0]], "surface": "plaster:#f6f3ec" },
+        { "name": "sp-col2-shaft", "shape": "cylinder", "size": [0.88, 0.88, 8.8], "at": [5.2, -1.1, 4.97], "top": 0.87, "mirror": "x", "surface": "plaster:#f7f4ed" },
+        { "name": "sp-col2-cap", "shape": "box", "size": [1.18, 1.18, 0.34], "at": [5.2, -1.1, 13.77], "round": 0.04, "mirror": "x", "surface": "plaster:#f6f3ec" },
+
+        { "name": "sp-col3-plinth", "shape": "box", "size": [1.2, 1.2, 0.55], "at": [1.88, -2.75, 4.0], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "sp-col3-base", "shape": "turned", "size": [1.05, 1.05, 0.42], "at": [1.88, -2.75, 4.55], "mirror": "x", "profile": [[1.0, 0], [0.95, 0.3], [0.85, 0.65], [0.78, 1.0]], "surface": "plaster:#f6f3ec" },
+        { "name": "sp-col3-shaft", "shape": "cylinder", "size": [0.88, 0.88, 8.8], "at": [1.88, -2.75, 4.97], "top": 0.87, "mirror": "x", "surface": "plaster:#f7f4ed" },
+        { "name": "sp-col3-cap", "shape": "box", "size": [1.18, 1.18, 0.34], "at": [1.88, -2.75, 13.77], "round": 0.04, "mirror": "x", "surface": "plaster:#f6f3ec" },
+
+        { "name": "sp-entablature", "shape": "outline", "flat": true, "smooth": true, "outline": [[-8.05, 3.7], [-7.55, 0.5], [-5.3, -2.1], [-2.02, -3.4], [2.02, -3.4], [5.3, -2.1], [7.55, 0.5], [8.05, 3.7]], "thick": 1.15, "at": [0, 0, 14.08], "surface": "plaster:#f6f3ec" },
+        { "name": "sp-cornice", "shape": "outline", "flat": true, "smooth": true, "outline": [[-8.45, 3.7], [-7.95, 0.3], [-5.6, -2.4], [-2.12, -3.75], [2.12, -3.75], [5.6, -2.4], [7.95, 0.3], [8.45, 3.7]], "thick": 0.34, "at": [0, 0, 15.15], "surface": "plaster:#f9f7f2" },
+
+        { "name": "sp-balustrade-base", "shape": "outline", "flat": true, "smooth": true, "outline": [[-8.0, 3.65], [-7.5, 0.5], [-5.25, -2.05], [-2.0, -3.35], [2.0, -3.35], [5.25, -2.05], [7.5, 0.5], [8.0, 3.65]], "holes": [[[-7.3, 3.4], [-6.8, 0.8], [-4.7, -1.5], [-1.8, -2.65], [1.8, -2.65], [4.7, -1.5], [6.8, 0.8], [7.3, 3.4]]], "thick": 0.3, "at": [0, 0, 15.45], "surface": "plaster:#f6f3ec" },
+        { "name": "sp-balustrade-rail", "shape": "tube", "path": [[-7.68, 3.55, 16.5], [-7.18, 0.65, 16.5], [-5.0, -1.8, 16.5], [-1.9, -3.05, 16.5], [1.9, -3.05, 16.5], [5.0, -1.8, 16.5], [7.18, 0.65, 16.5], [7.68, 3.55, 16.5]], "thick": [0.32, 0.22], "surface": "plaster:#f8f6f0" },
+        { "name": "sp-bal-pier-1", "shape": "box", "size": [0.46, 0.46, 1.1], "at": [7.25, 2.1, 15.48], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "sp-bal-pier-2", "shape": "box", "size": [0.46, 0.46, 1.1], "at": [5.2, -1.1, 15.48], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "sp-bal-pier-3", "shape": "box", "size": [0.46, 0.46, 1.1], "at": [1.88, -2.75, 15.48], "mirror": "x", "surface": "plaster:#f6f3ec" },
+        { "name": "sp-bal-post-1", "shape": "cylinder", "size": [0.16, 0.16, 0.85], "at": [6.3, 0.45, 15.65], "mirror": "x", "surface": "plaster:#f4f0e8" },
+        { "name": "sp-bal-post-2", "shape": "cylinder", "size": [0.16, 0.16, 0.85], "at": [3.6, -2.1, 15.65], "mirror": "x", "surface": "plaster:#f4f0e8" },
+        { "name": "sp-bal-post-3", "shape": "cylinder", "size": [0.16, 0.16, 0.85], "at": [0.0, -3.05, 15.65], "surface": "plaster:#f4f0e8" },
+
+        { "name": "truman-balcony-slab", "shape": "outline", "flat": true, "smooth": true, "outline": [[-6.85, 3.65], [-6.45, 1.0], [-4.55, -1.25], [-1.75, -2.35], [1.75, -2.35], [4.55, -1.25], [6.45, 1.0], [6.85, 3.65]], "thick": 0.28, "at": [0, 0, 9.7], "surface": "plaster:#f6f3ec" },
+        { "name": "truman-rail-top", "shape": "tube", "path": [[-6.7, 3.4, 10.92], [-6.3, 1.1, 10.92], [-4.45, -1.1, 10.92], [-1.7, -2.2, 10.92], [1.7, -2.2, 10.92], [4.45, -1.1, 10.92], [6.3, 1.1, 10.92], [6.7, 3.4, 10.92]], "thick": 0.07, "surface": "iron:#26292c" },
+        { "name": "truman-rail-mid", "shape": "tube", "path": [[-6.7, 3.4, 10.42], [-6.3, 1.1, 10.42], [-4.45, -1.1, 10.42], [-1.7, -2.2, 10.42], [1.7, -2.2, 10.42], [4.45, -1.1, 10.42], [6.3, 1.1, 10.42], [6.7, 3.4, 10.42]], "thick": 0.04, "surface": "iron:#26292c" },
+        { "name": "truman-post-1", "shape": "cylinder", "size": [0.06, 0.06, 0.96], "at": [6.3, 1.1, 9.96], "mirror": "x", "surface": "iron:#26292c" },
+        { "name": "truman-post-2", "shape": "cylinder", "size": [0.06, 0.06, 0.96], "at": [4.45, -1.1, 9.96], "mirror": "x", "surface": "iron:#26292c" },
+        { "name": "truman-post-3", "shape": "cylinder", "size": [0.06, 0.06, 0.96], "at": [1.7, -2.2, 9.96], "mirror": "x", "surface": "iron:#26292c" },
+        { "name": "truman-post-4", "shape": "cylinder", "size": [0.06, 0.06, 0.96], "at": [0.0, -2.3, 9.96], "surface": "iron:#26292c" }
+      ]
+    },
+    {
+      "id": "south-stairs-east",
+      "type": "custom",
+      "name": "South Portico East Curved Staircase",
+      "position": [10.0, -18.1],
+      "rotation": 0,
+      "parts": [
+        { "name": "landing", "shape": "box", "size": [2.6, 2.0, 4.0], "at": [-1.1, 3.0, 0], "surface": "stone:#ebe6dc" },
+        { "name": "f1", "shape": "box", "size": [2.4, 1.2, 3.4], "at": [-0.1, 1.6, 0], "rotate": [0, 0, -18], "surface": "stone:#ebe6dc" },
+        { "name": "f2", "shape": "box", "size": [2.4, 1.2, 2.8], "at": [0.5, 0.5, 0], "rotate": [0, 0, -24], "surface": "stone:#ebe6dc" },
+        { "name": "f3", "shape": "box", "size": [2.4, 1.2, 2.2], "at": [0.9, -0.6, 0], "rotate": [0, 0, -28], "surface": "stone:#ebe6dc" },
+        { "name": "f4", "shape": "box", "size": [2.4, 1.2, 1.6], "at": [1.0, -1.7, 0], "rotate": [0, 0, -32], "surface": "stone:#ebe6dc" },
+        { "name": "f5", "shape": "box", "size": [2.4, 1.2, 1.0], "at": [0.8, -2.8, 0], "rotate": [0, 0, -36], "surface": "stone:#ebe6dc" },
+        { "name": "f6", "shape": "box", "size": [2.4, 1.2, 0.45], "at": [0.3, -3.8, 0], "rotate": [0, 0, -40], "surface": "stone:#ebe6dc" },
+        { "name": "rail-out", "shape": "tube", "path": [[-1.7, 3.8, 4.9], [0.6, 2.1, 4.3], [1.9, -0.6, 2.9], [1.2, -4.0, 1.1]], "thick": [0.22, 0.25], "surface": "plaster:#f6f3ec" },
+        { "name": "rail-in", "shape": "tube", "path": [[-2.0, 2.0, 4.9], [-1.0, 1.1, 4.1], [-0.3, -0.9, 2.7], [-0.8, -3.5, 1.0]], "thick": [0.22, 0.25], "surface": "plaster:#f6f3ec" }
+      ]
+    },
+    {
+      "id": "south-stairs-west",
+      "type": "custom",
+      "name": "South Portico West Curved Staircase",
+      "position": [-10.0, -18.1],
+      "rotation": 0,
+      "parts": [
+        { "name": "landing", "shape": "box", "size": [2.6, 2.0, 4.0], "at": [1.1, 3.0, 0], "surface": "stone:#ebe6dc" },
+        { "name": "f1", "shape": "box", "size": [2.4, 1.2, 3.4], "at": [0.1, 1.6, 0], "rotate": [0, 0, 18], "surface": "stone:#ebe6dc" },
+        { "name": "f2", "shape": "box", "size": [2.4, 1.2, 2.8], "at": [-0.5, 0.5, 0], "rotate": [0, 0, 24], "surface": "stone:#ebe6dc" },
+        { "name": "f3", "shape": "box", "size": [2.4, 1.2, 2.2], "at": [-0.9, -0.6, 0], "rotate": [0, 0, 28], "surface": "stone:#ebe6dc" },
+        { "name": "f4", "shape": "box", "size": [2.4, 1.2, 1.6], "at": [-1.0, -1.7, 0], "rotate": [0, 0, 32], "surface": "stone:#ebe6dc" },
+        { "name": "f5", "shape": "box", "size": [2.4, 1.2, 1.0], "at": [-0.8, -2.8, 0], "rotate": [0, 0, 36], "surface": "stone:#ebe6dc" },
+        { "name": "f6", "shape": "box", "size": [2.4, 1.2, 0.45], "at": [-0.3, -3.8, 0], "rotate": [0, 0, 40], "surface": "stone:#ebe6dc" },
+        { "name": "rail-out", "shape": "tube", "path": [[1.7, 3.8, 4.9], [-0.6, 2.1, 4.3], [-1.9, -0.6, 2.9], [-1.2, -4.0, 1.1]], "thick": [0.22, 0.25], "surface": "plaster:#f6f3ec" },
+        { "name": "rail-in", "shape": "tube", "path": [[2.0, 2.0, 4.9], [1.0, 1.1, 4.1], [0.3, -0.9, 2.7], [0.8, -3.5, 1.0]], "thick": [0.22, 0.25], "surface": "plaster:#f6f3ec" }
+      ]
+    },
+    {
+      "id": "balustrade-north-east",
+      "type": "custom",
+      "name": "North-East Cornice and Roof Balustrade",
+      "position": [16.95, 13.48],
+      "rotation": 0,
+      "lift": 14.52,
+      "parts": [
+        { "name": "cornice", "shape": "box", "size": [17.0, 0.72, 0.72], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "bal-base", "shape": "box", "size": [16.8, 0.42, 0.32], "at": [0, -0.05, 0.68], "surface": "plaster:#f6f3ec" },
+        { "name": "bal-rail", "shape": "box", "size": [16.9, 0.44, 0.22], "at": [0, -0.05, 1.8], "surface": "plaster:#f8f6f0" },
+        { "name": "pier-1", "shape": "box", "size": [0.64, 0.64, 1.38], "at": [8.15, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-2", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [2.85, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-3", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-1.55, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-4", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-5.95, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-5", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-8.15, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "b1", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [6.85, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b2", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [5.55, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b3", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [4.25, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b4", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [1.55, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b5", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.35, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b6", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.65, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b7", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-2.85, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b8", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-4.05, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b9", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-4.95, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b10", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-7.05, -0.05, 0.98], "surface": "plaster:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "balustrade-north-west",
+      "type": "custom",
+      "name": "North-West Cornice and Roof Balustrade",
+      "position": [-16.95, 13.48],
+      "rotation": 0,
+      "lift": 14.52,
+      "parts": [
+        { "name": "cornice", "shape": "box", "size": [17.0, 0.72, 0.72], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "bal-base", "shape": "box", "size": [16.8, 0.42, 0.32], "at": [0, -0.05, 0.68], "surface": "plaster:#f6f3ec" },
+        { "name": "bal-rail", "shape": "box", "size": [16.9, 0.44, 0.22], "at": [0, -0.05, 1.8], "surface": "plaster:#f8f6f0" },
+        { "name": "pier-1", "shape": "box", "size": [0.64, 0.64, 1.38], "at": [-8.15, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-2", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-2.85, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-3", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [1.55, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-4", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [5.95, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-5", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [8.15, -0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "b1", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-6.85, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b2", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-5.55, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b3", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-4.25, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b4", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-1.55, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b5", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.35, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b6", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.65, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b7", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [2.85, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b8", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [4.05, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b9", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [4.95, -0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b10", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [7.05, -0.05, 0.98], "surface": "plaster:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "balustrade-south-east",
+      "type": "custom",
+      "name": "South-East Cornice and Roof Balustrade",
+      "position": [17.1, -13.48],
+      "rotation": 0,
+      "lift": 14.52,
+      "parts": [
+        { "name": "cornice", "shape": "box", "size": [16.8, 0.72, 0.72], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "bal-base", "shape": "box", "size": [16.6, 0.42, 0.32], "at": [0, 0.05, 0.68], "surface": "plaster:#f6f3ec" },
+        { "name": "bal-rail", "shape": "box", "size": [16.7, 0.44, 0.22], "at": [0, 0.05, 1.8], "surface": "plaster:#f8f6f0" },
+        { "name": "pier-1", "shape": "box", "size": [0.64, 0.64, 1.38], "at": [8.05, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-2", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [2.7, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-3", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-1.7, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-4", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-6.1, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-5", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-8.05, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "b1", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [6.75, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b2", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [5.45, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b3", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [4.15, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b4", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [1.4, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b5", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.2, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b6", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.8, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b7", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-3.0, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b8", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-4.2, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b9", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-5.1, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b10", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-7.1, 0.05, 0.98], "surface": "plaster:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "balustrade-south-west",
+      "type": "custom",
+      "name": "South-West Cornice and Roof Balustrade",
+      "position": [-17.1, -13.48],
+      "rotation": 0,
+      "lift": 14.52,
+      "parts": [
+        { "name": "cornice", "shape": "box", "size": [16.8, 0.72, 0.72], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "bal-base", "shape": "box", "size": [16.6, 0.42, 0.32], "at": [0, 0.05, 0.68], "surface": "plaster:#f6f3ec" },
+        { "name": "bal-rail", "shape": "box", "size": [16.7, 0.44, 0.22], "at": [0, 0.05, 1.8], "surface": "plaster:#f8f6f0" },
+        { "name": "pier-1", "shape": "box", "size": [0.64, 0.64, 1.38], "at": [-8.05, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-2", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [-2.7, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-3", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [1.7, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-4", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [6.1, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "pier-5", "shape": "box", "size": [0.56, 0.52, 1.35], "at": [8.05, 0.05, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "b1", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-6.75, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b2", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-5.45, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b3", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-4.15, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b4", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-1.4, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b5", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.2, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b6", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.8, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b7", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [3.0, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b8", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [4.2, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b9", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [5.1, 0.05, 0.98], "surface": "plaster:#f4f0e8" },
+        { "name": "b10", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [7.1, 0.05, 0.98], "surface": "plaster:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "balustrade-east",
+      "type": "custom",
+      "name": "East Cornice and Roof Balustrade",
+      "position": [25.98, 0],
+      "rotation": 0,
+      "lift": 14.52,
+      "parts": [
+        { "name": "cornice", "shape": "box", "size": [0.72, 26.0, 0.72], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "bal-base", "shape": "box", "size": [0.42, 25.4, 0.32], "at": [-0.05, 0, 0.68], "surface": "plaster:#f6f3ec" },
+        { "name": "bal-rail", "shape": "box", "size": [0.44, 25.5, 0.22], "at": [-0.05, 0, 1.8], "surface": "plaster:#f8f6f0" },
+        { "name": "pier-1", "shape": "box", "size": [0.52, 0.58, 1.35], "at": [-0.05, 6.6, 0.68], "mirror": "y", "surface": "plaster:#f7f4ed" },
+        { "name": "pier-c", "shape": "box", "size": [0.52, 0.58, 1.35], "at": [-0.05, 0, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "b1", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.05, 11.2, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b2", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.05, 9.6, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b3", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.05, 8.1, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b4", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.05, 4.9, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b5", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.05, 3.2, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b6", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [-0.05, 1.6, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "balustrade-west",
+      "type": "custom",
+      "name": "West Cornice and Roof Balustrade",
+      "position": [-25.98, 0],
+      "rotation": 0,
+      "lift": 14.52,
+      "parts": [
+        { "name": "cornice", "shape": "box", "size": [0.72, 26.0, 0.72], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "bal-base", "shape": "box", "size": [0.42, 25.4, 0.32], "at": [0.05, 0, 0.68], "surface": "plaster:#f6f3ec" },
+        { "name": "bal-rail", "shape": "box", "size": [0.44, 25.5, 0.22], "at": [0.05, 0, 1.8], "surface": "plaster:#f8f6f0" },
+        { "name": "pier-1", "shape": "box", "size": [0.52, 0.58, 1.35], "at": [0.05, 6.6, 0.68], "mirror": "y", "surface": "plaster:#f7f4ed" },
+        { "name": "pier-c", "shape": "box", "size": [0.52, 0.58, 1.35], "at": [0.05, 0, 0.68], "surface": "plaster:#f7f4ed" },
+        { "name": "b1", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.05, 11.2, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b2", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.05, 9.6, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b3", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.05, 8.1, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b4", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.05, 4.9, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b5", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.05, 3.2, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" },
+        { "name": "b6", "shape": "box", "size": [0.16, 0.16, 0.85], "at": [0.05, 1.6, 0.98], "mirror": "y", "surface": "plaster:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "north-pediments-east",
+      "type": "custom",
+      "name": "North-East Window Pediments",
+      "position": [16.5, 13.18],
+      "rotation": 0,
+      "lift": 8.35,
+      "parts": [
+        { "name": "ped-tri-1", "shape": "outline", "outline": [[-1.15, 0.0], [1.15, 0.0], [0, 0.62]], "thick": 0.28, "at": [5.5, 0, 0], "surface": "plaster:#f9f7f2" },
+        { "name": "ped-seg-2", "shape": "box", "size": [2.2, 0.28, 0.36], "at": [1.1, 0, 0], "round": 0.12, "surface": "plaster:#f9f7f2" },
+        { "name": "ped-tri-3", "shape": "outline", "outline": [[-1.15, 0.0], [1.15, 0.0], [0, 0.62]], "thick": 0.28, "at": [-3.3, 0, 0], "surface": "plaster:#f9f7f2" },
+        { "name": "ped-seg-4", "shape": "box", "size": [2.2, 0.28, 0.36], "at": [-7.7, 0, 0], "round": 0.12, "surface": "plaster:#f9f7f2" }
+      ]
+    },
+    {
+      "id": "north-pediments-west",
+      "type": "custom",
+      "name": "North-West Window Pediments",
+      "position": [-16.5, 13.18],
+      "rotation": 0,
+      "lift": 8.35,
+      "parts": [
+        { "name": "ped-tri-1", "shape": "outline", "outline": [[-1.15, 0.0], [1.15, 0.0], [0, 0.62]], "thick": 0.28, "at": [-5.5, 0, 0], "surface": "plaster:#f9f7f2" },
+        { "name": "ped-seg-2", "shape": "box", "size": [2.2, 0.28, 0.36], "at": [-1.1, 0, 0], "round": 0.12, "surface": "plaster:#f9f7f2" },
+        { "name": "ped-tri-3", "shape": "outline", "outline": [[-1.15, 0.0], [1.15, 0.0], [0, 0.62]], "thick": 0.28, "at": [3.3, 0, 0], "surface": "plaster:#f9f7f2" },
+        { "name": "ped-seg-4", "shape": "box", "size": [2.2, 0.28, 0.36], "at": [7.7, 0, 0], "round": 0.12, "surface": "plaster:#f9f7f2" }
+      ]
+    },
+    {
+      "id": "south-pediments-west",
+      "type": "custom",
+      "name": "South-West Window Pediments and Belt Course",
+      "position": [-18.4, -13.18],
+      "rotation": 0,
+      "lift": 3.72,
+      "parts": [
+        { "name": "belt", "shape": "box", "size": [14.2, 0.24, 0.35], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "ped-tri-1", "shape": "outline", "outline": [[-1.15, 4.63], [1.15, 4.63], [0, 5.25]], "thick": 0.28, "at": [-3.6, 0, 0], "surface": "plaster:#f9f7f2" },
+        { "name": "ped-seg-2", "shape": "box", "size": [2.2, 0.28, 0.36], "at": [0.8, 0, 4.63], "round": 0.12, "surface": "plaster:#f9f7f2" },
+        { "name": "ped-tri-3", "shape": "outline", "outline": [[-1.15, 4.63], [1.15, 4.63], [0, 5.25]], "thick": 0.28, "at": [5.2, 0, 0], "surface": "plaster:#f9f7f2" }
+      ]
+    },
+    {
+      "id": "south-pediments-east",
+      "type": "custom",
+      "name": "South-East Window Pediments and Belt Course",
+      "position": [18.4, -13.18],
+      "rotation": 0,
+      "lift": 3.72,
+      "parts": [
+        { "name": "belt", "shape": "box", "size": [14.2, 0.24, 0.35], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" },
+        { "name": "ped-tri-9", "shape": "outline", "outline": [[-1.15, 4.63], [1.15, 4.63], [0, 5.25]], "thick": 0.28, "at": [-5.2, 0, 0], "surface": "plaster:#f9f7f2" },
+        { "name": "ped-seg-10", "shape": "box", "size": [2.2, 0.28, 0.36], "at": [-0.8, 0, 4.63], "round": 0.12, "surface": "plaster:#f9f7f2" },
+        { "name": "ped-tri-11", "shape": "outline", "outline": [[-1.15, 4.63], [1.15, 4.63], [0, 5.25]], "thick": 0.28, "at": [3.6, 0, 0], "surface": "plaster:#f9f7f2" }
+      ]
+    },
+    {
+      "id": "east-belt-course",
+      "type": "custom",
+      "name": "East Facade Belt Course",
+      "position": [25.74, 0],
+      "rotation": 0,
+      "lift": 3.72,
+      "parts": [
+        { "name": "belt", "shape": "box", "size": [0.24, 26.0, 0.35], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" }
+      ]
+    },
+    {
+      "id": "west-belt-course",
+      "type": "custom",
+      "name": "West Facade Belt Course",
+      "position": [-25.74, 0],
+      "rotation": 0,
+      "lift": 3.72,
+      "parts": [
+        { "name": "belt", "shape": "box", "size": [0.24, 26.0, 0.35], "at": [0, 0, 0], "surface": "plaster:#f7f4ed" }
+      ]
+    },
+    {
+      "id": "roof-flagpole",
+      "type": "custom",
+      "name": "White House Flagpole",
+      "position": [0, 0],
+      "rotation": 0,
+      "lift": 20.6,
+      "parts": [
+        { "name": "flagpole-shaft", "shape": "cylinder", "size": [0.16, 0.16, 7.2], "at": [0, 0, 0.0], "top": 0.5, "surface": "#f5f5f5" },
+        { "name": "flagpole-finial", "shape": "sphere", "size": [0.28, 0.28, 0.28], "at": [0, 0, 7.15], "surface": "gold:#d9b44a" },
+        { "name": "flag-stripes", "shape": "box", "size": [2.6, 0.05, 1.4], "at": [1.35, 0, 5.45], "surface": "#b32431" },
+        { "name": "flag-canton", "shape": "box", "size": [1.05, 0.06, 0.75], "at": [0.58, 0, 6.1], "surface": "#1c386b" }
+      ]
+    },
+    {
+      "id": "north-retaining-east",
+      "type": "custom",
+      "name": "North-East Areaway Retaining Wall",
+      "position": [19.5, 15.2],
+      "rotation": 0,
+      "parts": [
+        { "name": "wall", "shape": "box", "size": [15.0, 0.55, 3.8], "at": [0, 0, 0], "surface": "stone:#e8e3d9" },
+        { "name": "coping", "shape": "box", "size": [15.4, 0.72, 0.22], "at": [0, 0, 3.8], "surface": "plaster:#f5f2eb" },
+        { "name": "return", "shape": "box", "size": [0.55, 2.2, 3.8], "at": [7.25, -1.1, 0], "surface": "stone:#e8e3d9" }
+      ]
+    },
+    {
+      "id": "north-retaining-west",
+      "type": "custom",
+      "name": "North-West Areaway Retaining Wall",
+      "position": [-19.5, 15.2],
+      "rotation": 0,
+      "parts": [
+        { "name": "wall", "shape": "box", "size": [15.0, 0.55, 3.8], "at": [0, 0, 0], "surface": "stone:#e8e3d9" },
+        { "name": "coping", "shape": "box", "size": [15.4, 0.72, 0.22], "at": [0, 0, 3.8], "surface": "plaster:#f5f2eb" },
+        { "name": "return", "shape": "box", "size": [0.55, 2.2, 3.8], "at": [-7.25, -1.1, 0], "surface": "stone:#e8e3d9" }
+      ]
+    },
+    {
+      "id": "east-lawn-slope",
+      "type": "custom",
+      "name": "East Lawn Grade Slope",
+      "position": [47.8, 1.6],
+      "rotation": 0,
+      "parts": [
+        { "name": "slope", "shape": "box", "size": [40.2, 27.6, 3.1], "at": [0, 0, -1.55], "rotate": [6.45, 0, 0], "surface": "grass:#5d8045" }
+      ]
+    },
+    {
+      "id": "west-lawn-slope",
+      "type": "custom",
+      "name": "West Lawn Grade Slope",
+      "position": [-47.8, 1.6],
+      "rotation": 0,
+      "parts": [
+        { "name": "slope", "shape": "box", "size": [40.2, 27.6, 3.1], "at": [0, 0, -1.55], "rotate": [6.45, 0, 0], "surface": "grass:#5d8045" }
+      ]
+    },
+    {
+      "id": "north-fountain",
+      "type": "custom",
+      "name": "North Lawn Fountain",
+      "position": [0, 48],
+      "rotation": 0,
+      "lift": 3.16,
+      "parts": [
+        { "name": "outer-rim", "shape": "body", "sections": [[0, 10.6, 10.6], [0.55, 10.6, 10.6], [0.68, 10.9, 10.9]], "hollow": 0.45, "surface": "stone:#ece7dc" },
+        { "name": "water-pool", "shape": "cylinder", "size": [9.8, 9.8, 0.42], "at": [0, 0, 0.05], "surface": "#4f8fa8" },
+        { "name": "pedestal", "shape": "turned", "size": [2.2, 2.2, 1.55], "at": [0, 0, 0.1], "profile": [[0.9, 0], [0.55, 0.25], [0.42, 0.65], [0.75, 0.9], [0.6, 1.0]], "surface": "stone:#eee9df" },
+        { "name": "bowl-lower", "shape": "body", "sections": [[1.45, 1.4, 1.4], [1.75, 3.2, 3.2], [1.9, 3.4, 3.4]], "hollow": 0.2, "surface": "stone:#f0ece2" },
+        { "name": "bowl-upper", "shape": "turned", "size": [1.5, 1.5, 1.1], "at": [0, 0, 1.75], "profile": [[0.3, 0], [0.25, 0.55], [0.95, 0.9], [1.0, 1.0]], "surface": "stone:#f2eee4" },
+        { "name": "water-jet", "shape": "cone", "size": [0.9, 0.9, 2.2], "at": [0, 0, 2.75], "surface": "#d5eef7", "glow": true }
+      ]
+    },
+    {
+      "id": "south-fountain",
+      "type": "custom",
+      "name": "South Lawn Fountain",
+      "position": [0, -40],
+      "rotation": 0,
+      "lift": 0.05,
+      "parts": [
+        { "name": "outer-rim", "shape": "body", "sections": [[0, 11.4, 11.4], [0.6, 11.4, 11.4], [0.72, 11.7, 11.7]], "hollow": 0.5, "surface": "stone:#ece7dc" },
+        { "name": "water-pool", "shape": "cylinder", "size": [10.5, 10.5, 0.46], "at": [0, 0, 0.05], "surface": "#4c8ba6" },
+        { "name": "pedestal", "shape": "turned", "size": [2.4, 2.4, 1.7], "at": [0, 0, 0.1], "profile": [[0.9, 0], [0.55, 0.25], [0.42, 0.65], [0.78, 0.9], [0.62, 1.0]], "surface": "stone:#eee9df" },
+        { "name": "bowl-lower", "shape": "body", "sections": [[1.6, 1.5, 1.5], [1.9, 3.6, 3.6], [2.05, 3.8, 3.8]], "hollow": 0.22, "surface": "stone:#f0ece2" },
+        { "name": "bowl-upper", "shape": "turned", "size": [1.7, 1.7, 1.2], "at": [0, 0, 1.9], "profile": [[0.3, 0], [0.25, 0.55], [0.95, 0.9], [1.0, 1.0]], "surface": "stone:#f2eee4" },
+        { "name": "water-jet", "shape": "cone", "size": [1.0, 1.0, 2.5], "at": [0, 0, 2.95], "surface": "#d5eef7", "glow": true }
+      ]
+    },
+
+    { "id": "magnolia-sw", "type": "tree", "name": "Jackson Magnolia (West)", "position": [-15.8, -16.5], "rotation": 20, "size": [5.8, 5.8, 9.2], "surface": "#355c33" },
+    { "id": "magnolia-se", "type": "tree", "name": "South Portico Magnolia (East)", "position": [15.8, -16.5], "rotation": 140, "size": [5.6, 5.6, 8.6], "surface": "#386036" },
+    { "id": "tree-s1", "type": "tree", "position": [-36, -25], "rotation": 15, "size": [9.5, 9.5, 13.5], "surface": "#426a3b" },
+    { "id": "tree-s2", "type": "tree", "position": [-46, -42], "rotation": 75, "size": [10.5, 10.5, 15.0], "surface": "#3c6336" },
+    { "id": "tree-s3", "type": "tree", "position": [-30, -62], "rotation": 120, "size": [9.0, 9.0, 13.0], "surface": "#487240" },
+    { "id": "tree-s4", "type": "tree", "position": [36, -25], "rotation": 45, "size": [9.5, 9.5, 13.5], "surface": "#426a3b" },
+    { "id": "tree-s5", "type": "tree", "position": [46, -42], "rotation": 195, "size": [10.5, 10.5, 15.0], "surface": "#3c6336" },
+    { "id": "tree-s6", "type": "tree", "position": [30, -62], "rotation": 260, "size": [9.0, 9.0, 13.0], "surface": "#487240" },
+    { "id": "tree-s7", "type": "conifer", "position": [-53, -21], "rotation": 0, "size": [5.5, 5.5, 12.5], "surface": "#2d4f32" },
+    { "id": "tree-s8", "type": "conifer", "position": [53, -21], "rotation": 30, "size": [5.5, 5.5, 12.5], "surface": "#2d4f32" },
+
+    { "id": "tree-n1", "type": "tree", "position": [-32, 26], "rotation": 40, "lift": 3.1, "size": [9.0, 9.0, 13.0], "surface": "#436d3c" },
+    { "id": "tree-n2", "type": "tree", "position": [-48, 42], "rotation": 110, "lift": 3.1, "size": [10.5, 10.5, 14.5], "surface": "#3c6436" },
+    { "id": "tree-n3", "type": "tree", "position": [-50, 62], "rotation": 180, "lift": 3.1, "size": [9.5, 9.5, 13.5], "surface": "#467040" },
+    { "id": "tree-n4", "type": "tree", "position": [32, 26], "rotation": 210, "lift": 3.1, "size": [9.0, 9.0, 13.0], "surface": "#436d3c" },
+    { "id": "tree-n5", "type": "tree", "position": [48, 42], "rotation": 300, "lift": 3.1, "size": [10.5, 10.5, 14.5], "surface": "#3c6436" },
+    { "id": "tree-n6", "type": "tree", "position": [50, 62], "rotation": 60, "lift": 3.1, "size": [9.5, 9.5, 13.5], "surface": "#467040" },
+    { "id": "tree-n7", "type": "conifer", "position": [-24, 68], "rotation": 0, "lift": 3.1, "size": [5.0, 5.0, 11.0], "surface": "#2e5234" },
+    { "id": "tree-n8", "type": "conifer", "position": [24, 68], "rotation": 45, "lift": 3.1, "size": [5.0, 5.0, 11.0], "surface": "#2e5234" },
+    { "id": "hedge-nw", "type": "hedge", "position": [-19.5, 16.0], "rotation": 0, "lift": 3.1, "size": [13.5, 0.9, 1.15], "surface": "#355c31" },
+    { "id": "hedge-ne", "type": "hedge", "position": [19.5, 16.0], "rotation": 0, "lift": 3.1, "size": [13.5, 0.9, 1.15], "surface": "#355c31" },
+    { "id": "flowerbed-n1", "type": "flowerbed", "position": [-7.0, 48.0], "rotation": 90, "lift": 3.16, "size": [3.5, 1.1, 0.4], "accent": "#d94350" },
+    { "id": "flowerbed-n2", "type": "flowerbed", "position": [7.0, 48.0], "rotation": 90, "lift": 3.16, "size": [3.5, 1.1, 0.4], "accent": "#d94350" },
+    { "id": "lamp-n1", "type": "streetlamp", "position": [-12.5, 25.0], "rotation": 0, "lift": 3.15, "size": [0.45, 0.45, 3.4], "surface": "iron:#26292c" },
+    { "id": "lamp-n2", "type": "streetlamp", "position": [12.5, 25.0], "rotation": 0, "lift": 3.15, "size": [0.45, 0.45, 3.4], "surface": "iron:#26292c" },
+    { "id": "lamp-s1", "type": "streetlamp", "position": [-13.5, -24.5], "rotation": 0, "size": [0.45, 0.45, 3.4], "surface": "iron:#26292c" },
+    { "id": "lamp-s2", "type": "streetlamp", "position": [13.5, -24.5], "rotation": 0, "size": [0.45, 0.45, 3.4], "surface": "iron:#26292c" },
+
+    {
+      "id": "eh-col-ne",
+      "type": "custom",
+      "name": "Entrance Hall Marble Column (NE)",
+      "floor": "state",
+      "position": [2.45, 2.25],
+      "rotation": 0,
+      "parts": [
+        { "name": "col-shaft", "shape": "cylinder", "size": [0.44, 0.44, 4.5], "at": [0, 0, 0.16], "top": 0.9, "surface": "marble:#f0ece4" },
+        { "name": "col-base", "shape": "box", "size": [0.58, 0.58, 0.16], "at": [0, 0, 0], "surface": "marble:#e8e3d8" },
+        { "name": "col-cap", "shape": "box", "size": [0.6, 0.6, 0.22], "at": [0, 0, 4.66], "surface": "marble:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "eh-col-nw",
+      "type": "custom",
+      "name": "Entrance Hall Marble Column (NW)",
+      "floor": "state",
+      "position": [-2.45, 2.25],
+      "rotation": 0,
+      "parts": [
+        { "name": "col-shaft", "shape": "cylinder", "size": [0.44, 0.44, 4.5], "at": [0, 0, 0.16], "top": 0.9, "surface": "marble:#f0ece4" },
+        { "name": "col-base", "shape": "box", "size": [0.58, 0.58, 0.16], "at": [0, 0, 0], "surface": "marble:#e8e3d8" },
+        { "name": "col-cap", "shape": "box", "size": [0.6, 0.6, 0.22], "at": [0, 0, 4.66], "surface": "marble:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "eh-col-se",
+      "type": "custom",
+      "name": "Cross Hall Marble Column (SE)",
+      "floor": "state",
+      "position": [2.45, 1.15],
+      "rotation": 0,
+      "parts": [
+        { "name": "col-shaft", "shape": "cylinder", "size": [0.44, 0.44, 4.5], "at": [0, 0, 0.16], "top": 0.9, "surface": "marble:#f0ece4" },
+        { "name": "col-base", "shape": "box", "size": [0.58, 0.58, 0.16], "at": [0, 0, 0], "surface": "marble:#e8e3d8" },
+        { "name": "col-cap", "shape": "box", "size": [0.6, 0.6, 0.22], "at": [0, 0, 4.66], "surface": "marble:#f4f0e8" }
+      ]
+    },
+    {
+      "id": "eh-col-sw",
+      "type": "custom",
+      "name": "Cross Hall Marble Column (SW)",
+      "floor": "state",
+      "position": [-2.45, 1.15],
+      "rotation": 0,
+      "parts": [
+        { "name": "col-shaft", "shape": "cylinder", "size": [0.44, 0.44, 4.5], "at": [0, 0, 0.16], "top": 0.9, "surface": "marble:#f0ece4" },
+        { "name": "col-base", "shape": "box", "size": [0.58, 0.58, 0.16], "at": [0, 0, 0], "surface": "marble:#e8e3d8" },
+        { "name": "col-cap", "shape": "box", "size": [0.6, 0.6, 0.22], "at": [0, 0, 4.66], "surface": "marble:#f4f0e8" }
+      ]
+    },
+    { "id": "eh-rug", "type": "rug", "name": "Entrance Hall Crimson Runner", "floor": "state", "position": [0, 7.2], "rotation": 0, "size": [3.6, 8.6, 0.02], "surface": "velvet:#8c1d28", "accent": "#d4af52" },
+    {
+      "id": "eh-lantern",
+      "type": "custom",
+      "name": "Entrance Hall Chandelier",
+      "floor": "state",
+      "position": [0, 7.2],
+      "rotation": 0,
+      "lift": 3.4,
+      "parts": [
+        { "name": "rod", "shape": "cylinder", "size": [0.06, 0.06, 1.6], "at": [0, 0, 0.7], "surface": "gold:#c9a34a" },
+        { "name": "ring", "shape": "tube", "path": [[0.7, 0, 0.5], [0, 0.7, 0.5], [-0.7, 0, 0.5], [0, -0.7, 0.5]], "closed": true, "thick": 0.08, "surface": "gold:#c9a34a" },
+        { "name": "globe", "shape": "sphere", "size": [0.85, 0.85, 0.95], "at": [0, 0, 0.0], "surface": "#fff4d6", "glow": true }
+      ]
+    },
+    { "id": "eh-console-e", "type": "dresser", "name": "East Marble Console", "floor": "state", "position": [5.95, 9.8], "rotation": 270, "size": [2.0, 0.65, 0.92], "surface": "marble:#ebe6dc", "accent": "gold:#c9a34a" },
+    { "id": "eh-console-w", "type": "dresser", "name": "West Marble Console", "floor": "state", "position": [-5.95, 9.8], "rotation": 90, "size": [2.0, 0.65, 0.92], "surface": "marble:#ebe6dc", "accent": "gold:#c9a34a" },
+    { "id": "eh-portrait-e", "type": "picture", "name": "Presidential Portrait", "floor": "state", "position": [6.4, 9.8], "rotation": 270, "size": [1.2, 0.06, 1.7], "lift": 1.65, "surface": "gold:#c49b3c", "accent": "#3e4959" },
+    { "id": "eh-portrait-w", "type": "picture", "name": "Presidential Portrait", "floor": "state", "position": [-6.4, 9.8], "rotation": 90, "size": [1.2, 0.06, 1.7], "lift": 1.65, "surface": "gold:#c49b3c", "accent": "#4d3e36" },
+    { "id": "eh-armchair-e", "type": "armchair", "floor": "state", "position": [5.6, 5.2], "rotation": 270, "size": [0.85, 0.85, 0.94], "surface": "velvet:#8c1d28", "accent": "gold:#cfa848" },
+    { "id": "eh-armchair-w", "type": "armchair", "floor": "state", "position": [-5.6, 8.2], "rotation": 90, "size": [0.85, 0.85, 0.94], "surface": "velvet:#8c1d28", "accent": "gold:#cfa848" },
+    { "id": "eh-plant-ne", "type": "plant", "floor": "state", "position": [5.6, 11.7], "rotation": 0, "size": [0.85, 0.85, 1.6], "accent": "marble:#e8e3d9" },
+    { "id": "eh-plant-nw", "type": "plant", "floor": "state", "position": [-5.6, 11.7], "rotation": 0, "size": [0.85, 0.85, 1.6], "accent": "marble:#e8e3d9" },
+
+    { "id": "ch-runner", "type": "rug", "name": "Cross Hall Red Carpet", "floor": "state", "position": [0, -1.2], "rotation": 0, "size": [25.6, 3.2, 0.02], "surface": "velvet:#8f1e29", "accent": "#d4af52" },
+    {
+      "id": "ch-steinway",
+      "type": "custom",
+      "name": "White House Steinway Grand Piano",
+      "floor": "state",
+      "position": [7.8, 0.2],
+      "rotation": 270,
+      "parts": [
+        { "name": "body", "shape": "outline", "flat": true, "smooth": true, "outline": [[-0.82, -0.95], [0.82, -0.95], [0.82, 0.15], [0.42, 0.95], [-0.15, 1.25], [-0.75, 1.0], [-0.82, 0.25]], "thick": 0.34, "at": [0, 0, 0.72], "surface": "wood:#6e3a1e" },
+        { "name": "lid", "shape": "outline", "flat": true, "smooth": true, "outline": [[-0.82, -0.95], [0.82, -0.95], [0.82, 0.15], [0.42, 0.95], [-0.15, 1.25], [-0.75, 1.0], [-0.82, 0.25]], "thick": 0.04, "at": [0, 0, 1.06], "surface": "wood:#592d16" },
+        { "name": "gold-band", "shape": "box", "size": [1.66, 0.06, 0.06], "at": [0, -0.96, 0.86], "surface": "gold:#d6b24c" },
+        { "name": "keyboard-bed", "shape": "box", "size": [1.56, 0.32, 0.12], "at": [0, -1.06, 0.72], "surface": "wood:#6e3a1e" },
+        { "name": "keys", "shape": "box", "size": [1.38, 0.18, 0.03], "at": [0, -1.08, 0.84], "surface": "#faf8f2" },
+        { "name": "eagle-leg-1", "shape": "turned", "size": [0.22, 0.22, 0.72], "at": [0.64, -0.78, 0], "profile": [[0.8, 0], [0.5, 0.25], [0.95, 0.65], [0.65, 1.0]], "surface": "gold:#d6b24c" },
+        { "name": "eagle-leg-2", "shape": "turned", "size": [0.22, 0.22, 0.72], "at": [-0.64, -0.78, 0], "profile": [[0.8, 0], [0.5, 0.25], [0.95, 0.65], [0.65, 1.0]], "surface": "gold:#d6b24c" },
+        { "name": "eagle-leg-3", "shape": "turned", "size": [0.24, 0.24, 0.72], "at": [-0.18, 0.92, 0], "profile": [[0.8, 0], [0.5, 0.25], [0.95, 0.65], [0.65, 1.0]], "surface": "gold:#d6b24c" },
+        { "name": "pedal-lyre", "shape": "box", "size": [0.28, 0.08, 0.68], "at": [0, -0.62, 0.05], "surface": "gold:#d6b24c" },
+        { "name": "bench-seat", "shape": "box", "size": [0.9, 0.4, 0.08], "at": [0, -1.55, 0.44], "round": 0.02, "surface": "velvet:#8c1d28" },
+        { "name": "bench-legs", "shape": "box", "size": [0.06, 0.06, 0.44], "at": [0.38, -1.55, 0], "mirror": "x", "surface": "gold:#c9a34a" }
+      ]
+    },
+    {
+      "id": "ch-chand-c",
+      "type": "custom",
+      "name": "Cross Hall Center Chandelier",
+      "floor": "state",
+      "position": [0, -1.2],
+      "rotation": 0,
+      "lift": 3.7,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.05, 0.05, 1.3], "at": [0, 0, 0.7], "surface": "gold:#cfa848" },
+        { "name": "tier1", "shape": "cylinder", "size": [1.35, 1.35, 0.28], "at": [0, 0, 0.35], "surface": "#fff5dc", "glow": true },
+        { "name": "tier2", "shape": "cylinder", "size": [0.85, 0.85, 0.35], "at": [0, 0, 0.0], "surface": "#f4f7fc", "glow": true },
+        { "name": "ring", "shape": "tube", "path": [[0.72, 0, 0.48], [0, 0.72, 0.48], [-0.72, 0, 0.48], [0, -0.72, 0.48]], "closed": true, "thick": 0.07, "surface": "gold:#cfa848" }
+      ]
+    },
+    {
+      "id": "ch-chand-e",
+      "type": "custom",
+      "name": "Cross Hall East Chandelier",
+      "floor": "state",
+      "position": [9.5, -1.2],
+      "rotation": 0,
+      "lift": 3.7,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.05, 0.05, 1.3], "at": [0, 0, 0.7], "surface": "gold:#cfa848" },
+        { "name": "tier1", "shape": "cylinder", "size": [1.25, 1.25, 0.28], "at": [0, 0, 0.35], "surface": "#fff5dc", "glow": true },
+        { "name": "tier2", "shape": "cylinder", "size": [0.75, 0.75, 0.32], "at": [0, 0, 0.0], "surface": "#f4f7fc", "glow": true }
+      ]
+    },
+    {
+      "id": "ch-chand-w",
+      "type": "custom",
+      "name": "Cross Hall West Chandelier",
+      "floor": "state",
+      "position": [-9.5, -1.2],
+      "rotation": 0,
+      "lift": 3.7,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.05, 0.05, 1.3], "at": [0, 0, 0.7], "surface": "gold:#cfa848" },
+        { "name": "tier1", "shape": "cylinder", "size": [1.25, 1.25, 0.28], "at": [0, 0, 0.35], "surface": "#fff5dc", "glow": true },
+        { "name": "tier2", "shape": "cylinder", "size": [0.75, 0.75, 0.32], "at": [0, 0, 0.0], "surface": "#f4f7fc", "glow": true }
+      ]
+    },
+    { "id": "ch-console-sw", "type": "dresser", "floor": "state", "position": [-6.8, -3.55], "rotation": 180, "size": [1.6, 0.55, 0.88], "surface": "marble:#e9e4da", "accent": "gold:#c9a34a" },
+    { "id": "ch-console-se", "type": "dresser", "floor": "state", "position": [12.4, -3.55], "rotation": 180, "size": [1.6, 0.55, 0.88], "surface": "marble:#e9e4da", "accent": "gold:#c9a34a" },
+    { "id": "ch-portrait-1", "type": "picture", "floor": "state", "position": [-6.8, -3.92], "rotation": 180, "size": [1.1, 0.06, 1.5], "lift": 1.65, "surface": "gold:#c49b3c", "accent": "#38475c" },
+    { "id": "ch-portrait-2", "type": "picture", "floor": "state", "position": [12.4, -3.92], "rotation": 180, "size": [1.1, 0.06, 1.5], "lift": 1.65, "surface": "gold:#c49b3c", "accent": "#4d3830" },
+
+    { "id": "grand-stairs", "type": "stairs", "name": "Grand Staircase", "floor": "state", "position": [-10.6, 6.2], "rotation": 0, "size": [2.8, 7.0, 5.95], "surface": "marble:#eee9df", "accent": "velvet:#8f1e29" },
+
+    {
+      "id": "er-chand-n",
+      "type": "custom",
+      "name": "East Room North Crystal Chandelier",
+      "floor": "state",
+      "position": [20.0, 7.2],
+      "rotation": 0,
+      "lift": 2.95,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.08, 0.08, 1.2], "at": [0, 0, 1.55], "surface": "gold:#d4af4c" },
+        { "name": "crown", "shape": "cone", "size": [1.4, 1.4, 0.5], "at": [0, 0, 1.2], "surface": "gold:#d4af4c" },
+        { "name": "crystal-t1", "shape": "cylinder", "size": [2.1, 2.1, 0.45], "at": [0, 0, 0.75], "surface": "#fff8e6", "glow": true },
+        { "name": "crystal-t2", "shape": "cylinder", "size": [1.55, 1.55, 0.5], "at": [0, 0, 0.25], "surface": "#f2f7ff", "glow": true },
+        { "name": "crystal-t3", "shape": "cone", "size": [1.0, 1.0, 0.5], "at": [0, 0, 0.25], "rotate": [180, 0, 0], "surface": "#eef4ff", "glow": true }
+      ]
+    },
+    {
+      "id": "er-chand-c",
+      "type": "custom",
+      "name": "East Room Center Crystal Chandelier",
+      "floor": "state",
+      "position": [20.0, 0.0],
+      "rotation": 0,
+      "lift": 2.95,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.08, 0.08, 1.2], "at": [0, 0, 1.55], "surface": "gold:#d4af4c" },
+        { "name": "crown", "shape": "cone", "size": [1.4, 1.4, 0.5], "at": [0, 0, 1.2], "surface": "gold:#d4af4c" },
+        { "name": "crystal-t1", "shape": "cylinder", "size": [2.1, 2.1, 0.45], "at": [0, 0, 0.75], "surface": "#fff8e6", "glow": true },
+        { "name": "crystal-t2", "shape": "cylinder", "size": [1.55, 1.55, 0.5], "at": [0, 0, 0.25], "surface": "#f2f7ff", "glow": true },
+        { "name": "crystal-t3", "shape": "cone", "size": [1.0, 1.0, 0.5], "at": [0, 0, 0.25], "rotate": [180, 0, 0], "surface": "#eef4ff", "glow": true }
+      ]
+    },
+    {
+      "id": "er-chand-s",
+      "type": "custom",
+      "name": "East Room South Crystal Chandelier",
+      "floor": "state",
+      "position": [20.0, -7.2],
+      "rotation": 0,
+      "lift": 2.95,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.08, 0.08, 1.2], "at": [0, 0, 1.55], "surface": "gold:#d4af4c" },
+        { "name": "crown", "shape": "cone", "size": [1.4, 1.4, 0.5], "at": [0, 0, 1.2], "surface": "gold:#d4af4c" },
+        { "name": "crystal-t1", "shape": "cylinder", "size": [2.1, 2.1, 0.45], "at": [0, 0, 0.75], "surface": "#fff8e6", "glow": true },
+        { "name": "crystal-t2", "shape": "cylinder", "size": [1.55, 1.55, 0.5], "at": [0, 0, 0.25], "surface": "#f2f7ff", "glow": true },
+        { "name": "crystal-t3", "shape": "cone", "size": [1.0, 1.0, 0.5], "at": [0, 0, 0.25], "rotate": [180, 0, 0], "surface": "#eef4ff", "glow": true }
+      ]
+    },
+    { "id": "er-fireplace-ne", "type": "fireplace", "name": "East Room North Marble Fireplace", "floor": "state", "position": [24.72, 6.6], "rotation": 270, "size": [1.9, 0.68, 1.65], "surface": "marble:#824542" },
+    { "id": "er-fireplace-se", "type": "fireplace", "name": "East Room South Marble Fireplace", "floor": "state", "position": [24.72, -6.6], "rotation": 270, "size": [1.9, 0.68, 1.65], "surface": "marble:#824542" },
+    { "id": "er-mirror-ne", "type": "mirror", "floor": "state", "position": [25.05, 6.6], "rotation": 270, "size": [1.4, 0.06, 2.1], "lift": 1.85, "surface": "gold:#d1aa47" },
+    { "id": "er-mirror-se", "type": "mirror", "floor": "state", "position": [25.05, -6.6], "rotation": 270, "size": [1.4, 0.06, 2.1], "lift": 1.85, "surface": "gold:#d1aa47" },
+    { "id": "er-washington", "type": "picture", "name": "Portrait of George Washington (Gilbert Stuart)", "floor": "state", "position": [14.78, 3.4], "rotation": 90, "size": [1.75, 0.08, 2.55], "lift": 1.45, "surface": "gold:#d4ad42", "accent": "#322b28" },
+    { "id": "er-martha", "type": "picture", "name": "Portrait of Martha Washington", "floor": "state", "position": [14.78, -5.8], "rotation": 90, "size": [1.75, 0.08, 2.55], "lift": 1.45, "surface": "gold:#d4ad42", "accent": "#473c36" },
+    { "id": "er-bench-1", "type": "sofa", "name": "East Room Gilt Settee", "floor": "state", "position": [15.55, 9.8], "rotation": 90, "size": [2.4, 0.9, 0.95], "surface": "gold:#d9be75", "accent": "#f2e5bd" },
+    { "id": "er-bench-2", "type": "sofa", "name": "East Room Gilt Settee", "floor": "state", "position": [15.55, 3.4], "rotation": 90, "size": [2.4, 0.9, 0.95], "surface": "gold:#d9be75", "accent": "#f2e5bd" },
+    { "id": "er-bench-3", "type": "sofa", "name": "East Room Gilt Settee", "floor": "state", "position": [15.55, -5.8], "rotation": 90, "size": [2.4, 0.9, 0.95], "surface": "gold:#d9be75", "accent": "#f2e5bd" },
+    { "id": "er-console-n", "type": "dresser", "floor": "state", "position": [19.8, 11.95], "rotation": 0, "size": [2.4, 0.68, 0.92], "surface": "marble:#f0ece2", "accent": "gold:#cfa848" },
+    { "id": "er-console-s", "type": "dresser", "floor": "state", "position": [19.8, -11.95], "rotation": 180, "size": [2.4, 0.68, 0.92], "surface": "marble:#f0ece2", "accent": "gold:#cfa848" },
+    { "id": "er-armchair-1", "type": "armchair", "floor": "state", "position": [23.6, 2.2], "rotation": 270, "size": [0.9, 0.9, 0.95], "surface": "gold:#d6b96c", "accent": "#f2e5bd" },
+    { "id": "er-armchair-2", "type": "armchair", "floor": "state", "position": [23.6, -2.2], "rotation": 270, "size": [0.9, 0.9, 0.95], "surface": "gold:#d6b96c", "accent": "#f2e5bd" },
+    { "id": "er-plant-1", "type": "plant", "floor": "state", "position": [23.8, 11.4], "rotation": 0, "size": [1.0, 1.0, 1.9], "accent": "gold:#c9a34a" },
+    { "id": "er-plant-2", "type": "plant", "floor": "state", "position": [23.8, -11.4], "rotation": 0, "size": [1.0, 1.0, 1.9], "accent": "gold:#c9a34a" },
+
+    { "id": "gr-rug", "type": "rug", "name": "Green Room Aubusson Rug", "floor": "state", "position": [9.85, -8.4], "rotation": 0, "size": [6.4, 5.4, 0.02], "surface": "fabric:#d8d1be", "accent": "#3b6e4c" },
+    {
+      "id": "gr-chandelier",
+      "type": "custom",
+      "name": "Green Room Crystal Chandelier",
+      "floor": "state",
+      "position": [9.85, -8.4],
+      "rotation": 0,
+      "lift": 3.45,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.05, 0.05, 1.4], "at": [0, 0, 0.85], "surface": "gold:#cfa848" },
+        { "name": "tier1", "shape": "cylinder", "size": [1.35, 1.35, 0.35], "at": [0, 0, 0.45], "surface": "#fff6df", "glow": true },
+        { "name": "tier2", "shape": "cone", "size": [0.85, 0.85, 0.45], "at": [0, 0, 0.45], "rotate": [180, 0, 0], "surface": "#eef4ff", "glow": true }
+      ]
+    },
+    { "id": "gr-fireplace", "type": "fireplace", "name": "Green Room White Marble Fireplace", "floor": "state", "position": [14.1, -6.5], "rotation": 270, "size": [1.75, 0.62, 1.45], "surface": "marble:#f2eee6" },
+    { "id": "gr-mirror", "type": "mirror", "name": "Federal Gilt Mirror", "floor": "state", "position": [14.4, -6.5], "rotation": 270, "size": [1.25, 0.06, 1.65], "lift": 1.65, "surface": "gold:#d4ad42" },
+    { "id": "gr-sofa-n", "type": "sofa", "name": "Duncan Phyfe Sofa", "floor": "state", "position": [12.1, -5.0], "rotation": 0, "size": [2.2, 0.9, 0.92], "surface": "stripes:#3b6e4c", "accent": "#d4b464" },
+    { "id": "gr-sofa-w", "type": "sofa", "name": "Federal Settee", "floor": "state", "position": [6.0, -6.3], "rotation": 90, "size": [2.1, 0.88, 0.92], "surface": "fabric:#c9b47a", "accent": "#3b6e4c" },
+    { "id": "gr-table", "type": "coffeetable", "name": "Federal Mahogany Tea Table", "floor": "state", "position": [9.85, -7.2], "rotation": 0, "size": [1.45, 0.85, 0.52], "surface": "wood:#63351f" },
+    { "id": "gr-armchair-1", "type": "armchair", "floor": "state", "position": [11.6, -7.4], "rotation": 270, "size": [0.88, 0.88, 0.92], "surface": "velvet:#457a56", "accent": "#d4b464" },
+    { "id": "gr-armchair-2", "type": "armchair", "floor": "state", "position": [8.0, -7.4], "rotation": 90, "size": [0.88, 0.88, 0.92], "surface": "velvet:#457a56", "accent": "#d4b464" },
+    { "id": "gr-pier-table", "type": "dresser", "name": "South Pier Table", "floor": "state", "position": [11.0, -11.9], "rotation": 180, "size": [1.45, 0.58, 0.88], "surface": "wood:#5c301b", "accent": "gold:#cfa848" },
+    { "id": "gr-portrait-w", "type": "picture", "name": "Portrait of Thomas Jefferson", "floor": "state", "position": [5.28, -6.3], "rotation": 90, "size": [1.1, 0.06, 1.4], "lift": 1.65, "surface": "gold:#c9a34a", "accent": "#364538" },
+
+    { "id": "br-rug", "type": "rug", "name": "Blue Room Empire Medallion Carpet", "floor": "state", "position": [0, -10.2], "rotation": 0, "size": [5.8, 7.0, 0.02], "surface": "fabric:#2c4a78", "accent": "#d8c38a" },
+    {
+      "id": "br-chandelier",
+      "type": "custom",
+      "name": "Blue Room French Empire Chandelier",
+      "floor": "state",
+      "position": [0, -10.0],
+      "rotation": 0,
+      "lift": 3.35,
+      "parts": [
+        { "name": "rod", "shape": "cylinder", "size": [0.06, 0.06, 1.4], "at": [0, 0, 0.95], "surface": "gold:#d6b24c" },
+        { "name": "ring-top", "shape": "tube", "path": [[0.85, 0, 0.65], [0, 0.85, 0.65], [-0.85, 0, 0.65], [0, -0.85, 0.65]], "closed": true, "thick": 0.09, "surface": "gold:#d6b24c" },
+        { "name": "crystal-basket", "shape": "cylinder", "size": [1.5, 1.5, 0.4], "at": [0, 0, 0.4], "surface": "#fff6de", "glow": true },
+        { "name": "crystal-drop", "shape": "cone", "size": [1.1, 1.1, 0.55], "at": [0, 0, 0.4], "rotate": [180, 0, 0], "surface": "#eef5ff", "glow": true }
+      ]
+    },
+    {
+      "id": "br-gueridon",
+      "type": "custom",
+      "name": "Blue Room Empire Center Table",
+      "floor": "state",
+      "position": [0, -11.9],
+      "rotation": 0,
+      "parts": [
+        { "name": "plinth", "shape": "cylinder", "size": [0.95, 0.95, 0.1], "at": [0, 0, 0], "surface": "gold:#cfa848" },
+        { "name": "pedestal", "shape": "turned", "size": [0.42, 0.42, 0.68], "at": [0, 0, 0.1], "profile": [[0.9, 0], [0.55, 0.3], [0.75, 0.65], [0.5, 0.85], [0.85, 1.0]], "surface": "gold:#d4af4c" },
+        { "name": "top", "shape": "cylinder", "size": [1.35, 1.35, 0.07], "at": [0, 0, 0.78], "surface": "marble:#f2eee6" },
+        { "name": "rim", "shape": "tube", "path": [[0.68, 0, 0.81], [0, 0.68, 0.81], [-0.68, 0, 0.81], [0, -0.68, 0.81]], "closed": true, "thick": 0.04, "surface": "gold:#d6b24c" },
+        { "name": "vase", "shape": "turned", "size": [0.28, 0.28, 0.42], "at": [0, 0, 0.85], "profile": [[0.6, 0], [0.4, 0.25], [1.0, 0.6], [0.65, 0.85], [0.85, 1.0]], "surface": "gold:#d4af4c" },
+        { "name": "flowers", "shape": "sphere", "size": [0.48, 0.48, 0.38], "at": [0, 0, 1.2], "surface": "#f4efe4" }
+      ]
+    },
+    { "id": "br-fireplace", "type": "fireplace", "name": "Blue Room White Marble Fireplace", "floor": "state", "position": [2.75, -5.5], "rotation": 320, "size": [1.65, 0.58, 1.45], "surface": "marble:#f5f2eb" },
+    { "id": "br-chair-1", "type": "armchair", "name": "Bellange Empire Chair", "floor": "state", "position": [-3.6, -7.2], "rotation": 50, "size": [0.86, 0.86, 0.96], "surface": "velvet:#254373", "accent": "gold:#d4af4c" },
+    { "id": "br-chair-2", "type": "armchair", "name": "Bellange Empire Chair", "floor": "state", "position": [3.6, -7.2], "rotation": 310, "size": [0.86, 0.86, 0.96], "surface": "velvet:#254373", "accent": "gold:#d4af4c" },
+    { "id": "br-chair-3", "type": "armchair", "name": "Bellange Empire Chair", "floor": "state", "position": [-3.5, -12.3], "rotation": 135, "size": [0.86, 0.86, 0.96], "surface": "velvet:#254373", "accent": "gold:#d4af4c" },
+    { "id": "br-chair-4", "type": "armchair", "name": "Bellange Empire Chair", "floor": "state", "position": [3.5, -12.3], "rotation": 225, "size": [0.86, 0.86, 0.96], "surface": "velvet:#254373", "accent": "gold:#d4af4c" },
+    { "id": "br-sofa-nw", "type": "sofa", "name": "Bellange Empire Sofa", "floor": "state", "position": [-2.55, -5.75], "rotation": 40, "size": [1.95, 0.84, 0.95], "surface": "velvet:#254373", "accent": "gold:#d4af4c" },
+
+    { "id": "rr-rug", "type": "rug", "name": "Red Room Empire Carpet", "floor": "state", "position": [-9.85, -8.4], "rotation": 0, "size": [6.4, 5.4, 0.02], "surface": "fabric:#dfd3be", "accent": "#8f2230" },
+    {
+      "id": "rr-chandelier",
+      "type": "custom",
+      "name": "Red Room French Empire Chandelier",
+      "floor": "state",
+      "position": [-9.85, -8.4],
+      "rotation": 0,
+      "lift": 3.45,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.05, 0.05, 1.4], "at": [0, 0, 0.85], "surface": "gold:#cfa848" },
+        { "name": "tier1", "shape": "cylinder", "size": [1.35, 1.35, 0.35], "at": [0, 0, 0.45], "surface": "#fff5dc", "glow": true },
+        { "name": "tier2", "shape": "cone", "size": [0.85, 0.85, 0.45], "at": [0, 0, 0.45], "rotate": [180, 0, 0], "surface": "#eef4ff", "glow": true }
+      ]
+    },
+    { "id": "rr-fireplace", "type": "fireplace", "name": "Red Room White Marble Fireplace", "floor": "state", "position": [-14.1, -6.5], "rotation": 90, "size": [1.75, 0.62, 1.45], "surface": "marble:#f2eee6" },
+    { "id": "rr-portrait", "type": "picture", "name": "Portrait of Dolley Madison", "floor": "state", "position": [-14.4, -6.5], "rotation": 90, "size": [1.15, 0.06, 1.55], "lift": 1.65, "surface": "gold:#d4ad42", "accent": "#4d3538" },
+    { "id": "rr-sofa-n", "type": "sofa", "name": "Empire Crimson Sofa", "floor": "state", "position": [-12.1, -5.0], "rotation": 0, "size": [2.2, 0.9, 0.92], "surface": "velvet:#942130", "accent": "#d6b45e" },
+    { "id": "rr-sofa-e", "type": "sofa", "name": "Empire Recamier Sofa", "floor": "state", "position": [-6.0, -6.3], "rotation": 270, "size": [2.1, 0.88, 0.92], "surface": "velvet:#942130", "accent": "#d6b45e" },
+    { "id": "rr-table", "type": "roundtable", "name": "Red Room Gueridon Table", "floor": "state", "position": [-9.85, -7.2], "rotation": 0, "size": [1.15, 1.15, 0.76], "surface": "wood:#592a1a" },
+    { "id": "rr-armchair-1", "type": "armchair", "floor": "state", "position": [-11.5, -7.4], "rotation": 90, "size": [0.88, 0.88, 0.92], "surface": "velvet:#9c2635", "accent": "gold:#d4af4c" },
+    { "id": "rr-armchair-2", "type": "armchair", "floor": "state", "position": [-8.1, -7.4], "rotation": 270, "size": [0.88, 0.88, 0.92], "surface": "velvet:#9c2635", "accent": "gold:#d4af4c" },
+    { "id": "rr-secretary", "type": "shelf", "name": "Empire Secretary Bookcase", "floor": "state", "position": [-11.0, -12.0], "rotation": 180, "size": [1.35, 0.55, 2.35], "surface": "wood:#542718" },
+
+    { "id": "sd-rug", "type": "rug", "name": "State Dining Room Carpet", "floor": "state", "position": [-19.8, -5.2], "rotation": 0, "size": [6.8, 11.4, 0.02], "surface": "fabric:#ddd2bc", "accent": "#a68549" },
+    {
+      "id": "sd-banquet-table",
+      "type": "custom",
+      "name": "State Dining Room Banquet Table",
+      "floor": "state",
+      "position": [-19.8, -5.2],
+      "rotation": 0,
+      "parts": [
+        { "name": "top", "shape": "box", "size": [2.35, 8.6, 0.08], "at": [0, 0, 0.74], "round": 0.03, "surface": "wood:#542817" },
+        { "name": "apron", "shape": "box", "size": [2.05, 8.2, 0.14], "at": [0, 0, 0.62], "surface": "wood:#4a2213" },
+        { "name": "ped-n", "shape": "turned", "size": [0.65, 0.65, 0.68], "at": [0, 2.9, 0], "profile": [[1.0, 0], [0.45, 0.25], [0.6, 0.65], [0.85, 1.0]], "surface": "wood:#4a2213" },
+        { "name": "ped-c", "shape": "turned", "size": [0.65, 0.65, 0.68], "at": [0, 0.0, 0], "profile": [[1.0, 0], [0.45, 0.25], [0.6, 0.65], [0.85, 1.0]], "surface": "wood:#4a2213" },
+        { "name": "ped-s", "shape": "turned", "size": [0.65, 0.65, 0.68], "at": [0, -2.9, 0], "profile": [[1.0, 0], [0.45, 0.25], [0.6, 0.65], [0.85, 1.0]], "surface": "wood:#4a2213" },
+        { "name": "plateau", "shape": "box", "size": [0.75, 5.4, 0.05], "at": [0, 0, 0.82], "round": 0.02, "surface": "gold:#d6b24c" },
+        { "name": "candelabra-n", "shape": "turned", "size": [0.35, 0.35, 0.58], "at": [0, 2.1, 0.87], "profile": [[0.8, 0], [0.35, 0.3], [0.3, 0.7], [1.0, 1.0]], "surface": "gold:#d6b24c" },
+        { "name": "candelabra-s", "shape": "turned", "size": [0.35, 0.35, 0.58], "at": [0, -2.1, 0.87], "profile": [[0.8, 0], [0.35, 0.3], [0.3, 0.7], [1.0, 1.0]], "surface": "gold:#d6b24c" },
+        { "name": "floral-center", "shape": "sphere", "size": [0.68, 0.95, 0.45], "at": [0, 0, 0.95], "surface": "#f3e8d2" },
+        { "name": "plate-1", "shape": "cylinder", "size": [0.3, 0.3, 0.02], "at": [0.82, 3.2, 0.82], "mirror": "xy", "surface": "#faf7f0" },
+        { "name": "plate-2", "shape": "cylinder", "size": [0.3, 0.3, 0.02], "at": [0.82, 2.1, 0.82], "mirror": "xy", "surface": "#faf7f0" },
+        { "name": "plate-3", "shape": "cylinder", "size": [0.3, 0.3, 0.02], "at": [0.82, 1.05, 0.82], "mirror": "xy", "surface": "#faf7f0" },
+        { "name": "plate-4", "shape": "cylinder", "size": [0.3, 0.3, 0.02], "at": [0.82, 0.0, 0.82], "mirror": "x", "surface": "#faf7f0" }
+      ]
+    },
+    { "id": "sd-chair-e1", "type": "chair", "floor": "state", "position": [-18.25, -2.0], "rotation": 270, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-e2", "type": "chair", "floor": "state", "position": [-18.25, -3.1], "rotation": 270, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-e3", "type": "chair", "floor": "state", "position": [-18.25, -4.15], "rotation": 270, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-e4", "type": "chair", "floor": "state", "position": [-18.25, -5.2], "rotation": 270, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-e5", "type": "chair", "floor": "state", "position": [-18.25, -6.25], "rotation": 270, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-e6", "type": "chair", "floor": "state", "position": [-18.25, -7.3], "rotation": 270, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-e7", "type": "chair", "floor": "state", "position": [-18.25, -8.4], "rotation": 270, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-w1", "type": "chair", "floor": "state", "position": [-21.35, -2.0], "rotation": 90, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-w2", "type": "chair", "floor": "state", "position": [-21.35, -3.1], "rotation": 90, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-w3", "type": "chair", "floor": "state", "position": [-21.35, -4.15], "rotation": 90, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-w4", "type": "chair", "floor": "state", "position": [-21.35, -5.2], "rotation": 90, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-w5", "type": "chair", "floor": "state", "position": [-21.35, -6.25], "rotation": 90, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-w6", "type": "chair", "floor": "state", "position": [-21.35, -7.3], "rotation": 90, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-w7", "type": "chair", "floor": "state", "position": [-21.35, -8.4], "rotation": 90, "size": [0.52, 0.54, 0.98], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-n", "type": "chair", "floor": "state", "position": [-19.8, -0.5], "rotation": 0, "size": [0.56, 0.56, 1.02], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    { "id": "sd-chair-s", "type": "chair", "floor": "state", "position": [-19.8, -9.9], "rotation": 180, "size": [0.56, 0.56, 1.02], "surface": "wood:#542817", "accent": "gold:#c9a653" },
+    {
+      "id": "sd-chand-n",
+      "type": "custom",
+      "name": "State Dining Room North Chandelier",
+      "floor": "state",
+      "position": [-19.8, -2.8],
+      "rotation": 0,
+      "lift": 3.45,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.06, 0.06, 1.3], "at": [0, 0, 0.95], "surface": "metal:#d0d4d8" },
+        { "name": "tier1", "shape": "cylinder", "size": [1.55, 1.55, 0.36], "at": [0, 0, 0.5], "surface": "#fff7e4", "glow": true },
+        { "name": "tier2", "shape": "cone", "size": [1.0, 1.0, 0.5], "at": [0, 0, 0.5], "rotate": [180, 0, 0], "surface": "#eef4ff", "glow": true }
+      ]
+    },
+    {
+      "id": "sd-chand-s",
+      "type": "custom",
+      "name": "State Dining Room South Chandelier",
+      "floor": "state",
+      "position": [-19.8, -7.6],
+      "rotation": 0,
+      "lift": 3.45,
+      "parts": [
+        { "name": "chain", "shape": "cylinder", "size": [0.06, 0.06, 1.3], "at": [0, 0, 0.95], "surface": "metal:#d0d4d8" },
+        { "name": "tier1", "shape": "cylinder", "size": [1.55, 1.55, 0.36], "at": [0, 0, 0.5], "surface": "#fff7e4", "glow": true },
+        { "name": "tier2", "shape": "cone", "size": [1.0, 1.0, 0.5], "at": [0, 0, 0.5], "rotate": [180, 0, 0], "surface": "#eef4ff", "glow": true }
+      ]
+    },
+    { "id": "sd-fireplace", "type": "fireplace", "name": "State Dining Room Marble Fireplace", "floor": "state", "position": [-24.68, -6.6], "rotation": 90, "size": [2.1, 0.72, 1.75], "surface": "marble:#f2eee6" },
+    { "id": "sd-lincoln", "type": "picture", "name": "Portrait of Abraham Lincoln (G.P.A. Healy)", "floor": "state", "position": [-25.0, -6.6], "rotation": 90, "size": [1.45, 0.08, 1.9], "lift": 1.95, "surface": "gold:#d4ad42", "accent": "#2d2824" },
+    { "id": "sd-sideboard-e", "type": "dresser", "name": "Eagle Console Sideboard", "floor": "state", "position": [-15.25, -6.2], "rotation": 270, "size": [2.2, 0.65, 0.94], "surface": "wood:#542817", "accent": "gold:#cfa848" },
+    { "id": "sd-sideboard-n", "type": "dresser", "name": "North Serving Console", "floor": "state", "position": [-16.6, 1.55], "rotation": 0, "size": [2.1, 0.62, 0.94], "surface": "wood:#542817", "accent": "gold:#cfa848" }
+  ]
+}

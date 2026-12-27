@@ -1,0 +1,505 @@
+{
+  "format": 1,
+  "task": "landmark",
+  "source": "White-House.house.json",
+  "files": {},
+  "facts": {
+    "name": "The White House · Executive Residence",
+    "livingArea": 4499.5,
+    "storeys": 4,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground Floor",
+        "elevation": 0.15,
+        "height": 3.35,
+        "area": 1241
+      },
+      {
+        "id": "state",
+        "name": "State Floor",
+        "elevation": 3.75,
+        "height": 5.5,
+        "area": 1197
+      },
+      {
+        "id": "second",
+        "name": "Second Floor",
+        "elevation": 9.5,
+        "height": 4.65,
+        "area": 1177.5
+      },
+      {
+        "id": "third",
+        "name": "Third Floor",
+        "elevation": 14.4,
+        "height": 2.85,
+        "area": 884
+      }
+    ],
+    "rooms": [
+      {
+        "id": "ground-interior",
+        "name": "Ground Floor",
+        "floor": "ground",
+        "area": 1241,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "blue",
+        "name": "Blue Room",
+        "floor": "state",
+        "area": 103.8,
+        "open": false,
+        "garage": false,
+        "things": 28,
+        "reachable": true
+      },
+      {
+        "id": "red",
+        "name": "Red Room",
+        "floor": "state",
+        "area": 67.8,
+        "open": false,
+        "garage": false,
+        "things": 26,
+        "reachable": true
+      },
+      {
+        "id": "red-gallery",
+        "name": "West Stair Hall",
+        "floor": "state",
+        "area": 63.1,
+        "open": false,
+        "garage": false,
+        "things": 15,
+        "reachable": true
+      },
+      {
+        "id": "green",
+        "name": "Green Room",
+        "floor": "state",
+        "area": 67.8,
+        "open": false,
+        "garage": false,
+        "things": 28,
+        "reachable": true
+      },
+      {
+        "id": "green-gallery",
+        "name": "Grand Stair Hall",
+        "floor": "state",
+        "area": 63.1,
+        "open": false,
+        "garage": false,
+        "things": 14,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "State Dining Room",
+        "floor": "state",
+        "area": 155.5,
+        "open": false,
+        "garage": false,
+        "things": 35,
+        "reachable": true
+      },
+      {
+        "id": "family",
+        "name": "Family Dining Room",
+        "floor": "state",
+        "area": 116.1,
+        "open": false,
+        "garage": false,
+        "things": 23,
+        "reachable": true
+      },
+      {
+        "id": "east",
+        "name": "East Room",
+        "floor": "state",
+        "area": 274.7,
+        "open": false,
+        "garage": false,
+        "things": 48,
+        "reachable": true
+      },
+      {
+        "id": "cross",
+        "name": "Cross Hall",
+        "floor": "state",
+        "area": 137.5,
+        "open": false,
+        "garage": false,
+        "things": 30,
+        "reachable": true
+      },
+      {
+        "id": "entrance",
+        "name": "Entrance Hall",
+        "floor": "state",
+        "area": 147.6,
+        "open": false,
+        "garage": false,
+        "things": 25,
+        "reachable": true
+      },
+      {
+        "id": "second-interior",
+        "name": "Second Floor",
+        "floor": "second",
+        "area": 1177.5,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "third-interior",
+        "name": "Third Floor",
+        "floor": "third",
+        "area": 884,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": false
+      }
+    ],
+    "footprint": [
+      51.2,
+      27.6
+    ],
+    "eaves": 17.3,
+    "things": {
+      "inside": 417,
+      "outside": 126,
+      "parts": 3663
+    },
+    "garden": 78,
+    "zones": 9,
+    "types": [
+      {
+        "name": "Chair",
+        "count": 44
+      },
+      {
+        "name": "Tree",
+        "count": 28
+      },
+      {
+        "name": "Shrub",
+        "count": 14
+      },
+      {
+        "name": "Fir tree",
+        "count": 6
+      },
+      {
+        "name": "Flower bed",
+        "count": 6
+      },
+      {
+        "name": "Round table",
+        "count": 6
+      },
+      {
+        "name": "Rug",
+        "count": 5
+      },
+      {
+        "name": "Armchair",
+        "count": 4
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 4
+      },
+      {
+        "name": "Sofa",
+        "count": 4
+      },
+      {
+        "name": "Mirror",
+        "count": 2
+      },
+      {
+        "name": "Winding stairs",
+        "count": 2
+      }
+    ],
+    "scene": {
+      "time": "day",
+      "season": "summer"
+    }
+  },
+  "film": {
+    "source": "Residence.film.yaml",
+    "seconds": 30,
+    "shots": 5,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [],
+    "indoors": 18.5,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground Floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "state",
+        "name": "State Floor",
+        "file": "floor-2.jpg"
+      },
+      {
+        "floor": "second",
+        "name": "Second Floor",
+        "file": "floor-3.jpg"
+      },
+      {
+        "floor": "third",
+        "name": "Third Floor",
+        "file": "floor-4.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "blue",
+        "name": "Blue Room",
+        "floor": "state",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "red",
+        "name": "Red Room",
+        "floor": "state",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "red-gallery",
+        "name": "West Stair Hall",
+        "floor": "state",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "green",
+        "name": "Green Room",
+        "floor": "state",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "North front",
+      "position": [
+        -41.58521262306964,
+        45.64571065629842,
+        -90.48012847911475
+      ],
+      "target": [
+        0,
+        8.432983851136253,
+        2.9217883229255666
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "South front",
+      "position": [
+        -41.58521262306967,
+        45.64571065629842,
+        96.32370512496587
+      ],
+      "target": [
+        0,
+        8.432983851136253,
+        2.9217883229255666
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground Floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "state",
+      "name": "State Floor",
+      "file": "plan-2.svg"
+    },
+    {
+      "floor": "second",
+      "name": "Second Floor",
+      "file": "plan-3.svg"
+    },
+    {
+      "floor": "third",
+      "name": "Third Floor",
+      "file": "plan-4.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "White-House.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": false,
+      "detail": "928 about 433 things (at most 109 of 543), most about sweep-234 (25), gallery-231 (25), sweep-235 (24), south-deck-228 (18): line 250: note: drapes-state-sash-53 (4.41 m high) covers part of the window state-sash-53 (sill 0.74 m), line 251: note: drapes-state-sash-54 (4.41 m high) covers part of the window state-sash-54 (sill 0.74 m), line 252: note: drapes-state-sash-56 (4.41 m high) covers part of the window state-sash-56 (sill 0.74 m), line 253: note: drapes-state-sash-57 (4.41 m high) covers part of the window state-sash-57 (sill 0.74 m), line 254: note: drapes-state-sash-60 (4.41 m high) covers part of the window state-sash-60 (sill 0.74 m), line 255: note: drapes-state-sash-63 (4.41 m high) covers part of the window state-sash-63 (sill 0.74 m) and 922 more"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "4 above the ground: Ground Floor 1241 m², State Floor 1197 m², Second Floor 1177.5 m², Third Floor 884 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "10 on floor \"State Floor\" (at least 7)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "272 things in 10 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "outer_measures",
+      "pass": true,
+      "detail": "51.2 × 27.6 m (really 51 × 26 m, 30 with the bow of the south front)"
+    },
+    {
+      "name": "height",
+      "pass": true,
+      "detail": "highest eaves 17.3 m above the ground (really 18 to 21 m)"
+    },
+    {
+      "name": "both_porticos",
+      "pass": true,
+      "detail": "8 columns on the north side, 6 on the south side"
+    },
+    {
+      "name": "state_floor_rooms",
+      "pass": true,
+      "detail": "all on floor \"State Floor\""
+    },
+    {
+      "name": "blue_room_oval",
+      "pass": true,
+      "detail": "an outline of 16 corners"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "78 things around the house (at least 5), 9 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "Residence.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "30 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "18.5 s in the house, 11.5 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [
+    "note: drapes-state-sash-53 (4.41 m high) covers part of the window state-sash-53 (sill 0.74 m)",
+    "note: drapes-state-sash-54 (4.41 m high) covers part of the window state-sash-54 (sill 0.74 m)",
+    "note: drapes-state-sash-56 (4.41 m high) covers part of the window state-sash-56 (sill 0.74 m)",
+    "note: drapes-state-sash-57 (4.41 m high) covers part of the window state-sash-57 (sill 0.74 m)",
+    "note: drapes-state-sash-60 (4.41 m high) covers part of the window state-sash-60 (sill 0.74 m)",
+    "note: drapes-state-sash-63 (4.41 m high) covers part of the window state-sash-63 (sill 0.74 m)",
+    "note: drapes-state-sash-66 (4.41 m high) covers part of the window state-sash-66 (sill 0.74 m)",
+    "note: drapes-state-sash-67 (4.41 m high) covers part of the window state-sash-67 (sill 0.74 m)",
+    "note: drapes-state-sash-69 (4.41 m high) covers part of the window state-sash-69 (sill 0.74 m)",
+    "note: drapes-state-sash-70 (4.41 m high) covers part of the window state-sash-70 (sill 0.74 m)",
+    "note: drapes-state-sash-72 (4.41 m high) covers part of the window state-sash-72 (sill 0.74 m)",
+    "note: drapes-state-sash-73 (4.41 m high) covers part of the window state-sash-73 (sill 0.74 m)",
+    "note: drapes-state-sash-74 (4.41 m high) covers part of the window state-sash-74 (sill 0.74 m)",
+    "note: drapes-state-sash-76 (4.41 m high) covers part of the window state-sash-76 (sill 0.74 m)",
+    "note: drapes-state-sash-77 (4.41 m high) covers part of the window state-sash-77 (sill 0.74 m)",
+    "note: drapes-state-sash-78 (4.41 m high) covers part of the window state-sash-78 (sill 0.74 m)",
+    "note: drapes-state-sash-80 (4.41 m high) covers part of the window state-sash-80 (sill 0.74 m)",
+    "note: drapes-state-sash-81 (4.41 m high) covers part of the window state-sash-81 (sill 0.74 m)",
+    "note: drapes-state-sash-82 (4.41 m high) covers part of the window state-sash-82 (sill 0.74 m)",
+    "note: drapes-state-sash-84 (4.41 m high) covers part of the window state-sash-84 (sill 0.74 m)",
+    "note: drapes-state-sash-86 (4.41 m high) covers part of the window state-sash-86 (sill 0.74 m)",
+    "note: drapes-state-sash-87 (4.41 m high) covers part of the window state-sash-87 (sill 0.74 m)",
+    "note: drapes-state-sash-89 (4.41 m high) covers part of the window state-sash-89 (sill 0.74 m)",
+    "note: drapes-state-sash-91 (4.41 m high) covers part of the window state-sash-91 (sill 0.74 m)",
+    "note: drapes-state-sash-92 (4.41 m high) covers part of the window state-sash-92 (sill 0.74 m)",
+    "note: drapes-state-sash-93 (4.41 m high) covers part of the window state-sash-93 (sill 0.74 m)",
+    "note: drapes-state-sash-95 (4.41 m high) covers part of the window state-sash-95 (sill 0.74 m)",
+    "note: drapes-state-sash-96 (4.41 m high) covers part of the window state-sash-96 (sill 0.74 m)",
+    "note: drapes-state-sash-97 (4.41 m high) covers part of the window state-sash-97 (sill 0.74 m)",
+    "note: drapes-state-sash-99 (4.41 m high) covers part of the window state-sash-99 (sill 0.74 m)",
+    "note: drapes-state-sash-100 (4.41 m high) covers part of the window state-sash-100 (sill 0.74 m)",
+    "note: drapes-state-sash-101 (4.41 m high) covers part of the window state-sash-101 (sill 0.74 m)",
+    "stoop is partly inside the wall ground-wall-32: move it 1.02 m or use place.against",
+    "stoop overlaps cornice-8: move one of them",
+    "stoop overlaps cornice-9: move one of them",
+    "stoop overlaps south-deck-228: move one of them",
+    "colors reaches 10.67 m, but the ceiling is at 2.85 m there: move it or make it lower",
+    "conifer-238 overlaps tree-261: move one of them",
+    "bush-250 overlaps bush-251: move one of them",
+    "bush-251 overlaps bush-252: move one of them",
+    "and 888 more"
+  ],
+  "filmWarnings": [
+    "Shot 4, 14 to 24.5 s, camera at [-9.38, -8.8, 5.36]: 3.7 m/s, calm would be up to 2 there: about 8.9 s more, or keys closer together"
+  ],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 77,
+    "minutes": 8.74,
+    "costUsd": null
+  },
+  "report": "I’ll read the Contexter house and film skills and their references first, then build the residence and check the exterior, State Floor, and camera route in rendered views.I’m using the remembered 168-foot width and the East Room’s roughly 80-by-37-foot dimensions to set the scale. I’ll raise the north approach so the entrance meets the State Floor while the south lawn exposes the Ground Floor. The curved walls and smaller room dimensions will be estimates.The State Floor layout is in place. The Blue Room’s curved walls meet the Red and Green Rooms, and the connecting doors line up for a continuous flight across the three parlors. I’ll build the south balcony, stairs, and interior details next.The first render showed two problems. The custom roof deck stayed visible in the State Floor cutaway, and the raised north lawn left the lower windows exposed. I’ll attach the roof details to their storeys and add a solid edge to the north terrace.The cutaway now shows the full State Floor. In the film’s first stills, a tree obscured the opening view and the entrance shot started against a blank surface. I’ll move the opening camera, clear the doorway, and add more of the formal woodwork and portraits visible at eye level.The new stills show the entrance, East Room, parlors, and dining room clearly. The camera checker still flags the lawn beneath the north porch, so I’ll cut the raised ground back beneath the steps and check again. The parlor flight runs faster than walking pace to fit all seven rooms into 30 seconds.Built both files in `/files/`.\n\n- [White-House.house.json]( /files/White-House.house.json) — Executive Residence, both porticos, four above-ground storeys, furnished State Floor, lawns, drives, trees and fountains.\n- [Residence.film.yaml](/files/Residence.film.yaml) — a 30-second flight around both façades and through all seven requested rooms.\n\nI used the 168-foot building width and approximately 80-by-37-foot East Room as scale references. North is correctly oriented.\n\nThe reconstruction is from memory. Smaller dimensions, curved walls, decorative details and furnishings are approximations. The other floors have plain interiors, and both wings are omitted.\n\nI inspected the exterior, State Floor and film stills. The film has no remaining camera collision warnings. Its faster interior flight is intentional. The house checker still flags overlaps involving custom architectural details and furnishings."
+}

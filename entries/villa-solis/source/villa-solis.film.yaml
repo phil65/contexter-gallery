@@ -1,0 +1,45 @@
+version: 1
+show: villa-solis.house.json
+size: [1920, 1080]
+in: 1
+out: 1.5
+
+shots:
+  # Shot 1: Sweeping autumn orbit around the garden and stone-spine facade
+  - keys:
+      - { focus: house, from: south-west, height: 4.5, distance: 19, lens: 32 }
+      - { orbit: 75, distance: 17, height: 3.5, seconds: 6, say: "Villa Solis — anchored by a fieldstone spine" }
+
+  # Shot 2: Enter through the south terrace glass door, glide across Living, Dining, and Foyer
+  - keys:
+      - { at: [2.85, -2.0, 1.55], look: [2.85, 5.7, 1.3], lens: 22 }
+      - { at: [2.85, -0.8, 1.55], look: [2.85, 5.7, 1.2], seconds: 1.4 }
+      - { at: [2.85, 0.9, 1.55], look: [3.2, 5.5, 1.2], seconds: 1.6, say: "Light-filled living pavilion" }
+      - { at: [4.6, 3.1, 1.55], look: [8.8, 3.2, 1.2], seconds: 2.4 }
+      - { at: [5.7, 3.1, 1.55], look: [9.1, 3.8, 1.2], seconds: 1.1 }
+      - { at: [7.4, 3.1, 1.55], look: [9.3, 5.4, 1.3], seconds: 1.5, say: "Flowing into the dining gallery" }
+      - { at: [8.8, 4.9, 1.55], look: [9.0, 8.6, 1.4], seconds: 2.3 }
+      - { at: [9.0, 7.2, 1.55], look: [9.2, 9.6, 1.5], seconds: 1.8, say: "The stone entrance & stair hall" }
+
+  # Shot 3: Upstairs from the gallery through the primary suite onto the roof terrace
+  - fade: 0.6
+    keys:
+      - { at: [11.4, 7.2, 4.95], look: [12.5, 2.5, 4.6], lens: 20 }
+      - { at: [11.4, 5.2, 4.95], look: [13.5, 2.5, 4.4], seconds: 1.6, say: "Upstairs to the private suite" }
+      - { at: [11.7, 2.4, 4.95], look: [8.8, -1.5, 4.0], seconds: 2.8, say: "Opening onto the roof terrace" }
+      - { at: [9.9, 1.25, 4.95], look: [4.5, -4.5, 2.5], seconds: 2.2, hold: 0.6 }
+
+  # Shot 4: Pull back into warm autumn twilight
+  - blend: 1.0
+    keys:
+      - { at: [8.5, -5.0, 5.5], look: [7.5, 4.5, 3.0], lens: 32 }
+      - { at: [14.0, -10.5, 7.5], look: [7.5, 4.5, 2.8], seconds: 3.2, say: "Warm autumn twilight at Villa Solis" }
+
+things:
+  # Golden October afternoon drifting into warm glowing twilight
+  - what: scene
+    shot: 1
+    keys:
+      - { sun: { month: 10, hour: 16.8 } }
+      - { sun: { month: 10, hour: 18.65 }, seconds: 26 }
+

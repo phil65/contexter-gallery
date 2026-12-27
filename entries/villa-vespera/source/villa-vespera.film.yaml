@@ -1,0 +1,47 @@
+version: 1
+show: villa-vespera.house.json
+size: [1920, 1080]
+in: 1
+out: 1.5
+
+shots:
+  # Shot 1: Exterior hero orbit around the south-west water garden as dusk settles
+  - keys:
+      - { focus: house, from: south-west, distance: 20, height: 6.2, lens: 35 }
+      - { orbit: 68, distance: 18.5, height: 4.5, seconds: 6.5, say: "Villa Vespera — a stone cloister crowned by a warm autumn lantern" }
+
+  # Shot 2: Arrival promenade through the front door, axial gallery, and into the firelit Grand Salon
+  - blend: 1.0
+    keys:
+      - { at: [9.3, 15.8, 1.75], look: [9.3, 4.8, 1.6], lens: 22 }
+      - { at: [9.3, 13.7, 1.7], look: [9.3, 4.8, 1.6], seconds: 1.6 }
+      - { at: [9.3, 11.4, 1.7], look: [8.8, 5.8, 1.6], seconds: 1.7 }
+      - { at: [8.8, 7.2, 1.7], look: [5.5, 6.8, 1.5], seconds: 2.9, say: "Through the entry gallery into the firelit Grand Salon" }
+      - { at: [7.3, 6.5, 1.7], look: liv-fireplace, seconds: 1.3 }
+      - { at: [5.3, 6.5, 1.7], look: liv-fireplace, seconds: 1.7, hold: 0.5 }
+
+  # Shot 3: Kitchen and Garden Dining Pavilion flowing out through glass doors to the terrace and pond
+  - blend: 1.0
+    keys:
+      - { at: [12.1, 7.6, 1.8], look: din-table, lens: 22 }
+      - { at: [12.7, 5.4, 1.75], look: [12.6, 2.0, 1.4], seconds: 1.8 }
+      - { at: [11.8, 2.5, 1.75], look: [6.5, -1.5, 1.3], seconds: 2.3, say: "The dining pavilion opens straight onto the cedar terrace" }
+      - { at: [10.0, 2.4, 1.75], look: [4.8, -1.0, 1.3], seconds: 1.5 }
+      - { at: [8.0, 2.5, 1.85], look: [2.8, 0.2, 1.4], seconds: 1.7 }
+
+  # Shot 4: Upper Terrace Bedroom gliding out through glass doors over the Rooftop Sunset Terrace
+  - blend: 1.0
+    keys:
+      - { at: [13.5, 6.3, 5.1], look: [10.0, -2.5, 2.2], lens: 22 }
+      - { at: [13.5, 5.2, 5.1], look: [8.5, -3.0, 1.8], seconds: 1.0 }
+      - { at: [13.5, 3.5, 5.1], look: [7.0, -3.5, 1.4], seconds: 1.7, say: "Upstairs, the timber lantern opens to the autumn dusk" }
+      - { at: [12.6, -2.8, 6.4], look: [7.5, 4.5, 3.2], lens: 30, seconds: 3.6, hold: 0.7 }
+
+things:
+  # October late-afternoon sun gently settles into golden dusk so the lantern glows
+  - what: scene
+    shot: 1
+    keys:
+      - { sun: { month: 10, hour: 17.7 } }
+      - { sun: { month: 10, hour: 18.65 }, seconds: 8 }
+

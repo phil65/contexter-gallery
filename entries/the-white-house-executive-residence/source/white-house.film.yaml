@@ -1,0 +1,44 @@
+version: 1
+show: white-house.house.json
+size: [1920, 1080]
+in: 0.8
+out: 1.0
+
+shots:
+  # Shot 1: Sweeping exterior flight from North Lawn & Fountain, high around East trees, to curved South Portico
+  - keys:
+      - { at: [0, 54, 14], look: [0, 10, 8.5], lens: 32, say: "The White House — North Portico" }
+      - { at: [46, 20, 18], look: [0, 2, 8.5], seconds: 3.3 }
+      - { at: [44, -24, 18], look: [0, -8, 8.5], seconds: 3.1 }
+      - { at: [0, -52, 13], look: [0, -12, 8.5], seconds: 3.4, say: "Curved South Portico & Truman Balcony" }
+
+  # Shot 2: Enter directly through the black North Entrance Doors into the Entrance Hall and Cross Hall
+  - blend: 1.2
+    keys:
+      - { at: [0, 13.6, 5.1], look: [0, 1.0, 4.9], lens: 20 }
+      - { at: [0, 10.6, 5.1], look: [0, -2.0, 4.8], seconds: 2.0, say: "Entrance Hall & Presidential Seal" }
+      - { at: [0, 5.0, 5.1], look: [0, -9.0, 4.9], seconds: 3.7 }
+      - { at: [0, 1.4, 5.1], look: [2.2, -10.5, 4.9], seconds: 2.3, say: "Cross Hall" }
+
+  # Shot 3: State Dining Room tableau facing the banquet table & Abraham Lincoln portrait over the mantel
+  - blend: 1.2
+    keys:
+      - { at: [-16.6, -9.8, 5.2], look: [-20.0, 1.5, 5.5], lens: 18, say: "State Dining Room" }
+      - { at: [-16.6, -8.0, 5.2], look: [-20.0, 1.6, 5.5], seconds: 2.2 }
+
+  # Shot 4: Glide east through the Red Room doorway into the elliptical Blue Room
+  - blend: 1.2
+    keys:
+      - { at: [-15.2, -8.25, 5.1], look: [-8.0, -8.25, 5.0], lens: 18 }
+      - { at: [-11.8, -8.25, 5.1], look: [-2.0, -8.25, 5.0], seconds: 2.2, say: "Red Room" }
+      - { at: [-4.4, -8.25, 5.1], look: [1.5, -11.5, 4.8], seconds: 4.8, say: "Blue Room" }
+
+  # Shot 5: Glide east through the Green Room into the grand East Room finale
+  - blend: 1.2
+    keys:
+      - { at: [4.6, -8.25, 5.1], look: [12.0, -8.25, 5.0], lens: 18 }
+      - { at: [9.4, -8.25, 5.1], look: [18.0, -8.25, 5.0], seconds: 3.1, say: "Green Room" }
+      - { at: [15.8, -8.25, 5.1], look: [23.2, -4.8, 5.1], seconds: 4.2, say: "East Room" }
+
+
+

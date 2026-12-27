@@ -1,0 +1,42 @@
+version: 1
+show: white-house.house.json
+size: [1920, 1080]
+in: 0.8
+out: 1.2
+
+shots:
+  # 1. North front: over the lawn, up the portico steps, through the front door,
+  #    Entrance Hall, to the Cross Hall, looking down the Blue Room axis
+  - keys:
+      - { at: [-30, 62, 10], look: [0, 28, 9], lens: 35 }
+      - { at: [-9, 47, 7.2], look: [0, 28, 8.5], seconds: 3.4, say: "The White House, north front" }
+      - { at: [0, 36.5, 5.9], look: [0, 20, 5.6], seconds: 2.3 }
+      - { at: [0, 29.5, 5.8], look: [0, 18, 5.4], seconds: 1.5 }
+      - { at: [0, 23.0, 5.8], look: [0, 14, 5.4], seconds: 1.5, lens: 24, say: "Entrance Hall" }
+      - { at: [0, 15.0, 5.8], look: ahead, seconds: 2.2 }
+      - { at: [0, 12.6, 5.7], look: [0, 3, 5.2], seconds: 0.8, ease: out, say: "Cross Hall" }
+  # 2. along the Cross Hall into the East Room
+  - blend: 0.5
+    keys:
+      - { at: [9.5, 12.1, 5.7], look: [24, 12.1, 5.0], lens: 20 }
+      - { at: [13.4, 12.1, 5.7], look: ahead, seconds: 1.3 }
+      - { at: [18, 12.1, 5.7], look: [27, 16, 5.8], seconds: 1.5, say: "East Room" }
+      - { at: [19.4, 12.1, 5.7], look: [21, 19, 6.2], seconds: 1.6, ease: out }
+  # 3. through the doors: Green Room, Blue Room, Red Room, State Dining Room
+  - blend: 0.5
+    keys:
+      - { at: [12.6, 4.6, 5.7], look: [4, 3.6, 5.4], lens: 20, say: "Green Room" }
+      - { at: [6.38, 3.6, 5.7], look: ahead, seconds: 2.0 }
+      - { at: [3.59, 3.35, 5.7], look: ahead, seconds: 0.9, say: "Blue Room" }
+      - { at: [0, 4.0, 5.7], look: ahead, seconds: 1.2 }
+      - { at: [-3.59, 3.35, 5.7], look: ahead, seconds: 1.2 }
+      - { at: [-6.38, 3.6, 5.7], look: ahead, seconds: 0.9, say: "Red Room" }
+      - { at: [-9.8, 4.9, 5.7], look: ahead, seconds: 1.2 }
+      - { at: [-13.4, 6.7, 5.7], look: ahead, seconds: 1.3 }
+      - { at: [-17.2, 6.7, 5.7], look: ahead, seconds: 1.2, say: "State Dining Room" }
+      - { at: [-19.4, 6.7, 5.7], look: [-20.4, 14.4, 5.4], seconds: 1.8, ease: out }
+  # 4. outside again: the south front with the curved portico
+  - blend: 0.8
+    keys:
+      - { at: [-22, -54, 8], look: [0, 6, 9], lens: 35 }
+      - { at: [-6, -62, 10.5], look: [0, 4, 9.5], seconds: 3.0, say: "South front" }

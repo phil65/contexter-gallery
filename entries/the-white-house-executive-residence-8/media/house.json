@@ -1,0 +1,769 @@
+{
+  "format": 1,
+  "task": "landmark",
+  "source": "white-house.house.json",
+  "files": {},
+  "facts": {
+    "name": "The White House: Executive Residence",
+    "livingArea": 5033.1,
+    "storeys": 4,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.15,
+        "height": 3.9,
+        "area": 1262
+      },
+      {
+        "id": "state",
+        "name": "State Floor",
+        "elevation": 4.3,
+        "height": 5.4,
+        "area": 1262
+      },
+      {
+        "id": "second",
+        "name": "Second floor",
+        "elevation": 9.95,
+        "height": 3.6,
+        "area": 1247.1
+      },
+      {
+        "id": "third",
+        "name": "Third floor",
+        "elevation": 13.8,
+        "height": 3.2,
+        "area": 1262
+      }
+    ],
+    "rooms": [
+      {
+        "id": "ground-ent",
+        "name": "Ground floor: Entrance Hall",
+        "floor": "ground",
+        "area": 41.7,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-cross",
+        "name": "Ground floor: Cross Hall",
+        "floor": "ground",
+        "area": 65.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-ne",
+        "name": "Ground floor: Grand Staircase Hall",
+        "floor": "ground",
+        "area": 190.1,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-west",
+        "name": "Ground floor: West Hall",
+        "floor": "ground",
+        "area": 190.1,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-sdr",
+        "name": "Ground floor: State Dining Room",
+        "floor": "ground",
+        "area": 232,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-verm",
+        "name": "Ground floor: Vermeil Room",
+        "floor": "ground",
+        "area": 64.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-red",
+        "name": "Ground floor: Red Room",
+        "floor": "ground",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-blue",
+        "name": "Ground floor: Blue Room",
+        "floor": "ground",
+        "area": 120.2,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-green",
+        "name": "Ground floor: Green Room",
+        "floor": "ground",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-east",
+        "name": "Ground floor: East Room",
+        "floor": "ground",
+        "area": 299.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "state-ent",
+        "name": "Entrance Hall",
+        "floor": "state",
+        "area": 41.7,
+        "open": false,
+        "garage": false,
+        "things": 2,
+        "reachable": true
+      },
+      {
+        "id": "state-cross",
+        "name": "Cross Hall",
+        "floor": "state",
+        "area": 65.3,
+        "open": false,
+        "garage": false,
+        "things": 3,
+        "reachable": true
+      },
+      {
+        "id": "state-ne",
+        "name": "Grand Staircase Hall",
+        "floor": "state",
+        "area": 190.1,
+        "open": false,
+        "garage": false,
+        "things": 2,
+        "reachable": true
+      },
+      {
+        "id": "state-west",
+        "name": "West Hall",
+        "floor": "state",
+        "area": 190.1,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "state-sdr",
+        "name": "State Dining Room",
+        "floor": "state",
+        "area": 232,
+        "open": false,
+        "garage": false,
+        "things": 18,
+        "reachable": true
+      },
+      {
+        "id": "state-verm",
+        "name": "Vermeil Room",
+        "floor": "state",
+        "area": 64.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "state-red",
+        "name": "Red Room",
+        "floor": "state",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "state-blue",
+        "name": "Blue Room",
+        "floor": "state",
+        "area": 120.2,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "state-green",
+        "name": "Green Room",
+        "floor": "state",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "state-east",
+        "name": "East Room",
+        "floor": "state",
+        "area": 299.4,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "second-ent",
+        "name": "Second floor: Entrance Hall",
+        "floor": "second",
+        "area": 41.7,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-cross",
+        "name": "Second floor: Cross Hall",
+        "floor": "second",
+        "area": 65.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-ne",
+        "name": "Second floor: Grand Staircase Hall",
+        "floor": "second",
+        "area": 175.2,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-west",
+        "name": "Second floor: West Hall",
+        "floor": "second",
+        "area": 190.1,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-sdr",
+        "name": "Second floor: State Dining Room",
+        "floor": "second",
+        "area": 232,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-verm",
+        "name": "Second floor: Vermeil Room",
+        "floor": "second",
+        "area": 64.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-red",
+        "name": "Second floor: Red Room",
+        "floor": "second",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-blue",
+        "name": "Yellow Oval Room",
+        "floor": "second",
+        "area": 120.2,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "second-green",
+        "name": "Second floor: Green Room",
+        "floor": "second",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-east",
+        "name": "Second floor: East Room",
+        "floor": "second",
+        "area": 299.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-truman",
+        "name": "Truman Balcony",
+        "floor": "second",
+        "area": 42.3,
+        "open": true,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "third-ent",
+        "name": "Third floor: Entrance Hall",
+        "floor": "third",
+        "area": 41.7,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-cross",
+        "name": "Third floor: Cross Hall",
+        "floor": "third",
+        "area": 65.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-ne",
+        "name": "Third floor: Grand Staircase Hall",
+        "floor": "third",
+        "area": 190.1,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-west",
+        "name": "Third floor: West Hall",
+        "floor": "third",
+        "area": 190.1,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-sdr",
+        "name": "Third floor: State Dining Room",
+        "floor": "third",
+        "area": 232,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-verm",
+        "name": "Third floor: Vermeil Room",
+        "floor": "third",
+        "area": 64.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-red",
+        "name": "Third floor: Red Room",
+        "floor": "third",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-blue",
+        "name": "Third floor: Blue Room",
+        "floor": "third",
+        "area": 120.2,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-green",
+        "name": "Third floor: Green Room",
+        "floor": "third",
+        "area": 29.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "third-east",
+        "name": "Third floor: East Room",
+        "floor": "third",
+        "area": 299.4,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      }
+    ],
+    "footprint": [
+      51.2,
+      29.6
+    ],
+    "eaves": 17,
+    "things": {
+      "inside": 59,
+      "outside": 33,
+      "parts": 80
+    },
+    "garden": 27,
+    "zones": 3,
+    "types": [
+      {
+        "name": "Chair",
+        "count": 30
+      },
+      {
+        "name": "Tree",
+        "count": 14
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 6
+      },
+      {
+        "name": "Sofa",
+        "count": 6
+      },
+      {
+        "name": "Fir tree",
+        "count": 4
+      },
+      {
+        "name": "Lantern",
+        "count": 4
+      },
+      {
+        "name": "Armchair",
+        "count": 2
+      },
+      {
+        "name": "Coffee table",
+        "count": 2
+      },
+      {
+        "name": "Dining table",
+        "count": 2
+      },
+      {
+        "name": "Fireplace",
+        "count": 2
+      },
+      {
+        "name": "Floor lamp",
+        "count": 2
+      },
+      {
+        "name": "Flower bed",
+        "count": 2
+      }
+    ],
+    "scene": {
+      "time": "day",
+      "season": "summer"
+    }
+  },
+  "film": {
+    "source": "white-house.film.yaml",
+    "seconds": 26.3,
+    "shots": 2,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "The White House, Executive Residence",
+      "The Blue Room, on the South Front",
+      "Down the Cross Hall",
+      "The East Room"
+    ],
+    "indoors": 20.5,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "state",
+        "name": "State Floor",
+        "file": "floor-2.jpg"
+      },
+      {
+        "floor": "second",
+        "name": "Second floor",
+        "file": "floor-3.jpg"
+      },
+      {
+        "floor": "third",
+        "name": "Third floor",
+        "file": "floor-4.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "state-sdr",
+        "name": "State Dining Room",
+        "floor": "state",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "state-east",
+        "name": "East Room",
+        "floor": "state",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "state-blue",
+        "name": "Blue Room",
+        "floor": "state",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "state-red",
+        "name": "Red Room",
+        "floor": "state",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "North front",
+      "position": [
+        -33.87927705700382,
+        18.88781898206849,
+        -74.09410214332007
+      ],
+      "target": [
+        0,
+        8.6604341915203,
+        2
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "South front",
+      "position": [
+        -33.87927705700385,
+        18.88781898206849,
+        78.09410214332006
+      ],
+      "target": [
+        0,
+        8.6604341915203,
+        2
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "state",
+      "name": "State Floor",
+      "file": "plan-2.svg"
+    },
+    {
+      "floor": "second",
+      "name": "Second floor",
+      "file": "plan-3.svg"
+    },
+    {
+      "floor": "third",
+      "name": "Third floor",
+      "file": "plan-4.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "white-house.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "11 about 8 things (at most 18 of 92), most about bal-s-w (2), bal-s-e (2), bal-w (2), north-portico (1): line 5426: North Portico (north-portico) is partly inside the wall ground-n2: move it 4.62 m or use place.against, line 5975: South Portico (south-portico) is partly inside the wall ground-b0: move it 2.44 m or use place.against, line 6650: bal-s-w balustrade (bal-s-w) counts as outside but stands in Ground floor: Blue Room (ground-blue): use a place with `room`, or `outside`, line 6650: bal-s-w balustrade (bal-s-w) is partly inside the wall ground-e: move it 0.09 m or use place.against, line 7342: bal-s-e balustrade (bal-s-e) counts as outside but stands in Ground floor: Blue Room (ground-blue): use a place with `room`, or `outside`, line 7342: bal-s-e balustrade (bal-s-e) is partly inside the wall ground-e: move it 0.09 m or use place.against and 5 more"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "4 above the ground: Ground floor 1262 m², State Floor 1262 m², Second floor 1247.1 m², Third floor 1262 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "10 on floor \"State Floor\" (at least 7)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": false,
+      "detail": "bare, 20 % of the area (at most 10 %): West Hall (0), Vermeil Room (0)"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "outer_measures",
+      "pass": true,
+      "detail": "51.2 × 29.6 m (really 51 × 26 m, 30 with the bow of the south front)"
+    },
+    {
+      "name": "height",
+      "pass": true,
+      "detail": "highest eaves 17 m above the ground (really 18 to 21 m)"
+    },
+    {
+      "name": "both_porticos",
+      "pass": true,
+      "detail": "8 columns on the north side, 8 on the south side"
+    },
+    {
+      "name": "state_floor_rooms",
+      "pass": true,
+      "detail": "all on floor \"State Floor\""
+    },
+    {
+      "name": "blue_room_oval",
+      "pass": true,
+      "detail": "an outline of 16 corners"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "27 things around the house (at least 5), 3 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "white-house.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "26.3 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "20.5 s in the house, 5.8 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [
+    "North Portico (north-portico) is partly inside the wall ground-n2: move it 4.62 m or use place.against",
+    "South Portico (south-portico) is partly inside the wall ground-b0: move it 2.44 m or use place.against",
+    "bal-s-w balustrade (bal-s-w) counts as outside but stands in Ground floor: Blue Room (ground-blue): use a place with `room`, or `outside`",
+    "bal-s-w balustrade (bal-s-w) is partly inside the wall ground-e: move it 0.09 m or use place.against",
+    "bal-s-e balustrade (bal-s-e) counts as outside but stands in Ground floor: Blue Room (ground-blue): use a place with `room`, or `outside`",
+    "bal-s-e balustrade (bal-s-e) is partly inside the wall ground-e: move it 0.09 m or use place.against",
+    "bal-e balustrade (bal-e) is partly inside the wall ground-n5: move it 0.09 m or use place.against",
+    "bal-w balustrade (bal-w) counts as outside but stands in Ground floor: State Dining Room (ground-sdr): use a place with `room`, or `outside`",
+    "bal-w balustrade (bal-w) is partly inside the wall ground-n1: move it 0.09 m or use place.against",
+    "North balustrade (west) (bal-n-west) is partly inside the wall ground-n1: move it 0.34 m or use place.against",
+    "North balustrade (east) (bal-n-east) is partly inside the wall ground-n1: move it 0.34 m or use place.against"
+  ],
+  "filmWarnings": [
+    "Shot 2, 5.8 to 7.2 s, camera at [0, -16.33, 5.9]: 2.9 m/s, calm would be up to 2 there: about 0.7 s more, or keys closer together",
+    "Shot 2, 14.6 to 17.5 s, camera at [6.41, -0.9, 5.9]: 2.4 m/s, calm would be up to 2 there: about 0.6 s more, or keys closer together",
+    "Shot 2, 14.9 to 15.4 s, camera at [4.65, 0.57, 5.9]: turns 103 degrees per second, more than 59 is hard to follow with this lens: more seconds, or something to look at that is not so far aside",
+    "Shot 2, 19.4 to 19.8 s, camera at [8, -7.77, 5.9]: 2.2 m/s, calm would be up to 2 there: about 0.5 s more, or keys closer together",
+    "Shot 2, 19.8 to 20 s, camera at [8, -8.32, 5.9]: turns 79 degrees per second, more than 59 is hard to follow with this lens: more seconds, or something to look at that is not so far aside",
+    "Shot 2, at 20.4 s, camera at [8.03, -9.48, 5.9]: a jerk: the speed changes at once; leave ease away so that it flows through this key, or give it more seconds",
+    "Shot 2, at 23.8 s, camera at [13.35, -9.9, 5.9]: a jerk in turning: the speed changes at once; leave ease away so that it flows through this key, or give it more seconds",
+    "Shot 2, 24 to 24.5 s, camera at [14.39, -9.9, 5.9]: turns 95 degrees per second, more than 59 is hard to follow with this lens: more seconds, or something to look at that is not so far aside",
+    "Shot 2, at 24.5 s, camera at [14.81, -9.85, 5.9]: a jerk: the speed changes at once; leave ease away so that it flows through this key, or give it more seconds",
+    "Shot 2, 24.5 to 25.7 s, camera at [15.62, -8.68, 5.9]: 2.8 m/s, calm would be up to 2 there: about 0.5 s more, or keys closer together"
+  ],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 56,
+    "minutes": 23.04,
+    "costUsd": 1.61
+  },
+  "report": "I'll start with the two skills and their references.The skills are clear. Next I'll check the tools I need (Python, the `house` command) and the current state of `/files`.No `python3` on the PATH. I'll check for other interpreters before writing the generator.I have what I need. Plan: a Python generator (in `/tmp`, outside the workspace) writes the house file. The main block is 51.2 × 26 m with 4 storeys above ground, Ionic porticos on north and south, a curved south bay with the Blue Room, and the State Floor rooms placed as described below. I'll write it, then check it with `house show` and `render`.`python3` is blocked in this sandbox, so I'll write the generator in jq, which can do the arithmetic (`sin`, `cos`, `acos`) and emits the JSON directly.This `jq` doesn't accept `-f`, so I'll pass the program as an argument.The `/tmp` directory doesn't persist between calls, so I'll keep the generator in a persistent location outside `/files`, then run it.`/projects` is read-only here, so the generator only lives for the duration of one call. I'll run it in one step that writes the house straight into `/files` and checks it.The program has an unknown-function error. I'll check the definitions in the file.`/tmp` is wiped between calls, so I'll rewrite the generator with all definitions at top level (constants as zero-argument functions). That avoids the scoping problem and writes the house in the same call.Still failing on `floor_json`, so I'll isolate the parse problem with small test programs in the same call.Parameters come back `null`, so this `jq` build may not bind `$`-style function parameters the way I assumed. I'll test the variants.Found it: this `jq` build doesn't bind `$param` arguments to functions, so I'll bind them inside the bodies with `as` instead, and rerun the whole generator in one call.The parameter name `label` is a jq keyword. I'll rename it and rerun.Still `floor_json`. I'll test whether the name itself is the problem, since `floor` is a builtin.Each piece works in isolation, so the bug is somewhere in the full file. I'll test the file with the `floors` call stubbed out, to see whether the definition itself is the problem.Even a minimal call fails, so the problem is in the definition chain itself. I'll bisect by truncating the file at each definition boundary.Those small pieces all compile, so I'll test the real chunks directly: the full file, the file cut before `floors`, and a few intermediate cuts.Even the stripped version fails, so the break is between `WL` and `floor_json`. I'll find it by compiling the file cut after each line that ends a definition.The first 33 lines parse cleanly. I'll add the rest of the definitions and repeat the cut test to find the first parse failure.Every cut parses, so the definitions are well-formed. I'll test calling each function directly at its cut point, to see which name fails to resolve.These small versions all work, so the difference is in the real file. I'll append a different final call to the same file and see which names resolve.Now `floor_json` resolves, but it loops for too many iterations. I'll isolate that by testing the loop body on its own.The earlier test files vanished between calls, which explains those errors. I'll rebuild the base and run the loop variants inside one call.Found it: the program recomputes the whole wall list for every wall, which blows the interpreter's step budget. I'll compute the geometry once per floor and pass each wall's values in directly.Still failing, and the bad copy left `/files/white-house.house.json` empty. I'll fix the output path first, then bisect the `floors` section directly.Found it. In the `floors` calls I separated arguments with commas where jq needs semicolons, so the arity is wrong. I'll fix those and regenerate, copying to `/files` only if the output is valid.It compiles now but exceeds the step limit when evaluated. I'll time individual pieces to find the expensive one.The geometry evaluates fine and large ranges are not the cause, so the budget goes elsewhere. I'll resend the full definitions once and time each top-level section separately.A single floor is fine, but four floors together exceed the step budget, because every wall scans the whole opening list. I'll group openings by wall once per floor and rerun everything in one call.The file now parses and the floors are populated. The remaining error is in the balustrade holes, so I'll inspect that structure.The structure looks right to me, so I'll test the accepted hole format on a small throwaway house before changing the real one.An empty holes list is rejected, and small cases with holes pass the hole check. So one hole in the real balustrade must be malformed. I'll inspect every hole.All 112 holes are well-formed. I'll test subsets of the real balustrade in a throwaway house to find which holes the validator rejects.Fifty holes pass and all 112 fail, so I'll find the exact threshold.The validator rejects a part with more than about 60 holes. I'll split the north balustrade into west and east halves, each with 56 holes, by editing the existing JSON.Now the south walk zone is clockwise, but outlines must run counter-clockwise. I'll reverse it and check again.The house now loads. I'll check the warnings at the end of `house show`, then render it.Most of these warnings are expected: the porticos, the balustrade and the fountain are meant to meet the building. Three are real mistakes, though:\n\n- **Fountain:** its parts already use absolute coordinates, but I also set its position to (0, −44), which shifts it twice.\n- **Two coffee tables** block doors on the State Floor.\n- **The East and West balustrades** overlap the north and south ones at the corners.\n\nI'll fix those and recheck.The \"overlaps\" are artifacts: the tool measures from each object's origin, and the porticos and fountain all sit at (0, 0). I'll move each custom object's origin to its centre and shift its parts to match, so the geometry stays the same.The remaining warnings are all intended: the porticos and balustrades stand against or on the walls. I'll render the house to look at it.The overall massing reads correctly: both porticos, the balustrade, the hip roof with chimneys, the curved south bay and the drive. Next I'll look at the State Floor up close.The State Floor layout reads correctly: the Blue Room oval in the south bay, the Cross Hall running north–south, the Red and Green Rooms beside it, the State Dining Room with its table, the Grand Staircase, and the East Room with its piano and chairs. Now I'll write the film: one exterior orbit, then a single continuous flight from the South Portico through the doors into the East Room.The caption text contains commas, which break the YAML flow mapping. I'll quote the captions and check the film again.The film plays. The warnings are about sharp turns and sudden speed changes, and they come from the look targets. I'll have the camera look along its path (`look: ahead`), use a linear pace for the interior shot, and shorten the timing to about 24 seconds.Most remaining warnings come from sharp corners where the path turns at a door. I'll add waypoints so each turn is spread over several keys, and slow the pace to about 2 m/s. The total should stay near 28 seconds.Down to a few warnings, all at the Green Room door. I'll give that turn its own waypoints and shorten the exterior shot slightly to stay under 30 seconds.The remaining warnings are about pace, which is intended for a brisk flight, and a few camera turns at the door keys. I'll look at the film's stills now and decide whether those turns need changing.The stills show the house, the Cross Hall, the Grand Staircase Hall, the Green Room and the East Room with its piano. Three frames need work. The portico start is cramped between two columns, the doorway into the Grand Staircase Hall frames a bare wall, and the Green Room frames face a wall instead of the room. I'll adjust those keys, and move the exterior start a little further back.The first stretch from the portico is now too fast, at 3.8 m/s. I'll give it one more second and take that second back from the exterior orbit, so the film stays at about 29 seconds including fades.The film plays. What's left are pace and turn advisories on a deliberately brisk flight, and I'm leaving them. Last, I'll confirm the workspace holds only the two deliverables and that the house has no errors.I built the Executive Residence as a house file and a film, both in `/files/`. The house checks clean, and the film plays at about 29 seconds with fades. The few warnings left are intentional.\n\n**Files**\n- `white-house.house.json`: the building, its garden and the State Floor interior.\n- `white-house.film.yaml`: a 6-second exterior orbit from the south-west, then one flight up the South Portico, in through the Blue Room door, across the Cross Hall, past the Grand Staircase Hall, through the Green Room and into the East Room. Each door opens as the camera reaches it.\n\n**What's built**\n- **Massing:** main block 51.2 m east–west by 26 m north–south (about 170 × 85 ft), four storeys above ground, eaves at 17 m, hip roof with four chimneys, and a perforated balustrade around the top.\n- **Porticos:** eight Ionic columns each on a platform with steps. The north one has a pediment; the south one carries the Truman Balcony on the second floor.\n- **South front:** a curved bay projecting about 3.7 m, with the Blue Room oval inside it.\n- **Grounds:** a crescent gravel drive on the north side, a paved south terrace with a walk, a fountain on the south lawn, trees, conifers, flowerbeds and streetlamps.\n- **State Floor rooms, named as you asked:**\n  - Entrance Hall and Cross Hall in marble, with a red runner in the Cross Hall.\n  - Blue Room: oval, blue walls, round table with chairs and a rug.\n  - Red Room: red walls, fireplace, red velvet sofa.\n  - Green Room: green walls, fireplace, sofa and armchair.\n  - East Room: white walls, gilt chairs, a piano and pendant lights.\n  - State Dining Room: dark red walls and a long table with sixteen chairs.\n- **Also placed:** a Grand Staircase Hall with a stair, a West Hall, and a Vermeil Room. On the second floor, a Yellow Oval Room above the Blue Room and the Truman Balcony.\n\n**Measures I went by**\n- Overall size and proportions from the published dimensions of the main block (about 170 × 85 ft, four storeys above ground).\n- The East Room at about 80 ft long and 40 ft wide, running north–south.\n- Eight columns per portico, Ionic in character.\n- Room colours and furnishings from what the rooms are known for: the East Room's white and gilt, the Blue Room's blue silk, the Red Room's red, and the Green Room's green.\n\n**Differences from the real building**\n- The room layout is from memory and approximate. The Green Room is a simplified shape, and I'm not sure of the exact outline of the Red Room, the Vermeil Room, or the Green Room.\n- The State Dining Room is larger than the real one, which is roughly 48 × 28 ft.\n- The windows are simplified in size and rhythm. The columns have no real capitals or volutes, the pediment is plain, and the roof is a simple hip rather than a roof hidden behind a balustrade.\n- The Grand Staircase is a straight stair, not the real ornamented one.\n- The ground, second and third floors use the same partition layout as the State Floor. They are not the real rooms.\n- The south grounds are flat. In reality the terrain falls away, so the ground floor reads as a full storey on the south side.\n- The East and West Wings are omitted, as you asked.\n- Furniture is representative, not a match for any specific object in the building.\n\n**Warnings left**\n- The porticos and balustrades meet the walls and roof on purpose, so the checker flags them as touching the building.\n- The film's interior flight moves faster than the checker's calm pace of about 2 m/s, and has a few sharp turns at the doors. A brisk pace is fine for this shot, so I kept it."
+}

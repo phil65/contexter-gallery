@@ -1,0 +1,42 @@
+version: 1
+show: lantern-house.house.json
+size: [1920, 1080]
+in: 1
+out: 1.0
+
+shots:
+  # 1. Lakeside approach: the lit house over the water, then in over the terrace
+  - keys:
+      - { at: [-12, -21, 4.5], look: house, lens: 28 }
+      - { at: [6, -17, 3.2], look: house, lens: 30, seconds: 2.8, say: "Lantern House: it glows over the lake" }
+      - { at: [7.5, -8, 2.4], look: g-s-gd2, lens: 24, seconds: 2.0 }
+  # 2. Through the glass door: lake room, dining room, hall (the stair is shown, not climbed)
+  - blend: 1.2
+    keys:
+      - { at: [5.6, -3.6, 1.75], look: ahead, lens: 20 }
+      - { at: [5.6, 0.8, 1.75], look: ahead, seconds: 2.7, say: "The lake room" }
+      - { at: [6.2, 2.8, 1.75], look: fireplace, seconds: 2.2 }
+      - { at: [8.5, 3.6, 1.75], look: [10, 3, 1.2], seconds: 3.6, say: "Long table, long evenings" }
+      - { at: [8.6, 5.3, 1.75], look: [8.8, 8.0, 1.8], seconds: 2.6 }
+      - { at: [9.0, 7.0, 1.75], look: stairs1, seconds: 2.4 }
+      - { at: [8.6, 7.7, 1.75], look: [6.2, 8.4, 2.2], seconds: 1.6 }
+  # 3. Upstairs: gallery, master bedroom, balcony
+  - blend: 1.0
+    keys:
+      - { at: [9.5, 7.2, 5.0], look: sofa-g, lens: 20 }
+      - { at: [6.9, 7.2, 5.0], look: [6.5, 5.0, 4.9], seconds: 2.7, say: "Gallery and bedrooms" }
+      - { at: [6.5, 5.0, 5.0], look: bed-m, seconds: 2.4, say: "Master bedroom" }
+      - { at: [4.5, 2.0, 5.0], look: [4.5, -3, 4.6], seconds: 2.4 }
+      - { at: [4.5, -1.2, 5.0], look: ahead, seconds: 1.8 }
+  # 4. Out over the balcony and away: the whole lantern
+  - blend: 1.0
+    keys:
+      - { at: [4.5, -2.5, 5.2], look: [4.5, -20, 3], lens: 24 }
+      - { at: [12, -14, 8], look: house, lens: 28, seconds: 3.9, say: "Stone below, timber above, light inside" }
+
+things:
+  - what: scene
+    start: 0
+    keys:
+      - { sun: { month: 10, hour: 18.4 } }
+      - { sun: { month: 10, hour: 19.1 }, seconds: 26 }

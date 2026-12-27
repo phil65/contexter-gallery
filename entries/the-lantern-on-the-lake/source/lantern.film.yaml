@@ -1,0 +1,38 @@
+version: 1
+# The Lantern on the Lake, a winter evening: from the lake, round to the front door,
+# in and through the hall and the living room, out to the lake; then up the stairs
+# to the master bedroom and its window.
+show: lantern.house.json
+size: [1920, 1080]
+in: 0.4
+out: 0.6
+
+shots:
+  # 1. From the lake, round the east side to the front
+  - keys:
+      - { focus: house, from: south-east, height: 4, distance: 30 }
+      - { orbit: 135, seconds: 5.5, say: "A house of stone and dark larch, on the lake" }
+
+  # 2. In through the front door, past the passage, out to the lake
+  - ease: linear
+    keys:
+      - { at: [7.5, 12.4, 1.6], look: front-door }
+      - { at: [7.5, 10.2, 1.6], look: [7.5, 5.0, 1.6], seconds: 2.3, say: "Come in" }
+      - { at: [7.4, 8.0, 1.6], look: [7.3, 4.0, 1.6], seconds: 1.5 }
+      - { at: [7.0, 6.4, 1.6], look: [3.0, 6.0, 1.4], seconds: 2.0, ease: [0.3, 0, 0.7, 1] }
+      - { at: [5.0, 6.4, 1.6], look: [2.5, 5.6, 1.4], seconds: 1.5, ease: [0.3, 0, 0.7, 1] }
+      - { at: [4.6, 2.2, 1.4], look: [4.6, -25, 0.8], seconds: 2.8, say: "The lake, through the glass" }
+
+  # 3. Up the stairs, through the master door, to the window
+  - ease: linear
+    keys:
+      - { at: [7.5, 0.6, 1.6], look: [7.5, 6.0, 2.6] }
+      - { at: [7.5, 5.0, 4.9], look: [6.5, 7.0, 4.6], seconds: 3.0 }
+      - { at: [6.8, 6.5, 4.9], look: [5.0, 6.5, 4.9], seconds: 1.4 }
+      - { at: [5.2, 6.5, 4.9], look: [3.9, 7.0, 3.0], seconds: 2.0 }
+      - { at: [4.0, 3.5, 4.5], look: [4.0, -25, 3.0], seconds: 4.3, say: "Lit from within at dusk" }
+
+  # 4. Back outside, the lit windows over the lake
+  - keys:
+      - { focus: house, from: south, height: 2.5 }
+      - { orbit: -35, seconds: 2.2, hold: 0.3 }

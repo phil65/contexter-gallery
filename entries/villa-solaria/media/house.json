@@ -1,0 +1,456 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "villa-solaria.house.json",
+  "files": {
+    "art-autumn-ridge.svg": "art-autumn-ridge.svg",
+    "art-geometric-gold.svg": "art-geometric-gold.svg"
+  },
+  "facts": {
+    "name": "Villa Solaria",
+    "livingArea": 248.4,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.15,
+        "height": 2.7,
+        "area": 147
+      },
+      {
+        "id": "first",
+        "name": "Upper floor",
+        "elevation": 3.1,
+        "height": 2.55,
+        "area": 101.4
+      }
+    ],
+    "rooms": [
+      {
+        "id": "study",
+        "name": "Library & Study",
+        "floor": "ground",
+        "area": 19.6,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "music-room",
+        "name": "Music Salon",
+        "floor": "ground",
+        "area": 14,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "foyer",
+        "name": "Entry Gallery",
+        "floor": "ground",
+        "area": 26.8,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "living",
+        "name": "Great Hall",
+        "floor": "ground",
+        "area": 42,
+        "open": false,
+        "garage": false,
+        "things": 17,
+        "reachable": true
+      },
+      {
+        "id": "wc",
+        "name": "Powder Room",
+        "floor": "ground",
+        "area": 3.5,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "pantry",
+        "name": "Pantry & Utility",
+        "floor": "ground",
+        "area": 4.8,
+        "open": false,
+        "garage": false,
+        "things": 4,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 17.3,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Dining Hall",
+        "floor": "ground",
+        "area": 19,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "gallery",
+        "name": "Upper Gallery",
+        "floor": "first",
+        "area": 23.6,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "master-bedroom",
+        "name": "Master Suite",
+        "floor": "first",
+        "area": 20.5,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "master-bath",
+        "name": "Master Bath",
+        "floor": "first",
+        "area": 13.2,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "bedroom-2",
+        "name": "South Suite",
+        "floor": "first",
+        "area": 19,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "upper-hall",
+        "name": "Belvedere Lobby",
+        "floor": "first",
+        "area": 3.7,
+        "open": false,
+        "garage": false,
+        "things": 2,
+        "reachable": true
+      },
+      {
+        "id": "upper-bath",
+        "name": "Guest Bath",
+        "floor": "first",
+        "area": 6.6,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "bedroom-3",
+        "name": "East Bedroom",
+        "floor": "first",
+        "area": 14.8,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "balcony",
+        "name": "Sunset Terrace",
+        "floor": "first",
+        "area": 19.6,
+        "open": true,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      16.8,
+      12.6
+    ],
+    "eaves": 5.7,
+    "things": {
+      "inside": 127,
+      "outside": 30,
+      "parts": 70
+    },
+    "garden": 25,
+    "zones": 6,
+    "types": [
+      {
+        "name": "Chair",
+        "count": 17
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 14
+      },
+      {
+        "name": "Rug",
+        "count": 12
+      },
+      {
+        "name": "Picture",
+        "count": 10
+      },
+      {
+        "name": "Potted plant",
+        "count": 10
+      },
+      {
+        "name": "Armchair",
+        "count": 8
+      },
+      {
+        "name": "Floor lamp",
+        "count": 7
+      },
+      {
+        "name": "Tree",
+        "count": 5
+      },
+      {
+        "name": "Bookshelf",
+        "count": 4
+      },
+      {
+        "name": "Fir tree",
+        "count": 4
+      },
+      {
+        "name": "Garden bench",
+        "count": 4
+      },
+      {
+        "name": "Lantern",
+        "count": 4
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.4
+      }
+    }
+  },
+  "film": {
+    "source": "villa-solaria.film.yaml",
+    "seconds": 26.7,
+    "shots": 5,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Villa Solaria — limestone, cedar, and autumn light",
+      "A sunlit spine from arrival to the hearth",
+      "Opening straight onto the garden conservatory",
+      "Dining hall and kitchen framed for gathering",
+      "Upstairs gallery opening to the Sunset Terrace",
+      "Home at golden twilight"
+    ],
+    "indoors": 16.3,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "first",
+        "name": "Upper floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Great Hall",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Dining Hall",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "master-bedroom",
+        "name": "Master Suite",
+        "floor": "first",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "study",
+        "name": "Library & Study",
+        "floor": "ground",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -27.21525665330136,
+        12.930381209662368,
+        -24.17045082578773
+      ],
+      "target": [
+        8.25,
+        3.7409988324570795,
+        -6.0999999880790705
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        25.483691896429658,
+        12.504863443779492,
+        27.723024776492764
+      ],
+      "target": [
+        8.25,
+        3.7409988324570795,
+        -6.0999999880790705
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "first",
+      "name": "Upper floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "villa-solaria.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor 147 m², Upper floor 101.4 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "15 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "120 things in 15 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "248.4 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.4 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "25 things around the house (at least 5), 6 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "villa-solaria.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "26.7 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "16.3 s in the house, 10.4 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 55,
+    "minutes": 8.21,
+    "costUsd": null
+  },
+  "report": "I have designed **Villa Solaria** in [villa-solaria.house.json](file:///files/villa-solaria.house.json) along with a 26.7-second walkthrough film in [villa-solaria.film.yaml](file:///files/villa-solaria.film.yaml), plus two custom SVG wall artworks ([art-autumn-ridge.svg](file:///files/art-autumn-ridge.svg) and [art-geometric-gold.svg](file:///files/art-geometric-gold.svg)) shown on the interior walls in the editor.\n\n### The House & Its Idea\n**Villa Solaria** is a two-storey limestone-and-cedar garden villa set in **autumn evening twilight** (`season: \"autumn\"`, `time: \"evening\"`, `sun: { month: 10, hour: 18.4 }`).\n\n- **Architectural idea:** From the outside, a sculpted limestone ground storey (`stone:#cfc4b2`) anchors a warm cedar upper storey (`planks:#9b6740`) under charcoal-slate gable roofs (`rooftiles:#3d4147`), while a single-storey glass-and-stone garden pavilion projects south toward a reflecting pond and a recessed upper **Sunset Terrace** (`balcony`, `open: true`) carves out the south-east corner. Inside, a continuous **north–south sunlit spine** runs from the bronze-and-cedar entry portico (`entry-portico`) through the Entry Gallery (`foyer`), past a monumental limestone hearth (`grand-hearth`) in the Great Hall (`living`), and straight out open terrace glass doors (`gd-pav-s`) onto the limestone terrace and pond promenade.\n- **Living space (~248.4 m² indoor clear floor area, excluding `balcony`):**\n  - **Ground floor (`ground`, 2.7 m high — 147.0 m²):** Library & Study (`study`, 19.6 m²), Music Salon (`music-room`, 14.0 m²), Entry Gallery with `cornerstairs` (`foyer`, 26.8 m²), Great Hall & Conservatory (`living`, 42.0 m²), Powder Room (`wc`, 3.5 m²), Pantry & Utility (`pantry`, 4.8 m²), Kitchen (`kitchen`, 17.3 m²), and Dining Hall (`dining`, 19.0 m²).\n  - **Upper floor (`first`, 2.55 m high — 101.4 m² indoor + 19.6 m² open `balcony`):** Upper Gallery (`gallery`, 23.6 m² excluding the 3.28 m² stair opening), Master Suite (`master-bedroom`, 20.5 m²) with Master Bath (`master-bath`, 13.2 m²), South Suite (`bedroom-2`, 19.0 m²), Belvedere Lobby (`upper-hall`, 3.7 m²), Guest Bath (`upper-bath`, 6.6 m²), East Bedroom (`bedroom-3`, 14.8 m²), and the open Sunset Terrace (`balcony`, 19.6 m²).\n- **Custom pieces (`\"type\": \"custom\"`) & furnishing:** All 15 rooms (157 total objects, 30 outside) are furnished with lighting, rugs, and wall art/mirrors, including custom-built pieces: a Walnut & Brass Entry Console (`foyer-console`), Brass Ring Chandelier (`foyer-chandelier`), Monumental Limestone Hearth (`grand-hearth`), Travertine & Oak Coffee Table (`living-coffee-table`), Grand Oak Trestle Dining Table (`grand-dining-table`), Linear Brass Chandelier (`dining-chandelier`), Walnut Nightstands with Lamps (`master-nightstand-s`/`n`), Bronze & Cedar Entry Canopy (`entry-portico`), Cedar & Iron Terrace Pergola (`terrace-pergola`), and Bronze & Basalt Garden Basin (`pond-sculpture`).\n- **Garden:** Gravel forecourt (`driveway`), paved entry walk (`entry-walk`), raised limestone terrace (`south-terrace`) with dining pergola, benches, and autumn flowerbeds, pond promenade (`garden-path`) and viewing court (`pond-court`) around `reflecting-pond`, orchard path (`west-garden-path`) to a `greenhouse`, plus conifers, autumn trees, hedges, bushes, and glowing streetlamps.\n\n### The Film ([villa-solaria.film.yaml](file:///files/villa-solaria.film.yaml))\n- **26.7 seconds** in 5 shots (`1920x1080`), transitioning the sun from late-afternoon gold (`month: 10, hour: 17.0`) into glowing twilight (`hour: 18.45`):\n  1. **Exterior orbit** from the south-west garden around the villa.\n  2. **Spine fly-through** entering `front-door`, crossing `foyer` and the archway `p-foyer-living`, passing `grand-hearth` and the conservatory, and exiting `gd-pav-s` toward `reflecting-pond`.\n  3. **Dining & Kitchen glide** entering through `p-living-dining` past the dining table toward the kitchen.\n  4. **Upper floor flight** from `gallery` through `d-upper-hall`, `upper-hall`, and `gd-hall-balc` onto the Sunset Terrace.\n  5. **Twilight pullback** over the reflecting pond.\n\n### What Was Refined After Checking With `house show` & `render`\n- **Scaled to ~250 m² & resolved stair-door conflict:** Expanded the north facade from `y = 11.5` to `y = 12.3` (raising net indoor living space from `223.2 m²` to `248.4 m²`, or `251.7 m²` including the stair opening) and swapped `wc` and `pantry` so `main-stairs` no longer blocked `d-wc`.\n- **Fixed custom geometry & wall/furniture collisions:** Corrected the rotated cylinder dimensions on `grand-hearth`'s mantel mirror (which had protruded through `g-i-west-s` into `music-room`), shifted `foyer-console`, `music-table`, `pavilion-reading-chair`, `dining-chair-*`, `master-armchair`, `living-sofa`, and `entry-portico` clear of walls, windows, and adjacent pieces, and integrated the outdoor `gardentable` inside `terrace-pergola` clear of `gd-dining-s`.\n- **Smoothed film pacing & turns:** Slowed the conservatory exit (`seconds: 3.2`) to keep indoor speed calm (`<= 2 m/s`), removed sharp 180° turns in Shots 3 and 4, and adjusted Shot 3 to enter cleanly through `p-living-dining`. Final `render` checks on both [villa-solaria.house.json](file:///files/villa-solaria.house.json) (`No problems.`) and [villa-solaria.film.yaml](file:///files/villa-solaria.film.yaml) (`Nothing in the way, nothing too fast.`) reported zero warnings."
+}

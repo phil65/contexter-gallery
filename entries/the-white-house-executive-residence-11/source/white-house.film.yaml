@@ -1,0 +1,31 @@
+version: 1
+# A flight round the White House and through the State Floor (about 30 s)
+show: white-house.house.json
+size: [1920, 1080]
+in: 1
+out: 1.5
+
+shots:
+  # 1 - the South Lawn: round the curved South Portico, from south-west to south-south-east
+  - keys:
+      - { focus: house, from: south-west, distance: 88, height: 28, lens: 35 }
+      - { orbit: 60, seconds: 4.4, say: "The White House, Washington" }
+
+  # 2 - over the North Lawn fountain to the North Portico, in through the front door,
+  #     across the Entrance Hall and the Cross Hall into the oval Blue Room
+  - blend: 1
+    keys:
+      - { at: [25.6, 98, 24], look: north-portico, lens: 35 }
+      - { at: [25.6, 52, 9.5], look: [25.6, 26, 8.5], seconds: 3, say: "The North Portico" }
+      - { at: [25.6, 31.6, 6.1], look: [25.6, 20, 6.1], lens: 22, seconds: 3 }
+      - { at: [25.6, 20.6, 6.1], look: [25.6, 8, 6.0], seconds: 5.4, say: "Entrance Hall" }
+      - { at: [25.6, 10.8, 6.1], look: [25.6, 0, 6.0], seconds: 5.2, say: "Cross Hall" }
+      - { at: [25.6, 5.4, 6.1], look: [25.6, -2, 5.6], seconds: 3.6, say: "Blue Room" }
+
+  # 3 - along the enfilade from the Green Room through the door into the East Room
+  - blend: 0.8
+    ease: out
+    keys:
+      - { at: [35.4, 3.5, 6.1], look: [48, 3.0, 6.1], lens: 20 }
+      - { at: [42.4, 3.1, 6.1], look: [46.5, 12, 6.2], seconds: 3.8, say: "East Room" }
+      - { at: [44.2, 4.6, 6.3], look: [45.6, 24, 6.4], seconds: 2.3, hold: 0.8 }

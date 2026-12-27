@@ -1,0 +1,45 @@
+version: 1
+show: white-house.house.json
+size: [1920, 1080]
+in: 0.8
+out: 1.2
+
+shots:
+  # 1. Exterior orbit: South Lawn & curved South Portico around East Facade to North Portico
+  - keys:
+      - { at: [10, -49, 18.5], look: [0, 0, 9.5], lens: 32 }
+      - { orbit: 145, distance: 50, height: 19.0, look: [0, 0, 9.5], lens: 32, seconds: 10.5, say: "The White House — South Portico, East Facade, and North Portico" }
+
+  # 2. Entering through the North Entrance Door into the Entrance Hall and Cross Hall
+  - blend: 0.8
+    keys:
+      - { at: [0, 14.0, 5.45], look: [0, 1.0, 5.45], lens: 20 }
+      - { at: [0, 8.2, 5.45], look: [0, -2.0, 5.45], lens: 20, seconds: 4.8, say: "Entrance Hall and Cross Hall" }
+
+  # 3. Cross Hall through the grand double doors into the East Room
+  - blend: 0.8
+    keys:
+      - { at: [12.3, -1.8, 5.45], look: [21.5, -5.2, 5.3], lens: 20 }
+      - { at: [18.5, -1.8, 5.45], look: [21.6, -6.2, 5.1], lens: 20, seconds: 5.0, say: "Cross Hall into the East Room" }
+
+  # 4. State parlor enfilade: Green Room, Oval Blue Room, and Red Room
+  - blend: 0.8
+    keys:
+      - { at: [6.0, -9.95, 5.45], look: [0, -10.8, 5.2], lens: 20 }
+      - { at: [0.0, -9.95, 5.45], look: [-3.5, -10.8, 5.2], lens: 20, seconds: 4.1, say: "Green Room into the Oval Blue Room" }
+      - { at: [-6.0, -9.95, 5.45], look: [-12.5, -8.3, 5.3], lens: 20, seconds: 4.1, say: "Into the Red Room" }
+
+  # 5. Red Room through the south door into the State Dining Room
+  - blend: 0.8
+    keys:
+      - { at: [-12.5, -11.1, 5.45], look: [-19.8, -4.2, 5.4], lens: 20 }
+      - { at: [-16.6, -11.1, 5.45], look: [-19.8, -2.0, 5.7], lens: 20, seconds: 3.5, hold: 0.5, say: "State Dining Room and Lincoln Portrait" }
+
+things:
+  # Gentle late-afternoon Washington sun moving across the facade during the exterior orbit
+  - what: scene
+    shot: 1
+    keys:
+      - { sun: { month: 6, hour: 15.2 } }
+      - { sun: { month: 6, hour: 16.5 }, seconds: 10.5 }
+

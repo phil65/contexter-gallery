@@ -1,0 +1,466 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "lantern-house.house.json",
+  "files": {},
+  "facts": {
+    "name": "The Lantern House",
+    "livingArea": 246.2,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground Floor",
+        "elevation": 0.15,
+        "height": 3.2,
+        "area": 149.5
+      },
+      {
+        "id": "upper",
+        "name": "Upper Floor",
+        "elevation": 3.6,
+        "height": 2.85,
+        "area": 96.7
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Living Room",
+        "floor": "ground",
+        "area": 28.8,
+        "open": false,
+        "garage": false,
+        "things": 15,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Dining Room",
+        "floor": "ground",
+        "area": 21.2,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 26.8,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "study",
+        "name": "Library & Study",
+        "floor": "ground",
+        "area": 27.6,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "foyer",
+        "name": "Foyer & Stair Hall",
+        "floor": "ground",
+        "area": 20.4,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "pantry",
+        "name": "Walk-in Pantry",
+        "floor": "ground",
+        "area": 4.2,
+        "open": false,
+        "garage": false,
+        "things": 4,
+        "reachable": true
+      },
+      {
+        "id": "wc",
+        "name": "Powder Room",
+        "floor": "ground",
+        "area": 6.3,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "utility",
+        "name": "Mudroom & Utility",
+        "floor": "ground",
+        "area": 14.2,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "primary-bed",
+        "name": "Primary Suite",
+        "floor": "upper",
+        "area": 17.8,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "primary-bath",
+        "name": "Primary Bathroom",
+        "floor": "upper",
+        "area": 10.5,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "dressing",
+        "name": "Dressing Room",
+        "floor": "upper",
+        "area": 7.8,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "loggia",
+        "name": "Upper Loggia",
+        "floor": "upper",
+        "area": 11,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "gallery",
+        "name": "Upper Gallery",
+        "floor": "upper",
+        "area": 16.4,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "bed-2",
+        "name": "Garden Bedroom",
+        "floor": "upper",
+        "area": 14.6,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "family-bath",
+        "name": "Family Bathroom",
+        "floor": "upper",
+        "area": 10.3,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "sauna",
+        "name": "Cedar Sauna",
+        "floor": "upper",
+        "area": 8.3,
+        "open": false,
+        "garage": false,
+        "things": 4,
+        "reachable": true
+      },
+      {
+        "id": "upper-terrace",
+        "name": "Sunset Terrace",
+        "floor": "upper",
+        "area": 32.4,
+        "open": true,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      16.3,
+      10.5
+    ],
+    "eaves": 6.5,
+    "things": {
+      "inside": 139,
+      "outside": 61,
+      "parts": 253
+    },
+    "garden": 51,
+    "zones": 7,
+    "types": [
+      {
+        "name": "Hanging lamp",
+        "count": 16
+      },
+      {
+        "name": "Rug",
+        "count": 15
+      },
+      {
+        "name": "Picture",
+        "count": 10
+      },
+      {
+        "name": "Potted plant",
+        "count": 10
+      },
+      {
+        "name": "Chair",
+        "count": 9
+      },
+      {
+        "name": "Hedge",
+        "count": 8
+      },
+      {
+        "name": "Bookshelf",
+        "count": 7
+      },
+      {
+        "name": "Tree",
+        "count": 6
+      },
+      {
+        "name": "Armchair",
+        "count": 5
+      },
+      {
+        "name": "Flower bed",
+        "count": 5
+      },
+      {
+        "name": "Garden bench",
+        "count": 5
+      },
+      {
+        "name": "Mirror",
+        "count": 5
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.45
+      }
+    }
+  },
+  "film": {
+    "source": "lantern-house.film.yaml",
+    "seconds": 27.6,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "The Lantern House in autumn dusk",
+      "Arrival beneath the stone portico",
+      "A central axis straight to the pool",
+      "Warm hearth, oak and velvet inside",
+      "The Sunset Terrace above the garden",
+      "Stone, plaster, zinc and warm lantern light"
+    ],
+    "indoors": 6.3,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground Floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper Floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Living Room",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "study",
+        "name": "Library & Study",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "primary-bed",
+        "name": "Primary Suite",
+        "floor": "upper",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -10.234309684875168,
+        18.415150129095107,
+        29.836847748170324
+      ],
+      "target": [
+        7.999999999999999,
+        3.796461034292501,
+        -5.95
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -7.522602649288829,
+        7.994645691144627,
+        -36.41482303227638
+      ],
+      "target": [
+        7.999999999999999,
+        3.796461034292501,
+        -5.95
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground Floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper Floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "lantern-house.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "2 about 2 things (at most 40 of 200), most about primary-king-bed (1), sauna-benches (1): line 4140: note: Channel-tufted king bed (primary-king-bed) (1.18 m high) covers part of the window primary-win-w (sill 0.75 m), line 5284: note: Two-tier cedar sauna benches (sauna-benches) (1.52 m high) covers part of the window sauna-win-n (sill 1.15 m)"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground Floor 149.5 m², Upper Floor 96.7 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "16 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "128 things in 16 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "246.2 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.45 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "51 things around the house (at least 5), 7 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "lantern-house.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "27.6 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "6.3 s in the house, 21.3 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [
+    "note: Channel-tufted king bed (primary-king-bed) (1.18 m high) covers part of the window primary-win-w (sill 0.75 m)",
+    "note: Two-tier cedar sauna benches (sauna-benches) (1.52 m high) covers part of the window sauna-win-n (sill 1.15 m)"
+  ],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 33,
+    "minutes": 7.62,
+    "costUsd": null
+  },
+  "report": "I designed **The Lantern House** in [`/files/lantern-house.house.json`](file:///files/lantern-house.house.json) and a **27.6-second** walkthrough film in [`/files/lantern-house.film.yaml`](file:///files/lantern-house.film.yaml).\n\n### The House & Its Idea\nA two-storey contemporary villa set in **autumn evening light** (`season: \"autumn\"`, `time: \"evening\"`, `sun: { month: 10, hour: 18.45 }`).\n\n- **Outside idea:** A grounded natural limestone base floor (`stone:#8e8679`, 3.2 m ceiling height) carries a slightly inset warm alabaster-plaster upper pavilion (`plaster:#dcd2c2`, 2.85 m ceiling height) beneath a wide-overhang dark zinc hip roof (`#32353b`), flanked by sleek flat zinc ledge caps and a deep **32.4 m²** south-facing open **Sunset Terrace** above the garden. A stone-and-steel portico frames the north entrance, while large dark-framed south glass doors glow across a dark basalt reflecting pool.\n- **Inside idea:** A clean **north–south promenade axis** runs from the portico entrance through the Foyer & Stair Hall (past a winding oak staircase and cascading brass globe chandelier) straight through a wide passage into the Dining Room and out to the reflecting pool.\n- **Living space — 246.2 m² enclosed** (excluding the open Sunset Terrace):\n  - **Ground floor (149.5 m²):** Living Room (28.8 m²), Dining Room (21.2 m²), Kitchen (26.8 m²), Library & Study (27.6 m²), Foyer & Stair Hall (20.4 m²), Walk-in Pantry (4.2 m²), Powder Room (6.3 m²), Mudroom & Utility (14.2 m²).\n  - **Upper floor (96.7 m² enclosed + 32.4 m² open terrace):** Primary Suite (17.8 m²), Primary Bathroom (10.5 m²), Dressing Room (7.8 m²), Upper Loggia (11.0 m²), Upper Gallery (16.4 m²), Garden Bedroom (14.6 m²), Family Bathroom (10.3 m²), and a Finnish Cedar Sauna (8.3 m²).\n  - Every room is reached through doors or open passages and furnished with rugs, lighting, and wall pieces (artwork, mirrors, clocks, shelving).\n- **Custom objects built from parts (197 total objects, 61 outside):** Cascading brass stairwell lantern chandelier, fluted oak double-pedestal dining table with vase & autumn branches, brass linear dining pendant, waterfall marble kitchen island with slats/sink/faucet/fruit bowl, leather counter stools, channel-tufted king bed with floating nightstands & glowing lamps, two-tier cedar sauna benches with bucket & ladle, stone sauna heater with glowing core, basalt reflecting pool with floating lily-lanterns, basalt outdoor firepit, brass terrace telescope, portico columns with sconces, teak terrace loungers, autumn maple planters, and garden bollard lanterns.\n- **Garden (`plot: [-10, -14, 26, 19]`):** Raised travertine south terrace with outdoor dining + parasol and lounge chairs, basalt reflecting pool, sunken octagonal west firepit lounge with connecting paving path, east kitchen/herb garden with greenhouse and raised beds, north gravel arrival court and bollard-lit entry walkway with parked car, mailbox, streetlamps, autumn trees, conifers, bushes, flowerbeds, and perimeter hedges.\n\n### The Film (`27.6 s`, 1920×1080)\nFour blended shots with captions (`in: 1.0`, `out: 1.5`), inheriting the house's October dusk light:\n1. **Dusk exterior orbit** around the glowing south facade, reflecting pool, and autumn trees.\n2. **North arrival & axial entry** past the bollards through `front-door`, the Foyer & Stair Hall, and `foyer-dining-passage` into the Dining Room.\n3. **South terrace into the Living Room** straight through `living-garden-door` toward the fireplace.\n4. **Upper Sunset Terrace glide** across the loungers and planters, pulling back above the roofs for the closing reveal.\n\n### What Was Checked & Changed\n1. **Fixed initial validation errors:** Renamed duplicate `primary-bed` object ID to `primary-king-bed` and reversed `west-path` zone outline to counter-clockwise.\n2. **Scaled living space up to ~250 m²:** Initial clear interior area summed to 228.9 m². Extending the north wall from `y = 9.6` to `y = 10.2` on both floors (updating roofs, entry canopy, garden walk, and north-wall furnishings) brought enclosed living space to **246.2 m²**.\n3. **Cleared house geometry/placement warnings (from 30+ down to 0 errors and only 2 natural design notes):**\n   - Lifted custom hanging chandeliers (`dining-pendant` to `lift: 2.30`, `stair-chandelier` shortened and lifted to `2.05` clear of the walkway and stairs).\n   - Repositioned overlapping or door-blocking furniture (`living-chair-1`, `living-plant-2`, `kitchen-counter-e`/`kitchen-stove`, `kitchen-clock`, `foyer-plant`, `util-bench`, `primary-king-bed`, `primary-dresser`, `primary-art`, `primary-plant`, `primary-armchair`, `dress-wardrobe-e`, `loggia-sofa`, `loggia-shelf`, `loggia-telescope` moved onto the terrace, `bed2-bed`/`wardrobe`/`desk`/`art`, `fbath-toilet`/`shower`/`vanity`/`mirror`, `sauna-door`, `sauna-benches`, `front-wreath`).\n   - Added finishing wall pieces (`util-shelf`, `loggia-art`, `sauna-clock`).\n   - Pulled `skylight-pbath` cleanly onto the north hip slope and resolved garden tree/hedge overlaps.\n   - Two non-blocking `note` hints remain: the upper bedroom headboard sits slightly above the west window sill (0.75 m), and the cedar sauna backrest overlaps the bottom of the high north window (1.15 m).\n4. **Refined the film path:** Steered Shot 1 clear of `tree-sw-1`, extended Shot 2 through `foyer-dining-passage` into the Dining Room, and removed a 102°/s whip-pan in Shot 3. Final `render` check reports: `These doors open for the camera: front-door, living-garden-door. Nothing in the way, nothing too fast.`\n\n*(Note on inspection: `render` ran cleanly and exported PNG sheets/stills to offloaded session paths; because those images were not returned inline in this environment, all refinements above were driven by the exact geometry, area, roof-slope, door-clearance, and camera-path diagnostics from `house show` and `render`.)*"
+}

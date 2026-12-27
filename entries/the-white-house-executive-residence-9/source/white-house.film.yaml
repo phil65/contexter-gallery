@@ -1,0 +1,47 @@
+# The White House (Executive Residence) in about 28 seconds: outside, up the North Portico,
+# through the North Door and the Cross Hall to the Blue Room, through the Red Room
+# into the East Room, then the South Front. Every move between rooms goes through a door.
+version: 1
+show: white-house.house.json
+size: [1920, 1080]
+in: 1
+out: 1.5
+
+shots:
+  # 1. The house from the north-west, turning towards the north-east
+  - keys:
+      - { focus: house, from: north-west, height: 9, lens: 35 }
+      - { orbit: -75, seconds: 3, say: "The Executive Residence, Washington" }
+
+  # 2. Up the North Portico and in through the North Door, looking south all the way
+  - blend: 0.8
+    keys:
+      - { at: [0, 36, 3.2], look: [0, 4, 6.4], lens: 24 }
+      - { at: [0, 16.2, 6.6], look: [0, 4, 6.4], seconds: 4.4, say: "The North Portico" }
+      - { at: [0, 10.4, 6.6], look: [0, 4, 6.4], seconds: 2.2, say: "The Entrance Hall" }
+
+  # 3. Down the Cross Hall, through the passage into the Blue Room
+  - blend: 0.8
+    ease: linear
+    keys:
+      - { at: [0, 9.0, 6.6], look: [0, -19, 5.6], lens: 20 }
+      - { at: [0, 5.6, 6.6], look: [0, -19, 5.6], seconds: 1.4 }
+      - { at: [0, -5, 6.6], look: [0, -19, 5.6], seconds: 3.0, say: "The Cross Hall" }
+      - { at: [0, -14.4, 6.6], look: [0, -19, 5.6], seconds: 2.6, say: "The Blue Room" }
+
+  # 4. Through the Blue Room door into the Red Room, then through its door into the East Room
+  - blend: 0.8
+    ease: linear
+    keys:
+      - { at: [2.0, -15.0, 6.6], look: [4.25, -9, 6.4], lens: 20 }
+      - { at: [4.25, -14.0, 6.6], look: [8, -8, 6.4], seconds: 1.0 }
+      - { at: [4.25, -11.5, 6.6], look: [14.6, -7, 6.4], seconds: 0.9 }
+      - { at: [11.4, -7, 6.6], look: [22, -7, 6.4], seconds: 2.0 }
+      - { at: [14.6, -7, 6.6], look: [22, -7, 6.4], seconds: 1.8 }
+      - { at: [18, -4, 6.6], look: [22, 9, 6.2], seconds: 1.5, say: "The East Room" }
+
+  # 5. The South Front, with its curved bow and the lawn
+  - blend: 0.8
+    keys:
+      - { focus: house, from: south, height: 6, lens: 35 }
+      - { orbit: 50, seconds: 2.5, say: "The South Front" }

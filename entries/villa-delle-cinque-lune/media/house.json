@@ -1,0 +1,376 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "Lune.house.json",
+  "files": {},
+  "facts": {
+    "name": "Villa delle Cinque Lune",
+    "livingArea": 250.6,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Garden floor",
+        "elevation": 0.15,
+        "height": 3.2,
+        "area": 128.6
+      },
+      {
+        "id": "upper",
+        "name": "Sleeping gallery",
+        "elevation": 3.6,
+        "height": 3.2,
+        "area": 122
+      }
+    ],
+    "rooms": [
+      {
+        "id": "atrium",
+        "name": "Arcade hall",
+        "floor": "ground",
+        "area": 34.6,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "salon",
+        "name": "Music salon",
+        "floor": "ground",
+        "area": 47.4,
+        "open": false,
+        "garage": false,
+        "things": 17,
+        "reachable": true
+      },
+      {
+        "id": "cucina",
+        "name": "Kitchen and long table",
+        "floor": "ground",
+        "area": 39.6,
+        "open": false,
+        "garage": false,
+        "things": 20,
+        "reachable": true
+      },
+      {
+        "id": "wash",
+        "name": "Cloakroom",
+        "floor": "ground",
+        "area": 7,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "gallery",
+        "name": "Print gallery",
+        "floor": "upper",
+        "area": 28.9,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "guest",
+        "name": "Saffron room",
+        "floor": "upper",
+        "area": 23,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "library",
+        "name": "Writers study",
+        "floor": "upper",
+        "area": 23.6,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "suite",
+        "name": "Lagoon room",
+        "floor": "upper",
+        "area": 25.1,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "bath",
+        "name": "Bathing room",
+        "floor": "upper",
+        "area": 21.4,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      15.3,
+      9.6
+    ],
+    "eaves": 6.8,
+    "things": {
+      "inside": 98,
+      "outside": 40,
+      "parts": 154
+    },
+    "garden": 36,
+    "zones": 11,
+    "types": [
+      {
+        "name": "Hanging lamp",
+        "count": 19
+      },
+      {
+        "name": "Tree",
+        "count": 12
+      },
+      {
+        "name": "Potted plant",
+        "count": 11
+      },
+      {
+        "name": "Rug",
+        "count": 9
+      },
+      {
+        "name": "Chair",
+        "count": 8
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 6
+      },
+      {
+        "name": "Fir tree",
+        "count": 6
+      },
+      {
+        "name": "Flower bed",
+        "count": 6
+      },
+      {
+        "name": "Armchair",
+        "count": 5
+      },
+      {
+        "name": "Bookshelf",
+        "count": 4
+      },
+      {
+        "name": "Garden bench",
+        "count": 4
+      },
+      {
+        "name": "Lantern",
+        "count": 4
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.4
+      }
+    }
+  },
+  "film": {
+    "source": "Lune.film.yaml",
+    "seconds": 28.5,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [],
+    "indoors": 13,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Garden floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Sleeping gallery",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "salon",
+        "name": "Music salon",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "cucina",
+        "name": "Kitchen and long table",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "suite",
+        "name": "Lagoon room",
+        "floor": "upper",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "library",
+        "name": "Writers study",
+        "floor": "upper",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -11.044686232015362,
+        19.046157973125812,
+        32.89599602025008
+      ],
+      "target": [
+        7.5,
+        4.178635863891933,
+        -3.4999999999999996
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -8.678270344467862,
+        8.554149936441002,
+        -35.2516433389551
+      ],
+      "target": [
+        7.5,
+        4.178635863891933,
+        -3.4999999999999996
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Garden floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Sleeping gallery",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "Lune.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Garden floor 128.6 m², Sleeping gallery 122 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "9 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "98 things in 9 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "250.6 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.4 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "36 things around the house (at least 5), 11 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "Lune.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "28.5 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "13 s in the house, 15.5 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 56,
+    "minutes": 7.73,
+    "costUsd": null
+  },
+  "report": "I’ll read both Contexter skills and their references first, then build the house and film and review them in the renderer.I found the Contexter workspace and both skills. I’m designing a villa around a shaded arcade, with the same arch shape repeated in the rooms and a clear camera route from the garden through the house.The two floors now have a central stair hall, a music salon, a kitchen with a long dining table, two bedrooms, a study and two washrooms. I’m building the arcade and garden next, then I’ll check how the arches frame the entrance and the views from inside.The first house check flagged three pieces of furniture crossing low windows. I’ll adjust those, and I’ll use the film stills to check the turn into the salon and the upstairs doorway.The renders showed the entrance glass filling much of the frame just before the camera crossed the threshold. I’ll have the door open earlier, add lights to bring out the arcade at dusk, and deepen the rear rooms. Contexter measured about 231 m² after subtracting walls and the stair opening.The house check is clear. The entrance has a fixed glass panel beside the open door, so I’ve shifted the camera 45 cm toward the opening. I’ll check the frames on both sides of the threshold and confirm the final room area.Created **Villa delle Cinque Lune**, a two-storey Mediterranean villa with 250.6 m² of living space, set in October twilight.\n\n- [[Lune.house.json|Explore the house]]\n- [[Lune.film.yaml|Watch the 28.5-second film]]\n\nFive monumental arches frame the facade, echoed indoors by sculpted wall reliefs. Reflecting pools, cypresses and a sheltered orchard terrace complete the garden.\n\nAfter reviewing the renders, I enlarged the rear rooms, corrected furniture overlapping windows, added bronze lanterns and refined the camera’s entrance through the doorway.\n\nBoth files pass validation without warnings."
+}

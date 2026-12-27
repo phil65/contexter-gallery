@@ -1,0 +1,436 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "lindenhof.house.json",
+  "files": {},
+  "facts": {
+    "name": "Lindenhof am See",
+    "livingArea": 243,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.15,
+        "height": 3,
+        "area": 142.8
+      },
+      {
+        "id": "upper",
+        "name": "Upper floor",
+        "elevation": 3.4,
+        "height": 2.8,
+        "area": 100.2
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Living room",
+        "floor": "ground",
+        "area": 35.8,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 39.4,
+        "open": false,
+        "garage": false,
+        "things": 17,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "area": 27,
+        "open": false,
+        "garage": false,
+        "things": 17,
+        "reachable": true
+      },
+      {
+        "id": "hall",
+        "name": "Hall",
+        "floor": "ground",
+        "area": 17.7,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "study",
+        "name": "Study",
+        "floor": "ground",
+        "area": 14.3,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "wc",
+        "name": "Guest bath",
+        "floor": "ground",
+        "area": 8.6,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "master",
+        "name": "Master bedroom",
+        "floor": "upper",
+        "area": 23.7,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "bath",
+        "name": "Bathroom",
+        "floor": "upper",
+        "area": 8.6,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "dressing",
+        "name": "Dressing room",
+        "floor": "upper",
+        "area": 5.4,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "gallery",
+        "name": "Linden gallery",
+        "floor": "upper",
+        "area": 21,
+        "open": false,
+        "garage": false,
+        "things": 14,
+        "reachable": true
+      },
+      {
+        "id": "guest",
+        "name": "Guest room",
+        "floor": "upper",
+        "area": 18.6,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "bed2",
+        "name": "Bedroom",
+        "floor": "upper",
+        "area": 14.3,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "bath2",
+        "name": "Shower room",
+        "floor": "upper",
+        "area": 8.6,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "terrace",
+        "name": "Roof terrace",
+        "floor": "upper",
+        "area": 38,
+        "open": true,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      18.3,
+      12.8
+    ],
+    "eaves": 6.2,
+    "things": {
+      "inside": 136,
+      "outside": 53,
+      "parts": 167
+    },
+    "garden": 44,
+    "zones": 11,
+    "types": [
+      {
+        "name": "Hanging lamp",
+        "count": 19
+      },
+      {
+        "name": "Chair",
+        "count": 13
+      },
+      {
+        "name": "Potted plant",
+        "count": 13
+      },
+      {
+        "name": "Rug",
+        "count": 12
+      },
+      {
+        "name": "Picture",
+        "count": 9
+      },
+      {
+        "name": "Bookshelf",
+        "count": 7
+      },
+      {
+        "name": "Flower bed",
+        "count": 6
+      },
+      {
+        "name": "Hedge",
+        "count": 6
+      },
+      {
+        "name": "Mirror",
+        "count": 6
+      },
+      {
+        "name": "Tree",
+        "count": 6
+      },
+      {
+        "name": "Armchair",
+        "count": 5
+      },
+      {
+        "name": "Fir tree",
+        "count": 4
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.6
+      }
+    }
+  },
+  "film": {
+    "source": "lindenhof.film.yaml",
+    "seconds": 28.2,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Lindenhof am See",
+      "Every room opens to the old linden",
+      "Upstairs you walk through its crown"
+    ],
+    "indoors": 9.3,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "living",
+        "name": "Living room",
+        "floor": "ground",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "gallery",
+        "name": "Linden gallery",
+        "floor": "upper",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -13.769174123352219,
+        16.92372904297786,
+        -49.01420577623064
+      ],
+      "target": [
+        9,
+        5.344900749661028,
+        -4.327185440063477
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -11.964644519274817,
+        11.014919556797782,
+        36.818246137646256
+      ],
+      "target": [
+        9,
+        5.344900749661028,
+        -4.327185440063477
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "lindenhof.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "5 about 2 things (at most 38 of 189), most about gal-seat (4), linden (1): line 1431: The old linden (linden) overlaps Bench around the linden (tree-bench): move one of them, line 2399: note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w1 (sill 0.5 m), line 2399: note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w2 (sill 0.5 m), line 2399: note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w3 (sill 0.5 m), line 2399: note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w4 (sill 0.5 m)"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor 142.8 m², Upper floor 100.2 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "13 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "130 things in 13 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "243 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.6 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "44 things around the house (at least 5), 11 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "lindenhof.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "28.2 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "9.3 s in the house, 18.9 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [
+    "The old linden (linden) overlaps Bench around the linden (tree-bench): move one of them",
+    "note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w1 (sill 0.5 m)",
+    "note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w2 (sill 0.5 m)",
+    "note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w3 (sill 0.5 m)",
+    "note: Window seat under the linden (gal-seat) (0.89 m high) covers part of the window gal-w4 (sill 0.5 m)"
+  ],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 43,
+    "minutes": 12.52,
+    "costUsd": 3.27
+  },
+  "report": "The skeleton works (roof terrace, stairs, gable all render right), but the net area is ~226 m². I'll lengthen the main wing eastward by 1 m to reach ~250 m² and fix the gallery window warning.Now furnishing the ground floor.Ground floor reads well. Now the upper floor (moving two bathroom doors first so the bed fits between them with nightstands).Upper floor done. Now the garden: a bench built around the linden, a rowing boat at the jetty, lanterns along the paths, lake chairs — all custom — plus planting, hedges, drive and parking.The house reads well from both sides. Let me check details up close: the kitchen wall, the boat, and the linden bench.No more warnings. Checking the door passage and the window-seat moment.I've built **Lindenhof am See**, a lakeside house built around an old linden tree, and a 28-second film of it. The checks report no real mistakes and the film reports no warnings. The house has about 243 m² of floor space, or 248 m² counting the stairwell.\n\n**Files**\n- `/files/lindenhof.house.json`\n- `/files/lindenhof.film.yaml`\n\n**The idea.** The house is an L-shape on a lakeshore, wrapped around a 12-metre linden in its courtyard.\n- **From outside:** the side facing the road is closed: rough stone below, dark timber above, a heavy oak front door and a tall slot window over it. The courtyard side opens with a wall of glass doors, and the tree's crown rises above the roof ridge.\n- **Inside:** from the front door you look straight through the hall and out of a glass door to the tree trunk. Upstairs, the stairs arrive in a gallery with tall single-pane windows (no dividing bar) running alongside the tree's crown. It has a 4.8 m built-in window seat with cushions, and bookshelves opposite.\n\n**The house**\n- **Ground floor:** living room with fireplace and piano, glass doors to the lake and the courtyard. Big kitchen with an island and a breakfast table. Dining room for eight. Stone-floored hall with the stairs. Study, and a guest bath.\n- **Upper floor:** main bedroom opening onto a 38 m² roof terrace (on top of the living room), its own bathroom and dressing room. The gallery, a guest room, a second bedroom and a shower room.\n- **Furnishing:** every room has its lamps, rugs, pictures and plants. Things I designed myself from parts: nightstands with lamps, bar stools, the hall bench, a coat rack with a coat and scarf, the console table, the window seat, sun loungers, chairs for the lake shore, lanterns along the paths, a round bench around the linden and a rowing boat.\n- **Garden:** a lake terrace and a jetty with a bench, a gravel courtyard with a table under the tree, a wooden terrace along the house, beds, birches and fruit trees. Also a greenhouse and vegetable beds, a shed, hedges, and the driveway with parking.\n- **Light:** an autumn evening in mid-October, about 18:36 (golden leaves, lit windows, a pink sky).\n\n**The film** has four shots: an approach from over the lake, the walk up from the jetty around the tree and in through the hall's glass door, up the stairs and along the gallery, ending on the window seat looking into the crown, then a pull-back over the lit house.\n\n**What I changed after looking**\n- At first the rooms came to about 226 m², so I made the house 1 m longer to the east.\n- I fixed what was really wrong: furniture blocking doors (the window seat, a plant, the courtyard table), things overlapping or partly in walls, and showers covering windows (I moved the windows).\n- I moved bathroom doors so the main bed fits between them with nightstands.\n- I made the window over the front door tall and lined it up with the door.\n- I made the gallery windows single panes and raised them to sit just above the window seat.\n- On the boat, I removed the side rails, which stuck out past the hull, and moved the oars inside. I made the lake bigger, because grass showed beyond it.\n- **Film:** the camera spun round at the hall door because it was looking at the door itself. The walk across the courtyard went through the garden table, the climb up the stairs was too fast, and in the last shot a birch hid the house. I fixed all four; one in-between still at the hall door still shows mostly door frame, which I left as a passing moment.\n\n**What I left as it is:** the checker says the bench overlaps the linden, and that the window seat's cushions cover the bottom of the gallery windows. Both are on purpose.\n\nThe previews are in plain colours. The stone, timber and wood grain, shadows and the fades between shots only show in the editor."
+}

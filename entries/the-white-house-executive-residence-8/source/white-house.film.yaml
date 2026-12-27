@@ -1,0 +1,39 @@
+version: 1
+# The White House, Executive Residence (the house file beside this one)
+show: white-house.house.json
+size: [1920, 1080]
+# Seconds out of black at the start and into black at the end
+in: 1
+out: 1.5
+
+shots:
+  # 1. Outside: from the south-west, round toward the South Portico
+  - keys:
+      - { focus: house, from: south-west, distance: 48, height: 8 }
+      - { orbit: 60, seconds: 2.5, say: "The White House, Executive Residence" }
+
+  # 2. One flight: up the South Portico, in through the Blue Room door,
+  #    across the Cross Hall, past the Grand Staircase, into the Green Room
+  #    and on into the East Room. Doors open as the camera comes to them.
+  - keys:
+      # on the steps of the South Portico, in front of the Blue Room door
+      - { at: [0, -24, 5.9], look: [0, -13, 5.9], lens: 24 }
+      # through the door into the Blue Room
+      - { at: [0, -14.5, 5.9], look: ahead, lens: 20, seconds: 4, say: "The Blue Room, on the South Front" }
+      # through the Blue Room door into the Cross Hall, then turning east
+      - { at: [0, -9, 5.9], look: ahead, lens: 20, seconds: 2.6 }
+      - { at: [0.4, -4, 5.9], look: ahead, lens: 20, seconds: 2.6, say: "Down the Cross Hall" }
+      - { at: [1.6, -1, 5.9], look: ahead, lens: 20, seconds: 1.7 }
+      # through the Cross Hall door into the Grand Staircase Hall
+      - { at: [3.2, 0.2, 5.9], look: ahead, lens: 20, seconds: 1.1 }
+      - { at: [5.0, 0.6, 5.9], look: ahead, lens: 20, seconds: 0.8 }
+      # through the Green Room door, straight south, then turning east
+      - { at: [7.6, -4.6, 5.9], look: ahead, lens: 20, seconds: 2.6 }
+      - { at: [8.0, -6.5, 5.9], look: ahead, lens: 20, seconds: 1.1 }
+      - { at: [8.0, -9.4, 5.9], look: [10, -10.6, 5.6], lens: 20, seconds: 1.4 }
+      - { at: [9.0, -9.9, 5.9], look: [12.5, -10.2, 5.6], lens: 20, seconds: 0.8 }
+      - { at: [10.5, -10.1, 5.9], look: ahead, lens: 20, seconds: 0.9 }
+      # through the door into the East Room
+      - { at: [12, -9.9, 5.9], look: ahead, lens: 20, seconds: 1.0 }
+      - { at: [14.6, -9.9, 5.9], look: ahead, lens: 20, seconds: 1.3 }
+      - { at: [16.5, -6.5, 5.9], look: [23.6, -6, 5.6], lens: 20, seconds: 1.9, say: "The East Room" }

@@ -1,0 +1,43 @@
+version: 1
+show: lantern-house.house.json
+size: [1920, 1080]
+in: 1
+out: 1.5
+
+shots:
+  # 1: the house from the lake side, circling to the south-east, in the last daylight
+  - keys:
+      - { focus: house, from: south-west, distance: 36, height: 10, lens: 35 }
+      - { orbit: 65, seconds: 5.0, say: Lantern House at the Quay }
+  # 2: in through the front door, down the hall, into the dining room
+  - blend: 1
+    keys:
+      - { at: [9, 13, 1.7], look: [9, 6, 1.6], lens: 22 }
+      - { at: [9, 9.4, 1.6], look: ahead, seconds: 1.8 }
+      - { at: [9, 6.4, 1.6], look: ahead, seconds: 1.7, say: A hall that runs from the door to the lake }
+      - { at: [9, 3.6, 1.6], look: [9.6, 0.4, 1.5], seconds: 2.0 }
+      - { at: [9.3, 2, 1.6], look: [12, 2, 1.4], seconds: 1.9 }
+      - { at: [10.9, 2, 1.6], look: ahead, seconds: 1.9 }
+      - { at: [11.7, 3.5, 1.7], look: [14.6, 1.6, 0.9], seconds: 3.0, say: Dinner by candlelight }
+  # 3: up the stair, through the master bedroom door
+  - blend: 1
+    keys:
+      - { at: [8.3, 0.55, 1.7], look: [7.6, 2.0, 2.2], lens: 22 }
+      - { at: [7.6, 0.6, 1.75], look: ahead, seconds: 1.3 }
+      - { at: [7.6, 2.4, 3.35], look: ahead, seconds: 2.2, say: Up under the roof }
+      - { at: [7.6, 3.9, 5.0], look: [9.5, 4.5, 4.8], seconds: 2.4 }
+      - { at: [7.9, 4.45, 5.0], look: [4, 4.45, 4.8], seconds: 3.3 }
+      - { at: [6.0, 4.45, 5.0], look: ahead, seconds: 1.4 }
+      - { at: [4.0, 3.9, 5.0], look: [1.0, 2.5, 4.3], seconds: 2.0, say: Wake up to the lake }
+  # 4: the house from the lake at dusk
+  - blend: 1.2
+    keys:
+      - { at: [9, -23, 2.4], look: [9, 0, 3.2], lens: 30 }
+      - { at: [9, -14.5, 2.2], look: [9, 0, 3.4], seconds: 2.6, say: Lit like a lantern }
+
+things:
+  - what: scene
+    shot: 1
+    keys:
+      - { sun: { month: 10, hour: 16.9 } }
+      - { sun: { month: 10, hour: 19.0 }, seconds: 24 }

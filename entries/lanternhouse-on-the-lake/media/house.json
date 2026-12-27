@@ -1,0 +1,431 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "lanternhouse.house.json",
+  "files": {},
+  "facts": {
+    "name": "Lanternhouse on the Lake",
+    "livingArea": 253.8,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor – the stone hall",
+        "elevation": 0.15,
+        "height": 3,
+        "area": 127.5
+      },
+      {
+        "id": "upper",
+        "name": "Upper floor – the lantern",
+        "elevation": 3.4,
+        "height": 3.6,
+        "area": 126.3
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Hearth room",
+        "floor": "ground",
+        "area": 37.1,
+        "open": false,
+        "garage": false,
+        "things": 18,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "area": 24.9,
+        "open": false,
+        "garage": false,
+        "things": 17,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 24.2,
+        "open": false,
+        "garage": false,
+        "things": 14,
+        "reachable": true
+      },
+      {
+        "id": "hall",
+        "name": "Entrance hall",
+        "floor": "ground",
+        "area": 12.1,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "study",
+        "name": "Library",
+        "floor": "ground",
+        "area": 11.7,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "wc",
+        "name": "Guest WC",
+        "floor": "ground",
+        "area": 5.8,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "pantry",
+        "name": "Pantry & boot room",
+        "floor": "ground",
+        "area": 11.7,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "master",
+        "name": "Master bedroom",
+        "floor": "upper",
+        "area": 34.4,
+        "open": false,
+        "garage": false,
+        "things": 15,
+        "reachable": true
+      },
+      {
+        "id": "bed2",
+        "name": "Guest room",
+        "floor": "upper",
+        "area": 25.1,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "bed3",
+        "name": "Children's room",
+        "floor": "upper",
+        "area": 27.9,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "mbath",
+        "name": "Master bath",
+        "floor": "upper",
+        "area": 12.1,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "landing",
+        "name": "Gallery landing",
+        "floor": "upper",
+        "area": 17.9,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "bath",
+        "name": "Family bath",
+        "floor": "upper",
+        "area": 8.9,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "balcony",
+        "name": "Lake balcony",
+        "floor": "upper",
+        "area": 23.3,
+        "open": true,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      15.4,
+      9.9
+    ],
+    "eaves": 7,
+    "things": {
+      "inside": 155,
+      "outside": 74,
+      "parts": 276
+    },
+    "garden": 65,
+    "zones": 10,
+    "types": [
+      {
+        "name": "Hanging lamp",
+        "count": 16
+      },
+      {
+        "name": "Potted plant",
+        "count": 13
+      },
+      {
+        "name": "Chair",
+        "count": 11
+      },
+      {
+        "name": "Picture",
+        "count": 11
+      },
+      {
+        "name": "Rug",
+        "count": 11
+      },
+      {
+        "name": "Hedge",
+        "count": 9
+      },
+      {
+        "name": "Bookshelf",
+        "count": 8
+      },
+      {
+        "name": "Armchair",
+        "count": 7
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 6
+      },
+      {
+        "name": "Shrub",
+        "count": 6
+      },
+      {
+        "name": "Tree",
+        "count": 6
+      },
+      {
+        "name": "Fir tree",
+        "count": 5
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.7
+      }
+    }
+  },
+  "film": {
+    "source": "lanternhouse.film.yaml",
+    "seconds": 28.1,
+    "shots": 3,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Lanternhouse – a stone hall below, a glass lantern above",
+      "The hearth room: stone, fire and books",
+      "Every room looks at the water",
+      "An October evening on the lake"
+    ],
+    "indoors": 11,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor – the stone hall",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper floor – the lantern",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Hearth room",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "master",
+        "name": "Master bedroom",
+        "floor": "upper",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -9.329105409951048,
+        9.35794222737491,
+        29.609039594766315
+      ],
+      "target": [
+        7.898233246803284,
+        4.698701089710732,
+        -4.201516234874725
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -9.32910540995103,
+        9.35794222737491,
+        -38.01207206451578
+      ],
+      "target": [
+        7.898233246803284,
+        4.698701089710732,
+        -4.201516234874725
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor – the stone hall",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper floor – the lantern",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "lanternhouse.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor – the stone hall 127.5 m², Upper floor – the lantern 126.3 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "13 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "147 things in 13 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "253.8 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.7 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "65 things around the house (at least 5), 10 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "lanternhouse.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "28.1 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "11 s in the house, 17.1 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 49,
+    "minutes": 16.8,
+    "costUsd": 3.69
+  },
+  "report": "The shell stands (two storeys, ~254 m² of rooms, gable to the lake). Now furnishing, room by room.Ground floor's main rooms look right. Next: library, WC, pantry and the whole upper floor.Bedrooms are in. Now bedside lamps, both bathrooms, the landing and the balcony.Upper floor looks good. Now the garden: terrace, jetty, fire pit, trees, entrance, and posts under the balcony.The house reads well, but the big lake-facing gable is one blank triangle, and that's where the \"lantern\" idea should show. Testing whether a wall opening can reach up into the gable:No warnings now. Two stills need a closer look: 10.5 s (half the frame is lit glass) and 22 s (a mullion splits the picture).The glass doors slide, and only their east half opens: the camera was grazing the fixed pane and the middle stile. Moving both door passages onto the open half.I've built the house and the film:\n\n- `/files/lanternhouse.house.json`\n- `/files/lanternhouse.film.yaml` (28 s)\n\nBoth pass their checks with no warnings: the house has no problems, and the film has nothing in the way and no turns that are too fast.\n\n## Lanternhouse on the Lake\n\n**The idea: a stone hall below, a glass lantern above.** The ground floor is a heavy, dark stone plinth with sliding glass doors onto the lake terrace. On top of it sits a pale larch-clad upper storey with 3.6 m ceilings and 3.2 m glass walls facing the lake, under a steep, dark metal gable with a stone chimney. It's set on an October evening at 18:42, with the trees turning. At that hour the upper floor glows over the water like a lantern. Inside you feel it the other way round: downstairs is about fire, stone and books, upstairs about height, light and the view. Every main room faces the water.\n\n- **Ground floor (128 m²):**\n  - The hearth room has a stone fireplace and chimney breast with a painting and candles on the mantel, a sofa and leather armchairs, a piano and a bookcase.\n  - The dining room has an oak table for 8 under two pendants.\n  - The kitchen has an island, copper pendants and bar stools.\n  - There's an entrance hall with winding stairs, a bench, a coat rail and a mirror.\n  - The dark green library has a wingback chair, a globe and a banker's lamp.\n  - There's also a guest WC, and a pantry and boot room with wellingtons and apple crates.\n- **Upper floor (126 m²):**\n  - The master bedroom has its own bath with a freestanding tub and a double vanity.\n  - There's a guest room, and a children's room with a play tent and a rocking horse.\n  - The gallery landing has a window seat and bookcases.\n  - There's a family bath.\n  - A 15 m balcony runs along the lake side, resting on timber posts.\n- **Total:** about 254 m² of rooms (balcony and terraces not counted). Every room is furnished down to lamps, rugs and pictures, and about 40 pieces are my own designs.\n- **Garden:**\n  - **Lake side:** a timber terrace, a paved path with bollard lights down to a jetty with a bench and a moored rowing boat, and reeds along the pebble shore.\n  - **West:** a stone fire pit with three garden chairs and a firewood stack.\n  - **East:** an herb garden with a greenhouse, a boathouse and a swing.\n  - **Approach and trees:** birches, maples, an oak, pines, hedges, and a gravel drive with the car, a bicycle and lanterns by the door.\n\n**The film:** it starts over the lake and flies along the jetty, through the dining room's glass door and round to the fireplace. Then it blends upstairs, goes in through the master bedroom door, out through the glass onto the balcony, and ends on a slow pull-back across the water.\n\n## What I changed after looking\n- **The blank gable:** the big gable facing the lake read as one empty triangle. Windows can't go up into the gable, and a real loft room would have pushed the area to about 290 m². So I raised the upper storey to 3.6 m, made its lake-facing glass 3.2 m tall, lowered the roof pitch from 38° to 33°, and made the stone darker and the larch lighter so the two floors contrast.\n- **The posts:** the balcony posts stood in front of the glass doors, so I moved them onto the wall sections between the windows.\n- **Blocked views:** a birch hid the dining window, and the terrace table stood right in the way into the dining room; I moved both.\n- **The stairs:** they didn't reach the upper floor and pushed into a wall. I made them 3.25 m high and moved them into place.\n- **Furniture:** I fixed a piano blocking the library door, a wardrobe blocking the bathroom door, and shelves and chairs overlapping. I also stopped the chimney breast from clashing with the fireplace or poking through the ceiling.\n- **Film:** the glass doors slide and only their east half opens, so I moved the camera's path onto the open half; at first it grazed the fixed pane. I also slowed the turns that were too fast. The camera used to swing 180° from the balcony back to the house, so the ending is now its own shot over the lake.\n\nThe previews are flat colour only. The stone, larch boards, shadows and blends only show in the editor."
+}

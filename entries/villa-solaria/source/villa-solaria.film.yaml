@@ -1,0 +1,51 @@
+version: 1
+show: villa-solaria.house.json
+size: [1920, 1080]
+in: 1.0
+out: 1.5
+
+shots:
+  # Shot 1: Sweeping exterior reveal around the south-west garden and reflecting pond
+  - keys:
+      - { focus: house, from: south-west, height: 6.5, distance: 20, lens: 32 }
+      - { orbit: 80, seconds: 5.5, height: 4.5, say: "Villa Solaria — limestone, cedar, and autumn light" }
+
+  # Shot 2: Arrival through the north entry door, down the sunlit central spine, out to the terrace
+  - blend: 1.2
+    keys:
+      - { at: [7.0, 14.5, 1.75], look: [7.0, 9.5, 1.6], lens: 22 }
+      - { at: [7.0, 11.4, 1.65], look: [7.0, 6.0, 1.55], seconds: 2.0, path: straight }
+      - { at: [7.95, 8.6, 1.65], look: [5.5, 5.1, 1.35], seconds: 2.0, say: "A sunlit spine from arrival to the hearth" }
+      - { at: [8.0, 6.2, 1.65], look: [5.0, 5.15, 1.25], seconds: 1.8 }
+      - { at: [7.9, 2.5, 1.65], look: [7.5, -5.0, 1.0], seconds: 2.4, say: "Opening straight onto the garden conservatory" }
+      - { at: [7.5, -1.8, 1.65], look: [7.5, -7.8, 0.75], seconds: 3.2, path: straight }
+
+  # Shot 3: Dining hall and kitchen gathering space, entering through the Great Hall archway
+  - blend: 1.0
+    keys:
+      - { at: [9.6, 5.75, 1.65], look: [13.5, 5.75, 1.2], lens: 22 }
+      - { at: [11.3, 4.65, 1.65], look: [13.8, 6.2, 1.2], seconds: 2.0 }
+      - { at: [14.3, 4.5, 1.65], look: [14.4, 9.2, 1.25], seconds: 2.5, say: "Dining hall and kitchen framed for gathering" }
+
+  # Shot 4: Upper floor gallery through the Belvedere Lobby and glass door onto the Sunset Terrace
+  - blend: 1.0
+    keys:
+      - { at: [7.8, 8.6, 4.65], look: [12.0, 7.8, 4.3], lens: 22 }
+      - { at: [10.0, 8.4, 4.65], look: [12.0, 6.8, 4.2], seconds: 1.8 }
+      - { at: [11.75, 8.4, 4.65], look: [11.75, 4.5, 4.0], seconds: 2.0, say: "Upstairs gallery opening to the Sunset Terrace" }
+      - { at: [11.75, 5.2, 4.65], look: [7.5, -2.0, 2.0], seconds: 2.4 }
+
+  # Shot 5: Golden twilight pullback across the reflecting pond
+  - blend: 1.2
+    keys:
+      - { at: [10.5, -10.5, 2.8], look: [7.5, 4.0, 3.2], lens: 32 }
+      - { at: [4.5, -12.5, 4.5], look: [8.0, 4.5, 3.2], seconds: 3.5, say: "Home at golden twilight" }
+
+things:
+  # Sun glides from late golden afternoon into glowing autumn twilight
+  - what: scene
+    start: 0
+    keys:
+      - { sun: { month: 10, hour: 17.0 } }
+      - { sun: { month: 10, hour: 18.45 }, seconds: 27.0 }
+

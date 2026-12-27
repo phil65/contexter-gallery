@@ -1,0 +1,39 @@
+version: 1
+# White House (Executive Residence) architectural & State Floor tour
+show: white-house.house.json
+size: [1920, 1080]
+in: 0.8
+out: 1.2
+
+shots:
+  # Shot 1: Sweeping exterior orbit from North-East over North Lawn Fountain to South-West Portico view
+  - ease: linear
+    keys:
+      - { at: [16, 48, 17], look: [0, 0, 10], lens: 28, say: "The White House — North Portico and Fountain" }
+      - { orbit: 175, distance: 46, height: 15, seconds: 9.8, say: "Curved South Portico and Truman Balcony" }
+
+  # Shot 2: Through the North Portico front door into the Entrance Hall and Cross Hall vista
+  - blend: 1.0
+    ease: linear
+    keys:
+      - { at: [0, 14.8, 5.9], look: [0, 4.0, 5.9], lens: 20 }
+      - { at: [0, 11.4, 5.9], look: [0, 0.0, 5.9], lens: 20, seconds: 2.0, say: "Entering the State Floor via the North Portico" }
+      - { at: [0, 6.2, 5.9], look: [0, -8.5, 5.9], lens: 20, seconds: 3.0, say: "Entrance Hall toward the Cross Hall and Blue Room" }
+
+  # Shot 3: East Room through the Green Room enfilade door
+  - blend: 1.0
+    ease: linear
+    keys:
+      - { at: [17.8, -8.15, 5.9], look: [10.0, -8.15, 5.9], lens: 20 }
+      - { at: [14.2, -8.15, 5.9], look: [8.0, -8.15, 5.9], lens: 20, seconds: 2.2, say: "East Room — chandeliers, gilded paneling and piano" }
+      - { at: [10.8, -8.15, 5.9], look: [0.0, -8.15, 5.9], lens: 20, seconds: 2.2, say: "The Green Room" }
+
+  # Shot 4: Through the oval Blue Room and Red Room into the State Dining Room
+  - blend: 1.0
+    ease: linear
+    keys:
+      - { at: [6.0, -8.15, 5.9], look: [-2.0, -9.2, 5.7], lens: 20 }
+      - { at: [0.5, -8.15, 5.9], look: [-6.0, -9.0, 5.7], lens: 20, seconds: 3.2, say: "The oval Blue Room" }
+      - { at: [-8.0, -8.15, 5.9], look: [-15.5, -7.8, 5.8], lens: 20, seconds: 4.8, say: "The Red Room" }
+      - { at: [-15.2, -8.15, 5.9], look: [-20.0, -4.6, 5.6], lens: 20, seconds: 4.1, say: "State Dining Room and Lincoln fireplace" }
+

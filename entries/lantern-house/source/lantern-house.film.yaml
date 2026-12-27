@@ -1,0 +1,36 @@
+# Lantern House: a flight around the outside, in through the front door,
+# up the stairs and past the piano; then through the living room's glass
+# doors onto the terrace, and away.
+version: 1
+show: lantern-house.house.json
+size: [1920, 1080]
+in: 0.5
+out: 1.5
+
+shots:
+  # 1. Outside, in at the front door, up the stairs, into the studio
+  - keys:
+      - { focus: house, from: south-west, height: 4 }
+      - { orbit: 45, seconds: 3.5, say: "A stone base, a timber lantern above" }
+      - { at: [3.0, -4.0, 1.6], look: front-door, seconds: 3.0 }
+      - { at: [3.0, -1.8, 1.6], look: [3.0, 9.0, 2.0], seconds: 1.6, say: Come in }
+      - { at: [3.0, 1.2, 1.6], look: [3.0, 9.0, 2.0], seconds: 2.0 }
+      - { at: [2.9, 4.8, 1.6], look: [2.0, 12.0, 3.0], seconds: 2.0 }
+      - { at: [2.0, 8.4, 4.45], look: [4.6, 6.0, 4.3], seconds: 3.0, say: Up the stairs }
+      - { at: [3.4, 7.5, 4.45], look: [6.0, 7.2, 4.3], seconds: 1.8 }
+      - { at: [5.4, 6.6, 4.4], look: studio-piano, seconds: 1.6, say: "A room for music" }
+
+  # 2. Cut to the living room, through the glass doors onto the terrace, and away
+  - blend: 1.0
+    keys:
+      - { at: [13.0, 5.0, 1.6], look: [18.7, 2.6, 0.8] }
+      - { at: [15.6, 5.0, 1.6], look: [18.7, 2.6, 0.8], seconds: 2.0 }
+      - { at: [18.0, 4.4, 1.5], look: [18.7, 2.6, 0.8], seconds: 2.0 }
+      - { focus: house, from: north-east, distance: 24, height: 9, seconds: 5.0, say: Lantern House }
+
+things:
+  - what: scene
+    shot: 1
+    keys:
+      - { sun: { month: 12, hour: 16.5 } }
+      - { sun: { month: 12, hour: 17.0 }, seconds: 10 }

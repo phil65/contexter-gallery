@@ -1,0 +1,38 @@
+version: 1
+show: lantern-house.house.json
+size: [1920, 1080]
+in: 1.0
+out: 1.5
+
+shots:
+  # Shot 1: Wide dusk establishing orbit around the glowing south reflecting-pool facade
+  - keys:
+      - { at: [20.5, -12.5, 5.8], look: house, lens: 28 }
+      - { at: [8.0, -14.2, 4.4], look: house, seconds: 3.5, say: "The Lantern House in autumn dusk" }
+      - { at: [-2.4, -12.2, 5.0], look: house, seconds: 3.5 }
+
+  # Shot 2: Arrival past the north entry bollards, through the front door into the axial foyer
+  - blend: 1.0
+    keys:
+      - { at: [11.8, 15.8, 2.3], look: front-door, lens: 24 }
+      - { at: [9.1, 12.6, 1.80], look: front-door, seconds: 2.2, say: "Arrival beneath the stone portico" }
+      - { at: [9.1, 10.6, 1.80], look: foyer-dining-passage, seconds: 1.4 }
+      - { at: [9.1, 8.2, 1.80], look: foyer-dining-passage, seconds: 1.6, lens: 20 }
+      - { at: [9.1, 6.2, 1.80], look: dining-table, seconds: 1.6, say: "A central axis straight to the pool" }
+      - { at: [9.1, 4.15, 1.80], look: dining-table, seconds: 1.8 }
+
+  # Shot 3: From the south terrace straight through the garden glass door into the living room
+  - blend: 1.0
+    keys:
+      - { at: [4.05, -3.2, 1.85], look: living-fireplace, lens: 20 }
+      - { at: [4.05, -0.6, 1.80], look: living-fireplace, seconds: 1.8 }
+      - { at: [4.05, 1.05, 1.80], look: living-fireplace, seconds: 1.8, say: "Warm hearth, oak and velvet inside" }
+      - { at: [4.35, 2.35, 1.80], look: living-fireplace, seconds: 2.2 }
+
+  # Shot 4: Upper Sunset Terrace glide looking across planters and loungers, then pulling back above the roofs
+  - blend: 1.0
+    keys:
+      - { at: [13.9, 1.15, 5.15], look: uterrace-lounger-1, lens: 22, say: "The Sunset Terrace above the garden" }
+      - { at: [9.8, 1.45, 5.25], look: uterrace-lounger-1, seconds: 2.5 }
+      - { at: [14.8, -8.5, 8.2], look: house, seconds: 3.2, lens: 28, say: "Stone, plaster, zinc and warm lantern light" }
+      - { at: [18.5, -13.5, 10.8], look: house, seconds: 2.5, hold: 1.0 }

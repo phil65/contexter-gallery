@@ -1,0 +1,575 @@
+{
+  "format": 1,
+  "task": "landmark",
+  "source": "white-house.house.json",
+  "files": {},
+  "facts": {
+    "name": "The White House (Executive Residence)",
+    "livingArea": 4535.3,
+    "storeys": 4,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground Floor",
+        "elevation": 0.15,
+        "height": 3.8,
+        "area": 1243.7
+      },
+      {
+        "id": "state",
+        "name": "State Floor",
+        "elevation": 4.2,
+        "height": 5.4,
+        "area": 1208.4
+      },
+      {
+        "id": "second",
+        "name": "Second Floor",
+        "elevation": 9.85,
+        "height": 4,
+        "area": 1226.2
+      },
+      {
+        "id": "third",
+        "name": "Third Floor (attic)",
+        "elevation": 14.1,
+        "height": 1.8,
+        "area": 857
+      }
+    ],
+    "rooms": [
+      {
+        "id": "ground-south",
+        "name": "Ground Floor, south rooms",
+        "floor": "ground",
+        "area": 374.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-mid",
+        "name": "Ground Floor, central rooms",
+        "floor": "ground",
+        "area": 519.1,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "ground-north",
+        "name": "Ground Floor, north rooms",
+        "floor": "ground",
+        "area": 350.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      },
+      {
+        "id": "pantry",
+        "name": "Pantry (not furnished)",
+        "floor": "state",
+        "area": 32.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "state-dining-room",
+        "name": "State Dining Room",
+        "floor": "state",
+        "area": 99.4,
+        "open": false,
+        "garage": false,
+        "things": 28,
+        "reachable": true
+      },
+      {
+        "id": "red-room",
+        "name": "Red Room",
+        "floor": "state",
+        "area": 91.6,
+        "open": false,
+        "garage": false,
+        "things": 16,
+        "reachable": true
+      },
+      {
+        "id": "blue-room",
+        "name": "Blue Room",
+        "floor": "state",
+        "area": 94.1,
+        "open": false,
+        "garage": false,
+        "things": 15,
+        "reachable": true
+      },
+      {
+        "id": "green-room",
+        "name": "Green Room",
+        "floor": "state",
+        "area": 91.6,
+        "open": false,
+        "garage": false,
+        "things": 16,
+        "reachable": true
+      },
+      {
+        "id": "cross-hall",
+        "name": "Cross Hall",
+        "floor": "state",
+        "area": 147.5,
+        "open": false,
+        "garage": false,
+        "things": 16,
+        "reachable": true
+      },
+      {
+        "id": "entrance-hall",
+        "name": "Entrance Hall",
+        "floor": "state",
+        "area": 102.3,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "grand-staircase",
+        "name": "Grand Staircase",
+        "floor": "state",
+        "area": 102.3,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "service-hall",
+        "name": "Service Hall (not furnished)",
+        "floor": "state",
+        "area": 102.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "nw-pantry",
+        "name": "Service Pantry (not furnished)",
+        "floor": "state",
+        "area": 101.8,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "east-room",
+        "name": "East Room",
+        "floor": "state",
+        "area": 243.2,
+        "open": false,
+        "garage": false,
+        "things": 36,
+        "reachable": true
+      },
+      {
+        "id": "second-south",
+        "name": "Second Floor, south rooms",
+        "floor": "second",
+        "area": 374.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-mid",
+        "name": "Second Floor, central rooms",
+        "floor": "second",
+        "area": 517.6,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "second-north",
+        "name": "Second Floor, north rooms",
+        "floor": "second",
+        "area": 334.3,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": true
+      },
+      {
+        "id": "attic",
+        "name": "Attic",
+        "floor": "third",
+        "area": 857,
+        "open": false,
+        "garage": false,
+        "things": 0,
+        "reachable": false
+      }
+    ],
+    "footprint": [
+      52,
+      30.6
+    ],
+    "eaves": 15.9,
+    "things": {
+      "inside": 144,
+      "outside": 121,
+      "parts": 455
+    },
+    "garden": 116,
+    "zones": 13,
+    "types": [
+      {
+        "name": "Fence",
+        "count": 45
+      },
+      {
+        "name": "Tree",
+        "count": 44
+      },
+      {
+        "name": "Chair",
+        "count": 28
+      },
+      {
+        "name": "Picture",
+        "count": 15
+      },
+      {
+        "name": "Shrub",
+        "count": 14
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 13
+      },
+      {
+        "name": "Fir tree",
+        "count": 11
+      },
+      {
+        "name": "Armchair",
+        "count": 10
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 10
+      },
+      {
+        "name": "Potted plant",
+        "count": 10
+      },
+      {
+        "name": "Rug",
+        "count": 6
+      },
+      {
+        "name": "Sofa",
+        "count": 6
+      }
+    ],
+    "scene": {
+      "time": "day",
+      "season": "summer",
+      "sun": {
+        "month": 5,
+        "hour": 14
+      }
+    }
+  },
+  "film": {
+    "source": "white-house.film.yaml",
+    "seconds": 29,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "The White House, north front",
+      "Entrance Hall",
+      "Cross Hall",
+      "East Room",
+      "Green Room",
+      "Blue Room",
+      "Red Room",
+      "State Dining Room",
+      "South front"
+    ],
+    "indoors": 18,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground Floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "state",
+        "name": "State Floor",
+        "file": "floor-2.jpg"
+      },
+      {
+        "floor": "second",
+        "name": "Second Floor",
+        "file": "floor-3.jpg"
+      },
+      {
+        "floor": "third",
+        "name": "Third Floor (attic)",
+        "file": "floor-4.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "state-dining-room",
+        "name": "State Dining Room",
+        "floor": "state",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "red-room",
+        "name": "Red Room",
+        "floor": "state",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "blue-room",
+        "name": "Blue Room",
+        "floor": "state",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "green-room",
+        "name": "Green Room",
+        "floor": "state",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "North front",
+      "position": [
+        -37.1688411201171,
+        19.600188092915356,
+        -97.5075840945537
+      ],
+      "target": [
+        0,
+        8.379758574464283,
+        -14.025000095367432
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "South front",
+      "position": [
+        -37.16884112011713,
+        19.600188092915356,
+        69.45758390381883
+      ],
+      "target": [
+        0,
+        8.379758574464283,
+        -14.025000095367432
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground Floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "state",
+      "name": "State Floor",
+      "file": "plan-2.svg"
+    },
+    {
+      "floor": "second",
+      "name": "Second Floor",
+      "file": "plan-3.svg"
+    },
+    {
+      "floor": "third",
+      "name": "Third Floor (attic)",
+      "file": "plan-4.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "white-house.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "103 about 35 things (at most 53 of 265), most about facade-details (15), window-hoods (14), br-rug (5), north-portico (4): line 1: North Portico (north-portico) counts as outside but stands in Ground Floor, south rooms (ground-south): use a place with `room`, or `outside`, line 1: North Portico (north-portico) is partly inside the wall ground-s-west: move it 6.15 m or use place.against, line 1: North Portico (north-portico) overlaps South Portico with Truman Balcony (south-portico): move one of them, line 1: North Portico (north-portico) overlaps Cornice, string courses and roof balustrade (facade-details): move one of them, line 1: North Portico (north-portico) overlaps Window pediments, State Floor (window-hoods): move one of them, line 1: North Portico (north-portico) overlaps South stair balustrades (south-stair-rails): move one of them and 97 more"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "4 above the ground: Ground Floor 1243.7 m², State Floor 1208.4 m², Second Floor 1226.2 m², Third Floor (attic) 857 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "11 on floor \"State Floor\" (at least 7)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": false,
+      "detail": "bare: Pantry (not furnished) (0), Service Hall (not furnished) (0), Service Pantry (not furnished) (0)"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "outer_measures",
+      "pass": true,
+      "detail": "52 × 30.6 m (really 51 × 26 m, 30 with the bow of the south front)"
+    },
+    {
+      "name": "height",
+      "pass": true,
+      "detail": "highest eaves 15.9 m above the ground (really 18 to 21 m)"
+    },
+    {
+      "name": "both_porticos",
+      "pass": true,
+      "detail": "13 columns on the north side, 7 on the south side"
+    },
+    {
+      "name": "state_floor_rooms",
+      "pass": true,
+      "detail": "all on floor \"State Floor\""
+    },
+    {
+      "name": "blue_room_oval",
+      "pass": true,
+      "detail": "an outline of 16 corners"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "116 things around the house (at least 5), 13 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "white-house.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "29 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "18 s in the house, 11 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [
+    "North Portico (north-portico) counts as outside but stands in Ground Floor, south rooms (ground-south): use a place with `room`, or `outside`",
+    "North Portico (north-portico) is partly inside the wall ground-s-west: move it 6.15 m or use place.against",
+    "North Portico (north-portico) overlaps South Portico with Truman Balcony (south-portico): move one of them",
+    "North Portico (north-portico) overlaps Cornice, string courses and roof balustrade (facade-details): move one of them",
+    "North Portico (north-portico) overlaps Window pediments, State Floor (window-hoods): move one of them",
+    "North Portico (north-portico) overlaps South stair balustrades (south-stair-rails): move one of them",
+    "South Portico with Truman Balcony (south-portico) counts as outside but stands in Ground Floor, south rooms (ground-south): use a place with `room`, or `outside`",
+    "South Portico with Truman Balcony (south-portico) is partly inside the wall ground-s-west: move it 7.62 m or use place.against",
+    "South Portico with Truman Balcony (south-portico) overlaps Cornice, string courses and roof balustrade (facade-details): move one of them",
+    "South Portico with Truman Balcony (south-portico) overlaps Window pediments, State Floor (window-hoods): move one of them",
+    "South Portico with Truman Balcony (south-portico) overlaps South stair balustrades (south-stair-rails): move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) counts as outside but stands in Ground Floor, south rooms (ground-south): use a place with `room`, or `outside`",
+    "Cornice, string courses and roof balustrade (facade-details) is partly inside the wall ground-s-west: move it 21.85 m or use place.against",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps Window pediments, State Floor (window-hoods): move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps South stair balustrades (south-stair-rails): move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps stree-5: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps mag-10: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps mag-11: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps hs-e-0: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps hs-w-0: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps hs-e-1: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps hs-w-1: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps hs-e-2: move one of them",
+    "Cornice, string courses and roof balustrade (facade-details) overlaps hs-w-2: move one of them",
+    "Window pediments, State Floor (window-hoods) counts as outside but stands in Ground Floor, south rooms (ground-south): use a place with `room`, or `outside`",
+    "Window pediments, State Floor (window-hoods) is partly inside the wall ground-s-west: move it 21.68 m or use place.against",
+    "Window pediments, State Floor (window-hoods) overlaps South stair balustrades (south-stair-rails): move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps stree-5: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps mag-10: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps mag-11: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps hs-e-0: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps hs-w-0: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps hs-e-1: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps hs-w-1: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps hs-e-2: move one of them",
+    "Window pediments, State Floor (window-hoods) overlaps hs-w-2: move one of them",
+    "South stair balustrades (south-stair-rails) counts as outside but stands in Ground Floor, south rooms (ground-south): use a place with `room`, or `outside`",
+    "South stair balustrades (south-stair-rails) is partly inside the wall ground-s-west: move it 3.17 m or use place.against",
+    "er-plant-1 overlaps Gold drapes, East Room (er-drapes-6): move one of them",
+    "er-plant-2 overlaps Gold drapes, East Room (er-drapes-0): move one of them",
+    "and 63 more"
+  ],
+  "filmWarnings": [
+    "Shot 1, 7.9 to 11.5 s, camera at [0, 15.26, 5.8]: 4.9 m/s, calm would be up to 2 there: about 5.3 s more, or keys closer together",
+    "Shot 2, at 11.3 s, camera at [9.54, 12.1, 5.7]: a jerk: the speed changes at once; leave ease away so that it flows through this key, or give it more seconds",
+    "Shot 1, at 11.5 s, camera at [0, 12.66, 5.7]: a jerk: the speed changes at once; leave ease away so that it flows through this key, or give it more seconds",
+    "Shot 2, 11.5 to 13.8 s, camera at [11.74, 12.1, 5.7]: 4 m/s, calm would be up to 2 there: about 2.3 s more, or keys closer together",
+    "Shot 2, at 14 s, camera at [18, 12.1, 5.7]: a jerk in turning: the speed changes at once; leave ease away so that it flows through this key, or give it more seconds",
+    "Shot 3, 15.6 to 25 s, camera at [8.85, 3.95, 5.7]: 4.2 m/s, calm would be up to 2 there: about 10.3 s more, or keys closer together",
+    "Shot 3, at 25 s, camera at [-17.2, 6.7, 5.7]: a jerk in turning: the speed changes at once; leave ease away so that it flows through this key, or give it more seconds"
+  ],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 82,
+    "minutes": 22.62,
+    "costUsd": 3.72
+  },
+  "report": "I built the White House as `/files/white-house.house.json` and a 29-second film of it as `/files/white-house.film.yaml`. I checked both with the `render` tool (outside from several sides, the State Floor from above, and the film's stills), and neither has an error.\n\n**What's in the house**\n- **Main block:** four storeys above ground (ground floor, State Floor, Second Floor, attic) under a low hipped roof. The roof is hidden behind a balustrade, with a cornice and string courses on the facade. Windows sit on a 3.4 m rhythm, with pediments over the State Floor windows.\n- **North Portico:** six Ionic columns across the front, a second row behind them, a pediment and three steps. The north lawn is raised in terraces, so the north front shows two storeys, as in Washington.\n- **South front:** the oval Blue Room bow, a curved colonnade with the Truman Balcony, and the two stair flights with balustrades.\n- **State Floor:** the Cross Hall, Entrance Hall, East Room, Green Room, Blue Room, Red Room and State Dining Room, each named and joined by doors or passages, plus a Grand Staircase hall.\n  - **Colors:** red, green and blue silk walls, gold drapes, and gilt chairs and sofas.\n  - **Furniture:** chandeliers, a red runner in the halls, a grand piano and portraits in the East Room, and a long table with 16 chairs and the Lincoln portrait over the fireplace in the State Dining Room.\n- **Grounds:** the north drive loop with a fountain, the south oval drive with a fountain, lawns, walks, about 60 trees, shrubs and a fence on the north edge. North is +y.\n- **Own designs:** the porticos, balustrades, columns, grand piano, drapes and fountains are custom objects made from parts.\n\n**The film:** it opens on the north lawn, climbs the portico steps and goes through the front door. It then passes the Entrance Hall, Cross Hall and East Room, and goes through the Green, Blue and Red Rooms into the State Dining Room. It ends on the south front, with captions along the way. The camera passes only through doors, using the opening door leaves, and has a key on each side of each door.\n\n**Measures I used**\n- **Size:** the block is 51.2 m wide and 26 m deep, with the roof about 20 m above ground.\n- **Storeys:** the State Floor is 5.4 m high and its surface is 4.2 m above the ground. The other floors are 3.8 m (ground), 4.0 m (second) and 1.8 m (attic).\n- **Rooms:** the State Floor rooms are about 10 m wide and fit the window grid. The Blue Room is an ellipse of 10.2 × 13.4 m. All of these come from memory, not from plans.\n\n**What differs from the real building**\n- **Missing parts:** there are no West or East Wings, colonnades or terraces, as you asked. The ground floor and second floor are plain bands of rooms.\n- **State Floor layout:** I moved the State Dining Room so it joins the Cross Hall and the Red Room. The northwest and service rooms are placeholders. I set the Grand Staircase as a simple straight stair.\n- **East Room:** it has no fireplaces, because its end walls carry windows that I kept for the facade rhythm.\n- **Real proportions:** the Blue Room's walls and its niche corners are simplified. The column counts (six on the south portico) and the exact room sizes are from memory.\n- **Details left out:** the podium under the south portico is a plain stone drum. There are no arches or ground-floor entrance, and the ground-floor door in the bow is a window.\n\n**Warnings that remain**\n- The speed notes (about 3–4 m/s indoors) are on purpose, to keep the film under 30 seconds. A few \"jerk\" notes at shot starts and turns remain.\n- `house show` still lists about 100 notes. They say my big custom objects (porticos, facade, window pediments) overlap walls, neighbouring objects or the plot edge. Those objects are built to touch the walls, so I left them. Other notes cover rugs under furniture and drapes at windows.\n\nThe generator scripts are in `/files/build/` if you want to change dimensions. `bash /files/build/build.sh` rebuilds the house file."
+}

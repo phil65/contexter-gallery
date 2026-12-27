@@ -1,0 +1,422 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "villa-vesper.house.json",
+  "files": {},
+  "facts": {
+    "name": "Villa Vesper",
+    "livingArea": 247.8,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.2,
+        "height": 3.2,
+        "area": 152.3
+      },
+      {
+        "id": "upper",
+        "name": "Upper floor",
+        "elevation": 3.65,
+        "height": 3,
+        "area": 95.5
+      }
+    ],
+    "rooms": [
+      {
+        "id": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "area": 24.1,
+        "open": false,
+        "garage": false,
+        "things": 15,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 12.3,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "hall_west",
+        "name": "Garden passage",
+        "floor": "ground",
+        "area": 8.9,
+        "open": false,
+        "garage": false,
+        "things": 4,
+        "reachable": true
+      },
+      {
+        "id": "study",
+        "name": "Garden library",
+        "floor": "ground",
+        "area": 16.6,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      },
+      {
+        "id": "wc_ground",
+        "name": "Powder room",
+        "floor": "ground",
+        "area": 4.9,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "foyer",
+        "name": "Lantern foyer",
+        "floor": "ground",
+        "area": 33.4,
+        "open": false,
+        "garage": false,
+        "things": 7,
+        "reachable": true
+      },
+      {
+        "id": "living",
+        "name": "Great room",
+        "floor": "ground",
+        "area": 52.1,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "master",
+        "name": "Primary suite",
+        "floor": "upper",
+        "area": 24.2,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "bath_upper",
+        "name": "Main bathroom",
+        "floor": "upper",
+        "area": 10.2,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "upper_hall",
+        "name": "Upper landing",
+        "floor": "upper",
+        "area": 5.9,
+        "open": false,
+        "garage": false,
+        "things": 3,
+        "reachable": true
+      },
+      {
+        "id": "bedroom_2",
+        "name": "Garden guest suite",
+        "floor": "upper",
+        "area": 27.3,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "gallery",
+        "name": "Lantern gallery",
+        "floor": "upper",
+        "area": 27.9,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "terrace",
+        "name": "Roof terrace",
+        "floor": "upper",
+        "area": 54.8,
+        "open": true,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      17.8,
+      12.7
+    ],
+    "eaves": 6.7,
+    "things": {
+      "inside": 118,
+      "outside": 47,
+      "parts": 162
+    },
+    "garden": 43,
+    "zones": 10,
+    "types": [
+      {
+        "name": "Potted plant",
+        "count": 15
+      },
+      {
+        "name": "Rug",
+        "count": 13
+      },
+      {
+        "name": "Chair",
+        "count": 10
+      },
+      {
+        "name": "Hanging lamp",
+        "count": 9
+      },
+      {
+        "name": "Armchair",
+        "count": 8
+      },
+      {
+        "name": "Lantern",
+        "count": 7
+      },
+      {
+        "name": "Tree",
+        "count": 7
+      },
+      {
+        "name": "Hedge",
+        "count": 6
+      },
+      {
+        "name": "Flower bed",
+        "count": 5
+      },
+      {
+        "name": "Shrub",
+        "count": 5
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 4
+      },
+      {
+        "name": "Floor lamp",
+        "count": 4
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.5
+      }
+    }
+  },
+  "film": {
+    "source": "villa-vesper.film.yaml",
+    "seconds": 24.2,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Villa Vesper: limestone, charred cedar, and a glass lantern core",
+      "Through the oak pivot door into the Lantern Foyer",
+      "The Great Room opens to the limestone hearth and water court",
+      "Upstairs, the Lantern Gallery flows straight onto the roof terrace",
+      "Villa Vesper at autumn dusk"
+    ],
+    "indoors": 5.8,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Great room",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "master",
+        "name": "Primary suite",
+        "floor": "upper",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "bedroom_2",
+        "name": "Garden guest suite",
+        "floor": "upper",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -8.158938039646909,
+        8.448424028301782,
+        26.7747824514476
+      ],
+      "target": [
+        8.675,
+        3.8955805400557684,
+        -6.26368119418621
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -11.48364427714435,
+        20.057034324332264,
+        -45.827248229251055
+      ],
+      "target": [
+        8.675,
+        3.8955805400557684,
+        -6.26368119418621
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "villa-vesper.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor 152.3 m², Upper floor 95.5 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "12 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "104 things in 12 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "247.8 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.5 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "43 things around the house (at least 5), 10 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "villa-vesper.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "24.2 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "5.8 s in the house, 18.4 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [],
+  "filmWarnings": [],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 33,
+    "minutes": 7.84,
+    "costUsd": null
+  },
+  "report": "I designed **Villa Vesper** ([villa-vesper.house.json](file:///files/villa-vesper.house.json)) and a **24.2-second walkthrough film** ([villa-vesper.film.yaml](file:///files/villa-vesper.film.yaml)).\n\n### The House & Its Idea\n**Concept:** Three stepped architectural volumes wrapped around a glowing **dark-timber lantern core** at **autumn dusk** (`season: \"autumn\"`, `time: \"evening\"`, `sun: { month: 10, hour: 18.5 }`):\n- **West Wing (2 storeys, honed limestone + slate gable roof):** Private and service rooms anchored by deep overhanging eaves (`0.55 m`) and roof skylights over the primary suite and spa bathroom.\n- **Central Lantern Hall (2 storeys, dark oiled cedar + overhanging flat roof):** The visual spine of the house, containing the grand **Lantern Foyer** and sculptural winding oak staircase below, the **Lantern Gallery** with an upright piano and skylight above, and glazed views straight north and south.\n- **East Pavilion (1 storey, limestone & glass + open roof terrace):** A soaring **52.1 m² Great Room** with a limestone hearth and floor-to-ceiling openings overlooking a custom **architectural reflecting pool**, topped by an open **54.8 m² roof terrace** with a bronze-and-cedar pergola and firebowl coffee table.\n\n**Area & Layout (net interior living space: 247.9 m², excluding the 54.8 m² roof terrace and 5.06 m² stairwell opening; no garage):**\n- **Ground floor (3.2 m ceiling, 152.4 m²):** Dining room (24.1 m²), Kitchen (12.3 m²), Garden passage (8.9 m²), Garden library (16.6 m²), Powder room (4.9 m²), Lantern foyer (33.4 m²), Great room (52.1 m²).\n- **Upper floor (3.0 m ceiling, 95.5 m² enclosed):** Primary suite (24.2 m²), Main bathroom (10.2 m²), Upper landing (5.9 m²), Garden guest suite (27.3 m²), Lantern gallery (27.9 m²), plus open Roof terrace (54.8 m²).\n\n**Key custom pieces & garden:**\n- **Inside:** Limestone hearth with glowing embers and mantel candles, travertine & walnut coffee table, multi-ring brass chandeliers, monumental oak & brass dining table, linear brass dining chandelier, marble waterfall kitchen island with fruit bowl, fluted walnut entry console, brass banker desk lamp, nightstands with glowing lamps, ebony piano bench, and layered framed geometric relief artworks (so they render cleanly in both previews and the editor).\n- **Outside:** Cantilevered oak-soffit entrance canopy, exterior limestone chimney tower rising behind the hearth, bronze & cedar roof pergola (posts + slatted canopy with light bar), terrace firebowl coffee table, architectural reflecting pool with coping slabs, stepping stones, and lantern, Corten-steel garden firebowl with teak & wicker lounge chairs, cedar dining deck, gravel arrival courtyard with gate/hedges/streetlamps, north woodland bench path, autumn trees, conifers, flower beds, parked car, and bicycle.\n\n### The Film (24.2 s, 1920×1080)\n1. **Shot 1 (0–7.5 s):** Smooth dusk orbit from south-west to south-east framing the limestone gable, dark lantern core, entrance canopy, and reflecting pool.\n2. **Shot 2 (6.6–13.9 s, 0.9 s blend):** Approach down the limestone walk, straight through the **front oak pivot door** (`front-door`) into the Lantern Foyer beneath the brass chandelier, and east through the wide passage into the Great Room facing the hearth.\n3. **Shot 3 (13.0–18.6 s, 0.9 s blend):** Upper Lantern Gallery glide straight out through the glass doors (`u-gd-terrace`) onto the roof terrace under the pergola.\n4. **Shot 4 (17.6–24.2 s, 1.0 s blend):** Pull-back over the reflecting pool and firebowl as October evening deepens (`hour: 18.35 → 18.95`).\n\n### What Changed After Checking with `house show` and `render`\n*Note: Rendered PNG previews were offloaded to disk paths in this environment rather than displayed inline, so inspection and refinement relied on `house show`, `render` geometry/clearance checks, and exact coordinate verification.*\n\n- **Living space sizing:** Expanded the east pavilion (`x: 16 → 17.5`) and north west wing (`y: 11 → 12.4`) after the first shell check showed **220.6 m²** net interior area, bringing it to **247.9 m²** net.\n- **Sidelights & stair window:** Raised the foyer sidelights from `sill: 0` to `0.25 m` (no longer flagged as doors) and removed the ground-floor window behind the winding staircase.\n- **Lighting & ceiling heights:** Corrected all catalog pendant `lift` values (the JSON file measures distance below the ceiling, while `house edit` measures above the floor) so no pendants hang into the island, bed, or walkways.\n- **Overlaps, walls & clearances:** Nudged the foyer switch clear of the sidelight, moved the Great Room hearth, hall wardrobe, and entrance canopy flush against their walls, separated overlapping lamps/plants in the Great Room, study, primary suite, and bathroom, nudged the kitchen island for better circulation aisles, and raised the north guest window sill to clear the desk.\n- **Exterior structures:** Moved the hearth chimney stack cleanly outside the north wall (`exterior-chimney`), split the roof pergola into four corner posts plus an overhead canopy resting at `lift: 2.71`, and replaced the two indoor-typed chairs by the garden firebowl with custom teak-and-wicker lounge chairs.\n- **Film camera path:** Rebalanced Shot 2 key timings to remove a speed jerk in the foyer turn, and moved Shot 4's ending point west/south (`[18.8, -11.4, 6.8]`) to clear `tree-se-1`.\n\nBoth `render` checks now report **no problems**:\n- House: `Villa Vesper: 2 floors, 164 objects (47 outside). No problems.`\n- Film: `The film lasts 24.2 s ... These doors open for the camera: front-door, u-gd-terrace. Nothing in the way, nothing too fast.`\n\n*(Note: `render` uses plain colors and approximate dusk lighting; full materials, shadows, reflections, blends, and fades are shown when opening the files in the Contexter editor.)*"
+}

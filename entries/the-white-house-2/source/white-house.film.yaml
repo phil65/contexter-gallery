@@ -1,0 +1,43 @@
+version: 1
+show: white-house.house.json
+size: [1920, 1080]
+in: 1
+out: 1.5
+
+shots:
+  # 1. North lawn, over the fountain to the portico, in through the front door
+  #    and down the Entrance Hall: one flight along the axis of the house
+  - keys:
+      - { at: [-40, 62, 11], look: [0, 28, 9], lens: 26 }
+      - { at: [-16, 50, 7.6], look: [0, 28, 9], seconds: 2.6, say: The North Portico }
+      - { at: [0, 38, 6.5], look: [0, 22, 6.5], seconds: 1.6 }
+      - { at: [0, 29.5, 6.3], look: ahead, seconds: 1.2 }
+      - { at: [0, 23.0, 6.3], look: ahead, seconds: 2.6, say: The Entrance Hall }
+      - { at: [0, 17.0, 6.3], look: ahead, seconds: 2.6 }
+  # 2. East Room, down its length towards the piano
+  - blend: 0.6
+    keys:
+      - { at: [19.5, 22.5, 6.2], look: [21.8, 3, 6.6], lens: 22 }
+      - { at: [19.0, 12.5, 6.4], look: [21.8, 2, 5.6], seconds: 3.6, say: The East Room }
+  # 3. Along the Cross Hall, through the Blue Room and out onto the South Portico
+  - blend: 0.6
+    keys:
+      - { at: [-7, 12.05, 6.3], look: [7, 12.05, 6.3], lens: 22, say: The Cross Hall }
+      - { at: [-3.2, 12.05, 6.3], look: [4, 12.05, 6.3], seconds: 1.5 }
+      - { at: [-0.8, 11.9, 6.3], look: [0.6, 8.5, 6.3], seconds: 2.1 }
+      - { at: [0, 9.9, 6.3], look: [0, -10, 6.3], seconds: 1.2 }
+      - { at: [0, 7.0, 6.3], look: ahead, seconds: 1.4 }
+      - { at: [0, 3.3, 6.3], look: ahead, seconds: 1.8, say: The Blue Room }
+      - { at: [0, -1.4, 6.3], look: ahead, seconds: 1.9 }
+      - { at: [0, -7.5, 6.8], look: [0, -30, 4], seconds: 2.4 }
+  # 4. The south front, round to the south-east, into the dusk
+  - blend: 1.0
+    keys:
+      - { focus: house, from: south-west, distance: 80, height: 12, lens: 35 }
+      - { orbit: 85, seconds: 5.0, say: The South Front }
+
+things:
+  - what: scene
+    keys:
+      - { sun: { month: 6, hour: 15 } }
+      - { sun: { month: 6, hour: 21.4 }, seconds: 27 }

@@ -1,0 +1,437 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "source": "lantern-house.house.json",
+  "files": {},
+  "facts": {
+    "name": "Lantern House at the Quay",
+    "livingArea": 251.8,
+    "storeys": 2,
+    "floors": [
+      {
+        "id": "ground",
+        "name": "Ground floor",
+        "elevation": 0.15,
+        "height": 3,
+        "area": 127.6
+      },
+      {
+        "id": "upper",
+        "name": "Upper floor",
+        "elevation": 3.4,
+        "height": 2.8,
+        "area": 124.2
+      }
+    ],
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Living room",
+        "floor": "ground",
+        "area": 32.4,
+        "open": false,
+        "garage": false,
+        "things": 17,
+        "reachable": true
+      },
+      {
+        "id": "study",
+        "name": "Library",
+        "floor": "ground",
+        "area": 11.9,
+        "open": false,
+        "garage": false,
+        "things": 10,
+        "reachable": true
+      },
+      {
+        "id": "wc",
+        "name": "Cloakroom WC",
+        "floor": "ground",
+        "area": 6.5,
+        "open": false,
+        "garage": false,
+        "things": 6,
+        "reachable": true
+      },
+      {
+        "id": "hall",
+        "name": "Lantern hall",
+        "floor": "ground",
+        "area": 21.9,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      },
+      {
+        "id": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "area": 31.1,
+        "open": false,
+        "garage": false,
+        "things": 19,
+        "reachable": true
+      },
+      {
+        "id": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "area": 23.8,
+        "open": false,
+        "garage": false,
+        "things": 15,
+        "reachable": true
+      },
+      {
+        "id": "master",
+        "name": "Master bedroom",
+        "floor": "upper",
+        "area": 32.4,
+        "open": false,
+        "garage": false,
+        "things": 13,
+        "reachable": true
+      },
+      {
+        "id": "mbath",
+        "name": "Master bath",
+        "floor": "upper",
+        "area": 11.9,
+        "open": false,
+        "garage": false,
+        "things": 8,
+        "reachable": true
+      },
+      {
+        "id": "dress",
+        "name": "Dressing room",
+        "floor": "upper",
+        "area": 6.5,
+        "open": false,
+        "garage": false,
+        "things": 5,
+        "reachable": true
+      },
+      {
+        "id": "landing",
+        "name": "Gallery",
+        "floor": "upper",
+        "area": 13.4,
+        "open": false,
+        "garage": false,
+        "things": 9,
+        "reachable": true
+      },
+      {
+        "id": "bath",
+        "name": "Guest bath",
+        "floor": "upper",
+        "area": 5.1,
+        "open": false,
+        "garage": false,
+        "things": 4,
+        "reachable": true
+      },
+      {
+        "id": "bed2",
+        "name": "Lake bedroom",
+        "floor": "upper",
+        "area": 31.1,
+        "open": false,
+        "garage": false,
+        "things": 12,
+        "reachable": true
+      },
+      {
+        "id": "bed3",
+        "name": "Garden bedroom",
+        "floor": "upper",
+        "area": 23.8,
+        "open": false,
+        "garage": false,
+        "things": 11,
+        "reachable": true
+      }
+    ],
+    "footprint": [
+      17.8,
+      8.3
+    ],
+    "eaves": 6.3,
+    "things": {
+      "inside": 140,
+      "outside": 50,
+      "parts": 32
+    },
+    "garden": 44,
+    "zones": 9,
+    "types": [
+      {
+        "name": "Hanging lamp",
+        "count": 17
+      },
+      {
+        "name": "Chair",
+        "count": 15
+      },
+      {
+        "name": "Potted plant",
+        "count": 13
+      },
+      {
+        "name": "Floor lamp",
+        "count": 12
+      },
+      {
+        "name": "Rug",
+        "count": 12
+      },
+      {
+        "name": "Picture",
+        "count": 11
+      },
+      {
+        "name": "Chest of drawers",
+        "count": 10
+      },
+      {
+        "name": "Armchair",
+        "count": 8
+      },
+      {
+        "name": "Flower bed",
+        "count": 6
+      },
+      {
+        "name": "Hedge",
+        "count": 6
+      },
+      {
+        "name": "Lantern",
+        "count": 6
+      },
+      {
+        "name": "Shrub",
+        "count": 6
+      }
+    ],
+    "scene": {
+      "time": "evening",
+      "season": "autumn",
+      "sun": {
+        "month": 10,
+        "hour": 18.7
+      }
+    }
+  },
+  "film": {
+    "source": "lantern-house.film.yaml",
+    "seconds": 29.3,
+    "shots": 4,
+    "size": [
+      1920,
+      1080
+    ],
+    "words": [
+      "Lantern House at the Quay",
+      "A hall that runs from the door to the lake",
+      "Dinner by candlelight",
+      "Up under the roof",
+      "Wake up to the lake",
+      "Lit like a lantern"
+    ],
+    "indoors": 19.8,
+    "video": "film.mp4",
+    "sheet": "contact-sheet.jpg",
+    "width": 1280,
+    "height": 720
+  },
+  "pictures": {
+    "floors": [
+      {
+        "floor": "ground",
+        "name": "Ground floor",
+        "file": "floor-1.jpg"
+      },
+      {
+        "floor": "upper",
+        "name": "Upper floor",
+        "file": "floor-2.jpg"
+      }
+    ],
+    "rooms": [
+      {
+        "room": "living",
+        "name": "Living room",
+        "floor": "ground",
+        "file": "room-1.jpg"
+      },
+      {
+        "room": "dining",
+        "name": "Dining room",
+        "floor": "ground",
+        "file": "room-2.jpg"
+      },
+      {
+        "room": "master",
+        "name": "Master bedroom",
+        "floor": "upper",
+        "file": "room-3.jpg"
+      },
+      {
+        "room": "kitchen",
+        "name": "Kitchen",
+        "floor": "ground",
+        "file": "room-4.jpg"
+      }
+    ],
+    "front": "front.jpg",
+    "back": "back.jpg",
+    "above": "above.jpg",
+    "photo": "photo.jpg"
+  },
+  "views": {
+    "front": {
+      "name": "Outside",
+      "position": [
+        -6.745807941465591,
+        11.572383008838827,
+        26.412235457210517
+      ],
+      "target": [
+        8.75,
+        3.6922860651193146,
+        -4
+      ],
+      "lens": 32
+    },
+    "back": {
+      "name": "From the other side",
+      "position": [
+        -5.526834028448667,
+        7.553544832147249,
+        -32.01986444958682
+      ],
+      "target": [
+        8.75,
+        3.6922860651193146,
+        -4
+      ],
+      "lens": 32
+    }
+  },
+  "plans": [
+    {
+      "floor": "ground",
+      "name": "Ground floor",
+      "file": "plan-1.svg"
+    },
+    {
+      "floor": "upper",
+      "name": "Upper floor",
+      "file": "plan-2.svg"
+    }
+  ],
+  "checks": [
+    {
+      "name": "house_exists",
+      "pass": true,
+      "detail": "lantern-house.house.json"
+    },
+    {
+      "name": "house_valid",
+      "pass": true,
+      "detail": "no errors"
+    },
+    {
+      "name": "few_warnings",
+      "pass": true,
+      "detail": "9 about 5 things (at most 38 of 190), most about pergola (5), chaise (1), u-w-m (1), fp-arm1 (1): line 189: note: Velvet chaise (chaise) (0.85 m high) covers part of the window u-s-m2 (sill 0.4 m), line 206: Lake fire pit (firepit) overlaps Terrace pergola (pergola): move one of them, line 222: Terrace pergola (pergola) overlaps fp-arm1: move one of them, line 222: Terrace pergola (pergola) overlaps fp-arm2: move one of them, line 222: Terrace pergola (pergola) blocks the glass door g-s-d1: move it away from there, line 222: Terrace pergola (pergola) blocks the glass door g-s-d2: move it away from there and 3 more"
+    },
+    {
+      "name": "storeys",
+      "pass": true,
+      "detail": "2 above the ground: Ground floor 127.6 m², Upper floor 124.2 m²"
+    },
+    {
+      "name": "rooms",
+      "pass": true,
+      "detail": "13 (at least 6)"
+    },
+    {
+      "name": "rooms_furnished",
+      "pass": true,
+      "detail": "140 things in 13 rooms"
+    },
+    {
+      "name": "rooms_reachable",
+      "pass": true,
+      "detail": "all of them, by doors and stairs from outside"
+    },
+    {
+      "name": "living_area",
+      "pass": true,
+      "detail": "251.8 m² without terraces and garages (220 to 290)"
+    },
+    {
+      "name": "own_light",
+      "pass": true,
+      "detail": "the sun of month 10 at 18.7 h, autumn"
+    },
+    {
+      "name": "garden",
+      "pass": true,
+      "detail": "44 things around the house (at least 5), 9 paths, terraces or beds (at least 1)"
+    },
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "lantern-house.film.yaml"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "plays"
+    },
+    {
+      "name": "film_duration",
+      "pass": true,
+      "detail": "29.3 s (15 to 30 s)"
+    },
+    {
+      "name": "film_inside_and_out",
+      "pass": true,
+      "detail": "19.8 s in the house, 9.5 s outside"
+    },
+    {
+      "name": "film_keeps_out_of_walls",
+      "pass": true,
+      "detail": "none in the way"
+    }
+  ],
+  "warnings": [
+    "note: Velvet chaise (chaise) (0.85 m high) covers part of the window u-s-m2 (sill 0.4 m)",
+    "Lake fire pit (firepit) overlaps Terrace pergola (pergola): move one of them",
+    "Terrace pergola (pergola) overlaps fp-arm1: move one of them",
+    "Terrace pergola (pergola) overlaps fp-arm2: move one of them",
+    "Terrace pergola (pergola) blocks the glass door g-s-d1: move it away from there",
+    "Terrace pergola (pergola) blocks the glass door g-s-d2: move it away from there",
+    "note: m-bed (0.85 m high) covers part of the window u-w-m (sill 0.5 m)",
+    "fp-arm1 is indoor furniture standing outside: use a place with `room` if that isn't meant",
+    "fp-arm2 is indoor furniture standing outside: use a place with `room` if that isn't meant"
+  ],
+  "filmWarnings": [
+    "Shot 2, at 10.6 s, camera at [9.09, 2.58, 1.6]: turns 60 degrees per second, more than 55 is hard to follow with this lens: more seconds, or something to look at that is not so far aside",
+    "Shot 2, 12.7 to 13 s, camera at [10.55, 2, 1.6]: turns 62 degrees per second, more than 55 is hard to follow with this lens: more seconds, or something to look at that is not so far aside",
+    "Shot 3, 22.3 to 23.7 s, camera at [7.81, 4.32, 5]: turns 77 degrees per second, more than 55 is hard to follow with this lens: more seconds, or something to look at that is not so far aside"
+  ],
+  "drawnBy": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 780M Graphics (RADV PHOENIX) (0x000015BF)), radv)",
+  "run": {
+    "calls": 33,
+    "minutes": 9.28,
+    "costUsd": 1.4
+  },
+  "report": "Remove the bad first op and the duplicate.I made the house, `/files/lantern-house.house.json`, and a film of it, `/files/lantern-house.film.yaml`. Three short turning warnings are left in the film; I left them.\n\n## The house: Lantern House at the Quay\nIt stands on a lake shore in October, at dusk. The ground floor is stone. The upper floor is dark timber with warm windows, so at dusk the house reads as a lantern over the water. A broad, low metal roof carries a chimney, a skylight and solar panels.\n\nOne hall, 3 m wide, runs from the front door on the north side to the glass door on the lake side. A straight stair rises along its west wall. A cedar canoe hangs from the ceiling and a brass lantern stands on the hall dresser.\n\n- **Size and levels:** about 252 m² of rooms on two floors, joined by the stair. Every room has a door or opening.\n- **Ground floor:**\n  - living room with a fireplace and piano\n  - library\n  - cloakroom WC\n  - the hall\n  - dining room for eight\n  - kitchen with an island\n- **Upper floor:**\n  - gallery\n  - master bedroom, bath and dressing room\n  - two more bedrooms\n  - guest bath\n- **Furnishing:** every room has furniture, lamps, rugs and wall pictures. I designed five pieces from parts: the brass lantern, a velvet chaise, the hanging canoe, a fire pit and a terrace pergola.\n- **Garden:**\n  - a plank terrace on the lake side with a fire pit and a pergola with string lights\n  - a table with a parasol, benches and plants\n  - a path down to a jetty on the lake\n  - a gravel court and entrance path on the north side\n  - flowerbeds, hedges, trees, a shed and a greenhouse\n- **Light:** October, around 18:30 to 19:00, the last light turning to dusk.\n\n## The film\nIt runs about 29 s in four shots:\n1. A circling view from the south-west.\n2. In through the front door, down the hall and through the passage into the dining room.\n3. Up the stair, through the master bedroom door, to the bed.\n4. A last view from the lake as the windows light up.\n\nThe camera goes only through doors and openings. The sun moves from late afternoon to dusk across the film.\n\n## What I changed after looking\n- **Area:** the first plan came to about 229 m², so I widened the east wing by 1.5 m.\n- **Opening positions:** the widening shifted the openings on the north wall, which count from the east end. I moved them so the front door and windows no longer sat on interior walls.\n- **Layout fixes:** I fixed doors meeting walls and the stair height. I moved furniture that blocked doors, hung over doors or windows, or overlapped, and removed one hall pendant that hit the canoe.\n- **Bedroom 3:** I turned the bed around so the desk chair doesn't collide with it.\n- **Film shots:** the dining shot first stared down at the table, so I gave it a wider view. At first the stair and the master door were a jumble of walls, so I changed where the camera looks.\n- **Film length:** I trimmed it to stay under 30 s.\n\n## Warnings left\n- **Pergola and glass doors:** the pergola's outline overlaps the fire pit, two chairs and two glass doors. Only its posts stand at the edges, so it blocks nothing.\n- **Bed and window sills:** the master bed and the chaise cover parts of window sills. That is intended.\n- **Chairs on the terrace:** two armchairs are indoor furniture standing outside. That is also intended.\n- **Film turns:** three turns run at 60 to 77° per second, over the suggested 55. They are brief.\n\nThe editor shows materials and shadows that the stills don't, so look at it there once."
+}
