@@ -157,3 +157,13 @@ export function barLabelStep(bars: number): number {
   if (bars <= 48) return 4;
   return 8;
 }
+
+const SHORTCUT_IGNORED_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT", "VIDEO", "AUDIO", "MODEL-VIEWER"]);
+
+/** Whether a document-level `keydown` target owns Space/Arrow keys and should skip MusicViewer shortcuts. */
+export function shouldIgnoreMusicShortcut(target: { tagName?: string; isContentEditable?: boolean } | null): boolean {
+  if (!target) return false;
+  return Boolean(
+    target.isContentEditable || (target.tagName && SHORTCUT_IGNORED_TAGS.has(target.tagName.toUpperCase())),
+  );
+}

@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { buildEntries } from "../scripts/build-entries.ts";
 import { importFromArtifacts, importFromEval, musicArtifactsProblem } from "../scripts/import.ts";
 import { checkSourceOffsets, MusicParseError, musicDetails, parseMusicJson } from "../src/lib/music-parse.ts";
-import { ActiveNotes, formatClock, segmentSource } from "../src/lib/music-player.ts";
+import { ActiveNotes, formatClock, segmentSource, shouldIgnoreMusicShortcut } from "../src/lib/music-player.ts";
 import { parseFrontmatter, toMeta } from "../src/lib/schema.ts";
 
 const SONG = `title: Tiny
@@ -177,6 +177,16 @@ describe("music player helpers", () => {
     expect(formatClock(0)).toBe("0:00.0");
     expect(formatClock(82.759)).toBe("1:22.7");
     expect(formatClock(7.5, false)).toBe("0:07");
+  });
+
+  test("ignores document shortcuts when media, 3D viewer, or form controls have focus", () => {
+    for (const tagName of ["VIDEO", "AUDIO", "MODEL-VIEWER", "INPUT", "TEXTAREA", "SELECT", "video", "audio"]) {
+      expect(shouldIgnoreMusicShortcut({ tagName })).toBe(true);
+    }
+    expect(shouldIgnoreMusicShortcut({ tagName: "DIV", isContentEditable: true })).toBe(true);
+    expect(shouldIgnoreMusicShortcut({ tagName: "DIV" })).toBe(false);
+    expect(shouldIgnoreMusicShortcut({ tagName: "BODY" })).toBe(false);
+    expect(shouldIgnoreMusicShortcut(null)).toBe(false);
   });
 });
 

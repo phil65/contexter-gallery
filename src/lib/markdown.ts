@@ -3,10 +3,14 @@ import { marked } from "marked";
 
 const SAFE_SCHEMES = new Set(["http", "https", "mailto"]);
 
+function decodeCodePoint(cp: number): string {
+  return Number.isInteger(cp) && cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "\ufffd";
+}
+
 export function isSafeUrl(url: string): boolean {
   const decoded = url
-    .replace(/&#x([0-9a-f]+);?/gi, (_, h: string) => String.fromCodePoint(Number.parseInt(h, 16)))
-    .replace(/&#(\d+);?/g, (_, d: string) => String.fromCodePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);?/gi, (_, h: string) => decodeCodePoint(Number.parseInt(h, 16)))
+    .replace(/&#(\d+);?/g, (_, d: string) => decodeCodePoint(Number(d)))
     .replace(
       /&(amp|quot|lt|gt|apos|colon|tab|newline);/gi,
       (_, n: string) =>

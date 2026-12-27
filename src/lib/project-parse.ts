@@ -346,7 +346,7 @@ function viewToMarkdown(view: RefView, label: string, fallback: string): string 
 /**
  * Rewrites a Markdown file's workspace links (`[[name]]`, `[[name|label]]`, embeds `![[name]]`)
  * and its relative Markdown links and images to what `view` returns for the file they name.
- * A name that isn't in the project stays as plain text. Fenced code is left alone.
+ * A name that isn't in the project stays as plain text. Fenced and inline code are left alone.
  */
 export function rewriteProjectLinks(
   markdown: string,
@@ -358,11 +358,12 @@ export function rewriteProjectLinks(
   return parts
     .map((part, i) => {
       if (i % 2 === 1) return part;
-      // One pass, so a link written here is never read again as one to rewrite
+      // One pass, so inline code spans are preserved and a link written here is never read again
       return part.replace(
-        /(!?)\[\[([^\]\n|]+?)(?:\|([^\]\n]*))?\]\]|(!?)\[([^\][\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"\n]*")?\s*\)/g,
+        /(?<!`)(`+)(?!`)[^\n]+?(?<!`)\1(?!`)|(!?)\[\[([^\]\n|]+?)(?:\|([^\]\n]*))?\]\]|(!?)\[([^\][\n]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"\n]*")?\s*\)/g,
         (
           all,
+          codeFence: string | undefined,
           wikiBang: string | undefined,
           target: string | undefined,
           alias: string | undefined,
@@ -370,6 +371,7 @@ export function rewriteProjectLinks(
           label: string | undefined,
           url: string | undefined,
         ) => {
+          if (codeFence !== undefined) return all;
           if (target !== undefined) {
             const file = resolveProjectRef(target, from, files);
             const text = alias?.trim() || target.trim();
