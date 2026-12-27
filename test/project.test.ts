@@ -85,6 +85,26 @@ describe("project files", () => {
     expect(out).toContain("```\n[[cad/nook.cad.json]]\n```");
   });
 
+  test("leaves wiki links, embeds, and Markdown links inside inline code spans untouched", () => {
+    const md = [
+      "Used `![[brand/nook-logo.svg]]` and `[[...]]` and `[deck](nook-pitch.slides.md)` in prose.",
+      "Double backticks: `` `[[cad/nook.cad.json]]` `` still next to [[AGENTS]].",
+      "Unmatched ` backtick does not block [[cad/nook.cad.json]].",
+      "Code in label: [`deck`](nook-pitch.slides.md) rewrites.",
+    ].join("\n");
+    const out = rewriteProjectLinks(md, "README.md", fileSet, (file, embed) =>
+      embed && file.endsWith(".svg")
+        ? { kind: "image", src: `/src/${file}`, href: "#p-brand" }
+        : { kind: "link", href: `#f:${file}` },
+    );
+    expect(out).toContain("`![[brand/nook-logo.svg]]`");
+    expect(out).toContain("`[[...]]`");
+    expect(out).toContain("`[deck](nook-pitch.slides.md)`");
+    expect(out).toContain("`` `[[cad/nook.cad.json]]` `` still next to [AGENTS](#f:AGENTS.md).");
+    expect(out).toContain("Unmatched ` backtick does not block [cad/nook.cad.json](#f:cad/nook.cad.json).");
+    expect(out).toContain("Code in label: [\\`deck\\`](#f:nook-pitch.slides.md) rewrites.");
+  });
+
   test("reads the README frontmatter and its first paragraph", () => {
     const readme = parseReadme(
       '---\ntitle: Nook\nicon: mdi:cellphone-dock\ncolor: "#B5441F"\ntagline: A quiet place\n---\n# Nook\n\n**Nook** is a [[cad/nook.cad.json|dock]].\n',
