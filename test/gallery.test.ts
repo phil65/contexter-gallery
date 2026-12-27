@@ -213,4 +213,15 @@ describe("markdown safety", () => {
     expect(out).toContain('href="#"');
     expect(summarizeMarkdown("**Bold** intro paragraph.\n\nSecond paragraph.")).toBe("Bold intro paragraph.");
   });
+
+  test("handles out-of-range numeric HTML entities in URLs without throwing", () => {
+    expect(isSafeUrl("&#x110000;")).toBe(true);
+    expect(isSafeUrl("&#xFFFFFFFFFFFFFFFF;")).toBe(true);
+    expect(isSafeUrl("&#1114112;")).toBe(true);
+    expect(isSafeUrl("&#999999999999999999999999999999;")).toBe(true);
+    expect(isSafeUrl("&#x10ffff;")).toBe(true);
+    expect(isSafeUrl("&#x6a;avascript:alert(1)")).toBe(false);
+    expect(isSafeUrl("java&#x00;script:alert(1)")).toBe(false);
+    expect(renderMarkdown("[x](&#x110000;)")).toContain("<a ");
+  });
 });
