@@ -43,8 +43,67 @@ const text = (v: unknown): string | null => (typeof v === "string" && v.trim() ?
 const numOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const count = (v: unknown): number => numOrNull(v) ?? 0;
 
-/** A name of a file in the folder itself: `front.jpg`, never a path. */
-const flat = (v: unknown): string | null => (typeof v === "string" && /^[\w][\w .-]*$/.test(v) ? v : null);
+/** Files the builder writes under a name of their own; the pictures and plans keep theirs. */
+export const HOUSE_OUTPUTS = {
+  film: "preview.mp4",
+  filmStill: "film-still.webp",
+  thumb: "thumb.webp",
+  still: "still.webp",
+} as const;
+
+/**
+ * The kinds of files a `house.json` may name. They are served from the gallery's own address, so
+ * nothing a browser would run as a page belongs here; for SVG see `isStillSvg`.
+ */
+const PHOTO = /\.(jpe?g|png|webp)$/i;
+const SVG = /\.svg$/i;
+const PICTURE = /\.(svg|jpe?g|png|webp)$/i;
+const RESERVED = new Set<string>(Object.values(HOUSE_OUTPUTS));
+
+/**
+ * A name of a file of this kind in the folder itself: `front.jpg`, never a path, and none the
+ * builder needs for its own files.
+ */
+const flat = (v: unknown, kind: RegExp): string | null =>
+  typeof v === "string" && /^[a-z0-9][\w .-]*$/i.test(v) && kind.test(v) && !RESERVED.has(v.toLowerCase()) ? v : null;
+
+const SVG_ELEMENTS = new Set(
+  (
+    "svg g defs symbol use title desc path rect circle ellipse line polyline polygon text tspan textPath " +
+    "linearGradient radialGradient stop pattern clipPath mask marker image style filter " +
+    "feBlend feColorMatrix feComposite feDropShadow feFlood feGaussianBlur feMerge feMergeNode feMorphology " +
+    "feOffset feTurbulence feDisplacementMap"
+  ).split(" "),
+);
+/** What stands between two tags, a comment, or a tag with its attributes. */
+const SVG_TOKEN =
+  /[^<]+|<!--[\s\S]*?-->|<\/([\w:.-]+)\s*>|<([\w:.-]+)((?:\s+[\w:.-]+\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*\/?>/y;
+
+/**
+ * Whether an SVG is a picture and nothing else. A visitor can open it by its address, where a
+ * script in it would run as one of the gallery's own. So it may have only elements that draw, no
+ * event handlers, and links only to its own parts or to a picture inside it.
+ */
+export function isStillSvg(svg: string): boolean {
+  const text = svg.replace(/^\uFEFF?\s*(<\?xml\s[^>]*\?>)?/, "");
+  let at = 0;
+  let elements = 0;
+  while (at < text.length) {
+    SVG_TOKEN.lastIndex = at;
+    const token = SVG_TOKEN.exec(text);
+    if (!token) return false;
+    at = SVG_TOKEN.lastIndex;
+    const name = token[1] ?? token[2];
+    if (name === undefined) continue;
+    if (!SVG_ELEMENTS.has(name) || (elements++ === 0 && name !== "svg")) return false;
+    for (const [, attribute, quoted] of (token[3] ?? "").matchAll(/([\w:.-]+)\s*=\s*("[^"]*"|'[^']*')/g)) {
+      if (/^on/i.test(attribute!)) return false;
+      if (/(^|:)href$/i.test(attribute!) && !/^(#|data:image\/(png|jpeg|webp);)/.test(quoted!.slice(1, -1)))
+        return false;
+    }
+  }
+  return elements > 0;
+}
 
 /** A path that stays in the folder it is relative to, or null. */
 export function safePath(path: string): string | null {
@@ -52,9 +111,15 @@ export function safePath(path: string): string | null {
   return parts.every((part) => /^[\w][\w .-]*$/.test(part)) ? parts.join("/") : null;
 }
 
-const picturesOf = (value: unknown, id: "floor" | "room"): HousePicture[] =>
+/** Where a picture the house names lies in `source/`: as `safePath`, and only if it is a picture. */
+export function picturePath(path: string): string | null {
+  const safe = safePath(path);
+  return safe && PICTURE.test(safe) ? safe : null;
+}
+
+const picturesOf = (value: unknown, id: "floor" | "room", kind: RegExp): HousePicture[] =>
   list(value).flatMap((one) => {
-    const file = flat(one.file);
+    const file = flat(one.file, kind);
     return file ? [{ id: text(one[id]) ?? "", name: text(one.name) ?? file, file }] : [];
   });
 
@@ -84,7 +149,7 @@ export function parseHouseJson(input: string | unknown): HouseRecord {
       `house.json: format must be ${HOUSE_JSON_FORMAT} (got ${JSON.stringify(data.format) ?? "none"})`,
     );
   }
-  const file = flat(data.source);
+  const file = flat(data.source, /\.house\.json$/i);
   if (!file) throw new HouseParseError("house.json: `source` must name the .house.json");
   if (!isObj(data.facts)) throw new HouseParseError("house.json: needs `facts`");
   const { facts } = data;
@@ -96,11 +161,11 @@ export function parseHouseJson(input: string | unknown): HouseRecord {
   const pictures = isObj(data.pictures) ? data.pictures : {};
   const views = isObj(data.views) ? data.views : {};
   const film = isObj(data.film) ? data.film : null;
-  const filmFile = flat(film?.source);
+  const filmFile = flat(film?.source, /\.film\.yaml$/i);
   const [width, depth] = Array.isArray(facts.footprint) ? facts.footprint.map(numOrNull) : [];
   const files: Record<string, string> = {};
   for (const [name, path] of Object.entries(isObj(data.files) ? data.files : {})) {
-    const safe = typeof path === "string" ? safePath(path) : null;
+    const safe = typeof path === "string" ? picturePath(path) : null;
     if (safe) files[name] = safe;
   }
 
@@ -132,20 +197,20 @@ export function parseHouseJson(input: string | unknown): HouseRecord {
           file: filmFile,
           seconds: count(film?.seconds),
           shots: count(film?.shots),
-          video: flat(film?.video),
-          sheet: flat(film?.sheet),
+          video: flat(film?.video, /\.mp4$/i),
+          sheet: flat(film?.sheet, PHOTO),
         }
       : null,
     pictures: {
-      photo: flat(pictures.photo),
-      front: flat(pictures.front),
-      back: flat(pictures.back),
-      above: flat(pictures.above),
-      floors: picturesOf(pictures.floors, "floor"),
-      rooms: picturesOf(pictures.rooms, "room"),
+      photo: flat(pictures.photo, PHOTO),
+      front: flat(pictures.front, PHOTO),
+      back: flat(pictures.back, PHOTO),
+      above: flat(pictures.above, PHOTO),
+      floors: picturesOf(pictures.floors, "floor", PHOTO),
+      rooms: picturesOf(pictures.rooms, "room", PHOTO),
     },
     views: { front: viewOf(views.front), back: viewOf(views.back) },
-    plans: picturesOf(data.plans, "floor"),
+    plans: picturesOf(data.plans, "floor", SVG),
     files,
     checks: list(data.checks).map((check) => ({
       name: String(check.name ?? ""),

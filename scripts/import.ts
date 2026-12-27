@@ -8,9 +8,9 @@
  *        bun run import --from-artifacts <artifacts-dir> --type music [--name N] [--slug S] [--generator tool@ver]
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { type HouseRecord, houseSummary, parseHouseJson, safePath } from "../src/lib/house-parse.ts";
+import { type HouseRecord, houseSummary, parseHouseJson, picturePath } from "../src/lib/house-parse.ts";
 import { type MusicTimeline, parseMusicJson } from "../src/lib/music-parse.ts";
 import {
   classifyProjectFiles,
@@ -21,7 +21,7 @@ import {
   readmeSummary,
   sizeFromDetail,
 } from "../src/lib/project-parse.ts";
-import { HOUSE_JSON, housePictures } from "./builders/house.ts";
+import { HOUSE_JSON, housePictures, isStillPicture } from "./builders/house.ts";
 import { PROJECT_DEFAULT_FORMCAD, PROJECT_MANIFEST } from "./builders/project.ts";
 import {
   type EntryMeta,
@@ -282,6 +282,8 @@ export function readHouseArtifacts(artifactsDir: string): { record: HouseRecord 
   }
   const missing = [record.file, ...housePictures(record)].find((file) => !existsSync(join(artifactsDir, file)));
   if (missing) return { problem: `no ${missing}` };
+  const active = housePictures(record).find((file) => !isStillPicture(join(artifactsDir, file)));
+  if (active) return { problem: `${active} is more than a picture` };
   if (!record.pictures.front && !record.pictures.photo) return { problem: "no picture of the outside" };
   return { record };
 }
@@ -304,11 +306,24 @@ export function copyHouseRun(runDir: string, destDir: string): HouseRecord {
     copyFileSync(join(artifactsDir, from), target);
     return true;
   };
-  copy(record.file, "source");
-  if (record.film) copy(record.film.file, "source");
+  // A picture may be called like the house or its film: it gets another name then
+  const taken: string[] = [];
+  const isFree = (path: string) =>
+    taken.every((other) => other !== path && !other.startsWith(`${path}/`) && !path.startsWith(`${other}/`));
+  const take = (wanted: string): string => {
+    let path = wanted;
+    for (let n = 2; !isFree(path.toLowerCase()); n++) path = `pictures/${n}-${basename(wanted)}`;
+    taken.push(path.toLowerCase());
+    return path;
+  };
+  copy(record.file, "source", take(record.file));
+  if (record.film) copy(record.film.file, "source", take(record.film.file));
   const files: Record<string, string> = {};
   for (const [name, file] of Object.entries(record.files)) {
-    const to = safePath(name) ?? file;
+    if (!existsSync(join(artifactsDir, file)) || !isStillPicture(join(artifactsDir, file))) continue;
+    // Its own ending is kept: a picture called `wheel.html` would be served as a page
+    const own = picturePath(name);
+    const to = take(own && extname(own).toLowerCase() === extname(file).toLowerCase() ? own : file);
     if (copy(file, "source", to)) files[name] = to;
   }
   for (const file of housePictures(record)) copy(file, "media");

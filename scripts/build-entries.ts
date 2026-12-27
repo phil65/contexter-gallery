@@ -255,7 +255,7 @@ export async function buildEntries(options: {
           outDir: tmp,
         });
       } else if (p.entry.meta.type === "house") {
-        await buildHouseArtifacts({ slug, mediaDir: p.entry.mediaDir, outDir: tmp });
+        await buildHouseArtifacts({ slug, sourceDir: p.entry.sourceDir, mediaDir: p.entry.mediaDir, outDir: tmp });
       } else if (p.entry.meta.type === "project") {
         ({ incomplete } = await buildProjectArtifacts({
           slug,

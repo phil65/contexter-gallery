@@ -7,21 +7,19 @@
  */
 import { copyFileSync, existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { type HousePicture, type HouseRecord, parseHouseJson } from "../../src/lib/house-parse.ts";
+import {
+  HOUSE_OUTPUTS,
+  type HousePicture,
+  type HouseRecord,
+  isStillSvg,
+  parseHouseJson,
+} from "../../src/lib/house-parse.ts";
 import type { FileAsset, HouseDetails } from "../../src/lib/schema.ts";
 import { runCmd } from "./cad.ts";
 
 export const HOUSE_HOMEPAGE = "https://contexter.net";
 
 export const HOUSE_JSON = "house.json";
-
-/** Files the builder writes under a name of their own; the pictures and plans keep theirs. */
-export const HOUSE_OUTPUTS = {
-  film: "preview.mp4",
-  filmStill: "film-still.webp",
-  thumb: "thumb.webp",
-  still: "still.webp",
-} as const;
 
 const THUMB_WIDTH = 640;
 /** Where in the film its still is taken, as a share of its length. */
@@ -44,19 +42,29 @@ export function housePictures({ pictures, plans, film }: HouseRecord): string[] 
   return [photo, front, back, above, ...named, film?.sheet].filter((file): file is string => Boolean(file));
 }
 
+/** Whether a file may be served beside the gallery's pages: an SVG must be a picture only. */
+export const isStillPicture = (path: string): boolean =>
+  !/\.svg$/i.test(path) || isStillSvg(readFileSync(path, "utf8"));
+
 export async function buildHouseArtifacts(options: {
   slug: string;
+  sourceDir: string;
   mediaDir?: string;
   outDir: string;
 }): Promise<HouseRecord> {
-  const { slug, mediaDir, outDir } = options;
+  const { slug, sourceDir, mediaDir, outDir } = options;
   const record = readHouseRecord(mediaDir, slug);
   const media = mediaDir!;
   for (const file of housePictures(record)) {
     if (!existsSync(join(media, file))) {
       throw new Error(`${slug}: house.json names "${file}", but media/ has none`);
     }
+    if (!isStillPicture(join(media, file))) throw new Error(`${slug}: ${file} is more than a picture`);
     copyFileSync(join(media, file), join(outDir, file));
+  }
+  for (const file of Object.values(record.files)) {
+    const path = join(sourceDir, file);
+    if (existsSync(path) && !isStillPicture(path)) throw new Error(`${slug}: source/${file} is more than a picture`);
   }
   const video = record.film?.video;
 

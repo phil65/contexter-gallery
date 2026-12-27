@@ -305,12 +305,15 @@ const roomsOf = (floor: string) => h.rooms.filter((r) => r.floor === floor);
   let active = tabs[0];
   let view: HouseView | null = null;
   let tools: Tools | null = null;
+  let hintTimer = 0;
 
   /** Where the 3D view goes for a tab: to where its picture was taken from. */
   const look = (tab: HTMLButtonElement | undefined) => {
     if (!view || !tools) return;
     const { view: id = "outside", from } = tab?.dataset ?? {};
     const eye = from ? (JSON.parse(from) as "above" | Eye) : undefined;
+    // As if someone had taken hold of the house: ends a flight still under way to another place
+    view.controls.dispatchEvent({ type: "start" });
     view.show({ view: id, ...(eye === "above" && { from: eye }) });
     if (eye && eye !== "above") goTo(view, tools, eye);
   };
@@ -318,7 +321,7 @@ const roomsOf = (floor: string) => h.rooms.filter((r) => r.floor === floor);
   /** Flies to where a picture was taken from, further away in a narrower stage and with this lens. */
   const goTo = (shown: HouseView, { fitting, fly }: Tools, { position, target, lens }: Eye) => {
     const { camera, controls } = shown;
-    // As if someone had taken hold of the house: ends the flight the view has begun itself
+    // Ends the flight the view has begun itself
     controls.dispatchEvent({ type: "start" });
     const away = fitting(camera.aspect) / fitting(16 / 9, lens);
     const goal = controls.target.clone().fromArray(target);
@@ -371,8 +374,9 @@ const roomsOf = (floor: string) => h.rooms.filter((r) => r.floor === floor);
       const house = await answer.json();
       const named = JSON.parse(stage.dataset.files ?? "{}") as Record<string, string>;
       const files = await readFiles(house, async (name) => {
-        const file = named[name] ? await fetch(named[name]) : null;
-        return file?.ok ? file.text() : null;
+        const file = Object.hasOwn(named, name) ? await fetch(named[name]!) : null;
+        if (!file?.ok) return null;
+        return /\.svg$/i.test(named[name]!) ? file.text() : new Uint8Array(await file.arrayBuffer());
       });
       place.hidden = false;
       tools = three;
@@ -380,14 +384,18 @@ const roomsOf = (floor: string) => h.rooms.filter((r) => r.floor === floor);
       look(active);
       stage.classList.add("is-3d");
       start.hidden = true;
-      if (hint) hint.hidden = false;
+      if (hint) {
+        hint.hidden = false;
+        hint.classList.remove("is-gone");
+        hintTimer = window.setTimeout(() => hint.classList.add("is-gone"), 6000);
+      }
       if (close) close.hidden = false;
-      setTimeout(() => hint?.classList.add("is-gone"), 6000);
     } catch (error) {
       console.error(error);
+      view?.dispose();
+      view = null;
       place.hidden = true;
       place.replaceChildren();
-      view = null;
       start.disabled = false;
       label.textContent = "3D doesn't work here. Try again";
     }
@@ -395,6 +403,7 @@ const roomsOf = (floor: string) => h.rooms.filter((r) => r.floor === floor);
   start?.addEventListener("click", () => void open());
 
   close?.addEventListener("click", () => {
+    clearTimeout(hintTimer);
     view?.dispose();
     view = null;
     if (place) place.hidden = true;

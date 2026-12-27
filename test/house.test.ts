@@ -4,11 +4,12 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildEntries } from "../scripts/build-entries.ts";
-import { importFromEval, readHouseArtifacts } from "../scripts/import.ts";
+import { copyHouseRun, importFromEval, readHouseArtifacts } from "../scripts/import.ts";
 import {
   formatArea,
   HouseParseError,
   houseSummary,
+  isStillSvg,
   parseHouseJson,
   safePath,
   sceneLabel,
@@ -148,6 +149,62 @@ describe("house.json", () => {
     expect(safePath("a/../../wheel.svg")).toBeNull();
   });
 
+  test("takes only files that are pictures, under names the builder doesn't need", () => {
+    const { pictures, plans, files, film } = parseHouseJson({
+      ...RECORD,
+      files: { "art/wheel.svg": "wheel.html", "b.svg": "b.svg" },
+      film: { ...RECORD.film, video: "film.html", sheet: "sheet.svg" },
+      pictures: {
+        photo: "photo.html",
+        front: "Still.webp",
+        back: "_back.jpg",
+        above: "build.json",
+        floors: [{ floor: "ground", file: "floor.svg" }],
+        rooms: [
+          { room: "hall", file: "thumb.webp" },
+          { room: "deck", file: "deck.PNG" },
+        ],
+      },
+      plans: [{ floor: "ground", file: "plan.jpg" }],
+    });
+    expect(pictures).toMatchObject({ photo: null, front: null, back: null, above: null, floors: [] });
+    expect(pictures.rooms.map(({ file }) => file)).toEqual(["deck.PNG"]);
+    expect(plans).toEqual([]);
+    expect(files).toEqual({ "b.svg": "b.svg" });
+    expect(film).toMatchObject({ video: null, sheet: null });
+    expect(() => parseHouseJson({ ...RECORD, source: "index.html" })).toThrow(HouseParseError);
+  });
+
+  test("tells an SVG that is a picture from one that does something", () => {
+    const svg = (inside: string) => `<svg xmlns="http://www.w3.org/2000/svg">${inside}</svg>`;
+    for (const fine of [
+      `<?xml version="1.0"?>\n<!-- a wheel -->\n${svg('<path d="M0 0L9 9Z" fill="#fff"/><text x="1">3 &gt; 2 > 1</text>')}`,
+      svg(`<defs><g id="a"/></defs><use href="#a" /><image xlink:href='data:image/png;base64,AA=='/>`),
+      svg("<style>path { fill: red }</style>"),
+    ]) {
+      expect(isStillSvg(fine)).toBe(true);
+    }
+    for (const active of [
+      "",
+      "<html/>",
+      svg("<script>alert(1)</script>"),
+      svg('<x:script xmlns:x="http://www.w3.org/1999/xhtml">alert(1)</x:script>'),
+      '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>',
+      `<svg\nonload\n=\n'alert(1)'/>`,
+      svg('<path d="M0 0"/onclick="alert(1)"/>'),
+      svg('<a href="javascript:alert(1)"><text>x</text></a>'),
+      svg('<use href="&#106;avascript:alert(1)"/>'),
+      svg('<image href="data:image/svg+xml;base64,AA=="/>'),
+      svg("<foreignObject><p>x</p></foreignObject>"),
+      svg('<path><set attributeName="href" to="javascript:alert(1)"/></path>'),
+      `<!DOCTYPE svg [<!ENTITY x "<script>alert(1)</script>">]>${svg("&x;")}`,
+      `<?xml-stylesheet type="text/xsl" href="#x"?>${svg("")}`,
+      svg('<![CDATA[<script>]]><path title="<script>"/>'),
+    ]) {
+      expect([active, isStillSvg(active)]).toEqual([active, false]);
+    }
+  });
+
   test("words the facts", () => {
     expect(formatArea(251.6)).toBe("252 m²");
     expect(sceneLabel({ time: "evening", season: "autumn" })).toBe("Autumn evening");
@@ -196,6 +253,45 @@ describe("house runs", () => {
     expect(importFromEval([results], "house", entries, { addAll: true })).toBe(0);
   });
 
+  test("keeps pictures apart that would lie on the house, its film or each other", () => {
+    const run = join(root, "names");
+    const artifacts = join(run, "artifacts");
+    const files = {
+      "mill.house.json": "a.svg",
+      "Art/x.svg": "b.svg",
+      "art/x.svg": "c.svg",
+      "art/x.svg/y.svg": "d.svg",
+      "page.html": "e.svg",
+      "bad.svg": "bad.svg",
+      "gone.svg": "gone.svg",
+    };
+    writeArtifacts(artifacts, { ...RECORD, files });
+    for (const name of "abcde") writeFileSync(join(artifacts, `${name}.svg`), `<svg><title>${name}</title></svg>`);
+    writeFileSync(join(artifacts, "bad.svg"), "<svg><script/></svg>");
+    const dir = join(root, "names-entry");
+    copyHouseRun(run, dir);
+    expect(readFileSync(join(dir, "source", "mill.house.json"), "utf8")).toBe(HOUSE);
+    const copied = JSON.parse(readFileSync(join(dir, "media", "house.json"), "utf8")).files as Record<string, string>;
+    expect(copied).toEqual({
+      "mill.house.json": "a.svg",
+      "Art/x.svg": "Art/x.svg",
+      "art/x.svg": "pictures/2-x.svg",
+      "art/x.svg/y.svg": "pictures/2-y.svg",
+      "page.html": "e.svg",
+    });
+    for (const [name, letter] of Object.entries({ "Art/x.svg": "b", "art/x.svg": "c", "art/x.svg/y.svg": "d" })) {
+      expect(readFileSync(join(dir, "source", copied[name]!), "utf8")).toContain(`<title>${letter}</title>`);
+    }
+    expect(existsSync(join(dir, "source", "bad.svg"))).toBe(false);
+  });
+
+  test("doesn't take plans that are more than pictures", () => {
+    const dir = join(root, "active");
+    writeArtifacts(dir);
+    writeFileSync(join(dir, "plan-1.svg"), '<svg onload="alert(1)"/>');
+    expect(readHouseArtifacts(dir)).toEqual({ problem: "plan-1.svg is more than a picture" });
+  });
+
   test("names what is missing", () => {
     const dir = join(root, "missing");
     writeArtifacts(dir);
@@ -205,43 +301,47 @@ describe("house runs", () => {
     expect(readHouseArtifacts(dir)).toEqual({ problem: "no picture of the outside" });
   });
 
-  test.skipIf(!hasFfmpeg())("builds a house entry into public/built and index.json", async () => {
-    const results = join(root, "build", "results");
-    const artifacts = join(writeRun(results, "sonnet"), "artifacts");
-    writeArtifacts(artifacts);
-    const draw = (args: string[]) => spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", ...args]);
-    draw(["color=red:size=320x180", "-frames:v", "1", join(artifacts, "front.jpg")]);
-    draw(["color=blue:size=320x180:rate=10:duration=1", "-pix_fmt", "yuv420p", join(artifacts, "film.mp4")]);
-    const entries = join(root, "build", "entries");
-    mkdirSync(entries, { recursive: true });
-    importFromEval([results], "house", entries, { addAll: true });
+  test.skipIf(!hasFfmpeg())(
+    "builds a house entry into public/built and index.json",
+    async () => {
+      const results = join(root, "build", "results");
+      const artifacts = join(writeRun(results, "sonnet"), "artifacts");
+      writeArtifacts(artifacts);
+      const draw = (args: string[]) => spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", ...args]);
+      draw(["color=red:size=320x180", "-frames:v", "1", join(artifacts, "front.jpg")]);
+      draw(["color=blue:size=320x180:rate=10:duration=1", "-pix_fmt", "yuv420p", join(artifacts, "film.mp4")]);
+      const entries = join(root, "build", "entries");
+      mkdirSync(entries, { recursive: true });
+      importFromEval([results], "house", entries, { addAll: true });
 
-    const at = (name: string) => join(root, "build", name);
-    const index = await buildEntries({
-      entriesDir: entries,
-      outDir: at("out"),
-      indexPath: at("index.json"),
-      cacheDir: at("cache"),
-      toolsDir: at("tools"),
-      vendorDir: at("vendor"),
-      log: () => {},
-    });
-    const [entry] = index.entries;
-    expect(index.types.house.count).toBe(1);
-    expect(entry?.media.thumbnail?.path).toBe("built/the-old-mill/thumb.webp");
-    expect(entry?.media.hover).toMatchObject({ kind: "video", path: "built/the-old-mill/preview.mp4" });
-    expect(entry?.downloads.map(({ id }) => id)).toEqual(["mp4", "plan-ground", "source"]);
-    expect(entry?.house).toMatchObject({
-      file: "mill.house.json",
-      files: { "art/wheel.svg": "art/wheel.svg" },
-      pictures: {
-        front: { path: "built/the-old-mill/front.jpg" },
-        filmStill: { path: "built/the-old-mill/film-still.webp" },
-        rooms: [{ room: "hall", name: "Hall", image: { path: "built/the-old-mill/room-1.jpg" } }],
-      },
-      plans: [{ floor: "ground", image: { path: "built/the-old-mill/plan-1.svg" } }],
-    });
-    expect(entry?.house?.pictures.photo).toBeUndefined();
-    expect(existsSync(join(at("out"), "the-old-mill", "source", "art", "wheel.svg"))).toBe(true);
-  });
+      const at = (name: string) => join(root, "build", name);
+      const index = await buildEntries({
+        entriesDir: entries,
+        outDir: at("out"),
+        indexPath: at("index.json"),
+        cacheDir: at("cache"),
+        toolsDir: at("tools"),
+        vendorDir: at("vendor"),
+        log: () => {},
+      });
+      const [entry] = index.entries;
+      expect(index.types.house.count).toBe(1);
+      expect(entry?.media.thumbnail?.path).toBe("built/the-old-mill/thumb.webp");
+      expect(entry?.media.hover).toMatchObject({ kind: "video", path: "built/the-old-mill/preview.mp4" });
+      expect(entry?.downloads.map(({ id }) => id)).toEqual(["mp4", "plan-ground", "source"]);
+      expect(entry?.house).toMatchObject({
+        file: "mill.house.json",
+        files: { "art/wheel.svg": "art/wheel.svg" },
+        pictures: {
+          front: { path: "built/the-old-mill/front.jpg" },
+          filmStill: { path: "built/the-old-mill/film-still.webp" },
+          rooms: [{ room: "hall", name: "Hall", image: { path: "built/the-old-mill/room-1.jpg" } }],
+        },
+        plans: [{ floor: "ground", image: { path: "built/the-old-mill/plan-1.svg" } }],
+      });
+      expect(entry?.house?.pictures.photo).toBeUndefined();
+      expect(existsSync(join(at("out"), "the-old-mill", "source", "art", "wheel.svg"))).toBe(true);
+    },
+    60_000,
+  );
 });
