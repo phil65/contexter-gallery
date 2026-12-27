@@ -76,7 +76,12 @@ export function shortModelLabel(entry: GalleryEntry): string | null {
   if (!entry.model) return null;
   const raw = entry.model.agent || entry.model.variant;
   if (!raw) return null;
-  return raw.replace(/^claude-code\s+/i, "Claude ").replace(/\b([a-z])/g, (m) => m.toUpperCase());
+  // "acp gpt-6.3-astra" is the protocol and the model: "GPT 6.3 Astra"
+  return raw
+    .replace(/^claude-code\s+/i, "Claude ")
+    .replace(/^acp\s+(.*)$/i, (_, model: string) => model.replaceAll("-", " "))
+    .replace(/\b([a-z])/g, (m) => m.toUpperCase())
+    .replace(/\bGpt\b/g, "GPT");
 }
 
 export function formatDuration(seconds: number): string {
