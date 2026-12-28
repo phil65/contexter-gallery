@@ -16,6 +16,8 @@ const height = entry.anim?.height ?? 720;
 const duration = entry.anim?.duration ?? 6;
 const fps = entry.anim?.fps ?? 30;
 const beats = entry.anim?.beats ?? [];
+/** A film on a 3D stage has an end, and nothing to switch to: it is played as the video made of it. */
+const isFilm = Boolean(entry.anim?.film);
 ---
 
 <div
@@ -55,7 +57,8 @@ const beats = entry.anim?.beats ?? [];
           src={videoUrl}
           poster={stillUrl ?? undefined}
           controls
-          loop
+          loop={!isFilm}
+          preload="metadata"
           playsinline
           hidden={Boolean(playerUrl)}
         />
@@ -118,7 +121,8 @@ const beats = entry.anim?.beats ?? [];
             Live HTML
           </button>
         )}
-        {videoUrl && (
+        {isFilm && <span class="film-note">3D film, with sound</span>}
+        {videoUrl && !isFilm && (
           <button type="button" class:list={["ctrl-btn", { "is-active": !playerUrl }]} id="anim-mode-mp4">
             Rendered MP4
           </button>
@@ -130,7 +134,7 @@ const beats = entry.anim?.beats ?? [];
         <span>{fps} fps</span>
         <span>·</span>
         <span>{formatDuration(duration)}</span>
-        {entry.anim && entry.anim.clips.length > 0 && (
+        {entry.anim && !isFilm && entry.anim.clips.length > 0 && (
           <>
             <span>·</span>
             <span>{entry.anim.clips.length} clips</span>
@@ -464,6 +468,11 @@ const beats = entry.anim?.beats ?? [];
     background: var(--anim-bg);
     border-color: color-mix(in srgb, var(--anim-color) 35%, transparent);
     color: var(--anim-color);
+  }
+
+  .film-note {
+    font-size: 0.8rem;
+    font-weight: 600;
   }
 
   .viewer-specs {

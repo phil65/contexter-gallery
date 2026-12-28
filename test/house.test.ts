@@ -11,9 +11,9 @@ import {
   houseSummary,
   isStillSvg,
   parseHouseJson,
-  safePath,
   sceneLabel,
 } from "../src/lib/house-parse.ts";
+import { safePath } from "../src/lib/record.ts";
 import { parseFrontmatter, toMeta } from "../src/lib/schema.ts";
 
 const HOUSE = `{"version": 1, "name": "Mill"}\n`;

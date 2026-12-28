@@ -1,0 +1,183 @@
+---
+/** What a 3D film's page says besides the film: what it is made of, its stills, the agent's report, the checks. */
+import { assetUrl } from "../lib/gallery.ts";
+import { renderMarkdown } from "../lib/markdown.ts";
+import { runLabel } from "../lib/record.ts";
+import type { FilmDetails } from "../lib/schema.ts";
+
+interface Props {
+  film: FilmDetails;
+  name: string;
+}
+
+const { film, name } = Astro.props;
+const failed = film.checks.filter((c) => !c.pass);
+const reportHtml = film.report ? renderMarkdown(film.report) : "";
+const songs = film.songs.map(({ title, bpm }) => [title ?? "a song", bpm && `${bpm} BPM`].filter(Boolean).join(", "));
+const facts: [string, string][] = [
+  ["Code", `${film.lines} lines`],
+  ...(film.uses.length ? [["On the stage", film.uses.join(", ")] as [string, string]] : []),
+  ...(songs.length ? [["Music", songs.join("; ")] as [string, string]] : []),
+  ...(film.sounds ? [["Other sounds", String(film.sounds)] as [string, string]] : []),
+  ...(film.run ? [["Made with", runLabel(film.run)] as [string, string]] : []),
+];
+---
+
+<section class="film-panel">
+  <h2>The film</h2>
+  <dl class="film-facts">
+    {
+      facts.map(([label, value]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    film.sheet && (
+      <a href={assetUrl(import.meta.env.BASE_URL, film.sheet.path)} title="Open full size">
+        <img
+          class="film-sheet"
+          src={assetUrl(import.meta.env.BASE_URL, film.sheet.path)}
+          alt={`${name}: stills in order`}
+          loading="lazy"
+        />
+      </a>
+    )
+  }
+</section>
+
+{
+  reportHtml && (
+    <section class="film-panel">
+      <h2>What the agent says about it</h2>
+      <div class="prose" set:html={reportHtml} />
+    </section>
+  )
+}
+
+{
+  film.checks.length > 0 && (
+    <section class="film-panel">
+      <details open={failed.length > 0}>
+        <summary class="film-summary">
+          <h2>Checks</h2>
+          <span class="chip">
+            {film.checks.length - failed.length} / {film.checks.length} passed
+          </span>
+        </summary>
+        <ul class="film-checks">
+          {[...failed, ...film.checks.filter((c) => c.pass)].map((c) => (
+            <li class:list={{ "is-fail": !c.pass }}>
+              <span class="film-mark">{c.pass ? "pass" : "FAIL"}</span>
+              <code>{c.name}</code>
+              <span class="film-muted">{c.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </section>
+  )
+}
+
+<style>
+  .film-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .film-panel h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .film-muted {
+    color: var(--fg-muted);
+  }
+
+  .film-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0 0 1rem;
+  }
+
+  .film-facts dt {
+    font-size: 0.74rem;
+    color: var(--fg-muted);
+  }
+
+  .film-facts dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .film-sheet {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .film-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+
+  .film-panel .film-summary h2 {
+    margin: 0;
+  }
+
+  .film-checks {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .film-checks li {
+    display: grid;
+    grid-template-columns: 3rem 13rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  .film-checks .film-muted {
+    overflow-wrap: anywhere;
+  }
+
+  .film-mark {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--cad-color);
+  }
+
+  .is-fail .film-mark {
+    color: #dc2626;
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .film-checks li {
+      grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .film-checks .film-muted {
+      grid-column: 2;
+    }
+  }
+</style>

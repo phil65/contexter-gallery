@@ -8,12 +8,14 @@
  *   media/        Optional pre-rendered previews (e.g. from eval `post_run`); music entries
  *                 need theirs (`music.json`, `song.mp3`, `overview.png`): the gallery can't
  *                 synthesize audio; project entries keep the eval's renders and `project.json`;
- *                 houses their pictures, plans, film and `house.json`: a builder has no
- *                 graphics card to draw them with
+ *                 houses their pictures, plans, film and `house.json`, animations on a 3D
+ *                 stage their MP4, pictures and `film.json`: a builder has no graphics card to
+ *                 draw them with
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
+import type { CheckInfo, RunInfo } from "./record.ts";
 
 export const INDEX_FORMAT = 1;
 
@@ -177,6 +179,24 @@ export interface AnimDetails {
   beats: { name: string; time: number }[];
   variables: AnimVariableInfo[];
   svgRefs: string[];
+  /** A film on a 3D stage, from Contexter's film eval: played as the video the eval made of it. */
+  film?: FilmDetails;
+}
+
+/** A film on a 3D stage: what `media/film.json` says of it, for what isn't in its HTML. */
+export interface FilmDetails {
+  /** Pictures of it in order, on one sheet. */
+  sheet?: FileAsset;
+  lines: number;
+  /** What it puts on its stage from files or Contexter's library: `lamp.cad.json`, `creatures/fox`. */
+  uses: string[];
+  songs: { title: string | null; bpm: number | null }[];
+  /** Sounds besides the music. */
+  sounds: number;
+  checks: CheckInfo[];
+  run: RunInfo | null;
+  /** The agent's closing report (Markdown). */
+  report: string | null;
 }
 
 export interface MusicSectionInfo {
@@ -263,7 +283,7 @@ export interface ProjectDetails {
   collections: string[];
   todos: string[];
   notes: string[];
-  checks: { name: string; pass: boolean; detail: string }[];
+  checks: CheckInfo[];
   /** Subagents the agent started (RepoDeck delegation), empty when it worked alone. */
   delegates: {
     id: string;
@@ -274,7 +294,7 @@ export interface ProjectDetails {
     durationMs: number | null;
     result: string | null;
   }[];
-  run: { calls: number | null; minutes: number | null; costUsd: number | null } | null;
+  run: RunInfo | null;
   /** The agent's closing report (Markdown). */
   report: string | null;
   /** Renders and exports beside the generic `media` slots. */
@@ -364,10 +384,10 @@ export interface HouseDetails {
   plans: { floor: string; name: string; image: FileAsset }[];
   /** Pictures the house names (SVG), by that name: files in `source/`. */
   files: Record<string, string>;
-  checks: { name: string; pass: boolean; detail: string }[];
+  checks: CheckInfo[];
   /** What Contexter remarks on the house and the film. */
   warnings: string[];
-  run: { calls: number | null; minutes: number | null; costUsd: number | null } | null;
+  run: RunInfo | null;
   /** The agent's closing report (Markdown). */
   report: string | null;
 }
@@ -433,7 +453,7 @@ export interface GalleryEntry {
     hover?: FileAsset & { kind: "image" | "video" };
     /** Interactive viewer asset: GLB for CAD, standalone player HTML for animations. */
     viewer?: FileAsset & { kind: "glb" | "player" };
-    /** Full rendered video for animations, if available. */
+    /** The rendered video of an animation (a 3D film: with its sound), a house's flight or a project's film. */
     video?: FileAsset;
     /** Rendered song (MP3) for music; a project's jingle. */
     audio?: FileAsset;

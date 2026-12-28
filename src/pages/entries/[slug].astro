@@ -1,4 +1,5 @@
 ---
+import FilmPanels from "../../components/FilmPanels.astro";
 import SourceExplorer from "../../components/SourceExplorer.astro";
 import AnimViewer from "../../components/viewers/AnimViewer.astro";
 import CadViewer from "../../components/viewers/CadViewer.astro";
@@ -135,9 +136,11 @@ const fmtParam = (v: unknown): string => {
         }
 
         <section class="panel">
-          <h2>About this {entry.type === "music" ? "song" : typeSpec.label.toLowerCase()}</h2>
+          <h2>About this {entry.type === "music" ? "song" : entry.anim?.film ? "film" : typeSpec.label.toLowerCase()}</h2>
           <div class="prose" set:html={descriptionHtml} />
         </section>
+
+        {entry.anim?.film && <FilmPanels film={entry.anim.film} name={entry.name} />}
 
         {
           entry.type === "cad" && entry.cad && entry.cad.params.length > 0 && (
@@ -187,8 +190,9 @@ const fmtParam = (v: unknown): string => {
           )
         }
 
+        {/* A film happens on one stage: its clips are the titles and the sounds, which say little here */}
         {
-          entry.type === "anim" && entry.anim && (
+          entry.type === "anim" && entry.anim && !entry.anim.film && (
             <section class="panel">
               <div class="panel-head">
                 <h2>Timeline &amp; Clips</h2>

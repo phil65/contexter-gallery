@@ -86,7 +86,7 @@ const searchHaystack = [
         {entry.type === "music" && entry.music && (
           <span class="g-media-pill">♪ {formatClock(entry.music.duration, false)}</span>
         )}
-        {entry.house && <span class="g-media-pill">3D</span>}
+        {(entry.house || entry.anim?.film) && <span class="g-media-pill">3D</span>}
         {entry.house && entry.media.video && <span class="g-media-pill">▶ Flight</span>}
         {entry.project?.assets.cadModel && <span class="g-media-pill">3D</span>}
         {entry.project?.jingle && <span class="g-media-pill">♪</span>}

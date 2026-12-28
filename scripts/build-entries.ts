@@ -22,6 +22,7 @@ import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { parseAnimDetails } from "../src/lib/anim-parse.ts";
 import { parseCadDetails } from "../src/lib/cad-parse.ts";
+import { FILM_MEDIA } from "../src/lib/film-parse.ts";
 import { musicDetails, parseMusicJson } from "../src/lib/music-parse.ts";
 import { summarizeMarkdown } from "../src/lib/markdown.ts";
 import {
@@ -39,7 +40,7 @@ import {
   splitGenerator,
 } from "../src/lib/schema.ts";
 import { selectDefaults } from "../src/lib/select.ts";
-import { ANIM_HOMEPAGE, buildAnimArtifacts } from "./builders/anim.ts";
+import { ANIM_HOMEPAGE, buildAnimArtifacts, filmDetails } from "./builders/anim.ts";
 import { buildCadArtifacts, CAD_HOMEPAGE, ensureFormcad } from "./builders/cad.ts";
 import { buildHouseArtifacts, HOUSE_HOMEPAGE, houseDetails } from "./builders/house.ts";
 import { buildMusicArtifacts, MUSIC_HOMEPAGE, MUSIC_OUTPUTS } from "./builders/music.ts";
@@ -242,6 +243,7 @@ export async function buildEntries(options: {
         });
       } else if (p.entry.meta.type === "anim") {
         await buildAnimArtifacts({
+          slug,
           sourcePath: p.fullPath,
           sourceDir: p.entry.sourceDir,
           mediaDir: p.entry.mediaDir,
@@ -333,7 +335,10 @@ export async function buildEntries(options: {
     const step = fileAsset(destDir, relBase, "model.step");
     const threeMf = fileAsset(destDir, relBase, "model.3mf");
     const player = fileAsset(destDir, relBase, "player.html");
-    const video = fileAsset(destDir, relBase, "preview.mp4");
+    const preview = fileAsset(destDir, relBase, "preview.mp4");
+    const film = entry.meta.type === "anim" ? filmDetails({ mediaDir: entry.mediaDir, destDir, relBase }) : null;
+    // The preview of a 3D film is small and silent, for its card: the page plays the film
+    const video = (film && fileAsset(destDir, relBase, FILM_MEDIA.video)) ?? preview;
     const audio = fileAsset(destDir, relBase, MUSIC_OUTPUTS.audio);
     const timeline = fileAsset(destDir, relBase, MUSIC_OUTPUTS.timeline);
     const project =
@@ -361,7 +366,12 @@ export async function buildEntries(options: {
       if (glb) downloads.push({ id: "glb", label: "GLB", description: "3D mesh for viewers and the web", ...glb });
     } else if (entry.meta.type === "anim") {
       if (video)
-        downloads.push({ id: "mp4", label: "MP4 Video", description: "Rendered H.264 preview clip", ...video });
+        downloads.push({
+          id: "mp4",
+          label: film ? "Film (MP4)" : "MP4 Video",
+          description: film ? "The whole film with its sound" : "Rendered H.264 preview clip",
+          ...video,
+        });
     } else if (entry.meta.type === "music") {
       if (audio) downloads.push({ id: "mp3", label: "MP3", description: "Rendered song, 48 kHz stereo", ...audio });
     } else if (house) {
@@ -459,8 +469,8 @@ export async function buildEntries(options: {
         ...(still ? { still } : {}),
         ...(turntable
           ? { hover: { ...turntable, kind: "image" as const } }
-          : video
-            ? { hover: { ...video, kind: "video" as const } }
+          : preview
+            ? { hover: { ...preview, kind: "video" as const } }
             : {}),
         ...(project?.assets.cadModel
           ? { viewer: { ...project.assets.cadModel, kind: "glb" as const } }
@@ -475,7 +485,7 @@ export async function buildEntries(options: {
       },
       downloads,
       ...(cad ? { cad } : {}),
-      ...(anim ? { anim } : {}),
+      ...(anim ? { anim: { ...anim, ...(film ? { film } : {}) } } : {}),
       ...(music ? { music } : {}),
       ...(house ? { house } : {}),
       ...(project ? { project } : {}),

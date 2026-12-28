@@ -2,7 +2,7 @@
  * Importer for `contexter-gallery`:
  *   1. From `slopables` (CAD entries):
  *        bun run import --from-slopables ../slopables [--only slug1,slug2]
- *   2. From RepoDeck eval results (CAD, Animation, Music, House or a whole Project):
+ *   2. From RepoDeck eval results (CAD, Animation or 3D film, Music, House or a whole Project):
  *        bun run import --from-eval <results-dir> --type anim|cad|music|house|project [--add-all] [--generator tool@ver]
  *   3. From a bare artifacts folder of a music render (no RepoDeck run around it):
  *        bun run import --from-artifacts <artifacts-dir> --type music [--name N] [--slug S] [--generator tool@ver]
@@ -10,6 +10,8 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { hasStage } from "../src/lib/anim-parse.ts";
+import { FILM_MEDIA, type FilmRecord, filmSummary, parseFilmJson } from "../src/lib/film-parse.ts";
 import { type HouseRecord, houseSummary, parseHouseJson, picturePath } from "../src/lib/house-parse.ts";
 import { type MusicTimeline, parseMusicJson } from "../src/lib/music-parse.ts";
 import {
@@ -21,6 +23,7 @@ import {
   readmeSummary,
   sizeFromDetail,
 } from "../src/lib/project-parse.ts";
+import { FILM_JSON } from "./builders/anim.ts";
 import { HOUSE_JSON, housePictures, isStillPicture } from "./builders/house.ts";
 import { PROJECT_DEFAULT_FORMCAD, PROJECT_MANIFEST } from "./builders/project.ts";
 import {
@@ -336,6 +339,49 @@ export function copyHouseRun(runDir: string, destDir: string): HouseRecord {
   return record;
 }
 
+/** Reads the `film.json` of a film run, or says why the run can't become an entry. */
+export function readFilmArtifacts(artifactsDir: string): { record: FilmRecord } | { problem: string } {
+  let record: FilmRecord;
+  try {
+    record = parseFilmJson(readFileSync(join(artifactsDir, FILM_JSON), "utf8"));
+  } catch (err) {
+    return { problem: err instanceof Error ? err.message : String(err) };
+  }
+  const missing = [...Object.values(record.files), ...Object.values(FILM_MEDIA)].find(
+    (file) => !existsSync(join(artifactsDir, file)),
+  );
+  if (missing) return { problem: `no ${missing}` };
+  if (record.checks.some(({ name, pass }) => name === "own_work" && !pass)) {
+    return { problem: "one of the skill's example films again" };
+  }
+  return { record };
+}
+
+/**
+ * Copies a film run into an entry folder: the film and the files it names to `source/`, each at
+ * its path in the project (it finds them by that), the MP4 and the pictures to `media/`, and
+ * `film.json` with what only the run knows. The judge's sheet of movement and `summary.md` stay
+ * behind.
+ */
+export function copyFilmRun(runDir: string, destDir: string): FilmRecord {
+  const artifactsDir = join(runDir, "artifacts");
+  const found = readFilmArtifacts(artifactsDir);
+  if ("problem" in found) throw new Error(`${runDir}: ${found.problem}`);
+  const copy = (from: string, to: string) => {
+    const target = join(destDir, to);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(artifactsDir, from), target);
+  };
+  for (const [path, artifact] of Object.entries(found.record.files)) copy(artifact, join("source", path));
+  for (const file of Object.values(FILM_MEDIA)) copy(file, join("media", file));
+
+  const run = readJson<RunFile>(join(runDir, "run.json")) ?? {};
+  const raw = JSON.parse(readFileSync(join(artifactsDir, FILM_JSON), "utf8")) as Record<string, unknown>;
+  const film = { ...raw, run: runStats(run), report: closingReport(run) };
+  writeFileSync(join(destDir, "media", FILM_JSON), `${JSON.stringify(film, null, 2)}\n`);
+  return found.record;
+}
+
 /** Why a launch-project run can't become an entry, or null when it can. */
 export function projectRunProblem(runDir: string): string | null {
   const workDir = join(runDir, "work");
@@ -477,12 +523,13 @@ export function importFromEval(
       }),
   );
 
-  const showsFailedChecks = type === "project" || type === "house";
   let added = 0;
   for (const runDir of findRunDirs(resultPaths)) {
     const digest = readJson<Digest>(join(runDir, "digest.json"));
     if (!digest) continue;
     const checks = digest.checks ?? { passed: 0, total: 0 };
+    const isFilm = type === "anim" && existsSync(join(runDir, "artifacts", FILM_JSON));
+    const showsFailedChecks = type === "project" || type === "house" || isFilm;
     if (showsFailedChecks) {
       // Judged as a whole: its failed checks are shown on the page, not a reason to leave it
       // out; a run that broke off (status error) is
@@ -520,6 +567,15 @@ export function importFromEval(
       console.log(`skip    [house] ${sourceKey}: ${house.problem}`);
       continue;
     }
+    const film = isFilm ? readFilmArtifacts(artifactsDir) : null;
+    if (film && "problem" in film) {
+      console.log(`skip    [film] ${sourceKey}: ${film.problem}`);
+      continue;
+    }
+    if (type === "anim" && !film && hasStage(readFileSync(join(artifactsDir, primary), "utf8"))) {
+      console.log(`skip    [film] ${sourceKey}: a 3D stage, but no ${FILM_JSON} (the post_run film)`);
+      continue;
+    }
     if (type === "music") {
       const problem = musicArtifactsProblem(artifactsDir);
       if (problem) {
@@ -544,6 +600,8 @@ export function importFromEval(
       displayName = readMusicTitle(artifactsDir) ?? displayName;
     } else if (house) {
       displayName = house.record.name;
+    } else if (film) {
+      displayName = film.record.title;
     } else if (type === "project") {
       const workDir = join(runDir, "work");
       displayName = projectName(workDir, listProjectFiles(workDir)) ?? displayName;
@@ -563,6 +621,9 @@ export function importFromEval(
     } else if (house) {
       copyHouseRun(runDir, destDir);
       description = `${houseSummary(house.record)}\n\n${description}`;
+    } else if (film) {
+      copyFilmRun(runDir, destDir);
+      description = `${filmSummary(film.record)}\n\n${description}`;
     } else if (type === "project") {
       copyProjectRun(runDir, destDir, { product: displayName, formcad: options.formcad });
       const readme = classifyProjectFiles(listProjectFiles(join(destDir, "source"))).readme!;
@@ -576,7 +637,7 @@ export function importFromEval(
     }
 
     // Copy any companion SVGs for animations
-    if (type === "anim") {
+    if (type === "anim" && !film) {
       for (const f of artifactFiles) {
         if (f.toLowerCase().endsWith(".svg")) {
           copyFileSync(join(artifactsDir, f), join(destDir, "source", f));

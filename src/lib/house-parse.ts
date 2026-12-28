@@ -4,6 +4,7 @@
  * (`run`, `report`). The gallery counts nothing in the house itself: that takes formhouse, and
  * the numbers were made with the version the agent worked with.
  */
+import { checksOf, count, isObj, list, numOrNull, runOf, safePath, text, texts } from "./record.ts";
 import type { HouseDetails, HouseFloorInfo, HouseRoomInfo, HouseView } from "./schema.ts";
 
 export const HOUSE_JSON_FORMAT = 1;
@@ -33,15 +34,6 @@ export interface HouseRecord extends Omit<HouseDetails, "pictures" | "plans" | "
 export class HouseParseError extends Error {
   override name = "HouseParseError";
 }
-
-type Obj = Record<string, unknown>;
-
-const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
-const list = (v: unknown): Obj[] => (Array.isArray(v) ? v.filter(isObj) : []);
-const texts = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
-const text = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
-const numOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
-const count = (v: unknown): number => numOrNull(v) ?? 0;
 
 /** Files the builder writes under a name of their own; the pictures and plans keep theirs. */
 export const HOUSE_OUTPUTS = {
@@ -103,12 +95,6 @@ export function isStillSvg(svg: string): boolean {
     }
   }
   return elements > 0;
-}
-
-/** A path that stays in the folder it is relative to, or null. */
-export function safePath(path: string): string | null {
-  const parts = path.replace(/^\.\//, "").split("/");
-  return parts.every((part) => /^[\w][\w .-]*$/.test(part)) ? parts.join("/") : null;
 }
 
 /** Where a picture the house names lies in `source/`: as `safePath`, and only if it is a picture. */
@@ -212,19 +198,9 @@ export function parseHouseJson(input: string | unknown): HouseRecord {
     views: { front: viewOf(views.front), back: viewOf(views.back) },
     plans: picturesOf(data.plans, "floor", SVG),
     files,
-    checks: list(data.checks).map((check) => ({
-      name: String(check.name ?? ""),
-      pass: check.pass === true,
-      detail: typeof check.detail === "string" ? check.detail : "",
-    })),
+    checks: checksOf(data.checks),
     warnings: [...texts(data.warnings), ...texts(data.filmWarnings)],
-    run: isObj(data.run)
-      ? {
-          calls: numOrNull(data.run.calls),
-          minutes: numOrNull(data.run.minutes),
-          costUsd: numOrNull(data.run.costUsd),
-        }
-      : null,
+    run: runOf(data.run),
     report: text(data.report),
   };
 }

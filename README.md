@@ -32,6 +32,16 @@ pictures it names. The page shows the pictures first; the 3D view
 ([formhouse](https://github.com/phil65/formhouse)'s `HouseView` and three.js, about 1 MB) is loaded
 when the visitor asks for it, and draws the `.house.json` itself.
 
+An animation on a 3D stage (a film from Contexter's film eval, `render-film-artifacts.ts`) needs its
+`media/` as well: `film.mp4` (1080p with its sound, 5 to 15 MB), `preview.mp4` (small and silent, for
+the card), `still.jpg`, `thumb.webp`, `contact-sheet.jpg` and `film.json` (format 1): the title, every
+file of the film by its path, what was counted in it (songs, sounds, lines of code, what is on the
+stage) and the checks; the importer adds the run's calls, minutes, cost and the agent's closing
+report. `source/` has the film and the files it names, in their folders. The page plays the MP4:
+running the stage itself would take Contexter's stage library and creatures, its CAD and board
+builds and its sound synthesis, which the gallery's player doesn't have. Every other animation is
+played live.
+
 A project entry is a whole Contexter project: `source/` is the project folder as the agent left it
 in `/files/` (its top-level `README.md` is the primary file and the landing page), `media/` holds
 what Contexter's `launch-project` eval rendered of it (`render-launch-artifacts.ts`): the film
@@ -66,6 +76,7 @@ bun test                         # unit tests
 # Importers
 bun run import --from-slopables ../slopables
 bun run import --from-eval --type anim ../contexter/evals/results/motion --add-all
+bun run import --from-eval --type anim ../contexter/evals/results/film --add-all   # 3D films
 bun run import --from-eval --type cad ../formcad/evals/results/freestyle --add-all
 bun run import --from-eval --type music ../contexter/evals/results/music --add-all
 bun run import --from-eval --type house ../contexter/evals/results/house --add-all [--group G]
@@ -96,8 +107,8 @@ Every non-hidden entry is published in `index.json` (format `1`) with:
 - `slug`, `type` (`"anim" | "cad" | "music" | "house" | "project"`), `name`, `kind`, `tags`, `summary`, `description`, `prompt`
 - `default`, `selectionReason`, `featured`, `group`, `score`, `rating`, `model`, `source`, `judge`, `checks`
 - `targetExt` (`.anim.html`, `.cad.json`, `.music.yaml`, `.house.json`; `README.md` for projects), `sourceFiles[]` (supporting multi-file entries such as an animation + companion SVGs, or every file of a project)
-- `media` (`thumbnail`, `still`, `hover`, `viewer`, `video`; music: `audio` (MP3) and `timeline` (`music.json`, format 1, with the note events and waveform bins); houses: the film as `video`/`hover`; projects: the film as `video`/`hover`, the jingle as `audio`/`timeline`, the CAD model's GLB as `viewer`) and `downloads[]`
-- Type-specific metadata (`cad`: params/components/steps/hasMotion; `anim`: width/height/duration/fps/clips/beats/variables/svgRefs; `music`: title/bpm/key/beatsPerBar/bars/duration/sections/tracks (name, instrument, notes)/events (count)/lufs/peakDb/rmsDb/bands; `house`: file/livingArea/storeys/floors/rooms/footprint/eaves/things/types/scene/film, `pictures` (photo, front, back, above, floors, rooms, filmStill, filmSheet), `views`, `plans`, `files` (pictures the house names), checks, warnings, run, report; `project`: product/tagline/icon/color, the parts by file (readme, agents, brand with colors, fonts and logos, cad with its size, deck, film, jingle and sonicLogo with their audio and timeline, diagrams with their pictures, mindmaps, collections, todos, notes), checks, delegates, run, report, and `assets` (icon, zip, logo, deck, filmSheet, cadImage, cadModel, cadStill, cadTurntable, cadStep, cad3mf))
+- `media` (`thumbnail`, `still`, `hover`, `viewer`, `video`; music: `audio` (MP3) and `timeline` (`music.json`, format 1, with the note events and waveform bins); houses: the film as `video`/`hover`; 3D films: the MP4 with its sound as `video`, a small silent one as `hover`; projects: the film as `video`/`hover`, the jingle as `audio`/`timeline`, the CAD model's GLB as `viewer`) and `downloads[]`
+- Type-specific metadata (`cad`: params/components/steps/hasMotion; `anim`: width/height/duration/fps/clips/beats/variables/svgRefs, and for a 3D film `film` (lines, uses (what is on its stage), songs, sounds, sheet, checks, run, report); `music`: title/bpm/key/beatsPerBar/bars/duration/sections/tracks (name, instrument, notes)/events (count)/lufs/peakDb/rmsDb/bands; `house`: file/livingArea/storeys/floors/rooms/footprint/eaves/things/types/scene/film, `pictures` (photo, front, back, above, floors, rooms, filmStill, filmSheet), `views`, `plans`, `files` (pictures the house names), checks, warnings, run, report; `project`: product/tagline/icon/color, the parts by file (readme, agents, brand with colors, fonts and logos, cad with its size, deck, film, jingle and sonicLogo with their audio and timeline, diagrams with their pictures, mindmaps, collections, todos, notes), checks, delegates, run, report, and `assets` (icon, zip, logo, deck, filmSheet, cadImage, cadModel, cadStill, cadTurntable, cadStep, cad3mf))
 
 Contexter can consume `index.json` either as a read-only VFS mount or to power an in-app Examples browser.
 

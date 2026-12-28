@@ -4,10 +4,15 @@
  *    inlined local `<svg data-src="...">` files so the gallery plays it live in a sandboxed iframe.
  * 2. Renders a hero poster (`still.webp` + `thumb.webp`) and a smooth H.264 `preview.mp4`
  *    via Playwright Chromium + ffmpeg (or reuses pre-rendered files from `media/` if present).
+ * A film on a 3D stage (`data-stage`) is shown as the MP4 its eval made instead: the player here
+ * has no stage library, no creatures, no CAD models and no sound, and the machine that builds
+ * the gallery no graphics card.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
-import { buildPlayerHtml, parseAnimDetails } from "../../src/lib/anim-parse.ts";
+import { buildPlayerHtml, hasStage, parseAnimDetails } from "../../src/lib/anim-parse.ts";
+import { FILM_MEDIA, type FilmRecord, parseFilmJson } from "../../src/lib/film-parse.ts";
+import type { FilmDetails } from "../../src/lib/schema.ts";
 import { runCmd } from "./cad.ts";
 
 export const ANIM_HOMEPAGE = "https://contexter.net";
@@ -154,15 +159,61 @@ async function renderWithPlaywright(options: {
   }
 }
 
+export const FILM_JSON = "film.json";
+
+/** The `film.json` of an entry, or null for an animation without a 3D stage. */
+export function readFilmRecord(mediaDir: string | undefined): FilmRecord | null {
+  const path = mediaDir && join(mediaDir, FILM_JSON);
+  return path && existsSync(path) ? parseFilmJson(readFileSync(path, "utf8")) : null;
+}
+
+async function buildFilm(mediaDir: string, outDir: string): Promise<void> {
+  const { video, preview, thumbnail, sheet, still } = FILM_MEDIA;
+  for (const file of [video, preview, thumbnail, sheet]) copyFileSync(join(mediaDir, file), join(outDir, file));
+  const from = ["-i", join(mediaDir, still)];
+  await runCmd(
+    ["ffmpeg", "-v", "error", "-y", ...from, "-c:v", "libwebp", "-quality", "86", "still.webp"],
+    outDir,
+    120_000,
+  );
+}
+
+/** What isn't in the film's HTML, for `index.json`. */
+export function filmDetails(options: {
+  mediaDir: string | undefined;
+  destDir: string;
+  relBase: string;
+}): FilmDetails | null {
+  const record = readFilmRecord(options.mediaDir);
+  if (!record) return null;
+  const { lines, uses, songs, sounds, checks, run, report } = record;
+  const sheet = join(options.destDir, FILM_MEDIA.sheet);
+  return {
+    ...(existsSync(sheet)
+      ? { sheet: { path: `${options.relBase}/${FILM_MEDIA.sheet}`, bytes: statSync(sheet).size } }
+      : {}),
+    ...{ lines, uses, songs, sounds, checks, run, report },
+  };
+}
+
 export async function buildAnimArtifacts(options: {
+  slug: string;
   sourcePath: string;
   sourceDir: string;
   mediaDir?: string;
   vendorDir: string;
   outDir: string;
 }): Promise<void> {
-  const { sourcePath, sourceDir, mediaDir, vendorDir, outDir } = options;
+  const { slug, sourcePath, sourceDir, mediaDir, vendorDir, outDir } = options;
   const html = readFileSync(sourcePath, "utf8");
+  if (hasStage(html)) {
+    if (!mediaDir || !readFilmRecord(mediaDir)) {
+      throw new Error(
+        `${slug}: a film on a 3D stage needs media/${FILM_JSON} and its MP4 (\`bun run import --from-eval --type anim\`); the gallery can't draw one`,
+      );
+    }
+    return buildFilm(mediaDir, outDir);
+  }
   const details = parseAnimDetails(html);
 
   // Relative path from `public/built/<slug>/player.html` to `public/vendor/animation/`

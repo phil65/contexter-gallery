@@ -8,6 +8,7 @@
 import { assetUrl } from "../../lib/gallery.ts";
 import { formatArea, sceneLabel } from "../../lib/house-parse.ts";
 import { renderMarkdown } from "../../lib/markdown.ts";
+import { runLabel } from "../../lib/record.ts";
 import type { FileAsset, GalleryEntry, HouseView } from "../../lib/schema.ts";
 
 interface Props {
@@ -65,20 +66,7 @@ const facts: [string, string][] = [
   ...(h.footprint ? [["Outer walls", `${h.footprint.map(metres).join(" × ")} m`] as [string, string]] : []),
   ["Things", `${h.things.inside} inside, ${h.things.outside} outside`],
   ...(sceneLabel(h.scene) ? [["Light", sceneLabel(h.scene)] as [string, string]] : []),
-  ...(h.run
-    ? [
-        [
-          "Made with",
-          [
-            h.run.calls !== null ? `${h.run.calls} tool calls` : null,
-            h.run.minutes !== null ? `${h.run.minutes.toFixed(1)} min` : null,
-            h.run.costUsd !== null ? `$${h.run.costUsd.toFixed(2)}` : null,
-          ]
-            .filter(Boolean)
-            .join(" · "),
-        ] as [string, string],
-      ]
-    : []),
+  ...(h.run ? [["Made with", runLabel(h.run)] as [string, string]] : []),
 ];
 const roomsOf = (floor: string) => h.rooms.filter((r) => r.floor === floor);
 ---

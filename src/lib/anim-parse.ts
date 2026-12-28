@@ -172,6 +172,15 @@ export function parseAnimDetails(html: string): AnimDetails {
   };
 }
 
+/** Whether an animation has a 3D stage: a film the gallery shows as a video. */
+export function hasStage(html: string): boolean {
+  const within = (node: ParentNode): boolean =>
+    node.childNodes.some(
+      (child) => "tagName" in child && (attr(child as Element, "data-stage") !== undefined || within(child as Element)),
+    );
+  return within(parse(html));
+}
+
 const escapeAttr = (value: string): string =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
