@@ -1,0 +1,344 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Over</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #1a120c; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Playfair Display", Georgia, serif; color: #fff1dc; }
+  #world { position: absolute; inset: 0; }
+  #title { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; }
+  #title h1 { margin: 0; font-size: 120px; font-weight: 400; font-style: italic; letter-spacing: 0.02em; text-shadow: 0 4px 40px rgba(60, 20, 0, 0.6); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="24" data-width="1920" data-height="1080" data-fps="30" data-bpm="80">
+  <div id="world" class="clip" data-stage data-start="0" data-duration="24" data-track-index="0" data-timeline-label="The field"
+       data-use="song: over.music.yaml; donkey: creatures/donkey; horse: creatures/horse; white: creatures/white-horse">
+<script type="module">
+  // A donkey in a paddock watches wild horses run along the ridge at sundown. One of them
+  // stops and waits for it. The gate is shut. It looks back at the barn, then jumps the fence.
+  // One world: a late-summer evening, the sun low behind the ridge. Gold grass, weathered grey
+  // wood (fence, gate, barn), a dark donkey and one white horse that catches the light.
+  const { scene, ease, span, clamp, lerp, noise, layered, pulse } = stage;
+  const { PI, sin, cos, abs, max, min } = Math;
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+  const dice = stage.dice("over");
+
+  // The beats, on the song's bars (80 bpm: a bar is 3 s)
+  const HERD = 3, SEE = 4.4, GATE = 6, WAIT = 9, DOUBT = 10.5, TURN = 12.6, GO = 12.4, LEAP = 15, CLIMB = 16.2, TOP = 18, FAR = 20.6, END = 24;
+
+  // ---- the land: a flat paddock, a meadow that climbs to a ridge, falls away behind it
+  const RIDGE = -18;
+  const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+  const hill = (x, z) =>
+    4.4 * smooth(-1.5, RIDGE, z) - 2.4 * smooth(RIDGE, RIDGE - 14, z)
+    + (0.7 * layered(x * 0.045 + 3, z * 0.05) + 0.25 * sin(x * 0.07)) * smooth(-3, -12, z);
+
+  const land = new THREE.PlaneGeometry(170, 110, 220, 150).rotateX(-PI / 2);
+  {
+    const p = land.attributes.position, colors = [];
+    const dirt = new THREE.Color("#8a7148"), grass = new THREE.Color("#9c8a3e"), dry = new THREE.Color("#c4a252"), c = new THREE.Color();
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i) + dice.between(-0.12, 0.12), z = p.getZ(i) - 25 + dice.between(-0.12, 0.12);
+      p.setXYZ(i, x, hill(x, z), z);
+      const field = smooth(-0.3, -3, z);
+      c.copy(dirt).lerp(grass, max(field, 0.35 * (1 - smooth(9, 3, abs(x))))).lerp(dry, 0.5 * clamp(0.5 + noise(x * 0.08, z * 0.08)) * field);
+      colors.push(c.r, c.g, c.b);
+    }
+    land.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    land.computeVertexNormals();
+  }
+  scene.add(stage.shade(new THREE.Mesh(land, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95 }))));
+
+  // Hills far away, in the haze
+  const farHills = new THREE.MeshStandardMaterial({ color: "#7d6f86", flatShading: true, roughness: 1 });
+  [[-60, -95, 26, 9], [-15, -110, 34, 12], [35, -100, 30, 10], [75, -90, 24, 8], [5, -75, 20, 5]].forEach(([x, z, r, h]) => {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), farHills);
+    m.position.set(x, -2, z); m.scale.set(r, h, r * 0.6);
+    scene.add(m);
+  });
+
+  // ---- light: the sun low behind the ridge, a little to the left
+  const sun = stage.light("golden", {
+    around: 16, center: [0, 0, -5], from: [-7, 4.6, -30], strength: 3.2, fill: 0.75, haze: 90,
+    behind: { top: "#5d6f9c", horizon: "#ffbd73", ground: "#8a5a35" },
+  });
+  // A soft warm light from our side, so that faces are not black
+  const front = new THREE.DirectionalLight("#ffcfa0", 1.1);
+  front.position.set(6, 5, 14);
+  scene.add(front);
+
+  // The sun itself, a glow over the ridge
+  const glowCanvas = document.createElement("canvas");
+  glowCanvas.width = glowCanvas.height = 256;
+  {
+    const g = glowCanvas.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    r.addColorStop(0, "rgba(255,250,225,1)"); r.addColorStop(0.08, "rgba(255,236,180,1)");
+    r.addColorStop(0.2, "rgba(255,190,110,0.45)"); r.addColorStop(1, "rgba(255,150,60,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  }
+  const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCanvas), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true }));
+  const SUN = V(-22, 22, -95);
+  sunDisc.position.copy(SUN);
+  sunDisc.scale.setScalar(46);
+  scene.add(sunDisc);
+
+  // ---- grass: clumps of five thin blades; they bend in the wind and shine against the sun
+  const blade = (() => {
+    const parts = [];
+    for (let k = 0; k < 5; k++) {
+      const g = new THREE.ConeGeometry(0.018, 1, 3).translate(0, 0.5, 0).toNonIndexed();
+      g.scale(1, 0.75 + 0.25 * ((k * 3) % 5) / 4, 1);
+      g.rotateZ((k - 2) * 0.16).rotateY(k * 1.3).translate((k - 2) * 0.025, 0, (((k * 7) % 5) - 2) * 0.02);
+      parts.push(g);
+    }
+    const geo = new THREE.BufferGeometry();
+    for (const name of ["position", "normal"]) {
+      const arrays = parts.map((g) => g.attributes[name].array), out = new Float32Array(arrays.reduce((n, a) => n + a.length, 0));
+      let o = 0; for (const a of arrays) { out.set(a, o); o += a.length; }
+      geo.setAttribute(name, new THREE.BufferAttribute(out, 3));
+    }
+    return geo;
+  })();
+  const JUMP_X = 4.0;
+  const LEAP_CAM = [9.0, -3.4], TOP_CAM = [3.3, -9.4];
+  // No grass right in front of a lens
+  const clear = [[...LEAP_CAM, 2.4], [6.6, -1.9, 2.6], [...TOP_CAM, 3.0]];
+  const tufts = [];
+  for (let i = 0; i < 12000; i++) {
+    const x = dice.between(-34, 38), z = dice.between(-30, 11);
+    const inside = z > -0.3 && abs(x) < 10;
+    if (clear.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r)) continue;
+    if (inside && dice() < 0.45) continue;
+    tufts.push({ x, z, inside, h: inside ? dice.between(0.07, 0.16) : dice.between(0.3, 0.75), a: dice() * 6.28, lean: dice.between(-0.2, 0.2), tint: dice.between(0.75, 1.2) });
+  }
+  const turn = new THREE.Euler();
+  const gold = new THREE.Color("#dcbb68"), olive = new THREE.Color("#6f7434"), short = new THREE.Color("#5f5a2c");
+  stage.many(tufts.length, blade, new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.8, flatShading: true }), (one, i, t) => {
+    const { x, z, h, a, lean, inside } = tufts[i];
+    one.at.set(x, hill(x, z) - 0.02, z);
+    const wind = inside ? 0.03 : 0.16 * (0.6 + 0.4 * sin(t * 1.3 + x * 0.25 + z * 0.1)) + 0.06 * noise(x * 0.2, z * 0.2, t * 0.8);
+    turn.set(lean + wind * 0.4, a, lean * 0.5 + wind);
+    one.turn.setFromEuler(turn);
+    one.size.set(inside ? 1.4 : 1.2, h, inside ? 1.4 : 1.2);
+  }, { color: (i) => tufts[i].inside ? short.clone().multiplyScalar(tufts[i].tint) : gold.clone().lerp(olive, clamp((1.2 - tufts[i].tint) / 0.9)).multiplyScalar(tufts[i].tint) });
+
+  // A lone tree on the ridge
+  const bark = new THREE.MeshStandardMaterial({ color: "#3a2a1e", flatShading: true, roughness: 1 });
+  const leaves = new THREE.MeshStandardMaterial({ color: "#4f5a2a", flatShading: true, roughness: 1 });
+  const tree = stage.group();
+  {
+    const tx = -9, tz = RIDGE - 1.5, ty = hill(tx, tz);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.3, 3.4, 6), bark);
+    trunk.position.set(tx, ty + 1.7, tz); tree.add(trunk);
+    [[0, 3.9, 0, 1.9], [-1.3, 3.4, 0.3, 1.3], [1.2, 3.5, -0.2, 1.4], [0.3, 4.8, 0.2, 1.3]].forEach(([dx, dy, dz, r]) => {
+      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), leaves);
+      blob.position.set(tx + dx, ty + dy, tz + dz); blob.rotation.set(dice() * 3, dice() * 3, 0);
+      tree.add(blob);
+    });
+  }
+
+  // ---- weathered wood: the fence, the gate, the barn
+  const wood = new THREE.MeshStandardMaterial({ color: "#9a8a74", roughness: 0.92, flatShading: true });
+  const darkWood = new THREE.MeshStandardMaterial({ color: "#6e5f4e", roughness: 0.95, flatShading: true });
+  const fence = stage.group();
+  const post = (x, z) => {
+    const m = new THREE.Mesh(stage.block(0.13, 1.05, 0.13, 0.02), dice() < 0.5 ? wood : darkWood);
+    m.position.set(x, 0.5, z); m.rotation.set(dice.between(-0.04, 0.04), dice() * 0.4, dice.between(-0.04, 0.04));
+    fence.add(m);
+  };
+  const rail = (a, b, y) => {
+    const len = a.distanceTo(b);
+    const m = new THREE.Mesh(stage.block(len + 0.2, 0.09, 0.05, 0.01), dice() < 0.5 ? wood : darkWood);
+    m.position.copy(a).add(b).multiplyScalar(0.5).setY(y + dice.between(-0.03, 0.03));
+    m.rotation.set(0, -Math.atan2(b.z - a.z, b.x - a.x), dice.between(-0.025, 0.025));
+    fence.add(m);
+  };
+  const HINGE = -3.4, LATCH = -1.4;
+  const posts = [-10, -8, -6, -4.6, HINGE, LATCH, 1.0, 3.0, 5.0, 7.0, 8.6, 10];
+  posts.forEach((x) => post(x, 0));
+  for (let i = 0; i < posts.length - 1; i++) {
+    if (posts[i] === HINGE) continue;
+    for (const y of [0.45, 0.88]) rail(V(posts[i], 0, 0.06), V(posts[i + 1], 0, 0.06), y);
+  }
+  for (const x of [-10, 10]) for (let z = 2; z <= 12; z += 2) {
+    post(x, z);
+    for (const y of [0.45, 0.88]) rail(V(x + 0.06, 0, z - 2), V(x + 0.06, 0, z), y);
+  }
+  // The gate, on its hinges, shut with a chain
+  const gate = new THREE.Group();
+  gate.position.set(HINGE, 0, 0.1);
+  scene.add(stage.shade(gate));
+  const gw = LATCH - HINGE - 0.12;
+  [0.3, 0.62, 0.94].forEach((y) => {
+    const b = new THREE.Mesh(stage.block(gw, 0.09, 0.05, 0.01), wood); b.position.set(gw / 2 + 0.06, y, 0); gate.add(b);
+  });
+  [0.08, gw].forEach((x) => { const b = new THREE.Mesh(stage.block(0.09, 0.78, 0.05, 0.01), darkWood); b.position.set(x, 0.62, 0); gate.add(b); });
+  {
+    const brace = new THREE.Mesh(stage.block(Math.hypot(gw, 0.64), 0.08, 0.04, 0.01), darkWood);
+    brace.position.set(gw / 2 + 0.04, 0.62, 0.03); brace.rotation.z = Math.atan2(0.64, gw); gate.add(brace);
+  }
+  const iron = new THREE.MeshStandardMaterial({ color: "#3b3631", metalness: 0.7, roughness: 0.5 });
+  for (let i = 0; i < 6; i++) {
+    const link = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.008, 6, 10), iron);
+    link.position.set(LATCH - 0.03, 0.78 - i * 0.045, 0.1 + (i % 2) * 0.01);
+    link.rotation.y = i % 2 ? PI / 2 : 0;
+    fence.add(link);
+  }
+
+  // The barn: home, a warm window
+  const BARN_WINDOW = V(-6.4, 1.9, 6.0);
+  const barn = stage.group();
+  barn.position.set(-8.2, 0, 7.5);
+  barn.rotation.y = 0.35;
+  {
+    const red = new THREE.MeshStandardMaterial({ color: "#7e3a2a", roughness: 0.9, flatShading: true });
+    const roof = new THREE.MeshStandardMaterial({ color: "#4a3a30", roughness: 0.85, flatShading: true });
+    const body = new THREE.Mesh(stage.block(4.2, 2.6, 5, 0.04), red); body.position.y = 1.3; barn.add(body);
+    const gable = new THREE.Shape([new THREE.Vector2(-2.1, 0), new THREE.Vector2(2.1, 0), new THREE.Vector2(0, 1.7)]);
+    const g = new THREE.Mesh(new THREE.ExtrudeGeometry(gable, { depth: 5, bevelEnabled: false }), red);
+    g.position.set(0, 2.6, -2.5); barn.add(g);
+    for (const s of [1, -1]) {
+      const r = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.1, 5.4), roof);
+      r.position.set(s * 1.1, 3.43, 0); r.rotation.z = -s * Math.atan2(1.7, 2.1); barn.add(r);
+    }
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.04, 2, 1.6), new THREE.MeshStandardMaterial({ color: "#2c1d16", roughness: 1 }));
+    door.position.set(2.11, 1, 0.6); barn.add(door);
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.55), new THREE.MeshStandardMaterial({ color: "#ffcf7a", emissive: "#ffb347", emissiveIntensity: 1.6 }));
+    win.position.set(2.13, 1.9, -1.4); win.rotation.y = PI / 2; barn.add(win);
+    const lamp = new THREE.PointLight("#ffb256", 4, 6, 1.6);
+    lamp.position.set(3, 1.9, -1.4); barn.add(lamp);
+  }
+  // A water trough by the barn, a bucket: things of known size
+  {
+    const trough = new THREE.Mesh(stage.block(1.6, 0.45, 0.55, 0.03), darkWood);
+    trough.position.set(-4.6, 0.22, 4.2); trough.rotation.y = 0.3; scene.add(stage.shade(trough));
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 0.42).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ color: "#4a5a66", roughness: 0.1, metalness: 0.3 }));
+    water.position.set(-4.6, 0.4, 4.2); water.rotation.y = 0.3; scene.add(water);
+    const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.3, 10), iron);
+    bucket.position.set(-3.7, 0.15, 4.9); scene.add(stage.shade(bucket));
+  }
+
+  // Midges in the low sun
+  const motes = Array.from({ length: 140 }, () => V(dice.between(-6, 8), dice.between(0.4, 2.6), dice.between(-4, 6)));
+  stage.many(motes.length, new THREE.OctahedronGeometry(0.01), new THREE.MeshBasicMaterial({ color: "#fff0c8", transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false }), (one, i, t) => {
+    const m = motes[i];
+    one.at.set(m.x + 0.4 * noise(i, t * 0.3), m.y + 0.25 * noise(i, 4, t * 0.4), m.z + 0.4 * noise(i, 9, t * 0.3));
+  });
+
+  // ---- who lives here
+  const donkey = stage.creature("donkey", { at: [-0.5, 0, 1.7], facing: 205 });
+  const white = stage.creature("white", { at: [-58, 0, RIDGE + 0.6], facing: 90 });
+  const bay = stage.creature("horse", { at: [-55, 0, RIDGE + 0.2], facing: 90 });
+  const dark = stage.creature("horse", { at: [-61, 0, RIDGE - 0.4], facing: 90, colors: { Main: "#3b2a22", Main_Dark: "#2a1d17" } });
+  for (const c of [donkey, white, bay, dark]) c.ground = hill;
+  const headOf = (c) => c.head.getWorldPosition(V());
+
+  // The herd runs along the ridge; the white one stops and waits
+  bay.go({ at: 0.6, to: [52, 0, RIDGE + 0.2], gait: "gallop", speed: 9.5 });
+  dark.go({ at: 0.6, to: [52, 0, RIDGE - 0.6], gait: "gallop", speed: 9.2 });
+  const STAND = [2.2, 0, RIDGE + 0.6];
+  const stopped = white.go({ at: 0.6, to: STAND, gait: "gallop", speed: 8, facing: [0, 0, 2] });
+  white.look(donkey, { at: stopped + 0.3 });
+  white.feel("ears", 1, { at: stopped + 0.3 });
+  white.feel("tail", 0.6, { at: stopped + 0.6, until: stopped + 2 });
+
+  // The donkey grazes, hears them, goes to the gate, pushes: it holds
+  donkey.play("eat", { at: 0, until: HERD + 0.3 });
+  donkey.look(white, { at: HERD + 0.4, until: GATE + 0.6 });
+  donkey.feel("ears", 1, { at: HERD + 0.3, until: GATE + 2, rise: 0.15 });
+  const atGate = donkey.go({ at: GATE + 0.2, to: [LATCH - 0.55, 0, 0.75], speed: 1.5, facing: 180 });
+  donkey.sniff([LATCH - 0.4, 0.75, 0.1], { at: atGate, until: atGate + 1.3 });
+  donkey.feel("ears", -0.6, { at: atGate + 1.0, until: WAIT + 0.5 });
+  // It sees that one waits
+  donkey.look(white, { at: WAIT + 0.3, until: DOUBT + 0.2 });
+  donkey.feel("ears", 1, { at: WAIT + 0.6, until: DOUBT + 0.1, rise: 0.2 });
+  // Home is behind it
+  const homeward = donkey.turn({ at: DOUBT - 0.2, to: [-5.5, 0, 3.6] });
+  donkey.look(BARN_WINDOW, { at: DOUBT, until: DOUBT + 1.3 });
+  donkey.feel("ears", -0.9, { at: DOUBT + 0.1, until: DOUBT + 1.3 });
+  donkey.look(white, { at: DOUBT + 1.4, until: TURN });
+  donkey.feel("ears", 1, { at: DOUBT + 1.4, until: FAR, rise: 0.1 });
+  // Back for room, then at the fence, over, and up the hill
+  const arrive = donkey.go({ at: TURN, via: [[-0.6, 0, 2.0], [1.6, 0, 2.9], [3.3, 0, 2.2], [JUMP_X, 0, 0.6], [JUMP_X, 0, 0], [JUMP_X - 0.3, 0, -6]], to: [STAND[0] - 2.35, 0, STAND[2] + 1.0], gait: "gallop", speed: 6.5, facing: [STAND[0], 0, STAND[2]] });
+  donkey.play("leap", { at: LEAP - 0.16, until: LEAP + 0.6 });
+  donkey.feel("tail", 0.8, { at: LEAP + 0.6, until: FAR });
+  // Together: nose to nose, then over the ridge, side by side
+  donkey.look(white.head, { at: arrive, until: FAR });
+  white.look(donkey.head, { at: arrive - 1.2, until: FAR });
+  white.feel("tail", 0.8, { at: arrive, until: arrive + 1.5 });
+  white.go({ at: FAR, to: [3.4, 0, RIDGE - 14], gait: "trot", speed: 2.8 });
+  donkey.go({ at: FAR + 0.2, to: [1.6, 0, RIDGE - 14], gait: "trot", speed: 2.8 });
+
+  // The gate rattles and holds
+  stage.frame((t) => {
+    const push = pulse(t, atGate + 0.15, atGate + 1.25, 0.1);
+    gate.rotation.y = -push * (0.025 + 0.02 * sin(t * 38));
+  });
+
+  // ---- the camera
+  const H = (x, z, up) => V(x, hill(x, z) + up, z);
+  const topLook = H(STAND[0] - 1.1, STAND[2] + 0.5, 1.25);
+  const topFrom = V(TOP_CAM[0], hill(...TOP_CAM) + 0.7, TOP_CAM[1]);
+  stage.shots([
+    // Evening. A paddock, a donkey, the ridge in the sun
+    { at: 0, from: [7.5, 1.55, 10.5], look: [0.5, 1.6, -8], lens: 30, to: { from: [6.8, 1.5, 9.6] }, blur: 0.15 },
+    // It hears something
+    { at: HERD, from: [-1.0, 1.0, -1.6], look: () => headOf(donkey).add(V(0.1, -0.1, 0)), lens: 60, blur: 0.8, focus: donkey.head },
+    // The herd on the ridge, against the sun
+    { at: SEE, from: [3.0, 1.15, -0.8], look: () => headOf(white).add(V(1.5, -0.4, 0)), lens: 85, blur: 0.35 },
+    // The gate is shut
+    { at: GATE, from: [2.4, 1.45, 5.6], look: [-1.6, 0.9, 0.4], lens: 36, to: { from: [2.0, 1.4, 5.1] }, blur: 0.4, focus: donkey.head },
+    // One waits up there
+    { at: WAIT, from: [-3.1, 1.35, 3.3], look: H(STAND[0], STAND[2], 1.4), lens: 95, blur: 0.6, focus: white.head, to: { from: [-3.0, 1.33, 3.0] } },
+    // Home, or there
+    { at: DOUBT, from: [0.9, 1.15, -1.6], look: () => headOf(donkey).add(V(-0.3, 0, 0.3)), lens: 50, blur: 0.8, focus: donkey.head },
+    // No: the run, from behind: fence, donkey, the one who waits
+    { at: GO, from: [-0.6, 1.15, 8.6], look: [2.0, 1.8, -10], lens: 36, blur: 0.15 },
+    // Over
+    { at: LEAP - 0.45, from: [LEAP_CAM[0], 0.32, LEAP_CAM[1]], look: [JUMP_X, 1.05, -0.3], lens: 30, blur: 0.25 },
+    // Up the hill in the gold, beside it
+    { at: CLIMB, from: H(6.4, -2.6, 1.2), look: H(2.4, -13, 1.9), lens: 38, blur: 0.2, focus: donkey.head, to: { from: H(6.0, -3.4, 1.3) } },
+    // Together on the ridge, the sun behind them
+    { at: TOP, from: topFrom, look: topLook, lens: 42, blur: 0.4, focus: white.head },
+    // The paddock again, empty; two go over the ridge
+    { at: FAR, from: [7.5, 1.55, 10.5], look: [0.5, 1.9, -8], lens: 30, to: { from: [8.4, 1.62, 11.6] }, blur: 0.1 },
+  ]);
+
+  stage.look((t) => ({
+    exposure: 0.2 - 0.2 * span(t, FAR + 1, END), contrast: 1.08, saturation: 1.08, tint: 0.4, warm: "#ffb870", cool: "#7f8fc0",
+    bloom: 0.35, vignette: 0.38, grain: 0.06,
+    fade: max(1 - span(t, 0, 0.8), span(t, END - 1.0, END)),
+  }));
+</script>
+  </div>
+
+  <div id="title" class="clip" data-start="21.4" data-duration="2.6" data-track-index="1" data-beat="title"><h1>Over</h1></div>
+
+  <audio data-src="over.music.yaml" data-start="0" data-gain="0.9"></audio>
+  <audio data-sfx="wind" data-start="0" data-gain="0.22" data-pitch="380"></audio>
+  <audio data-sfx="night" data-start="0" data-gain="0.1" data-density="0.3" data-rate="110"></audio>
+  <audio data-sfx="rustle" data-start="0.6" data-duration="2.4" data-gain="0.22" data-density="0.3"></audio>
+  <audio data-sfx="steps" data-material="grass" data-start="2.6" data-repeat="24" data-every="0.15" data-gain="0.5" data-pitch="70" data-vary="0.6" data-distance="40 22 40" data-pan="-0.7 0.6"></audio>
+  <audio data-sfx="steps" data-material="grass" data-start="6.4" data-repeat="4" data-every="0.42" data-gain="0.35" data-vary="0.5"></audio>
+  <audio data-sfx="impact" data-material="wood" data-start="8.2" data-gain="0.5" data-pitch="240"></audio>
+  <audio data-sfx="impact" data-material="metal" data-start="8.25" data-gain="0.22" data-pitch="900"></audio>
+  <audio data-sfx="impact" data-material="wood" data-start="8.7" data-gain="0.4" data-pitch="260"></audio>
+  <audio data-sfx="impact" data-material="metal" data-start="8.75" data-gain="0.18" data-pitch="1000"></audio>
+  <audio data-sfx="breath" data-start="10.6" data-duration="1.2" data-rate="40" data-gain="0.35"></audio>
+  <audio data-sfx="steps" data-material="grass" data-start="12.7" data-repeat="3" data-every="0.3" data-gain="0.4" data-vary="0.5"></audio>
+  <audio data-sfx="steps" data-material="grass" data-start="13.6" data-repeat="6" data-every="0.18" data-gain="0.55" data-vary="0.6"></audio>
+  <audio data-sfx="whoosh" data-start="14.75" data-duration="0.45" data-gain="0.3"></audio>
+  <audio data-sfx="impact" data-material="soft" data-start="15.4" data-gain="0.7"></audio>
+  <audio data-sfx="steps" data-material="grass" data-start="15.55" data-repeat="14" data-every="0.18" data-gain="0.45" data-vary="0.6"></audio>
+  <audio data-sfx="steps" data-material="grass" data-start="20.9" data-repeat="8" data-every="0.3" data-gain="0.25" data-vary="0.5"></audio>
+</div>
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add("#title h1", { opacity: [0, 1], y: [20, 0], filter: ["blur(10px)", "blur(0px)"], duration: 1200, ease: "outExpo" }, 21400);
+  (window.__hfAnime = window.__hfAnime || []).push(tl);
+</script>
+</body>
+</html>

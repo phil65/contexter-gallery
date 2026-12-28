@@ -1,0 +1,858 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>First Light</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #08101c; }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    font-family: Inter, sans-serif; color: #fff7eb;
+  }
+  #world { position: absolute; inset: 0; }
+  #title {
+    position: absolute; left: 120px; top: 130px;
+    pointer-events: none;
+  }
+  #title h1 {
+    margin: 0; font-size: 96px; font-weight: 300; letter-spacing: 0.06em;
+    line-height: 1.05; color: #fff8ed;
+    text-shadow: 0 4px 28px rgba(18, 28, 48, 0.55);
+  }
+  #title .rule {
+    width: 72px; height: 2px; margin: 22px 0 18px 4px;
+    background: linear-gradient(90deg, rgba(255, 224, 170, 0.9), rgba(255, 224, 170, 0));
+    transform-origin: left center;
+  }
+  #title p {
+    margin: 0 0 0 4px; font-size: 24px; font-weight: 400; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(255, 236, 206, 0.88);
+    text-shadow: 0 2px 16px rgba(18, 28, 48, 0.65);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="24"
+     data-width="1920" data-height="1080" data-fps="30" data-bpm="80"
+     data-room="outdoor" data-reverb="0.22">
+  <div id="world" class="clip" data-stage data-start="0" data-duration="24" data-track-index="0"
+       data-use="fawn: creatures/deer; stag: creatures/stag; song: first-light.music.yaml">
+<script type="module">
+  // World: A snowy winter ravine crossed by an arched stone footbridge.
+  // Begins in cold blue twilight snow; turns as dawn breaks over the eastern peaks;
+  // ends in warm golden morning sun on the open eastern ridge.
+  // Palette: Twilight slate (#101f36), snow (#dce6f2 -> #fff2de), weathered stone (#5c6570),
+  // winter spruce (#1c3338), lantern & sunrise amber (#ffaf52).
+
+  const { scene, ease } = stage;
+  const { sin, cos, pow, max, min, abs, PI } = Math;
+  const dice = stage.dice("first-light-valley");
+  const song = stage.song("song");
+  stage.camera.near = 0.08;
+  stage.camera.far = 160;
+
+  const smooth = (a, b, x) => {
+    const k = max(0, min(1, (x - a) / (b - a)));
+    return k * k * (3 - 2 * k);
+  };
+
+  // ---- Geography: ravine at x=0, arched stone bridge spanning x in [-4.4, 4.4]
+  const BRIDGE_SPAN = 4.4;
+  const BRIDGE_HALF_W = 1.08;
+  const bridgeArch = (x) => {
+    const u = min(1, abs(x) / BRIDGE_SPAN);
+    return 0.78 * pow(cos(u * PI * 0.5), 1.35);
+  };
+
+  const terrainY = (x, z) => {
+    // Ravine carved under the bridge along z
+    const ravine = -1.72 * (1 - smooth(0.95, 4.35, abs(x)));
+    // Gentle rise into sunlit meadow on the East bank (x > 4.6)
+    const eastMeadow = max(0, x - 4.6) * 0.085;
+    // Soft valley walls rising further away from the walking corridor (z around 0)
+    const valleyWall = 0.075 * pow(max(0, abs(z) - 2.8), 1.42) * (z < 0 ? 1.25 : 0.72);
+    // Undulating snowdrifts, damped along the bridge approaches for clean alignment
+    const approachFlat = smooth(0.9, 3.0, abs(z)) * (1 - smooth(4.0, 5.4, abs(x))) + smooth(4.0, 5.4, abs(x));
+    const drift = (0.28 * stage.layered(x * 0.09 + 2.3, z * 0.09 + 4.1) + 0.06 * stage.noise(x * 0.35, z * 0.35, 1.2)) * approachFlat;
+    return ravine + eastMeadow + valleyWall + drift * (1 - (1 - smooth(1.6, 4.3, abs(x))) * 0.8);
+  };
+
+  const groundY = (x, z) => {
+    if (abs(x) <= BRIDGE_SPAN + 0.1 && abs(z) <= BRIDGE_HALF_W + 0.15) {
+      return bridgeArch(x) + 0.03;
+    }
+    return terrainY(x, z);
+  };
+
+  // ---- Lighting: twilight blue moon shifting smoothly to warm golden sunrise
+  const baseLight = stage.light("night", {
+    from: [-10, 12, 6],
+    color: "#9dbcf2",
+    strength: 1.55,
+    fill: 0.75,
+    around: 15,
+    center: [1.5, 0.5, 0],
+    haze: 48,
+    behind: false,
+  });
+  baseLight.fill.color.set("#4d6c9e");
+  baseLight.fill.groundColor.set("#1c2a40");
+
+  // Rising golden sunrise key from behind the eastern mountain pass (aligned with Shot 1, 3, 7 sightlines)
+  const sunKey = new THREE.DirectionalLight("#ffb668", 0.0);
+  sunKey.position.set(24, 3.5, -20);
+  sunKey.castShadow = true;
+  sunKey.shadow.mapSize.set(2048, 2048);
+  sunKey.shadow.camera.left = -18;
+  sunKey.shadow.camera.right = 18;
+  sunKey.shadow.camera.top = 14;
+  sunKey.shadow.camera.bottom = -10;
+  sunKey.shadow.camera.near = 2;
+  sunKey.shadow.camera.far = 65;
+  sunKey.shadow.bias = -0.0005;
+  sunKey.target.position.set(2, 0.5, 0);
+  scene.add(sunKey, sunKey.target);
+
+  // Soft bounce light from the front-south snow so faces never go black
+  const bounce = new THREE.DirectionalLight("#c8dcf8", 0.52);
+  bounce.position.set(-2, 4.5, 14);
+  scene.add(bounce);
+
+  // ---- Procedural Sky Dome: seamless transition from indigo dusk to rose-gold sunrise
+  const skyUniforms = {
+    dawn: { value: 0 },
+    sunDir: { value: new THREE.Vector3(0.76, 0.09, -0.64).normalize() },
+  };
+  const skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(95, 40, 24),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+      uniforms: skyUniforms,
+      vertexShader: `
+        varying vec3 vDir;
+        void main() {
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float dawn;
+        uniform vec3 sunDir;
+        varying vec3 vDir;
+        void main() {
+          vec3 d = normalize(vDir);
+          float h = clamp(d.y * 1.15 + 0.08, 0.0, 1.0);
+
+          vec3 nightZenith = vec3(0.035, 0.070, 0.145);
+          vec3 nightHorizon = vec3(0.115, 0.195, 0.335);
+          vec3 dawnZenith = vec3(0.155, 0.305, 0.535);
+          vec3 dawnHorizon = vec3(0.955, 0.655, 0.465);
+
+          vec3 zenith = mix(nightZenith, dawnZenith, dawn);
+          vec3 horizon = mix(nightHorizon, dawnHorizon, dawn);
+          vec3 col = mix(horizon, zenith, pow(h, 0.58));
+
+          // Warm rose-gold glow hugging the eastern horizon as dawn breaks
+          float east = clamp(dot(d, sunDir), 0.0, 1.0);
+          float band = exp(-abs(d.y - 0.06) * 7.5);
+          col += vec3(0.95, 0.45, 0.28) * pow(east, 2.2) * band * (0.14 + 0.65 * dawn);
+          col += vec3(1.0, 0.84, 0.56) * pow(east, 18.0) * (0.06 + 1.15 * dawn);
+          // Soft sun disc peeking above the eastern peaks
+          float sunDisc = smoothstep(0.9965, 0.9992, east);
+          col += vec3(1.0, 0.94, 0.78) * sunDisc * dawn * 1.6;
+
+          // Subtle twilight stars high in the cold sky, fading out at dawn
+          float starFade = (1.0 - smoothstep(0.15, 0.65, dawn)) * smoothstep(0.18, 0.55, d.y);
+          vec2 sg = floor(vec2(atan(d.z, d.x) * 42.0, asin(clamp(d.y, -1.0, 1.0)) * 42.0));
+          float sh = fract(sin(dot(sg, vec2(12.9898, 78.233))) * 43758.5453);
+          float star = step(0.993, sh) * starFade * 0.75;
+          col += vec3(0.82, 0.90, 1.0) * star;
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `,
+    }),
+  );
+  scene.add(skyDome);
+
+  // ---- Snow Terrain Mesh with gentle sparkle texture
+  const snowCanvas = document.createElement("canvas");
+  snowCanvas.width = snowCanvas.height = 512;
+  const sctx = snowCanvas.getContext("2d");
+  sctx.fillStyle = "#e6eef6";
+  sctx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 3200; i++) {
+    const x = dice() * 512, y = dice() * 512, r = 1 + dice() * 3.5;
+    sctx.fillStyle = dice() < 0.5 ? "rgba(195,212,232,0.18)" : "rgba(255,255,255,0.28)";
+    sctx.beginPath(); sctx.arc(x, y, r, 0, PI * 2); sctx.fill();
+  }
+  const snowTex = new THREE.CanvasTexture(snowCanvas);
+  snowTex.wrapS = snowTex.wrapT = THREE.RepeatWrapping;
+  snowTex.repeat.set(16, 12);
+  snowTex.colorSpace = THREE.SRGBColorSpace;
+
+  const terrGeo = new THREE.PlaneGeometry(76, 56, 130, 96).rotateX(-PI / 2);
+  const pos = terrGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + 6;
+    const z = pos.getZ(i) - 2;
+    pos.setXYZ(i, x, terrainY(x, z), z);
+  }
+  terrGeo.computeVertexNormals();
+  const terrain = new THREE.Mesh(
+    terrGeo,
+    new THREE.MeshStandardMaterial({
+      color: "#eaf0f7",
+      map: snowTex,
+      roughness: 0.86,
+      metalness: 0.02,
+    }),
+  );
+  scene.add(stage.shade(terrain, false));
+
+  // ---- Icy mountain stream under the bridge
+  const streamGeo = new THREE.PlaneGeometry(4.4, 34, 14, 36).rotateX(-PI / 2);
+  const spos = streamGeo.attributes.position;
+  for (let i = 0; i < spos.count; i++) {
+    const z = spos.getZ(i);
+    spos.setX(i, spos.getX(i) + 0.55 * sin(z * 0.28));
+  }
+  streamGeo.computeVertexNormals();
+  const streamMat = new THREE.MeshPhysicalMaterial({
+    color: "#152b3f",
+    roughness: 0.14,
+    metalness: 0.15,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.12,
+  });
+  const stream = new THREE.Mesh(streamGeo, streamMat);
+  stream.position.set(0, -1.22, -2);
+  scene.add(stream);
+
+  // Ice shelf edges hugging the stream banks
+  const iceMat = new THREE.MeshPhysicalMaterial({
+    color: "#bdd7ea",
+    roughness: 0.25,
+    clearcoat: 0.5,
+  });
+  for (let side of [-1, 1]) {
+    for (let i = 0; i < 12; i++) {
+      const z = -12 + i * 2.1 + dice.between(-0.3, 0.3);
+      const sx = side * dice.between(1.35, 1.85) + 0.55 * sin(z * 0.28);
+      const slab = new THREE.Mesh(stage.block(dice.between(0.7, 1.3), 0.12, dice.between(1.2, 2.2), 0.04), iceMat);
+      slab.position.set(sx, -1.2, z);
+      slab.rotation.y = dice.between(-0.25, 0.25);
+      scene.add(slab);
+    }
+  }
+
+  // ---- The Old Arched Stone Footbridge
+  const bridgeGroup = stage.group();
+
+  // Procedural stone texture for the bridge body
+  const stoneCanvas = document.createElement("canvas");
+  stoneCanvas.width = stoneCanvas.height = 512;
+  const stx = stoneCanvas.getContext("2d");
+  stx.fillStyle = "#5c646d";
+  stx.fillRect(0, 0, 512, 512);
+  for (let row = 0; row < 14; row++) {
+    const y = row * 38;
+    const off = (row % 2) * 32;
+    for (let col = -1; col < 8; col++) {
+      const x = col * 72 + off;
+      const shade = 78 + Math.floor(dice() * 34);
+      stx.fillStyle = `rgb(${shade},${shade + 4},${shade + 10})`;
+      stx.fillRect(x + 2, y + 2, 68, 34);
+    }
+  }
+  const stoneTex = new THREE.CanvasTexture(stoneCanvas);
+  stoneTex.wrapS = stoneTex.wrapT = THREE.RepeatWrapping;
+  stoneTex.repeat.set(3, 1.5);
+  stoneTex.colorSpace = THREE.SRGBColorSpace;
+
+  const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.92, metalness: 0.04 });
+  const darkStoneMat = new THREE.MeshStandardMaterial({ color: "#4e5660", roughness: 0.95 });
+  const capSnowMat = new THREE.MeshStandardMaterial({ color: "#ecf3fa", roughness: 0.85 });
+
+  // Main extruded stone arch vault
+  const archShape = new THREE.Shape();
+  const steps = 40;
+  for (let i = 0; i <= steps; i++) {
+    const x = -BRIDGE_SPAN + (2 * BRIDGE_SPAN * i) / steps;
+    const y = bridgeArch(x);
+    if (i === 0) archShape.moveTo(x, y);
+    else archShape.lineTo(x, y);
+  }
+  archShape.lineTo(BRIDGE_SPAN + 0.35, -1.75);
+  archShape.lineTo(3.15, -1.75);
+  for (let i = steps; i >= 0; i--) {
+    const x = -3.15 + (6.3 * i) / steps;
+    const u = x / 3.15;
+    const underY = 0.24 - 1.45 * (u * u);
+    archShape.lineTo(x, underY);
+  }
+  archShape.lineTo(-BRIDGE_SPAN - 0.35, -1.75);
+  archShape.closePath();
+
+  const archBody = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(archShape, { depth: BRIDGE_HALF_W * 2, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 2 }),
+    stoneMat,
+  );
+  archBody.position.z = -BRIDGE_HALF_W;
+  bridgeGroup.add(archBody);
+
+  // Snow blanket curving across the bridge deck
+  const deckSnowShape = new THREE.Shape();
+  for (let i = 0; i <= steps; i++) {
+    const x = -BRIDGE_SPAN - 0.1 + (2 * (BRIDGE_SPAN + 0.1) * i) / steps;
+    const y = bridgeArch(x) + 0.035;
+    if (i === 0) deckSnowShape.moveTo(x, y);
+    else deckSnowShape.lineTo(x, y);
+  }
+  for (let i = steps; i >= 0; i--) {
+    const x = -BRIDGE_SPAN - 0.1 + (2 * (BRIDGE_SPAN + 0.1) * i) / steps;
+    const y = bridgeArch(x) - 0.05;
+    deckSnowShape.lineTo(x, y);
+  }
+  deckSnowShape.closePath();
+  const deckSnow = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(deckSnowShape, { depth: BRIDGE_HALF_W * 1.9, bevelEnabled: false }),
+    capSnowMat,
+  );
+  deckSnow.position.z = -BRIDGE_HALF_W * 0.95;
+  bridgeGroup.add(deckSnow);
+
+  // Decorative voussoir arch stones along both faces
+  const VOUSSOIRS = 15;
+  for (let i = 0; i < VOUSSOIRS; i++) {
+    const u = -0.92 + (1.84 * i) / (VOUSSOIRS - 1);
+    const x = u * 3.1;
+    const y = 0.26 - 1.42 * (u * u);
+    const slope = -2.84 * u / 3.1;
+    const ang = Math.atan(slope);
+    for (let side of [-1, 1]) {
+      const vStone = new THREE.Mesh(stage.block(0.46, 0.28, 0.16, 0.025), i === 7 ? stoneMat : darkStoneMat);
+      vStone.position.set(x, y + 0.12, side * (BRIDGE_HALF_W + 0.03));
+      vStone.rotation.z = ang;
+      bridgeGroup.add(vStone);
+    }
+  }
+
+  // Low weathered alpine stone parapets + snow caps along both sides (kept low so the young deer reads clearly above them)
+  const PARAPET_BLOCKS = 13;
+  for (let side of [-1, 1]) {
+    for (let i = 0; i < PARAPET_BLOCKS; i++) {
+      const x = -3.75 + (7.5 * i) / (PARAPET_BLOCKS - 1);
+      const y = bridgeArch(x);
+      const dy = (bridgeArch(x + 0.15) - bridgeArch(x - 0.15)) / 0.3;
+      const ang = Math.atan(dy);
+      const h = 0.28 + dice.between(-0.015, 0.015);
+      const block = new THREE.Mesh(stage.block(0.6, h, 0.22, 0.03), i % 2 === 0 ? stoneMat : darkStoneMat);
+      block.position.set(x, y + h * 0.45, side * (BRIDGE_HALF_W - 0.04));
+      block.rotation.z = ang;
+      bridgeGroup.add(block);
+
+      // Soft snow cushion resting on top of each parapet stone
+      const snowCap = new THREE.Mesh(stage.block(0.58, 0.075, 0.23, 0.035), capSnowMat);
+      snowCap.position.set(x, y + h * 0.96, side * (BRIDGE_HALF_W - 0.04));
+      snowCap.rotation.z = ang;
+      bridgeGroup.add(snowCap);
+    }
+  }
+
+  // Four corner stone piers at the ends of the bridge
+  for (let sx of [-1, 1]) {
+    for (let sz of [-1, 1]) {
+      const px = sx * (BRIDGE_SPAN - 0.06);
+      const pz = sz * (BRIDGE_HALF_W + 0.02);
+      const pier = new THREE.Mesh(stage.block(0.48, 0.72, 0.48, 0.03), stoneMat);
+      pier.position.set(px, 0.26, pz);
+      bridgeGroup.add(pier);
+      const cap = new THREE.Mesh(stage.block(0.56, 0.1, 0.56, 0.025), darkStoneMat);
+      cap.position.set(px, 0.64, pz);
+      bridgeGroup.add(cap);
+      const capSnow = new THREE.Mesh(stage.block(0.5, 0.08, 0.5, 0.038), capSnowMat);
+      capSnow.position.set(px, 0.71, pz);
+      bridgeGroup.add(capSnow);
+    }
+  }
+  stage.shade(bridgeGroup);
+
+  // ---- East Pier Trail Lantern Post (The warm beacon across the dark ravine)
+  const lanternGroup = stage.group();
+  const timberMat = new THREE.MeshStandardMaterial({ color: "#3d2e24", roughness: 0.9 });
+  const ironMat = new THREE.MeshStandardMaterial({ color: "#22252b", roughness: 0.55, metalness: 0.72 });
+
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 2.35, 10), timberMat);
+  post.position.set(4.55, 1.15, -1.28);
+  lanternGroup.add(post);
+
+  const crossArm = new THREE.Mesh(stage.block(0.08, 0.08, 0.65, 0.015), ironMat);
+  crossArm.position.set(4.55, 2.22, -1.04);
+  lanternGroup.add(crossArm);
+
+  const brace = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.42), ironMat);
+  brace.position.set(4.55, 2.04, -1.14);
+  brace.rotation.x = PI * 0.25;
+  lanternGroup.add(brace);
+
+  const lanternPos = new THREE.Vector3(4.55, 1.94, -0.78);
+  const lanternRoof = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.16, 4), ironMat);
+  lanternRoof.position.set(lanternPos.x, lanternPos.y + 0.18, lanternPos.z);
+  lanternRoof.rotation.y = PI / 4;
+  lanternGroup.add(lanternRoof);
+
+  const lanternSnow = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.07, 4), capSnowMat);
+  lanternSnow.position.set(lanternPos.x, lanternPos.y + 0.25, lanternPos.z);
+  lanternSnow.rotation.y = PI / 4;
+  lanternGroup.add(lanternSnow);
+
+  const lanternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.06, 4), ironMat);
+  lanternBase.position.set(lanternPos.x, lanternPos.y - 0.14, lanternPos.z);
+  lanternBase.rotation.y = PI / 4;
+  lanternGroup.add(lanternBase);
+
+  const lanternGlassMat = new THREE.MeshStandardMaterial({
+    color: "#ffd99a",
+    emissive: "#ff9d3b",
+    emissiveIntensity: 3.0,
+    roughness: 0.2,
+  });
+  const lanternGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.08, 0.24, 6), lanternGlassMat);
+  lanternGlass.position.copy(lanternPos);
+  lanternGroup.add(lanternGlass);
+  stage.shade(lanternGroup);
+
+  // Warm lantern point light (no shadow map to keep render fast) + soft halo sprite
+  const lanternLight = new THREE.PointLight("#ff9e42", 4.2, 8.5, 1.5);
+  lanternLight.position.set(lanternPos.x, lanternPos.y - 0.02, lanternPos.z + 0.06);
+  scene.add(lanternLight);
+
+  const haloCanvas = document.createElement("canvas");
+  haloCanvas.width = haloCanvas.height = 128;
+  const hctx = haloCanvas.getContext("2d");
+  const hgrad = hctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  hgrad.addColorStop(0, "rgba(255,232,175,0.95)");
+  hgrad.addColorStop(0.35, "rgba(255,168,76,0.42)");
+  hgrad.addColorStop(1, "rgba(255,120,30,0)");
+  hctx.fillStyle = hgrad; hctx.fillRect(0, 0, 128, 128);
+  const lanternHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: new THREE.CanvasTexture(haloCanvas),
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    opacity: 0.88,
+  }));
+  lanternHalo.position.copy(lanternPos);
+  lanternHalo.scale.setScalar(1.35);
+  scene.add(lanternHalo);
+
+  // ---- West Bank Scale Props: old wooden fence posts + fallen snowy log + boulders
+  const westProps = stage.group();
+  for (let i = 0; i < 3; i++) {
+    const px = -6.9 + i * 1.15;
+    const pz = -1.65 - i * 0.12;
+    const py = terrainY(px, pz);
+    const fpost = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.068, 0.92, 7), timberMat);
+    fpost.position.set(px, py + 0.42, pz);
+    fpost.rotation.z = dice.between(-0.08, 0.08);
+    westProps.add(fpost);
+    const fsnow = new THREE.Mesh(new THREE.SphereGeometry(0.075, 7, 5), capSnowMat);
+    fsnow.scale.set(1, 0.48, 1);
+    fsnow.position.set(px, py + 0.89, pz);
+    westProps.add(fsnow);
+  }
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.038, 2.5, 7), timberMat);
+  rail.rotation.z = PI / 2;
+  rail.rotation.y = 0.1;
+  rail.position.set(-5.75, terrainY(-5.75, -1.75) + 0.62, -1.77);
+  westProps.add(rail);
+
+  // Fallen snowy log on West-South edge for foreground depth
+  const log = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.17, 2.2, 9), timberMat);
+  log.rotation.z = PI / 2 + 0.06;
+  log.rotation.y = 0.35;
+  log.position.set(-6.4, terrainY(-6.4, 1.95) + 0.11, 1.95);
+  westProps.add(log);
+  stage.shade(westProps);
+
+  // ---- River & Valley Boulders (stage.many)
+  const rockGeo = new THREE.DodecahedronGeometry(1, 1);
+  for (let i = 0, p = rockGeo.attributes.position, v = new THREE.Vector3(); i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    v.multiplyScalar(1 + 0.24 * stage.noise(v.x * 1.9 + 3, v.y * 1.9, v.z * 1.9));
+    p.setXYZ(i, v.x, v.y * 0.68, v.z);
+  }
+  rockGeo.computeVertexNormals();
+  const rocks = [];
+  for (let i = 0; i < 44; i++) {
+    const inRiver = i < 20;
+    const x = inRiver ? dice.between(-3.4, 3.4) : dice.between(-14, 18);
+    const z = inRiver
+      ? dice.pick([dice.between(-10, -1.9), dice.between(1.9, 9)])
+      : dice.pick([dice.between(-11, -2.6), dice.between(2.6, 8)]);
+    rocks.push({ x, z, s: dice.between(0.18, 0.58), a: dice() * PI * 2 });
+  }
+  stage.many(rocks.length, rockGeo, darkStoneMat, (one, i) => {
+    const r = rocks[i];
+    one.at.set(r.x, terrainY(r.x, r.z) + r.s * 0.15, r.z);
+    one.turn.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r.a);
+    one.size.set(r.s * 1.2, r.s * 0.8, r.s);
+  });
+
+  // ---- Snow-Laden Alpine Pine Forest (using instanced tiers via stage.many)
+  const pines = [];
+  const addPine = (x, z, scale) => {
+    // Keep walking corridor & camera sightlines cleanly clear
+    if (x > -8.5 && x < 12.5 && z > -2.3 && z < 6.5) return;
+    if (x > 6.5 && z > -4.2 && z < 4.5) return; // keep East sunrise meadow open!
+    pines.push({ x, z, s: scale, lean: dice.between(-0.04, 0.04), rot: dice() * PI * 2 });
+  };
+  // Dense dark woods on West bank (left & behind)
+  for (let i = 0; i < 38; i++) {
+    addPine(dice.between(-19, -4.4), dice.between(-14, -2.5), dice.between(0.85, 1.55));
+  }
+  for (let i = 0; i < 10; i++) {
+    addPine(dice.between(-16, -9.2), dice.between(-2.2, 5.5), dice.between(0.9, 1.45));
+  }
+  // Framing pines along northern ravine edge & far East borders
+  for (let i = 0; i < 14; i++) {
+    addPine(dice.between(-3.5, 5.5), dice.between(-14, -3.5), dice.between(0.95, 1.6));
+  }
+  for (let i = 0; i < 14; i++) {
+    addPine(dice.between(5.8, 20), dice.between(-15, -4.8), dice.between(0.9, 1.55));
+  }
+  // A couple of subtle far-south edge pines for depth
+  addPine(-10.5, 6.8, 1.1);
+  addPine(9.8, 7.2, 1.05);
+  addPine(14.5, 5.8, 1.2);
+
+  const trunkGeo = new THREE.CylinderGeometry(0.11, 0.22, 1.4, 7);
+  trunkGeo.translate(0, 0.7, 0);
+  const foliageMat = new THREE.MeshStandardMaterial({ color: "#1c363b", roughness: 0.9, flatShading: true });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: "#36271e", roughness: 0.95 });
+
+  stage.many(pines.length, trunkGeo, trunkMat, (one, i) => {
+    const p = pines[i];
+    one.at.set(p.x, terrainY(p.x, p.z) - 0.15, p.z);
+    one.size.setScalar(p.s);
+  });
+
+  // 3 stacked bough tiers + matching snow caps
+  [
+    { y: 1.85, r: 1.38, h: 1.85, sy: 2.02, sr: 1.26, sh: 1.52 },
+    { y: 3.1, r: 1.08, h: 1.7, sy: 3.25, sr: 0.96, sh: 1.38 },
+    { y: 4.25, r: 0.72, h: 1.5, sy: 4.38, sr: 0.64, sh: 1.24 },
+  ].forEach((tier) => {
+    const boughGeo = new THREE.ConeGeometry(tier.r, tier.h, 7);
+    boughGeo.translate(0, tier.y, 0);
+    stage.many(pines.length, boughGeo, foliageMat, (one, i, t) => {
+      const p = pines[i];
+      const sway = 0.015 * sin(t * 1.1 + i) * (1 - stage.span(t, 12, 20));
+      one.at.set(p.x, terrainY(p.x, p.z) - 0.15, p.z);
+      one.turn.setFromEuler(new THREE.Euler(sway, p.rot, p.lean + sway * 0.6));
+      one.size.setScalar(p.s);
+    });
+    const capGeo = new THREE.ConeGeometry(tier.sr, tier.sh, 7);
+    capGeo.translate(0, tier.sy, 0);
+    stage.many(pines.length, capGeo, capSnowMat, (one, i, t) => {
+      const p = pines[i];
+      const sway = 0.015 * sin(t * 1.1 + i) * (1 - stage.span(t, 12, 20));
+      one.at.set(p.x, terrainY(p.x, p.z) - 0.15, p.z);
+      one.turn.setFromEuler(new THREE.Euler(sway, p.rot, p.lean + sway * 0.6));
+      one.size.setScalar(p.s);
+    });
+  });
+
+  // ---- Distant Snow-Capped Alpine Peaks framing a V-shaped sunrise pass toward (+x, -z)
+  const mountainGroup = stage.group();
+  const peakDefs = [
+    { x: 20, z: -34, r: 17, h: 15.2 },   // left peak framing the sunrise pass
+    { x: 46, z: -15, r: 18, h: 14.5 },   // right peak framing the sunrise pass
+    { x: 45, z: 6, r: 17, h: 12.2 },
+    { x: 3, z: -35, r: 17, h: 13.0 },
+    { x: -17, z: -32, r: 16, h: 11.4 },
+    { x: 35, z: 23, r: 15, h: 10.2 },
+    { x: 36, z: -31, r: 14, h: 7.4 },    // low distant saddle inside the pass so sun rises above it
+  ];
+  peakDefs.forEach((pk, idx) => {
+    const g = new THREE.ConeGeometry(pk.r, pk.h, 9, 5);
+    const gp = g.attributes.position;
+    const cols = new Float32Array(gp.count * 3);
+    const baseC = new THREE.Color("#293d54");
+    const snowC = new THREE.Color("#eef3fa");
+    const tmp = new THREE.Color();
+    for (let i = 0; i < gp.count; i++) {
+      let vx = gp.getX(i), vy = gp.getY(i), vz = gp.getZ(i);
+      const frac = (vy + pk.h / 2) / pk.h;
+      const ridge = 1 + 0.24 * stage.noise(vx * 0.18 + idx * 3, vz * 0.18, idx);
+      vx *= ridge; vz *= ridge;
+      gp.setXYZ(i, vx, vy, vz);
+      tmp.copy(baseC).lerp(snowC, smooth(0.32, 0.72, frac));
+      cols[i * 3] = tmp.r; cols[i * 3 + 1] = tmp.g; cols[i * 3 + 2] = tmp.b;
+    }
+    g.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, flatShading: true }));
+    m.position.set(pk.x, pk.h * 0.36 - 1.2, pk.z);
+    mountainGroup.add(m);
+  });
+
+  // ---- Drifting Snowfall Particles (pure function of t)
+  const SNOW_COUNT = 340;
+  const snowFlakes = Array.from({ length: SNOW_COUNT }, () => ({
+    x: dice.between(-14, 22),
+    y: dice.between(0, 10),
+    z: dice.between(-8, 10),
+    vy: dice.between(0.55, 1.25),
+    vx: dice.between(-0.65, -0.2),
+    ph: dice() * PI * 2,
+    s: dice.between(0.014, 0.032),
+  }));
+  const flakeMat = new THREE.MeshBasicMaterial({ color: "#dce9ff", transparent: true, opacity: 0.72 });
+  const flakeMesh = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0), flakeMat, SNOW_COUNT);
+  flakeMesh.frustumCulled = false;
+  scene.add(flakeMesh);
+  const fMat4 = new THREE.Matrix4();
+
+  // ---- Characters: Young Deer (Fawn) & Tall Stag
+  const fawn = stage.creature("fawn", {
+    size: 0.72,
+    at: [-5.75, groundY(-5.75, 0.12), 0.12],
+    facing: 80,
+  });
+  fawn.ground = groundY;
+
+  const stag = stage.creature("stag", {
+    size: 1.32,
+    at: [7.85, groundY(7.85, -0.22), -0.22],
+    facing: 266,
+  });
+  stag.ground = groundY;
+
+  // --- Beat 1 (0–4.6 s): Fawn stands alone, cold, head low, ears back
+  fawn.play("headlow", { at: 0, until: 4.5 });
+  fawn.feel("ears", -0.85, { at: 0, until: 4.7 });
+
+  // --- Beat 2 (4.7–8.5 s): Fawn hears/sees movement; ears perk up, lifts head, takes one tentative step
+  fawn.feel("ears", 0.9, { at: 4.8, until: 19.2 });
+  fawn.look([6.1, 1.55, -0.06], { at: 4.8, until: 10.4 });
+  const atBridgeFoot = fawn.go({ at: 5.5, to: [-4.55, 0, 0.06], speed: 0.55, facing: 90 });
+
+  // Stag steps forward from the mist beside the East lantern pier, watching across the bridge
+  const stagReady = stag.go({ at: 5.6, to: [6.25, 0, -0.06], speed: 0.62, facing: 270 });
+  stag.look(fawn.head, { at: 6.8, until: 18.4 });
+  stag.feel("ears", 0.7, { at: 7.2, until: 18.6 });
+
+  // --- Beat 3 (9.8–15.2 s): A heartbeat of hesitation, then courage — trotting up and over the stone arch!
+  fawn.feel("crouch", 0.25, { at: Math.max(atBridgeFoot, 9.6), until: 10.45 });
+  const across = fawn.go({
+    at: 10.6,
+    via: [[-2.1, 0, 0.04], [0, 0, 0.02], [2.1, 0, 0.04]],
+    to: [3.85, 0, 0.06],
+    gait: "trot",
+    speed: 1.85,
+    facing: 90,
+  });
+
+  // --- Beat 4 (15.2–18.5 s): Slowing gently into the sunlit East bank & tender nose-to-nose greeting (1.87m center spacing)
+  fawn.look(stag.head, { at: across - 0.5, until: 18.6 });
+  const met = fawn.go({ at: across + 0.08, to: [4.38, 0, 0.06], speed: 0.52, facing: [6.25, 0, -0.06] });
+  fawn.sniff(stag.head, { at: met, until: 18.4 });
+  fawn.feel("tail", 0.75, { at: met, until: 19.6 });
+  stag.sniff(fawn.head, { at: met + 0.12, until: 18.3 });
+
+  // --- Beat 5 (18.6–24.0 s): Together, they turn east and walk side-by-side up the golden morning ridge
+  stag.go({ at: 18.6, via: [[8.2, 0, -0.46]], to: [13.2, 0, -0.38], speed: 1.25, facing: 88 });
+  fawn.go({ at: 18.85, via: [[7.6, 0, 0.54]], to: [12.3, 0, 0.48], speed: 1.32, facing: 86 });
+
+  // ---- Per-frame atmosphere, dawn progression & snowfall
+  const nightFog = new THREE.Color("#132238");
+  const dawnFog = new THREE.Color("#e8b694");
+  const coldSkyFill = new THREE.Color("#4d6c9e");
+  const warmSkyFill = new THREE.Color("#ffd8b0");
+  const coldGroundFill = new THREE.Color("#1c2a40");
+  const warmGroundFill = new THREE.Color("#6e7e99");
+  const coldFlake = new THREE.Color("#cfe0fa");
+  const warmFlake = new THREE.Color("#fff3d6");
+
+  stage.frame((t) => {
+    // Dawn progress: subtle crack of light at 7.0s, blooming boldly across the bridge 10.5..18.5s
+    const crack = 0.24 * stage.span(t, 7.0, 10.5);
+    const bloom = 0.76 * stage.span(t, 10.5, 18.5);
+    const dawn = crack + bloom;
+
+    skyUniforms.dawn.value = dawn;
+    const sunElev = stage.lerp(0.06, 0.26, dawn);
+    skyUniforms.sunDir.value.set(0.76, sunElev, -0.64).normalize();
+
+    // Shift fog color & haze distance (handles both FogExp2 and linear Fog)
+    if (scene.fog) {
+      scene.fog.color.copy(nightFog).lerp(dawnFog, dawn);
+      if ("density" in scene.fog) {
+        scene.fog.density = stage.lerp(0.02, 0.0085, dawn);
+      } else {
+        scene.fog.near = stage.lerp(12, 24, dawn);
+        scene.fog.far = stage.lerp(46, 86, dawn);
+      }
+    }
+
+    // Moon fades out gently while golden sunrise pours through the eastern pass across the bridge
+    baseLight.key.intensity = stage.lerp(1.6, 0.42, dawn);
+    baseLight.fill.color.copy(coldSkyFill).lerp(warmSkyFill, dawn);
+    baseLight.fill.groundColor.copy(coldGroundFill).lerp(warmGroundFill, dawn);
+    baseLight.fill.intensity = stage.lerp(0.78, 1.12, dawn);
+
+    sunKey.intensity = 3.4 * pow(dawn, 1.2);
+    sunKey.position.set(24, stage.lerp(2.4, 9.2, dawn), -20);
+    sunKey.color.set("#ff9852").lerp(new THREE.Color("#ffe0ad"), smooth(0.35, 0.95, dawn));
+    bounce.intensity = stage.lerp(0.52, 0.78, dawn);
+    bounce.color.set("#b8d2f4").lerp(new THREE.Color("#ffe7cc"), dawn);
+
+    // Lantern flickers warmly in twilight, softens slightly in full sunlight
+    const pulse = 1 + 0.08 * stage.noise(t * 4.2, 1.7) + 0.05 * song.level("horn", t, 0.4);
+    const lanternDim = stage.lerp(1.0, 0.42, smooth(0.55, 1.0, dawn));
+    lanternLight.intensity = 4.5 * pulse * lanternDim;
+    lanternGlassMat.emissiveIntensity = 3.2 * pulse * stage.lerp(1.0, 0.65, dawn);
+    lanternHalo.scale.setScalar((1.3 + 0.14 * sin(t * 3.1)) * stage.lerp(1.0, 0.55, dawn));
+    lanternHalo.material.opacity = 0.88 * lanternDim;
+
+    // Snow slows & turns golden sparkling motes as sunrise warms the air
+    const stormFade = 1 - 0.65 * smooth(11.0, 19.5, t);
+    flakeMat.color.copy(coldFlake).lerp(warmFlake, dawn);
+    flakeMat.opacity = stage.lerp(0.74, 0.48, dawn);
+
+    for (let i = 0; i < SNOW_COUNT; i++) {
+      const f = snowFlakes[i];
+      const y = ((f.y - t * f.vy * (0.45 + 0.55 * stormFade)) % 10 + 10) % 10;
+      const x = ((f.x + t * f.vx * stormFade + 0.35 * sin(t * 1.1 + f.ph) + 14) % 36 + 36) % 36 - 14;
+      const z = f.z + 0.25 * cos(t * 0.9 + f.ph);
+      const sc = f.s * (i % 3 === 0 ? 1 : stage.lerp(1, 0.45, dawn));
+      fMat4.makeScale(sc, sc, sc).setPosition(x, y, z);
+      flakeMesh.setMatrixAt(i, fMat4);
+    }
+    flakeMesh.instanceMatrix.needsUpdate = true;
+  });
+
+  // ---- Camera Shots: consistent South (+z) side of the 180-degree line (Left = Cold West, Right = Golden East)
+  stage.shots([
+    // Shot 1 (0.0–4.5): Establishing wide from cold West bank — fawn rule-of-thirds left, stone bridge & amber lantern right
+    {
+      at: 0,
+      from: [-9.2, 1.55, 5.4],
+      look: [-1.9, 0.88, -0.2],
+      to: { from: [-8.4, 1.45, 4.9], look: [-1.5, 0.88, -0.18] },
+      lens: 32,
+      blur: 0.25,
+    },
+    // Shot 2 (4.5–7.5): Close-medium on the young deer (clear of bridge pier) — head lifts, ears perk toward East
+    {
+      at: 4.5,
+      from: [-4.45, 0.98, 2.55],
+      look: fawn.head,
+      to: { from: [-4.15, 1.0, 2.3] },
+      lens: 52,
+      blur: 0.62,
+      focus: fawn.head,
+    },
+    // Shot 3 (7.5–10.5): Across the bridge to the East pier — tall antlered stag beside lantern, dawn cracking behind pass
+    {
+      at: 7.5,
+      from: [0.9, 1.38, 3.35],
+      look: [5.55, 1.32, -0.15],
+      to: { from: [1.5, 1.42, 3.15], look: [5.5, 1.3, -0.12] },
+      lens: 40,
+      blur: 0.42,
+      focus: stag.head,
+    },
+    // Shot 4 (10.5–13.5): Heroic angle above South parapet — fawn dares to trot up the snowy stone arch
+    {
+      at: 10.5,
+      from: [-2.8, 1.55, 4.65],
+      look: fawn.head,
+      to: { from: [-1.2, 1.72, 4.35] },
+      lens: 38,
+      blur: 0.34,
+      focus: fawn.head,
+    },
+    // Shot 5 (13.5–16.0): Front-3/4 tracking on the East approach — golden sunrise rim light as fawn descends toward stag
+    {
+      at: 13.5,
+      from: [6.4, 1.65, 3.65],
+      look: fawn.head,
+      to: { from: [5.9, 1.48, 3.35] },
+      lens: 44,
+      blur: 0.45,
+      focus: fawn.head,
+    },
+    // Shot 6 (16.0–19.2): Intimate two-shot on the sunlit East bank — both full silhouettes + antlers framed as noses meet
+    {
+      at: 16.0,
+      from: [5.15, 1.38, 5.65],
+      look: [5.32, 1.12, -0.02],
+      to: { from: [5.25, 1.32, 5.15], look: [5.32, 1.12, -0.02] },
+      lens: 44,
+      blur: 0.56,
+      focus: fawn.head,
+    },
+    // Shot 7 (19.2–24.0): Sweeping wide pullback — bridge behind on left, stag & fawn walking side by side up the sunlit ridge
+    {
+      at: 19.2,
+      from: [1.8, 1.95, 5.8],
+      look: [7.6, 1.42, -0.2],
+      to: { from: [3.2, 2.75, 7.8], look: [9.8, 1.72, -0.2] },
+      lens: 32,
+      blur: 0.22,
+    },
+  ]);
+
+  stage.look((t) => {
+    const dawn = stage.span(t, 8.0, 18.5);
+    return {
+      exposure: stage.lerp(0.28, 0.42, dawn),
+      contrast: 1.06,
+      saturation: stage.lerp(0.95, 1.12, dawn),
+      tint: stage.lerp(0.28, 0.34, dawn),
+      warm: "#ffc484",
+      cool: "#7ca2e0",
+      bloom: stage.lerp(0.24, 0.36, dawn),
+      vignette: stage.lerp(0.45, 0.28, dawn),
+      grain: 0.1,
+      fade: max(1 - stage.span(t, 0, 0.55), stage.span(t, 23.25, 24.0)),
+    };
+  });
+</script>
+  </div>
+
+  <div id="title" class="clip" data-start="20.0" data-duration="3.8" data-track-index="1">
+    <h1>First Light</h1>
+    <div class="rule"></div>
+    <p>Across the winter bridge</p>
+  </div>
+
+  <!-- Score -->
+  <audio data-src="first-light.music.yaml" data-start="0" data-gain="1.15"></audio>
+
+  <!-- Atmosphere & Foley -->
+  <audio data-sfx="wind" data-start="0" data-duration="16.5" data-pitch="340" data-gain="0.22" data-fade-out="4"></audio>
+  <audio data-sfx="stream" data-start="0" data-duration="17.5" data-density="0.25" data-gain="0.12" data-fade-out="3.5"></audio>
+  <audio data-sfx="steps" data-material="snow" data-start="5.55" data-repeat="4" data-every="0.54" data-gain="0.18" data-pan="-0.45" data-vary="0.4"></audio>
+  <audio data-sfx="steps" data-material="snow" data-start="5.75" data-repeat="5" data-every="0.5" data-pitch="80" data-gain="0.22" data-pan="0.38" data-vary="0.4"></audio>
+  <audio data-sfx="steps" data-material="stone" data-start="10.65" data-repeat="14" data-every="0.32" data-pitch="140" data-gain="0.22" data-pan="-0.55 0.4" data-vary="0.5"></audio>
+  <audio data-sfx="steps" data-material="snow" data-start="15.32" data-repeat="3" data-every="0.34" data-gain="0.16" data-pan="0.28" data-vary="0.4"></audio>
+  <audio data-sfx="chirp" data-start="16.8" data-duration="4.5" data-pitch="3900" data-gain="0.15" data-pan="0.42" data-reverb="0.55"></audio>
+  <audio data-sfx="steps" data-material="snow" data-start="18.7" data-repeat="9" data-every="0.52" data-gain="0.15" data-pan="0.1 0.55" data-vary="0.4"></audio>
+</div>
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add("#title h1", { opacity: [0, 1], y: [24, 0], filter: ["blur(10px)", "blur(0px)"], duration: 950, ease: "outExpo" }, 20100)
+    .add("#title .rule", { opacity: [0, 1], scaleX: [0, 1], duration: 750, ease: "outExpo" }, 20450)
+    .add("#title p", { opacity: [0, 1], y: [12, 0], duration: 800, ease: "outExpo" }, 20700)
+    .add("#title", { opacity: [1, 0], duration: 600, ease: "inQuad" }, 23100);
+  (window.__hfAnime = window.__hfAnime || []).push(tl);
+</script>
+</body>
+</html>

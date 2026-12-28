@@ -1,0 +1,956 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Paper Harbor</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #09101c; }
+  #root {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: Inter, sans-serif;
+    color: #f4ebd9;
+  }
+  #world { position: absolute; inset: 0; }
+  #title {
+    position: absolute;
+    left: 120px;
+    top: 110px;
+    pointer-events: none;
+  }
+  #title h1 {
+    margin: 0;
+    opacity: 0;
+    font-size: 96px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    color: #f7eedc;
+    text-shadow: 0 4px 28px rgba(7, 13, 24, 0.72);
+  }
+  #title p {
+    margin: 14px 0 0 4px;
+    opacity: 0;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #f0c286;
+    text-shadow: 0 2px 18px rgba(7, 13, 24, 0.75);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="22"
+     data-width="1920" data-height="1080" data-fps="30" data-bpm="90"
+     data-room="outdoor" data-reverb="0.22">
+
+  <div id="world" class="clip" data-stage data-start="0" data-duration="22" data-track-index="0"
+       data-use="dog: creatures/shiba; song: harbor.music.yaml">
+<script type="module">
+  // Paper Harbor
+  // A folded paper boat is pinned against a dark storm drain in a rainy cobble alley.
+  // A stray shiba finds it, nudges the twig free, trots beside it out to the seawall,
+  // and sits watching it sail across the twilight harbor.
+  // World: wet blue-slate stone, weathered brick, warm amber shop/quay lamps, cream & red paper.
+
+  const { scene, ease, span, clamp, lerp } = stage;
+  const { PI, sin, cos, exp, abs, min, max, sqrt } = Math;
+  const dice = stage.dice("paper-harbor");
+  stage.camera.near = 0.02;
+
+  // Story beat timings (seconds; aligned with 90 BPM 3/4 barcarolle, 2 s/bar)
+  const DOG_ENTER = 2.8;
+  const NUDGE = 9.0;
+  const FREE = 9.25;
+  const SPILL = 14.8;
+  const LAND_HARBOR = 15.25;
+  const SIT_TIME = 18.0;
+
+  // ---- Lighting & Blue-Hour Twilight Sky
+  // Key moonlight/skylight from upper left-behind; warm amber practicals provide focal contrast
+  stage.light("night", {
+    from: [-4.5, 6.5, 4.5],
+    color: "#8eb2e8",
+    strength: 1.35,
+    fill: 0.45,
+    around: 8.5,
+    center: [2.2, 0.2, 0.2],
+    haze: 34,
+    behind: { top: "#091120", horizon: "#2b3d59", ground: "#09101a" },
+  });
+
+  // Residual warm dusk horizon glow from out across the harbor (+x)
+  const duskGlow = new THREE.DirectionalLight("#ffb070", 0.55);
+  duskGlow.position.set(22, 3.5, -5);
+  scene.add(duskGlow);
+
+  // Grate alley lamp (warm amber pool right over the storm drain & boat)
+  const alleyLampLight = new THREE.PointLight("#ffaa4c", 3.6, 8.5, 1.5);
+  alleyLampLight.position.set(0.15, 2.35, 1.85);
+  scene.add(alleyLampLight);
+
+  // Bakery/cafe window warm spill onto the mid-alley sidewalk
+  const cafeLight = new THREE.PointLight("#ff983c", 2.8, 6.5, 1.5);
+  cafeLight.position.set(1.9, 1.15, -1.55);
+  scene.add(cafeLight);
+
+  // Harbor seawall lamp illuminating the quay & harbor spill
+  const quayLampLight = new THREE.PointLight("#ffb662", 4.6, 13.0, 1.4);
+  quayLampLight.position.set(5.75, 2.75, -1.6);
+  scene.add(quayLampLight);
+
+  // ---- Procedural Textures (Wet Cobbles, Flagstones, Brick, Lined Paper)
+  const makeCobbleTextures = () => {
+    const c = document.createElement("canvas");
+    const r = document.createElement("canvas");
+    c.width = r.width = 512;
+    c.height = r.height = 512;
+    const cg = c.getContext("2d");
+    const rg = r.getContext("2d");
+    cg.fillStyle = "#141d29";
+    cg.fillRect(0, 0, 512, 512);
+    rg.fillStyle = "#181818"; // wet mortar seams = low roughness (glossy)
+    rg.fillRect(0, 0, 512, 512);
+
+    const rows = 12, cols = 8;
+    const rh = 512 / rows, cw = 512 / cols;
+    for (let row = 0; row < rows; row++) {
+      const offset = (row % 2) * (cw * 0.5);
+      for (let col = -1; col <= cols; col++) {
+        const x = col * cw + offset + 3;
+        const y = row * rh + 3;
+        const w = cw - 6;
+        const h = rh - 6;
+        const shade = Math.floor(38 + dice() * 24);
+        const blue = Math.floor(shade * 1.25);
+        cg.fillStyle = `rgb(${shade},${Math.floor(shade * 1.08)},${blue})`;
+        cg.beginPath();
+        cg.roundRect(x, y, w, h, 8);
+        cg.fill();
+
+        const roughVal = Math.floor(65 + dice() * 90); // damp stone tops
+        rg.fillStyle = `rgb(${roughVal},${roughVal},${roughVal})`;
+        rg.beginPath();
+        rg.roundRect(x + 2, y + 2, w - 4, h - 4, 6);
+        rg.fill();
+      }
+    }
+    const map = new THREE.CanvasTexture(c);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.repeat.set(7, 2.2);
+
+    const roughMap = new THREE.CanvasTexture(r);
+    roughMap.wrapS = roughMap.wrapT = THREE.RepeatWrapping;
+    roughMap.repeat.set(7, 2.2);
+    return { map, roughMap };
+  };
+
+  const makeBrickTexture = (baseHex, mortarHex) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 512;
+    const g = c.getContext("2d");
+    g.fillStyle = mortarHex;
+    g.fillRect(0, 0, 512, 512);
+    const rows = 16, cols = 6;
+    const rh = 512 / rows, cw = 512 / cols;
+    const base = new THREE.Color(baseHex);
+    for (let row = 0; row < rows; row++) {
+      const off = (row % 2) * (cw * 0.5);
+      for (let col = -1; col <= cols; col++) {
+        const k = 0.78 + dice() * 0.42;
+        const colr = base.clone().multiplyScalar(k);
+        g.fillStyle = `#${colr.getHexString()}`;
+        g.fillRect(col * cw + off + 2, row * rh + 2, cw - 4, rh - 4);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  };
+
+  const makeFlagstoneTexture = () => {
+    const c = document.createElement("canvas");
+    const r = document.createElement("canvas");
+    c.width = r.width = 512;
+    c.height = r.height = 512;
+    const cg = c.getContext("2d");
+    const rg = r.getContext("2d");
+    cg.fillStyle = "#18212d";
+    cg.fillRect(0, 0, 512, 512);
+    rg.fillStyle = "#222222";
+    rg.fillRect(0, 0, 512, 512);
+    const rows = 6, cols = 4;
+    const rh = 512 / rows, cw = 512 / cols;
+    for (let row = 0; row < rows; row++) {
+      const off = (row % 2) * (cw * 0.5);
+      for (let col = -1; col <= cols; col++) {
+        const v = Math.floor(48 + dice() * 20);
+        cg.fillStyle = `rgb(${v},${Math.floor(v * 1.04)},${Math.floor(v * 1.15)})`;
+        cg.fillRect(col * cw + off + 3, row * rh + 3, cw - 6, rh - 6);
+        const rv = Math.floor(75 + dice() * 95);
+        rg.fillStyle = `rgb(${rv},${rv},${rv})`;
+        rg.fillRect(col * cw + off + 4, row * rh + 4, cw - 8, rh - 8);
+      }
+    }
+    const map = new THREE.CanvasTexture(c);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.repeat.set(6, 2);
+    const roughMap = new THREE.CanvasTexture(r);
+    roughMap.wrapS = roughMap.wrapT = THREE.RepeatWrapping;
+    roughMap.repeat.set(6, 2);
+    return { map, roughMap };
+  };
+
+  const makeNotePaperTexture = () => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 512;
+    const g = c.getContext("2d");
+    g.fillStyle = "#f5ecda";
+    g.fillRect(0, 0, 512, 512);
+    // Faint notebook blue lines
+    g.strokeStyle = "rgba(88, 126, 178, 0.32)";
+    g.lineWidth = 3;
+    for (let y = 40; y < 512; y += 36) {
+      g.beginPath();
+      g.moveTo(0, y);
+      g.lineTo(512, y);
+      g.stroke();
+    }
+    // Signature red margin stripe & tiny folded corner stamp
+    g.fillStyle = "#c93b2b";
+    g.fillRect(0, 200, 512, 20);
+    g.fillRect(215, 0, 14, 512);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+
+  // ---- Ground & Alley Architecture
+  // Sidewalk & Harbor Quay sit at y = 0.0 (dog walks seamlessly at y = 0)
+  // Cobbled street & gutter channel sit recessed at y = -0.11
+  const cobbles = makeCobbleTextures();
+  const cobbleMat = new THREE.MeshStandardMaterial({
+    map: cobbles.map,
+    roughnessMap: cobbles.roughMap,
+    roughness: 0.72,
+    metalness: 0.08,
+  });
+
+  const flagstones = makeFlagstoneTexture();
+  const sidewalkMat = new THREE.MeshStandardMaterial({
+    map: flagstones.map,
+    roughnessMap: flagstones.roughMap,
+    roughness: 0.78,
+    metalness: 0.05,
+  });
+  const curbStoneMat = new THREE.MeshStandardMaterial({ color: "#3b4757", roughness: 0.55, metalness: 0.05 });
+
+  // Cobble street bed (split around the grate recess at x in [-0.22, 0.22], z in [0.04, 0.40])
+  const streetBefore = stage.shade(new THREE.Mesh(new THREE.BoxGeometry(10.0, 0.2, 3.3), cobbleMat));
+  streetBefore.position.set(-5.22, -0.21, 1.65);
+  scene.add(streetBefore);
+
+  const streetAfter = stage.shade(new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.2, 3.3), cobbleMat));
+  streetAfter.position.set(3.02, -0.21, 1.65);
+  scene.add(streetAfter);
+
+  const streetBesideGrate = stage.shade(new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.2, 2.9), cobbleMat));
+  streetBesideGrate.position.set(0.0, -0.21, 1.85);
+  scene.add(streetBesideGrate);
+
+  // Dark storm drain pit underneath the grate
+  const drainPit = new THREE.Mesh(
+    new THREE.BoxGeometry(0.46, 0.5, 0.38),
+    new THREE.MeshStandardMaterial({ color: "#05070b", roughness: 0.95 })
+  );
+  drainPit.position.set(0.0, -0.37, 0.22);
+  scene.add(drainPit);
+
+  // Iron storm drain grate bars + frame
+  const ironMat = new THREE.MeshStandardMaterial({ color: "#1d232b", roughness: 0.4, metalness: 0.75 });
+  const grateGroup = stage.group();
+  const frameL = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.025, 0.03), ironMat);
+  frameL.position.set(0, -0.105, 0.055);
+  const frameR = frameL.clone();
+  frameR.position.z = 0.385;
+  grateGroup.add(frameL, frameR);
+  for (let i = 0; i < 8; i++) {
+    const bx = -0.19 + i * (0.38 / 7);
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.024, 0.33), ironMat);
+    bar.position.set(bx, -0.102, 0.22);
+    grateGroup.add(bar);
+  }
+  stage.shade(grateGroup);
+
+  // Left sidewalk (y = 0, z from -2.2 to 0.0, x from -10.5 to 5.4)
+  const sidewalk = stage.shade(new THREE.Mesh(new THREE.BoxGeometry(15.9, 0.22, 2.2), sidewalkMat));
+  sidewalk.position.set(-2.55, -0.11, -1.1);
+  scene.add(sidewalk);
+
+  // Chamfered granite curb edge along z = 0
+  const curb = stage.shade(new THREE.Mesh(stage.block(15.8, 0.13, 0.14, 0.015, 2), curbStoneMat));
+  curb.position.set(-2.5, -0.064, -0.04);
+  scene.add(curb);
+
+  // Harbor Quay deck (x from 5.35 to 6.25, z from -12 to +12, y = 0, split at gutter sluice z = [0.05, 0.43])
+  const quayLeft = stage.shade(new THREE.Mesh(stage.block(0.95, 0.72, 12.05, 0.02, 2), curbStoneMat));
+  quayLeft.position.set(5.8, -0.36, -5.975);
+  scene.add(quayLeft);
+
+  const quayRight = stage.shade(new THREE.Mesh(stage.block(0.95, 0.72, 11.57, 0.02, 2), curbStoneMat));
+  quayRight.position.set(5.8, -0.36, 6.215);
+  scene.add(quayRight);
+
+  // Sluice bottom bed carrying gutter water out through the seawall (y = -0.11)
+  const sluiceBed = stage.shade(new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.6, 0.42), curbStoneMat));
+  sluiceBed.position.set(5.8, -0.41, 0.22);
+  scene.add(sluiceBed);
+
+  // Low seawall lip on the harbor side (kept low near z in [-0.7, 0.05] so camera & dog see cleanly)
+  const quayLipL = stage.shade(new THREE.Mesh(stage.block(0.18, 0.08, 10.5, 0.015, 2), curbStoneMat));
+  quayLipL.position.set(6.18, 0.04, -6.15);
+  scene.add(quayLipL);
+  const quayLipR = stage.shade(new THREE.Mesh(stage.block(0.18, 0.08, 10.5, 0.015, 2), curbStoneMat));
+  quayLipR.position.set(6.18, 0.04, 5.75);
+  scene.add(quayLipR);
+
+  // ---- Brick Buildings Framing the Alley
+  const leftBrickTex = makeBrickTexture("#5c352d", "#241d1c");
+  leftBrickTex.repeat.set(5, 2.2);
+  const rightBrickTex = makeBrickTexture("#403133", "#1b1a1f");
+  rightBrickTex.repeat.set(5, 2.4);
+
+  const leftWall = stage.shade(new THREE.Mesh(
+    new THREE.BoxGeometry(16.0, 5.4, 0.8),
+    new THREE.MeshStandardMaterial({ map: leftBrickTex, roughness: 0.88 })
+  ));
+  leftWall.position.set(-2.6, 2.6, -2.55);
+  scene.add(leftWall);
+
+  const rightWall = stage.shade(new THREE.Mesh(
+    new THREE.BoxGeometry(15.6, 5.8, 0.8),
+    new THREE.MeshStandardMaterial({ map: rightBrickTex, roughness: 0.9 })
+  ));
+  rightWall.position.set(-2.4, 2.8, 3.65);
+  scene.add(rightWall);
+
+  // Stone plinth along base of left wall
+  const plinth = stage.shade(new THREE.Mesh(
+    new THREE.BoxGeometry(16.0, 0.45, 0.14),
+    curbStoneMat
+  ));
+  plinth.position.set(-2.6, 0.22, -2.13);
+  scene.add(plinth);
+
+  // Wooden crates / doorstep near x = -2.4 where the Shiba emerges from
+  const crateMat = new THREE.MeshStandardMaterial({ color: "#5e412b", roughness: 0.85 });
+  const crate1 = stage.shade(new THREE.Mesh(stage.block(0.65, 0.45, 0.55, 0.02, 2), crateMat));
+  crate1.position.set(-2.95, 0.225, -1.78);
+  const crate2 = stage.shade(new THREE.Mesh(stage.block(0.42, 0.34, 0.42, 0.02, 2), crateMat));
+  crate2.position.set(-2.48, 0.17, -1.85);
+  crate2.rotation.y = 0.22;
+  scene.add(crate1, crate2);
+
+  // Warm glowing bakery/cafe shopfront window at x = 1.9, z = -2.13
+  const woodTrimMat = new THREE.MeshStandardMaterial({ color: "#2c1e16", roughness: 0.72 });
+  const windowFrame = stage.shade(new THREE.Mesh(stage.block(1.85, 1.45, 0.14, 0.015, 2), woodTrimMat));
+  windowFrame.position.set(1.9, 1.25, -2.12);
+  scene.add(windowFrame);
+
+  const glassGlow = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.62, 1.22),
+    new THREE.MeshStandardMaterial({
+      color: "#ffd99a",
+      emissive: "#ff9b3d",
+      emissiveIntensity: 1.55,
+      roughness: 0.2,
+    })
+  );
+  glassGlow.position.set(1.9, 1.25, -2.04);
+  scene.add(glassGlow);
+
+  // Window mullions
+  for (const mx of [1.36, 2.44]) {
+    const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.24, 0.04), woodTrimMat);
+    mullion.position.set(mx, 1.25, -2.03);
+    scene.add(mullion);
+  }
+  const transome = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.05, 0.04), woodTrimMat);
+  transome.position.set(1.9, 1.42, -2.03);
+  scene.add(transome);
+
+  // Wall-mounted iron lantern above the storm drain (on right wall, projecting out)
+  const buildLantern = (x, y, z, bracketDirZ) => {
+    const g = stage.group();
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.65), ironMat);
+    arm.position.set(0, 0.24, bracketDirZ * 0.32);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.14, 6), ironMat);
+    cap.position.set(0, 0.15, bracketDirZ * 0.6);
+    const bulb = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.095, 0.07, 0.2, 6),
+      new THREE.MeshStandardMaterial({ color: "#ffe5b0", emissive: "#ff9e38", emissiveIntensity: 2.2, roughness: 0.2 })
+    );
+    bulb.position.set(0, 0.0, bracketDirZ * 0.6);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.03, 0.06, 6), ironMat);
+    base.position.set(0, -0.12, bracketDirZ * 0.6);
+    g.add(arm, cap, bulb, base);
+    g.position.set(x, y, z);
+    return stage.shade(g);
+  };
+  scene.add(buildLantern(0.15, 2.5, 3.22, -1));
+
+  // Tall iron quay streetlamp at (5.75, 0, -1.6)
+  const quayPost = stage.group();
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.075, 2.9, 10), ironMat);
+  pole.position.set(0, 1.45, 0);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.25, 10), ironMat);
+  collar.position.set(0, 0.125, 0);
+  const lampHead = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.12, 0.08, 0.24, 6),
+    new THREE.MeshStandardMaterial({ color: "#ffe7b8", emissive: "#ffa43e", emissiveIntensity: 2.4, roughness: 0.2 })
+  );
+  lampHead.position.set(0, 2.98, 0);
+  const lampCap = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.16, 6), ironMat);
+  lampCap.position.set(0, 3.16, 0);
+  quayPost.add(pole, collar, lampHead, lampCap);
+  quayPost.position.set(5.75, 0, -1.65);
+  stage.shade(quayPost);
+
+  // Wooden harbor mooring bollards with coiled rope
+  const ropeMat = new THREE.MeshStandardMaterial({ color: "#9c825c", roughness: 0.92 });
+  for (const bz of [-2.6, 1.6]) {
+    const bollard = stage.group();
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.56, 12), crateMat);
+    post.position.y = 0.28;
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 8), crateMat);
+    cap.position.y = 0.56;
+    const rope1 = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.022, 8, 20), ropeMat);
+    rope1.rotation.x = PI / 2;
+    rope1.position.y = 0.24;
+    const rope2 = rope1.clone();
+    rope2.position.y = 0.28;
+    bollard.add(post, cap, rope1, rope2);
+    bollard.position.set(5.95, 0, bz);
+    stage.shade(bollard);
+  }
+
+  // ---- Gutter Water Ribbon & Open Harbor Water
+  const gutterCanvas = document.createElement("canvas");
+  gutterCanvas.width = 512;
+  gutterCanvas.height = 128;
+  const gg = gutterCanvas.getContext("2d");
+  gg.fillStyle = "#111b28";
+  gg.fillRect(0, 0, 512, 128);
+  for (let i = 0; i < 42; i++) {
+    const y = 10 + dice() * 108;
+    const x = dice() * 512;
+    const len = 35 + dice() * 110;
+    gg.strokeStyle = `rgba(175, 205, 240, ${0.08 + dice() * 0.22})`;
+    gg.lineWidth = 1.2 + dice() * 2.5;
+    gg.beginPath();
+    gg.moveTo(x, y);
+    gg.lineTo(x + len, y + (dice() - 0.5) * 4);
+    gg.stroke();
+  }
+  const gutterTex = new THREE.CanvasTexture(gutterCanvas);
+  gutterTex.colorSpace = THREE.SRGBColorSpace;
+  gutterTex.wrapS = gutterTex.wrapT = THREE.RepeatWrapping;
+  gutterTex.repeat.set(9, 1);
+
+  const gutterWater = new THREE.Mesh(
+    new THREE.PlaneGeometry(16.4, 0.42),
+    new THREE.MeshStandardMaterial({
+      map: gutterTex,
+      roughness: 0.08,
+      metalness: 0.35,
+      transparent: true,
+      opacity: 0.88,
+    })
+  );
+  gutterWater.rotation.x = -PI / 2;
+  gutterWater.position.set(-1.95, -0.075, 0.22);
+  gutterWater.receiveShadow = true;
+  scene.add(gutterWater);
+
+  // Open Harbor Water (x from 6.2 to 78, y = -0.55) with gentle vertex waves
+  const harborGeo = new THREE.PlaneGeometry(76, 76, 72, 72);
+  harborGeo.rotateX(-PI / 2);
+  const harborBaseY = new Float32Array(harborGeo.attributes.position.count);
+  const harborPos = harborGeo.attributes.position;
+  for (let i = 0; i < harborPos.count; i++) harborBaseY[i] = harborPos.getY(i);
+
+  const harborWater = new THREE.Mesh(
+    harborGeo,
+    new THREE.MeshStandardMaterial({
+      color: "#112236",
+      roughness: 0.11,
+      metalness: 0.32,
+    })
+  );
+  harborWater.position.set(44.2, -0.55, 0);
+  harborWater.receiveShadow = true;
+  scene.add(harborWater);
+
+  // Water shimmer reflection path from the quay lamp and far town lights
+  const shimmerDisc = document.createElement("canvas");
+  shimmerDisc.width = shimmerDisc.height = 128;
+  const sg = shimmerDisc.getContext("2d");
+  const grad = sg.createRadialGradient(64, 64, 4, 64, 64, 60);
+  grad.addColorStop(0, "rgba(255, 224, 165, 0.85)");
+  grad.addColorStop(0.45, "rgba(255, 175, 92, 0.35)");
+  grad.addColorStop(1, "rgba(255, 175, 92, 0)");
+  sg.fillStyle = grad;
+  sg.fillRect(0, 0, 128, 128);
+  const shimmerTex = new THREE.CanvasTexture(shimmerDisc);
+
+  // Distant Harbor Shore, Pier, Red Beacon Buoy, and Soft Bokeh City Lights
+  const farPier = new THREE.Mesh(
+    new THREE.BoxGeometry(2.4, 0.9, 26),
+    new THREE.MeshStandardMaterial({ color: "#121a26", roughness: 0.9 })
+  );
+  farPier.position.set(42, -0.35, -3);
+  scene.add(farPier);
+
+  // Red harbor channel buoy out at (21, -0.55, -1.6)
+  const buoyGroup = stage.group();
+  const buoyHull = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.28, 0.36, 0.45, 12),
+    new THREE.MeshStandardMaterial({ color: "#9e2b24", roughness: 0.5 })
+  );
+  buoyHull.position.y = 0.15;
+  const buoyMast = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.95, 8), ironMat);
+  buoyMast.position.y = 0.72;
+  const buoyLightMat = new THREE.MeshStandardMaterial({
+    color: "#ff694a",
+    emissive: "#ff4422",
+    emissiveIntensity: 2.0,
+  });
+  const buoyBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), buoyLightMat);
+  buoyBeacon.position.y = 1.22;
+  buoyGroup.add(buoyHull, buoyMast, buoyBeacon);
+  buoyGroup.position.set(21.5, -0.55, -1.5);
+  scene.add(buoyGroup);
+
+  // Far harbor lights + reflection glints on the water
+  const townLights = new THREE.Group();
+  for (let i = 0; i < 48; i++) {
+    const zPos = dice.between(-24, 24);
+    const yPos = dice.between(0.2, 2.8);
+    const col = dice.pick(["#ffbc6b", "#ff964a", "#ffe3b3", "#6fb2d4"]);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: shimmerTex,
+      color: new THREE.Color(col).multiplyScalar(dice.between(0.35, 0.9)),
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }));
+    sp.position.set(42 + dice.between(-2, 8), yPos, zPos);
+    sp.scale.setScalar(dice.between(0.35, 0.9));
+    townLights.add(sp);
+  }
+  scene.add(townLights);
+
+  // Water reflection streaks (elongated warm glints on harbor surface)
+  const waterGlints = new THREE.Group();
+  for (let i = 0; i < 24; i++) {
+    const gx = dice.between(7.5, 36);
+    const gz = dice.between(-8, 6);
+    const gl = new THREE.Mesh(
+      new THREE.PlaneGeometry(dice.between(0.4, 1.4), 0.08),
+      new THREE.MeshBasicMaterial({
+        color: dice.pick(["#ffb86b", "#ffdba8", "#ff904c"]),
+        transparent: true,
+        opacity: dice.between(0.18, 0.42),
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      })
+    );
+    gl.rotation.x = -PI / 2;
+    gl.position.set(gx, -0.538, gz);
+    waterGlints.add(gl);
+  }
+  scene.add(waterGlints);
+
+  // ---- Twig & Autumn Leaves Wedged on the Storm Drain Grate
+  const twigGroup = stage.group();
+  const twigMat = new THREE.MeshStandardMaterial({ color: "#3d2817", roughness: 0.92 });
+  const twigMain = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.016, 0.34, 7), twigMat);
+  twigMain.rotation.z = PI / 2;
+  twigMain.rotation.y = 0.48;
+  const twigBranch = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.01, 0.14, 6), twigMat);
+  twigBranch.position.set(0.04, 0.012, -0.04);
+  twigBranch.rotation.z = PI / 2;
+  twigBranch.rotation.y = -0.35;
+  twigGroup.add(twigMain, twigBranch);
+  stage.shade(twigGroup);
+
+  // Two fallen autumn leaves near the grate
+  const leafGeo = new THREE.CircleGeometry(0.032, 5);
+  leafGeo.scale(1.3, 0.7, 1);
+  const leaf1 = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({ color: "#b54925", roughness: 0.8, side: THREE.DoubleSide }));
+  leaf1.rotation.x = -PI / 2;
+  leaf1.rotation.z = 0.6;
+  leaf1.position.set(0.09, -0.072, 0.27);
+  const leaf2 = leaf1.clone();
+  leaf2.material = new THREE.MeshStandardMaterial({ color: "#cf832b", roughness: 0.8, side: THREE.DoubleSide });
+  leaf2.position.set(-0.08, -0.073, 0.12);
+  leaf2.rotation.z = -0.4;
+  scene.add(leaf1, leaf2);
+
+  // ---- The Origami Paper Boat (Crisp Double-Sided Folded Geometry + Lined Paper Texture)
+  const buildPaperBoat = () => {
+    const g = stage.group();
+    // Classic origami boat silhouette along +X (length ~0.22 m, beam ~0.11 m, peak ~0.09 m)
+    const L = 0.11, W = 0.055, H = 0.038, SAIL = 0.088;
+    const pts = [
+      // Port hull outer
+      [L, H * 0.9, 0], [0, H * 0.62, -W], [0, 0, -W * 0.45],
+      [L, H * 0.9, 0], [0, 0, -W * 0.45], [L * 0.65, 0, 0],
+      [-L, H * 0.9, 0], [0, 0, -W * 0.45], [0, H * 0.62, -W],
+      [-L, H * 0.9, 0], [-L * 0.65, 0, 0], [0, 0, -W * 0.45],
+      // Starboard hull outer
+      [L, H * 0.9, 0], [0, 0, W * 0.45], [0, H * 0.62, W],
+      [L, H * 0.9, 0], [L * 0.65, 0, 0], [0, 0, W * 0.45],
+      [-L, H * 0.9, 0], [0, H * 0.62, W], [0, 0, W * 0.45],
+      [-L, H * 0.9, 0], [0, 0, W * 0.45], [-L * 0.65, 0, 0],
+      // Inner deck / gunwale folds
+      [L * 0.85, H * 0.72, 0], [0, H * 0.62, -W], [0, H * 0.35, -W * 0.25],
+      [-L * 0.85, H * 0.72, 0], [0, H * 0.35, -W * 0.25], [0, H * 0.62, -W],
+      [L * 0.85, H * 0.72, 0], [0, H * 0.35, W * 0.25], [0, H * 0.62, W],
+      [-L * 0.85, H * 0.72, 0], [0, H * 0.62, W], [0, H * 0.35, W * 0.25],
+      // Center folded triangular sail peak
+      [L * 0.42, H * 0.28, 0], [0, SAIL, 0], [0, H * 0.28, -W * 0.24],
+      [-L * 0.42, H * 0.28, 0], [0, H * 0.28, -W * 0.24], [0, SAIL, 0],
+      [L * 0.42, H * 0.28, 0], [0, H * 0.28, W * 0.24], [0, SAIL, 0],
+      [-L * 0.42, H * 0.28, 0], [0, SAIL, 0], [0, H * 0.28, W * 0.24],
+    ];
+    const pos = new Float32Array(pts.length * 3);
+    const uvs = new Float32Array(pts.length * 2);
+    for (let i = 0; i < pts.length; i++) {
+      pos[i * 3] = pts[i][0];
+      pos[i * 3 + 1] = pts[i][1];
+      pos[i * 3 + 2] = pts[i][2];
+      uvs[i * 2] = (pts[i][0] + L) / (2 * L);
+      uvs[i * 2 + 1] = (pts[i][1] + W) / (SAIL + W);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+    geo.computeVertexNormals();
+
+    const paperMat = new THREE.MeshStandardMaterial({
+      map: makeNotePaperTexture(),
+      roughness: 0.78,
+      metalness: 0.02,
+      emissive: "#2d2216",
+      emissiveIntensity: 0.14,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, paperMat);
+    g.add(mesh);
+    return stage.shade(g);
+  };
+  const boat = buildPaperBoat();
+  scene.add(boat);
+
+  // ---- Expanding Water Splash Rings (Grate turn & Harbor splash)
+  const ringMat = (op) => new THREE.MeshBasicMaterial({
+    color: "#c8dff5",
+    transparent: true,
+    opacity: op,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const grateRing = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.075, 28), ringMat(0));
+  grateRing.rotation.x = -PI / 2;
+  grateRing.position.set(0.05, -0.071, 0.22);
+  scene.add(grateRing);
+
+  const harborRing1 = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.11, 32), ringMat(0));
+  harborRing1.rotation.x = -PI / 2;
+  harborRing1.position.set(6.75, -0.535, 0.2);
+  const harborRing2 = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.105, 32), ringMat(0));
+  harborRing2.rotation.x = -PI / 2;
+  harborRing2.position.set(6.75, -0.535, 0.2);
+  scene.add(harborRing1, harborRing2);
+
+  // ---- Fine Mist / Post-Rain Drizzle Motes Catching Streetlamps (stage.many)
+  const dropGeo = new THREE.CylinderGeometry(0.0018, 0.0018, 0.045, 4);
+  dropGeo.rotateZ(-0.08);
+  const dropMat = new THREE.MeshBasicMaterial({ color: "#ffd8a6", transparent: true, opacity: 0.26 });
+  const drops = Array.from({ length: 120 }, () => ({
+    x: dice.between(-3.5, 7.5),
+    y: dice.between(0, 3.0),
+    z: dice.between(-1.8, 2.8),
+    speed: dice.between(2.2, 3.4),
+    phase: dice.between(0, 10),
+  }));
+  stage.many(drops.length, dropGeo, dropMat, (one, i, t) => {
+    const d = drops[i];
+    // Drizzle fades out once we leave the alley into the clear harbor sky
+    const vis = 1 - span(t, 13.5, 16.5);
+    const y = ((d.y - t * d.speed - d.phase) % 3.2 + 3.2) % 3.2 - 0.1;
+    one.at.set(d.x, vis > 0.01 ? y : -999, d.z);
+    one.size.setScalar(max(0.001, vis));
+  });
+
+  // ---- Boat & Twig Motion (defined BEFORE dog.go!)
+  const boatState = (t) => {
+    if (t < NUDGE) {
+      // Pinned sideways against the twig at the grate, tilting precariously into the dark bars
+      const struggle = sin(t * 7.2) * 0.007 + sin(t * 11.3) * 0.004;
+      const dangerDip = span(t, 6.2, 8.95, ease.in);
+      return {
+        x: -0.03 + struggle * 0.5,
+        y: -0.072 - dangerDip * 0.014 + sin(t * 5.0) * 0.003,
+        z: 0.215 + dangerDip * 0.018,
+        rx: 0.22 + dangerDip * 0.28 + sin(t * 6.4) * 0.06,
+        ry: 1.05 + sin(t * 3.1) * 0.08,
+        rz: -0.14 - dangerDip * 0.12 + struggle * 4.0,
+      };
+    }
+    if (t < FREE) {
+      // Pops upright and spins bow forward as twig breaks loose
+      const k = span(t, NUDGE, FREE, ease.out);
+      return {
+        x: lerp(-0.02, 0.14, k),
+        y: -0.072 + sin(k * PI) * 0.042,
+        z: lerp(0.23, 0.22, k),
+        rx: lerp(0.45, 0, k),
+        ry: lerp(1.05, 0, k),
+        rz: lerp(-0.22, 0, k),
+      };
+    }
+    if (t < SPILL) {
+      // Rides the gutter stream briskly toward the seawall sluice (x = 0.14 -> 6.18)
+      const k = span(t, FREE, SPILL, ease.inOut);
+      const bx = lerp(0.14, 6.18, k);
+      const bob = sin(t * 5.8) * 0.006;
+      return {
+        x: bx,
+        y: -0.072 + bob,
+        z: 0.22 + sin(t * 2.7) * 0.025,
+        rx: sin(t * 4.1) * 0.07,
+        ry: sin(t * 2.2) * 0.14,
+        rz: cos(t * 3.5) * 0.05,
+      };
+    }
+    if (t < LAND_HARBOR) {
+      // Arcs down the sluice lip into the calm harbor water
+      const k = span(t, SPILL, LAND_HARBOR, ease.linear);
+      return {
+        x: lerp(6.18, 6.75, k),
+        y: lerp(-0.072, -0.55, k * k),
+        z: lerp(0.22, 0.18, k),
+        rx: sin(k * PI) * 0.1,
+        ry: -0.05,
+        rz: -sin(k * PI) * 0.35,
+      };
+    }
+    // Glides serenely out into the open harbor toward the beacon & city reflections
+    const kOut = span(t, LAND_HARBOR, 22.0, ease.out);
+    const kLin = span(t, LAND_HARBOR, 22.0, ease.linear);
+    const k = lerp(kOut, kLin, 0.45);
+    const bounce = exp(-(t - LAND_HARBOR) * 2.8) * sin((t - LAND_HARBOR) * 14) * 0.035;
+    return {
+      x: lerp(6.75, 10.1, k),
+      y: -0.545 + bounce + sin(t * 1.9) * 0.014,
+      z: lerp(0.18, -0.32, k),
+      rx: sin(t * 1.8) * 0.045,
+      ry: 0.08 + sin(t * 1.1) * 0.04,
+      rz: sin(t * 2.1) * 0.04 - bounce * 2.5,
+    };
+  };
+
+  stage.frame((t) => {
+    const b = boatState(t);
+    boat.position.set(b.x, b.y, b.z);
+    boat.rotation.set(b.rx, b.ry, b.rz);
+
+    // Twig blocks the grate until NUDGE, then tumbles aside into the curb eddy
+    const nk = span(t, NUDGE, NUDGE + 0.55, ease.out);
+    twigGroup.position.set(lerp(0.08, 0.18, nk), lerp(-0.075, -0.082, nk) + sin(nk * PI) * 0.035, lerp(0.22, 0.36, nk));
+    twigGroup.rotation.set(nk * 0.6, nk * 1.1, nk * 0.3);
+
+    // Grate splash ring
+    const rk = span(t, NUDGE + 0.05, NUDGE + 1.0, ease.out);
+    grateRing.scale.setScalar(1 + rk * 4.5);
+    grateRing.material.opacity = rk > 0 && rk < 1 ? 0.55 * (1 - rk) : 0;
+
+    // Harbor splash rings
+    const hk1 = span(t, LAND_HARBOR, LAND_HARBOR + 1.8, ease.out);
+    harborRing1.scale.setScalar(1 + hk1 * 7.5);
+    harborRing1.material.opacity = hk1 > 0 && hk1 < 1 ? 0.6 * (1 - hk1) : 0;
+
+    const hk2 = span(t, LAND_HARBOR + 0.25, LAND_HARBOR + 2.1, ease.out);
+    harborRing2.scale.setScalar(1 + hk2 * 6.0);
+    harborRing2.material.opacity = hk2 > 0 && hk2 < 1 ? 0.42 * (1 - hk2) : 0;
+
+    // Animate gutter stream texture flow & harbor swells deterministically from t
+    gutterTex.offset.x = -t * 0.95;
+    for (let i = 0; i < harborPos.count; i++) {
+      const hx = harborPos.getX(i);
+      const hz = harborPos.getZ(i);
+      harborPos.setY(i, harborBaseY[i] + 0.022 * sin(hx * 0.6 - t * 1.6) + 0.014 * cos(hz * 0.8 + t * 1.3));
+    }
+    harborPos.needsUpdate = true;
+    harborGeo.computeVertexNormals();
+
+    // Distant red harbor buoy gentle bob & blink
+    buoyGroup.rotation.z = sin(t * 1.4) * 0.06;
+    buoyGroup.position.y = -0.55 + sin(t * 1.7) * 0.018;
+    buoyLightMat.emissiveIntensity = 1.2 + 1.6 * (0.5 + 0.5 * sin(t * 2.4));
+
+    // Subtle rain-lit shimmer on harbor glints
+    waterGlints.children.forEach((gl, idx) => {
+      gl.scale.x = 0.85 + 0.3 * sin(t * 2.2 + idx * 1.3);
+    });
+  });
+
+  // ---- The Stray Shiba Choreography
+  const dog = stage.creature("dog", {
+    size: 0.42,
+    at: [-2.85, 0, -1.15],
+    facing: 90,
+  });
+
+  // Walks out into the alley, notices the trapped boat, approaches the curb beside the grate
+  const stoppedAtLook = dog.go({ at: DOG_ENTER, to: [-1.55, 0, -0.52], speed: 1.25 });
+  dog.look(boat, { at: stoppedAtLook - 0.3, until: 22 });
+  dog.feel("ears", 0.65, { at: stoppedAtLook, until: 8.1 });
+
+  const atGrate = dog.go({ at: stoppedAtLook + 0.25, to: [-0.45, 0, -0.42], speed: 1.05, facing: [0.02, 0, 0.22] });
+  dog.sniff(boat, { at: atGrate + 0.05, until: 8.15 });
+  dog.feel("tail", -0.2, { at: atGrate, until: 8.2 });
+
+  // Dips nose down right at the grate to nudge the twig free at NUDGE = 9.0
+  dog.play("eat", { at: 8.2, until: 9.18 });
+  dog.feel("crouch", 0.55, { at: 8.2, until: 9.15 });
+  dog.feel("ears", 1.0, { at: 9.15, until: 16.0 });
+  dog.feel("tail", 0.85, { at: 9.2, until: 16.5 });
+
+  // Trots beside the freed paper boat all the way out onto the harbor quay
+  const atQuay = dog.go({ at: 9.5, to: [5.42, 0, -0.38], gait: "trot", speed: 1.56, facing: [10.0, 0, -0.3] });
+
+  // Stands watching the harbor spill, then sits peacefully on the stone seawall
+  dog.sit({ at: max(atQuay + 1.0, SIT_TIME), until: 22.0 });
+  dog.feel("ears", 0.25, { at: SIT_TIME + 0.3, until: 22.0 });
+  dog.feel("tail", 0.45, { at: SIT_TIME + 0.3, until: 22.0 });
+
+  // ---- Camera Shots (Consistent +z screen side: left-to-right motion toward the harbor)
+  stage.shots([
+    // 1. Trapped at the dark grate (0.0 – 3.4 s)
+    {
+      at: 0,
+      from: [-0.82, 0.07, 0.62],
+      look: [0.0, -0.06, 0.22],
+      to: { from: [-0.58, 0.04, 0.52], look: [0.02, -0.08, 0.22] },
+      lens: 50,
+      blur: 0.65,
+      focus: boat,
+    },
+    // 2. Alley reveal: Shiba appears & spots the boat (3.4 – 6.4 s)
+    {
+      at: 3.4,
+      from: [-3.4, 0.54, 1.35],
+      look: [-1.1, 0.16, -0.15],
+      to: { from: [-2.6, 0.44, 1.1], look: [-0.35, 0.12, 0.05] },
+      lens: 36,
+      blur: 0.4,
+      focus: dog.head,
+    },
+    // 3. The hesitation & the nudge at the grate (6.4 – 10.6 s)
+    {
+      at: 6.4,
+      from: [0.95, 0.34, 1.55],
+      look: [-0.12, 0.20, -0.02],
+      to: { from: [0.85, 0.32, 1.45], look: [0.02, 0.18, 0.04] },
+      lens: 38,
+      blur: 0.55,
+      focus: dog.head,
+    },
+    // 4. Out of the alley together (10.6 – 14.4 s)
+    {
+      at: 10.6,
+      from: (t) => [boatState(t).x + 0.65, 0.44, 1.95],
+      look: (t) => [boatState(t).x + 0.1, 0.20, -0.05],
+      lens: 35,
+      blur: 0.4,
+      focus: dog.head,
+    },
+    // 5. Harbor reveal: splashing down into open water (14.4 – 18.0 s)
+    {
+      at: 14.4,
+      from: [9.8, 0.55, 3.6],
+      look: [6.5, -0.15, -0.1],
+      to: { from: [10.4, 0.62, 3.8], look: [7.2, -0.25, -0.1] },
+      lens: 30,
+      blur: 0.32,
+      focus: boat,
+    },
+    // 6. Calm seawall farewell & title (18.0 – 22.0 s)
+    {
+      at: 18.0,
+      from: [3.85, 1.12, 1.65],
+      look: [7.2, -0.14, -0.32],
+      to: { from: [4.05, 1.14, 1.55], look: [7.6, -0.18, -0.34] },
+      lens: 32,
+      blur: 0.28,
+      focus: [6.8, -0.2, -0.3],
+    },
+  ]);
+
+  stage.look((t) => ({
+    exposure: 0.32,
+    contrast: 1.08,
+    saturation: 1.05,
+    tint: 0.32,
+    warm: "#ffc484",
+    cool: "#86b0f0",
+    bloom: lerp(0.22, 0.3, span(t, 14.5, 18.0)),
+    vignette: 0.4,
+    grain: 0.1,
+    fade: max(1 - span(t, 0, 0.5), span(t, 21.3, 22.0)),
+  }));
+</script>
+  </div>
+
+  <div id="title" class="clip" data-start="18.8" data-duration="3.2" data-track-index="1">
+    <h1>Paper Harbor</h1>
+    <p>Clear of the grate.</p>
+  </div>
+
+  <!-- Music score (11 bars of 3/4 at 90 BPM = 22.0 s) -->
+  <audio data-src="harbor.music.yaml" data-start="0" data-gain="0.88"></audio>
+
+  <!-- World & water ambience -->
+  <audio data-sfx="rain" data-start="0" data-duration="14.8" data-density="0.15" data-layers="roar:0 hiss:0.4 drops:0.6" data-gain="0.22" data-fade-out="1.8"></audio>
+  <audio data-sfx="stream" data-start="0" data-duration="15.2" data-density="0.32" data-pitch="760" data-gain="0.28" data-fade-out="1.0"></audio>
+  <audio data-sfx="ocean" data-start="13.5" data-duration="8.5" data-rate="5" data-pitch="360" data-gain="0.26" data-fade-in="2.0" data-fade-out="0.8"></audio>
+
+  <!-- Foley cues -->
+  <audio data-sfx="steps" data-material="stone" data-start="3.35" data-repeat="4" data-every="0.42" data-gain="0.24" data-pitch="140" data-vary="0.5"></audio>
+  <audio data-sfx="steps" data-material="stone" data-start="5.2" data-repeat="3" data-every="0.40" data-gain="0.28" data-pitch="140" data-vary="0.5"></audio>
+  <audio data-sfx="breath" data-start="6.9" data-duration="1.2" data-rate="130" data-pitch="1400" data-gain="0.26"></audio>
+  <audio data-sfx="impact" data-material="wood" data-start="9.0" data-pitch="420" data-gain="0.36"></audio>
+  <audio data-sfx="splash" data-start="9.15" data-density="0.15" data-pitch="580" data-gain="0.34"></audio>
+  <audio data-sfx="steps" data-material="stone" data-start="9.7" data-repeat="13" data-every="0.37" data-gain="0.25" data-pitch="145" data-vary="0.5"></audio>
+  <audio data-sfx="splash" data-start="15.22" data-density="0.26" data-pitch="460" data-gain="0.45"></audio>
+  <audio data-sfx="chime" data-start="19.0" data-pitch="F5" data-gain="0.2"></audio>
+</div>
+
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add("#title h1", { opacity: [0, 1], y: [30, 0], filter: ["blur(12px)", "blur(0px)"], duration: 850, ease: "outExpo" }, 18800);
+  tl.add("#title p", { opacity: [0, 1], y: [18, 0], duration: 700, ease: "outExpo" }, 19350);
+  tl.add("#title", { opacity: [1, 0], duration: 600, ease: "inQuad" }, 21350);
+  (window.__hfAnime = window.__hfAnime || []).push(tl);
+</script>
+</body>
+</html>

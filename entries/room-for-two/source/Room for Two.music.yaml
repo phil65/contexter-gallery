@@ -1,0 +1,36 @@
+title: Room for Two
+bpm: 90
+beatsPerBar: 3
+bars: 10
+key: F
+reverb: 0.32
+tracks:
+  eaves:
+    instrument: guitar
+    tone: nylon
+    pick: 0.52
+    gain: 0.57
+    pan: -0.22
+    pattern: "D3 A3 E4 F4 . A3? | Bb2 F3 C4 D4 - . | G2 D3 Bb3 . D4? . | A2 E3 . . . . | Bb2 F3 A3 D4 . F3 | G2 D3 Bb3 . . . | C3 G3 E4 Bb4 A4 G4 | F2 C3 A3 C4 G4 A4 | Bb2 F3 A3 D4 C4 . | F2+C3+A3+C4 - - - . ."
+  russet:
+    instrument: clarinet
+    gain: 0.39
+    pan: -0.13
+    pattern: "A3 - D4~ E4 - . | F4 - - D4 . . | . . . . . . | . . C#4 - A3 . | A3 - D4~ F4 - - | E4 - . . . . | G3 - C4~ E4 - - | F4 - - C4 - . | D4 - C4 A3 - G3 | A3 - - - . ."
+  pip:
+    instrument: flute
+    gain: 0.32
+    pan: 0.23
+    fromBar: 2
+    pattern: ". . . [A5 G5] F5 . | D5 . . [F5 E5] D5 . | C#5 - . . . . | . . . . . . | . . . [G5 F5] E5 . | . . G4~ C5 - E5 | A5 - - G5~ F5 . | F5 - E5 C5 - G4 | A4 - - - . ."
+  wire:
+    instrument: cello
+    gain: 0.31
+    fromBar: 3
+    pattern: "G2 - - - Bb2 . | A2 - - - . . | Bb2 - - - D3 - | G2 - - . . . | C3 - - - Bb2 - | A2 - - - C3 - | Bb2 - - C3 - - | F2 - - - . ."
+  drops:
+    instrument: violin
+    bowing: pizzicato
+    gain: 0.34
+    pan: 0.34
+    pattern: ". . . . A5 . | . C6 . . F5 . | . . D5? . . A5 | . . . E5 . . | . . . . A5 . | . . . . . . | C5 . E5 . G5 . | . C6 . . A5 . | . . F5 . . E5 | C5 . . . . ."

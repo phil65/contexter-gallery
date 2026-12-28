@@ -1,0 +1,164 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#283952}#root{position:relative;width:1920px;height:1080px;overflow:hidden}#world{position:absolute;inset:0}
+</style><script src="vendor/anime.min.js"></script></head><body>
+<div id="root" data-composition-id="main" data-no-timeline data-width="1920" data-height="1080" data-duration="20" data-fps="30">
+<div id="world" class="clip" data-stage data-start="0" data-duration="20" data-track-index="0">
+<script type="module">
+// Room for Two. A stranger mistakes an invitation for a threat.
+// Rain at blue hour. Cut felt, slate roofs, persimmon, honey and milk.
+// 0 alone / 3.5 landing / 4 cold / 7 notices / 10 recoil / 12 invitation / 14 home / 17 rain continues
+const T=THREE,{scene}=stage,R=stage.dice("sunday"),pi=Math.PI,{sin,cos}=Math;
+const LAND=3.5,OPEN=10,STEP=12,HOME=13.333;
+const clamp=x=>Math.min(1,Math.max(0,x)),s=(t,a,b)=>{let x=clamp((t-a)/(b-a));return x*x*(3-2*x)},pulse=(t,a,b)=>sin(pi*clamp((t-a)/(b-a)));
+stage.light("golden",{around:3.3,center:[0,1,0],from:[-4,6,-3],strength:2.4,behind:"#91afc8"});
+scene.fog=new T.FogExp2(0x91afc8,.052);
+const fill=new T.DirectionalLight(0xffe6cc,1.42);fill.position.set(3,4,5);scene.add(fill);
+stage.look(t=>({tone:"film",contrast:1.09,saturation:1.08,bloom:.13,vignette:.25,grain:.055,fade:s(t,19.32,20)}));
+function put(p,o,x=0,y=0,z=0){p.add(o);o.position.set(x,y,z);return o}
+const group=(p,...v)=>put(p,new T.Group(),...v);
+const geo=new T.SphereGeometry(1,36,24),cube=new T.BoxGeometry(),mats={};
+const paper=document.createElement("canvas");paper.width=paper.height=256;
+const ctx=paper.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,256,256);
+for(let i=0;i<19000;i++){ctx.fillStyle="rgba(64,39,48,"+R()*.22+")";ctx.fillRect(256*R(),256*R(),.7,1+R()*3)}
+const tex=new T.CanvasTexture(paper);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(3,2);
+function felt(c){return mats[c]??=new T.MeshStandardMaterial({color:c,map:tex,roughness:.93})}
+function mesh(p,g,c,x,y,z){return put(p,new T.Mesh(g,c.isMaterial?c:felt(c)),x,y,z)}
+function oval(p,c,x,y,z,w,h=w,d=w){let o=mesh(p,geo,c,x,y,z);o.scale.set(w,h,d);return o}
+function box(p,c,x,y,z,w,h,d){let o=mesh(p,cube,c,x,y,z);o.scale.set(w,h,d);return o}
+function line(p,c,r,pts){return mesh(p,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),32,r,10),c,0,0,0)}
+const ink="#251b30",claw="#ad5026",shine=new T.MeshBasicMaterial({color:0xfff8de}),glass=new T.MeshStandardMaterial({color:0x160e21,roughness:.18});
+const lit=new T.MeshBasicMaterial({color:new T.Color(2,1.04,.38)}),off=new T.MeshBasicMaterial({color:0x314460});
+for(let j=0;j<3;j++)for(let i=-6;i<=6;i++){
+ let h=group(scene,i*3.3+j*1.1,R()*3-2.7+j*.87,-6-j*5-R()*1.5);
+ let wall=["#344565","#4a5371","#515574"][j];
+ box(h,wall,0,-4,0,3.16,8,2.4);
+ for(let k of [-1,1])box(h,"#243959",k*.82,.49,0,2,.15,2.8).rotation.z=-k*.54;
+ box(h,wall,0,.05,0,2.08,1.25,2.3);
+ box(h,wall,.96,.91,-.5,.4,1.32,.42);box(h,ink,.96,1.57,-.5,.52,.13,.54);
+ for(let a=-1;a<=1;a++)for(let b=0;b<3;b++){
+ let x=a*.91,y=-.63-1.25*b;
+ box(h,R()<.45?lit:off,x,y,1.21,.43,.69,.04);
+ box(h,wall,x,y+.09,1.24,.47,.045,.04);box(h,wall,x,y,1.24,.04,.7,.04);
+ }
+}
+for(let j=0;j<2;j++)line(scene,"#25344b",.025,[[-17,4-j*.25,-4],[0,-1.2-j*.25,-4],[17,2-j*.25,-4]]);
+const wire=group(scene);
+line(wire,"#202139",.043,[[-12,1,0],[-4,.05,0],[0,0,0],[4,.05,0],[12,1,0]]);
+const water=new T.MeshStandardMaterial({color:0xaae4fc,roughness:.12,metalness:.25});
+for(let i=0;i<38;i++){let x=R()*10-5;oval(wire,water,x,.003*x*x-.041,.015,.013+R()*.019,.02+R()*.03,.02)}
+function bird(size,small){
+ let root=group(wire),body=group(root),head=group(body,0,1.39,.045);
+ root.scale.setScalar(size);
+ let coat=small?"#ffc244":"#ce4726",breast=small?"#ffedb9":"#ff9348",cap=small?"#ef8923":"#99322c",cream="#fff0d4";
+ oval(body,coat,0,.836,0,.745,.728,.66);
+ oval(body,breast,0,.793,.239,.658,.644,.484);
+ oval(body,cream,0,.676,.348,.528,.49,.397);
+ for(let j=0;j<2;j++)for(let i=-2;i<=2;i++){
+ let x=i*.14,y=.569+j*.143-.37*x*x;
+ oval(body,small?"#f6bb54":"#efac70",x,y,.348+.397*Math.sqrt(1-(x/.528)**2-((y-.676)/.49)**2),.031,.052,.018).rotation.z=x;
+ }
+ oval(head,coat,0,0,0,.67,.614,.604);
+ for(let j=0;j<3;j++)oval(head,cap,(j-1)*.112,.57,.035,.086,.22-j*.032,.072).rotation.z=.76-j*.22;
+ const eyes=[],wings=[];
+ for(let k of [-1,1]){
+ let foot=group(root,k*.26,0,0);
+ oval(foot,claw,0,.145,0,.047,.142,.046);
+ for(let f=-1;f<=1;f++)line(foot,claw,.024,[[f*.035,.105,0],[f*.065,.067,.046],[f*.075,.009,.071],[f*.079,-.027,.049]]);
+ oval(head,breast,k*.32,-.064,.382,.295,.266,.172).rotation.y=k*.53;
+ oval(head,small?"#fa8340":"#f45c36",k*.396,-.137,.516,.105,.052,.024).rotation.y=k*.57;
+ let eye=group(head,k*.278,.032,.554);eye.rotation.y=k*.43;
+ let pupil=group(eye);
+ oval(pupil,glass,0,0,0,.096,.116,.067);
+ oval(pupil,shine,-.023,.046,.057,.024);
+ let lid=line(eye,ink,.018,[[-.093,.008,.024],[0,-.029,.03],[.093,.008,.024]]);
+ eyes.push({pupil,lid});
+ let side=group(body,k*.565,1.014,.016);side.scale.x=k;
+ let wing=group(side);wings.push(wing);
+ for(let i=-3;i<=3;i++){
+ let l=1.73-.049*i*i,feather=group(wing);
+ feather.rotation.y=i*.128;
+ oval(feather,i%2?cap:coat,l*.49,0,0,l*.53,.097,.171).rotation.z=-.036;
+ oval(feather,coat,l*.31,.062,0,l*.365,.122,.16);
+ oval(feather,breast,l*.555,.145,0,.125,.024,.064).rotation.z=-.19;
+ }
+ oval(wing,coat,.27,.078,0,.488,.218,.348);
+ }
+ const bill=group(head,0,-.074,.607);
+ for(let k of [-1,1]){
+ let b=mesh(bill,new T.ConeGeometry(.137,.237,12),k>0?"#ffa520":"#c75b1c",0,k*.032,.09);
+ b.rotation.x=pi/2;b.scale.z=.53;
+ }
+ stage.shade(root);
+ return {root,body,head,eyes,wings,bill}
+}
+const big=bird(1,false),tiny=bird(.535,true);
+function blink(b,t,times,rest){
+ let shut=Math.max(rest,...times.map(a=>pulse(t,a,a+.18)));
+ for(let {pupil,lid} of b.eyes){pupil.scale.y=1-.97*shut;pupil.visible=shut<.84;lid.visible=!pupil.visible}
+}
+const stretch=t=>s(t,OPEN,11.38);
+const hop=(t,a,b)=>4*clamp((t-a)/(b-a))*(1-clamp((t-a)/(b-a)));
+stage.frame(t=>{
+ let open=stretch(t),h1=hop(t,STEP,12.41),h2=hop(t,12.9,HOME),flinch=hop(t,10.26,10.62),land=pulse(t,LAND,3.83),nest=s(t,14,15.65);
+ let flutter=(1-s(t,3.33,3.72)),cold=s(t,3.72,4.2)*(1-s(t,11.35,12))*(1-s(t,6.1,6.5)+s(t,8.35,8.68));
+ let tremble=cold*(.55+.45*sin(t*5))*sin(55*t);
+ wire.position.y=-.068*land+.016*pulse(t,3.83,4.14)-.026*pulse(t,12.41,12.66)-.032*pulse(t,HOME,13.63);
+ big.root.position.x=-.72;
+ tiny.root.position.set(1.74+5.45*(1-s(t,.65,3.53))+.39*s(t,10.26,10.62)-.84*s(t,12,12.41)-.83*s(t,12.9,HOME)-.08*nest,
+ 1.4*(1-s(t,2.1,LAND))+.12*flutter*sin(12*t)*clamp((LAND-t)*3)+.25*flinch+.21*h1+.16*h2+.01,0);
+ big.body.scale.y=1+.011*sin(3*t)-.045*s(t,8.9,9.7)+.045*open-.038*nest;
+ tiny.body.scale.y=1-.19*land-.09*cold+.025*tremble-.12*pulse(t,10.61,11.16)-.078*nest+.018*sin(5*t);
+ tiny.body.rotation.z=.052*tremble-.31*flinch+.1*(h1+h2)+.087*nest;
+ big.head.rotation.set(.05+.31*s(t,6.95,7.78)-.19*s(t,9.78,10.74)+.18*nest-.16*pulse(t,.32,1.88),.05-.31*pulse(t,0,2.38)+.78*s(t,6.67,7.38)-.19*open-.23*nest,-.19*s(t,7.55,8.07)+.13*s(t,9.28,9.67)-.23*nest);
+ tiny.head.rotation.set(.24*cold-.34*s(t,5.87,6.49)-.1*s(t,10.7,11.52)+.62*nest,-1.03+.87*s(t,3.43,4.32)-.78*s(t,5.8,6.38)+.58*nest,.04*tremble+.13*s(t,10.95,11.51)-.10*s(t,12,12.55)+.18*nest);
+ tiny.bill.scale.y=1+.37*pulse(t,5.39,5.56)+.47*pulse(t,5.59,5.78);
+ blink(tiny,t,[3.5,4.35,4.58,6.49,10.28,12.39,14.4],Math.max(s(t,15.14,15.41),s(t,10.54,10.64)-s(t,10.87,11.07)));
+ blink(big,t,[1.36,3.57,6.53,8.64,11.45,14.72],s(t,15.92,16.3));
+ for(let b of [tiny,big])b.wings.forEach((w,i)=>{
+ let a=b===big&&i===1?open:b===tiny?flutter:0;
+ w.scale.set(.535+.465*a,.87+.13*a,.82+.18*a);
+ w.rotation.x=.24*a;
+ w.rotation.z=-1.32+a*(b===tiny?1.43+.75*sin(23*t):1.81+.12*pulse(t,11,11.77)-.22*nest)+.022*sin(t*3);
+ });
+});
+const drizzle=Array.from({length:1650},()=>[R()*14-7,R()*8,R()*7.65-6,.5+R()]);
+stage.many(drizzle.length,new T.CylinderGeometry(.003,.005,.174,4),new T.MeshBasicMaterial({color:0xc9ebff,transparent:true,opacity:.3,depthWrite:false}),(o,i,t)=>{
+ let [x,y,z,k]=drizzle[i],v=4-((y+t*(5+k))%8);
+ x+=v*.138;
+ o.at.set(x,v,z);o.size.setScalar(Math.abs(z)<1.54&&((x<.02&&x>-1.46&&v<2)||(x>-.12&&x<1.6&&v<1.54&&t>11.2))?0:k*(z>.45?.48:1));
+ o.turn.setFromAxisAngle(new T.Vector3(0,0,1),-.137)
+});
+const drip=oval(wire,water,0,0,0,.033,.063,.033);
+stage.frame(t=>{
+ let a=(t-13.45)%1.74,n=s(t,14,15.65),angle=.49-.22*n+.022*sin(t*3);
+ drip.visible=t>13.45;
+ drip.position.set(-.155+1.75*cos(angle)-.18*Math.max(0,a-.87),big.body.scale.y*(1.014+1.75*sin(angle)-.092)-5*Math.max(0,a-.87)**2,0);
+ drip.scale.set(.036,.064,.036).multiplyScalar(s(a,0,.8));
+});
+stage.shots([
+ {at:0,from:[-1.6,1.42,8.9],look:[.42,.97,0],lens:42,blur:.62,to:{from:[-.56,1.22,7.84]}},
+ {at:4,from:[.86,.75,3.6],look:[1.65,.607,0],lens:48,blur:.68,to:{from:[1.12,.8,3.28]}},
+ {at:6.67,from:[.57,1.36,4.06],look:[-.62,1.37,.19],lens:51,blur:.68,to:{from:[.85,1.26,3.88]}},
+ {at:9.33,from:[.88,1.22,7.21],look:[.42,.98,0],lens:47,blur:.58,to:{from:[.44,1.06,6.78]}},
+ {at:13.9,from:[.44,.78,4.72],look:[-.02,1.036,.14],lens:44,blur:.68,to:{from:[.1,.84,4.44]}},
+ {at:17,from:[-.92,1.15,7.65],look:[-.02,.92,0],lens:48,blur:.52,to:{from:[-1.64,1.84,10.54]}}
+]);
+</script></div>
+<div class="clip" id="shot0" data-track-index="1" data-scene="The wire" data-start="0" data-duration="4.00"></div>
+<div class="clip" id="shot1" data-track-index="1" data-scene="Cold" data-start="4" data-duration="2.67"></div>
+<div class="clip" id="shot2" data-track-index="1" data-scene="A glance" data-start="6.67" data-duration="2.66"></div>
+<div class="clip" id="shot3" data-track-index="1" data-scene="The wing" data-start="9.33" data-duration="4.57"></div>
+<div class="clip" id="shot4" data-track-index="1" data-scene="Underneath" data-start="13.9" data-duration="3.10"></div>
+<div class="clip" id="shot5" data-track-index="1" data-scene="Room for two" data-start="17" data-duration="3.00"></div>
+<audio data-src="Room for Two.music.yaml" data-start="0" data-gain="1.08" data-fade-out=".8"></audio>
+<audio data-sfx="rain" data-start="0" data-duration="20" data-density=".67" data-gain=".34" data-cutoff="6800 2800" data-fade-out=".6"></audio>
+<audio data-sfx="rustle" data-material="cloth" data-start="2.29" data-duration="1.28" data-gain=".36" data-pan=".86 .43"></audio>
+<audio data-sfx="impact" data-material="soft" data-start="3.5" data-gain=".38" data-pan=".48"></audio>
+<audio data-sfx="chirp" data-start="5.38" data-duration=".46" data-gain=".16" data-pitch="4100"></audio>
+<audio data-sfx="rustle" data-material="cloth" data-start="10" data-duration="1.42" data-gain=".52"></audio>
+<audio data-sfx="impact" data-material="soft" data-start="10.62" data-gain=".28" data-pan=".56"></audio>
+<audio data-sfx="impact" data-material="soft" data-start="12.41" data-gain=".26" data-pan=".3"></audio>
+<audio data-sfx="impact" data-material="soft" data-start="13.333" data-gain=".24" data-pan=".1"></audio>
+<audio data-sfx="rustle" data-material="cloth" data-start="14.48" data-gain=".24"></audio>
+</div></body></html>

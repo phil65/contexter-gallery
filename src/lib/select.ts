@@ -5,7 +5,7 @@
  */
 import type { EntryType, Selection } from "./schema.ts";
 
-export const DEFAULT_PER_TYPE = 12;
+export const DEFAULT_PER_TYPE = 32;
 
 export interface Selectable {
   slug: string;

@@ -1,0 +1,249 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The door was never locked</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #1b1714; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, sans-serif; color: #f6efe2; }
+  #world { position: absolute; inset: 0; }
+  #line { position: absolute; left: 130px; bottom: 110px; }
+  #line p { margin: 0; font-size: 72px; font-weight: 600; letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="20" data-width="1920" data-height="1080" data-fps="30">
+  <div id="world" class="clip" data-stage data-start="0" data-duration="20" data-track-index="0"
+       data-use="song: cage.music.yaml">
+<script type="module">
+  // The door was never locked. A small bird in a cage on a table; the door has
+  // swung a crack open for days. A gust pushes it wide. The bird comes to the
+  // edge, waits, and flies out through the window to a branch. The cage stays open.
+  // One world: a warm room in morning light; beyond the window, a green garden.
+  const { scene } = stage;
+  const { PI, sin, cos, exp, min, max, sqrt, abs } = Math;
+  const TAU = 2 * PI;
+  const dice = stage.dice("cage");
+  const clamp01 = (x) => min(1, max(0, x));
+  const sm = (a, b, t) => { const u = clamp01((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+  const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  const bez = (p0, p1, p2, p3, u) => { const v = 1 - u; return [0, 1, 2].map((i) => v * v * v * p0[i] + 3 * v * v * u * p1[i] + 3 * v * u * u * p2[i] + u * u * u * p3[i]); };
+  const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...o });
+  const put = (geo, m, p = [0, 0, 0], rot = null) => {
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.position.set(p[0], p[1], p[2]);
+    if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
+    scene.add(stage.shade(mesh));
+    return mesh;
+  };
+
+  // ---- light: morning, from the window side
+  stage.light("golden", { around: 5, center: [-0.2, 1.0, -0.6], from: [1.6, 3.2, 2.2], behind: { top: "#cfe6ea", horizon: "#f3e6c8", ground: "#8a7a60" } });
+
+  // ---- the room: wood floor, plaster wall with a window, a sill
+  put(new THREE.PlaneGeometry(16, 5), std("#a48a70", { roughness: 0.7 }), [0, 0, 1], [-PI / 2, 0, 0]);
+  const wall = std("#ebe3d2", { roughness: 0.95 });
+  const WZ = -1.4;
+  put(new THREE.BoxGeometry(8, 3.2, 0.12), wall, [-4, 1.6, WZ]);
+  put(new THREE.BoxGeometry(7.1, 3.2, 0.12), wall, [4.45, 1.6, WZ]);
+  put(new THREE.BoxGeometry(0.9, 1.2, 0.12), wall, [0.45, 2.6, WZ]);
+  put(new THREE.BoxGeometry(0.9, 1.0, 0.12), wall, [0.45, 0.5, WZ]);
+  const trim = std("#f7f0e2", { roughness: 0.6 });
+  put(new THREE.BoxGeometry(1.06, 0.06, 0.1), trim, [0.45, 2.03, -1.36]);
+  put(new THREE.BoxGeometry(0.06, 1.04, 0.1), trim, [-0.01, 1.5, -1.36]);
+  put(new THREE.BoxGeometry(0.06, 1.04, 0.1), trim, [0.91, 1.5, -1.36]);
+  put(new THREE.BoxGeometry(1.1, 0.05, 0.35), trim, [0.45, 1.0, -1.22]);
+
+  // ---- outside: grass, a sky, a tree with a branch, leaves
+  put(new THREE.PlaneGeometry(40, 12), std("#7f9f4f"), [0, 0, -7.4], [-PI / 2, 0, 0]);
+  const cv = document.createElement("canvas");
+  cv.width = 8; cv.height = 256;
+  const cx2 = cv.getContext("2d");
+  const grad = cx2.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, "#7fc4dc"); grad.addColorStop(0.6, "#cfe8e0"); grad.addColorStop(1, "#f4e9c4");
+  cx2.fillStyle = grad; cx2.fillRect(0, 0, 8, 256);
+  const sky = new THREE.CanvasTexture(cv);
+  put(new THREE.PlaneGeometry(60, 16), new THREE.MeshBasicMaterial({ map: sky }), [0, 6, -12]);
+
+  const bark = std("#6b4a2e", { roughness: 0.9 });
+  put(new THREE.CylinderGeometry(0.11, 0.17, 2.6, 9), bark, [1.6, 1.3, -4.2]);
+  const T = [1.6, 2.05, -4.2], E = [0.2, 1.45, -2.5];
+  const bd = new THREE.Vector3(E[0] - T[0], E[1] - T[1], E[2] - T[2]);
+  const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.045, bd.length(), 7), bark);
+  branch.position.set((T[0] + E[0]) / 2, (T[1] + E[1]) / 2, (T[2] + E[2]) / 2);
+  branch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), bd.clone().normalize());
+  scene.add(stage.shade(branch));
+  const leafCols = ["#5d8c3a", "#77a64b", "#4a7531", "#8dbb5c"];
+  const leaves = (cx, cy, cz, spread, n) => {
+    for (let i = 0; i < n; i++) {
+      const r = dice.between(0.12, 0.27);
+      put(new THREE.IcosahedronGeometry(r, 1), std(dice.pick(leafCols), { flatShading: true }),
+        [cx + dice.between(-spread, spread), cy + dice.between(-spread * 0.4, spread * 0.6), cz + dice.between(-spread, spread)]);
+    }
+  };
+  leaves(1.5, 2.55, -4.0, 0.75, 26);
+  leaves(0.75, 2.15, -3.0, 0.3, 9);
+  leaves(-1.0, 0.3, -3.2, 0.45, 10);
+
+  // ---- the table and the cage (door on the front, not latched)
+  put(new THREE.BoxGeometry(1.9, 0.8, 1.1), std("#7a5233", { roughness: 0.6 }), [-0.6, 0.4, 0.2]);
+  const CX = -0.6, CY = 0.8, CZ = 0.15, R = 0.2, H = 0.42;
+  const metal = std("#c2a878", { metalness: 0.5, roughness: 0.35 });
+  for (let i = 0; i < 16; i++) {
+    const th = i * TAU / 16, c = cos(th), s = sin(th);
+    if (s > 0 && abs(c) < 0.4) continue; // the doorway
+    put(new THREE.CylinderGeometry(0.0045, 0.0045, H, 6), metal, [CX + R * c, CY + H / 2, CZ + R * s]);
+  }
+  for (const y of [CY, CY + H]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 0.0045, 6, 48), metal);
+    ring.rotation.x = PI / 2;
+    ring.position.set(CX, y, CZ);
+    scene.add(stage.shade(ring));
+  }
+  put(new THREE.SphereGeometry(0.02, 10, 8), metal, [CX, CY + H + 0.02, CZ]);
+  put(new THREE.CylinderGeometry(0.006, 0.006, 0.16, 6), std("#8a6a48"), [CX, CY + 0.17, CZ], [0, 0, PI / 2]);
+  const doorHinge = new THREE.Group();
+  doorHinge.position.set(CX - 0.06, CY + 0.24, CZ + R);
+  // a wire door, like the rest of the cage: bars at the hinge and the free edge, and rails
+  for (const x of [0, 0.03, 0.06, 0.09, 0.12]) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.3, 6), metal);
+    b.position.set(x, 0, 0);
+    doorHinge.add(stage.shade(b));
+  }
+  for (const y of [-0.15, 0.15]) {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.12, 6), metal);
+    r.rotation.z = PI / 2;
+    r.position.set(0.06, y, 0);
+    doorHinge.add(stage.shade(r));
+  }
+  scene.add(doorHinge);
+
+  // ---- the bird: nose along +z, its wings on pivots
+  const bird = new THREE.Group();
+  const plumage = std("#5b8ea3", { roughness: 0.7 });
+  const wingMat = std("#3d6477");
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), plumage);
+  body.scale.set(0.034, 0.036, 0.072);
+  bird.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.027, 14, 10), plumage);
+  head.position.set(0, 0.02, 0.058);
+  bird.add(head);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.024, 6), std("#e0a33b"));
+  beak.rotation.x = PI / 2;
+  beak.position.set(0, 0.018, 0.086);
+  bird.add(beak);
+  for (const sx of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 8, 6), std("#111"));
+    eye.position.set(sx * 0.014, 0.027, 0.07);
+    bird.add(eye);
+  }
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.004, 0.06), wingMat);
+  tail.position.set(0, 0.004, -0.085);
+  bird.add(tail);
+  const wingPivot = (side) => {
+    const p = new THREE.Group();
+    p.position.set(side * 0.024, 0.008, 0);
+    const w = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), wingMat);
+    w.scale.set(0.044, 0.004, 0.024);
+    w.position.set(side * 0.042, 0, -0.006);
+    p.add(w);
+    bird.add(p);
+    return p;
+  };
+  const wingR = wingPivot(1), wingL = wingPivot(-1);
+  bird.scale.setScalar(1.4);
+  scene.add(stage.shade(bird));
+
+  // ---- dust in the light
+  const N = 70, dust = [];
+  for (let i = 0; i < N; i++) dust.push([dice.between(-1.4, 1.1), dice.between(0.4, 2.6), dice.between(-1.2, 0.2)]);
+  const dustGeo = new THREE.BufferGeometry();
+  const dustPos = new Float32Array(N * 3);
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+  scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: "#fff3d4", size: 0.005, transparent: true, opacity: 0.5, depthWrite: false })));
+
+  // ---- where the bird is at each second (a function of t only)
+  const REST = [-0.6, 1.0, 0.12], DOOR = [-0.6, 1.0, 0.29], RIM = [-0.6, 1.03, 0.37];
+  const W = [0.45, 1.52, -1.6], K = [0.9, 1.81, -3.35];
+  function birdAt(t) {
+    const hop = sm(2.0, 2.3, t) - sm(2.4, 2.7, t) + sm(5.1, 5.4, t) - sm(5.5, 5.8, t);
+    let p = [REST[0] + 0.08 * hop, REST[1] + 0.02 * hop, REST[2]];
+    p = lerp3(p, DOOR, sm(8.4, 9.7, t));   // to the door, as it swings
+    p = lerp3(p, RIM, sm(10.9, 11.5, t));  // onto the rim, and waits
+    if (t >= 12.8 && t < 15.0) return bez(RIM, [-0.35, 1.25, 0.25], [0.1, 1.6, -0.6], W, sm(12.8, 15.0, t));
+    if (t >= 15.0 && t < 16.8) return bez(W, [0.7, 1.62, -2.0], [0.9, 1.85, -2.9], K, sm(15.0, 16.8, t));
+    if (t >= 16.8) return K.slice();
+    return p;
+  }
+  const FB = [0, 0, 1], FIN = [0.25, 0.06, 1];
+  function headingAt(t) {
+    const a = birdAt(t - 0.03), b = birdAt(t + 0.03);
+    const v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const L = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    const flight = L > 1e-4 ? v.map((x) => x / L) : FB;
+    const rest = lerp3(FB, FIN, sm(16.4, 17.2, t));
+    const fly = sm(12.5, 13.0, t) * (1 - sm(16.4, 17.2, t));
+    const d = lerp3(rest, flight, fly);
+    const n = sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+    return d.map((x) => x / n);
+  }
+  function wingAngle(t) {
+    const amp = 0.8 * sm(12.4, 12.9, t) * (1 - sm(15.8, 16.8, t));
+    return -0.35 + amp * sin(TAU * 5 * t);
+  }
+  function doorOpen(t) {
+    const gust = sm(8.6, 10.3, t);
+    const sway = 0.14 * sin(t * 2.7) * exp(-0.3 * max(0, t - 10.3));
+    return 0.22 + 1.1 * gust + sway;
+  }
+
+  stage.frame((t) => {
+    const p = birdAt(t);
+    bird.position.set(p[0], p[1] + (t > 16.8 ? 0.004 * sin(TAU * 1.1 * t) : 0), p[2]);
+    const d = headingAt(t);
+    bird.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(d[0], d[1], d[2]));
+    const w = wingAngle(t);
+    wingR.rotation.z = w;
+    wingL.rotation.z = -w;
+    doorHinge.rotation.y = -doorOpen(t);
+    for (let i = 0; i < N; i++) {
+      const [x, y, z] = dust[i];
+      dustPos[3 * i] = x + 0.05 * sin(t * 0.35 + i);
+      dustPos[3 * i + 1] = y + 0.03 * sin(t * 0.25 + i * 1.3);
+      dustPos[3 * i + 2] = z;
+    }
+    dustGeo.attributes.position.needsUpdate = true;
+  });
+
+  stage.shots([
+    { at: 0, from: [-0.35, 1.45, 3.6], look: [-0.4, 1.05, -0.4], lens: 35, to: { from: [-0.2, 1.5, 3.3] } },
+    { at: 4.4, from: [-0.8, 1.2, 1.0], look: (t) => birdAt(t), lens: 60, blur: 0.4 },
+    { at: 8.9, from: [0.5, 1.35, 2.7], look: [-0.5, 1.05, 0.0], lens: 35, shake: 0.25 },
+    { at: 12.1, from: [-0.1, 1.3, 1.0], look: (t) => birdAt(t), lens: 55 },
+    { at: 14.6, from: [-0.1, 1.4, 0.5], look: (t) => birdAt(t), lens: 50 },
+    { at: 16.4, from: [-1.4, 1.5, -2.3], look: K, lens: 50 },
+    { at: 18.4, from: [1.1, 1.35, -2.6], look: [-0.5, 1.0, 0.1], lens: 45 },
+  ]);
+  stage.look({ vignette: 0.22, grain: 0.03, saturation: 0.8, contrast: 1.04 });
+</script>
+  </div>
+  <div id="line" class="clip" data-start="18.8" data-duration="1.2" data-track-index="1">
+    <p>The door was never locked.</p>
+  </div>
+  <audio data-src="cage.music.yaml" data-start="0" data-gain="0.7"></audio>
+  <audio data-sfx="chirp" data-start="2.1" data-gain="0.35"></audio>
+  <audio data-sfx="creak" data-start="8.7" data-gain="0.4"></audio>
+  <audio data-sfx="wind" data-start="9.6" data-duration="5" data-gain="0.5"></audio>
+  <audio data-sfx="rustle" data-start="12.5" data-gain="0.35"></audio>
+  <audio data-sfx="chirp" data-start="16.9" data-gain="0.35"></audio>
+  <audio data-sfx="chirp" data-start="18.3" data-gain="0.3"></audio>
+  <script>
+    const tl = anime.createTimeline({ autoplay: false });
+    tl.add("#line p", { opacity: [0, 1], y: [24, 0], duration: 700, ease: "outExpo" }, 18800);
+    window.__hfAnime = window.__hfAnime || [];
+    window.__hfAnime.push(tl);
+  </script>
+</div>
+</body>
+</html>

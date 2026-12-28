@@ -1,0 +1,151 @@
+title: One More Turn
+bpm: 90
+key: Am
+beatsPerBar: 3
+bars: 11
+reverb: 0.38
+delay: 0.18
+delayTime: "1/4"
+delayFeedback: 0.32
+
+tracks:
+  duskPad:
+    instrument: pad
+    chords: "Am - - | Fmaj7 - - | Dm7 - - | E7sus4 - - | Am - - | Fmaj7 - - | E7 - - | C - - | F - - | Dm7 - G7 | C - -"
+    gain: {from: 0.18, to: 0.28}
+    highpass: 180
+    cutoff: {from: 1400, to: 2800}
+    pan: -0.15
+
+  musicbox:
+    instrument: pluck
+    steps: 2
+    fromBar: 1
+    toBar: 4
+    pattern: "E4 . A4 . C5 . | A4 . F4 . E4 . | D4 . F4 . A4 . | E4 . B4 . E5 ."
+    gain: 0.34
+    pan: 0.22
+    delay: 0.35
+
+  lonelyCello:
+    instrument: cello
+    steps: 1
+    fromBar: 2
+    toBar: 4
+    glide: 0.12
+    pattern: "C3 - - | F3~ E3 D3 | B2 - -"
+    gain: 0.42
+    reverb: 0.55
+
+  sneakPizz:
+    instrument: viola
+    bowing: pizzicato
+    steps: 2
+    fromBar: 5
+    toBar: 6
+    pattern: "A3 . C4 . E4 . | F4 . A4 . E4 ."
+    gain: 0.65
+    pan: -0.2
+
+  trySpark:
+    instrument: keys
+    steps: 2
+    fromBar: 6
+    toBar: 6
+    pattern: "A4+C5+E5+G5! . E4 . . ."
+    gain: 0.48
+    delay: 0.3
+
+  tenseStrings:
+    instrument: strings
+    bowing: tremolo
+    steps: 1
+    fromBar: 7
+    toBar: 7
+    pattern: "E3+G#3+B3 - -"
+    gain: {from: 0.08, to: 0.34}
+    highpass: 200
+
+  riser:
+    instrument: noise
+    steps: 1
+    fromBar: 7
+    toBar: 7
+    pattern: "x - -"
+    highpass: {from: 350, to: 6500, curve: exponential}
+    gain: {from: 0.02, to: 0.18, curve: exponential}
+
+  snarePick:
+    instrument: rim
+    steps: 4
+    fromBar: 7
+    toBar: 7
+    pattern: ". . . . . . . . x? x x! x!"
+    gain: 0.45
+
+  waltzCrash:
+    instrument: crash
+    steps: 1
+    fromBar: 8
+    toBar: 8
+    pattern: "x . ."
+    gain: 0.28
+
+  waltzBass:
+    instrument: upright
+    steps: 1
+    fromBar: 8
+    toBar: 11
+    pattern: "C2 . . | F1 . . | D2 . G1 | C2 . ."
+    gain: 0.62
+
+  waltzChords:
+    instrument: keys
+    steps: 1
+    fromBar: 8
+    toBar: 11
+    pattern: ". C4+E4+G4 C4+E4+G4? | . F4+A4+C5 F4+A4+C5? | . F4+A4+D5 G4+B4+D5? | . C4+E4+G4 -"
+    gain: 0.46
+    pan: -0.2
+    highpass: 180
+
+  waltzRide:
+    instrument: ride
+    steps: 2
+    fromBar: 8
+    toBar: 11
+    pattern: "x . x? . o? . | x . x? . o? . | x . x? . o? . | x . . . . ."
+    gain: 0.32
+    pan: 0.18
+
+  waltzStrings:
+    instrument: strings
+    bowing: arco
+    chords: "C - - | F - - | Dm7 - G7 | C - -"
+    fromBar: 8
+    toBar: 11
+    gain: {from: 0.18, to: 0.34}
+    highpass: 180
+    reverb: 0.45
+
+  carouselFlute:
+    instrument: flute
+    steps: 2
+    fromBar: 8
+    toBar: 11
+    glide: 0.05
+    pattern: "G5 - E5 - C5 D5 | E5 - A5 - G5 F5 | E5 - D5 - B4 D5 | C5 - - - - -"
+    gain: 0.44
+    pan: 0.15
+    reverb: 0.42
+
+  carouselViolin:
+    instrument: violin
+    steps: 2
+    fromBar: 8
+    toBar: 11
+    glide: 0.06
+    pattern: "E5 - C5 - G4 B4 | C5 - F5 - E5 D5 | C5 - A4 - G4 B4 | C5 - - - - -"
+    gain: 0.36
+    pan: -0.15
+    reverb: 0.42

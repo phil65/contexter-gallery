@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Light load</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #070b16; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, sans-serif; color: #f3e7cf; }
+  #world { position: absolute; inset: 0; }
+  #title { position: absolute; left: 130px; bottom: 110px; opacity: 0; }
+  #title h1 { margin: 0; font-size: 170px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+  #title p { margin: 22px 0 0 8px; font-size: 40px; font-weight: 400; color: #f0b27a; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="20" data-width="1920" data-height="1080" data-fps="30" data-bpm="96">
+  <div id="world" class="clip" data-stage data-start="0" data-duration="20" data-track-index="0"
+       data-use="donkey: creatures/donkey">
+<script type="module">
+  // A donkey pulls a cart up a hill in the dark. At the top it stops, the cart
+  // stays where it is, and it walks on over the ridge into the sunrise.
+  // One world: slate hill, dark blue night turning to warm dawn; wood, burlap, stone.
+  const { scene, ease, span, lerp } = stage;
+  const { PI, sin, exp } = Math;
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+  const dice = stage.dice("hill");
+
+  // Timing, in seconds
+  const START = 1.6, TOP = 10.0, DOWN = 11.6, END = 19.4;
+  const x0 = -2.7, x1 = 3.3;
+
+  // The hill: a ridge the donkey climbs and walks down
+  const gh = (x) => 0.6 * exp(-(x * x) / 4.5);
+  const px = (t) => t <= START ? x0 : t <= TOP ? lerp(x0, 0, (t - START) / (TOP - START)) : t <= DOWN ? 0 : t <= END ? lerp(0, x1, (t - DOWN) / (END - DOWN)) : x1;
+  const cartX = (t) => px(Math.min(t, TOP)) - 1.0;
+
+  const slope = new THREE.PlaneGeometry(14, 6, 140, 12).rotateX(-PI / 2);
+  for (let i = 0, p = slope.attributes.position; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i);
+    p.setY(i, gh(x) + 0.015 * sin(x * 7.3 + z * 3.1) + 0.02 * sin(z * 5.7));
+  }
+  const hill = stage.shade(new THREE.Mesh(slope, new THREE.MeshStandardMaterial({ color: "#46513f", flatShading: true, roughness: 0.96 })));
+  scene.add(hill);
+
+  // The far ridge the sun comes over
+  const H = (x) => 0.7 + 0.9 * exp(-((x - 3.6) ** 2) / 4) + 0.2 * sin(x * 1.7);
+  const far = new THREE.PlaneGeometry(40, 4, 160, 1);
+  for (let i = 0, p = far.attributes.position; i < p.count; i++) {
+    const x = p.getX(i), yl = p.getY(i);
+    p.setY(i, -2 + ((yl + 2) / 4) * (H(x) + 2));
+  }
+  const ridge = new THREE.Mesh(far, new THREE.MeshStandardMaterial({ color: "#1d2538", roughness: 1, flatShading: true }));
+  ridge.position.z = -4.5;
+  scene.add(stage.shade(ridge));
+
+  // Stones on the slope, to say how big things are
+  const stone = (w, h, d) => stage.shade(new THREE.Mesh(stage.block(w, h, d, 0.03, 2), new THREE.MeshStandardMaterial({ color: "#6f7566", roughness: 0.9, flatShading: true })));
+  for (let i = 0; i < 26; i++) {
+    const s = 0.05 + 0.12 * dice() ** 2, x = dice.between(-3.6, 3.6);
+    const rock = stone(s * 1.3, s, s * 1.1);
+    rock.position.set(x, gh(x) + s * 0.4, dice.pick([dice.between(-1.6, -0.5), dice.between(0.7, 1.6)]));
+    rock.rotation.y = dice() * PI;
+    scene.add(rock);
+  }
+
+  // Night: a cold key light, and a low dawn light from the right, warm
+  const sun = stage.light("dark", {
+    from: [-3, 3.2, 1.8], color: "#8fa6e0", strength: 1.6, around: 7, haze: 0, fill: 0.4,
+    behind: { top: "#070b16", horizon: "#17233a", ground: "#0a0e18" },
+  });
+  const cold = new THREE.Color("#8fa6e0"), warm = new THREE.Color("#ffd6a8"), tint = new THREE.Color();
+  const dawn = new THREE.DirectionalLight("#ffb874", 0);
+  dawn.position.set(6, 1.1, -1.4);
+  dawn.target.position.set(0, 0.45, 0);
+  scene.add(dawn, dawn.target);
+
+  // The sky at dawn: warm near the ridge, fading up into the night
+  const skyCanvas = document.createElement("canvas"); skyCanvas.width = 4; skyCanvas.height = 256;
+  const sk = skyCanvas.getContext("2d");
+  const skyGrad = sk.createLinearGradient(0, 0, 0, 256);
+  skyGrad.addColorStop(0, "rgba(255,120,80,0)"); skyGrad.addColorStop(0.4, "rgba(255,120,80,0.25)");
+  skyGrad.addColorStop(0.7, "rgba(255,160,100,0.85)"); skyGrad.addColorStop(1, "rgba(255,200,140,1)");
+  sk.fillStyle = skyGrad; sk.fillRect(0, 0, 4, 256);
+  const dawnSky = new THREE.Mesh(new THREE.PlaneGeometry(60, 14), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas), transparent: true, depthWrite: false, opacity: 0 }));
+  dawnSky.position.set(0, 6, -7);
+  scene.add(dawnSky);
+
+  // The sun's glow, behind the ridge
+  const disc = document.createElement("canvas"); disc.width = disc.height = 256;
+  const d = disc.getContext("2d");
+  const halo = d.createRadialGradient(128, 128, 0, 128, 128, 128);
+  halo.addColorStop(0, "rgba(255,226,180,1)"); halo.addColorStop(0.18, "rgba(255,170,96,0.55)"); halo.addColorStop(1, "rgba(255,120,60,0)");
+  d.fillStyle = halo; d.fillRect(0, 0, 256, 256);
+  const glowMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(disc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
+  const glow = new THREE.Sprite(glowMat);
+  glow.position.set(4.4, 1.2, -6);
+  glow.scale.setScalar(4.5);
+  scene.add(glow);
+
+  // The donkey: it stands, then climbs, then walks down the other side
+  const donkey = stage.creature("donkey", { size: 0.9, at: [x0, 0, 0], facing: 90, colors: {} });
+  donkey.ground = (x) => gh(x);
+  donkey.look([0, 0.6, 0], { at: 0, until: START });
+  donkey.go({ at: START, to: [0, 0, 0], speed: (TOP - START) > 0 ? 2.7 / (TOP - START) : 0.3 });
+  donkey.look([cartX(TOP), 0.4, 0], { at: TOP, until: DOWN + 0.6 });
+  donkey.go({ at: DOWN, to: [x1, 0, 0], speed: (x1) / (END - DOWN) });
+  donkey.feel("ears", 0.9, { at: DOWN + 1.2, until: DOWN + 4 });
+  donkey.look([3.5, 0.55, 0], { at: DOWN + 1.2 });
+
+  // The cart: wood, four sacks, two wheels; it is left on the slope at the top
+  const cart = stage.group ? stage.group() : new THREE.Group();
+  const wood = new THREE.MeshStandardMaterial({ color: "#6b4a2e", roughness: 0.85, flatShading: true });
+  const burlap = new THREE.MeshStandardMaterial({ color: "#a88d5c", roughness: 1, flatShading: true });
+  const bed = stage.shade(new THREE.Mesh(stage.block(0.95, 0.06, 0.5, 0.01, 1), wood));
+  bed.position.set(0, 0.33, 0);
+  cart.add(bed);
+  [[-0.22, 0.46, -0.1], [0.0, 0.46, 0.12], [0.22, 0.46, -0.06], [-0.1, 0.66, 0.02]].forEach(([x, y, z], i) => {
+    const sack = stage.shade(new THREE.Mesh(stage.block(0.24 + 0.02 * (i % 2), 0.2, 0.22, 0.07, 2), burlap));
+    sack.position.set(x, y, z);
+    sack.rotation.y = 0.3 * i;
+    cart.add(sack);
+  });
+  const wheels = [];
+  const tyre = new THREE.CylinderGeometry(0.28, 0.28, 0.05, 28).rotateX(PI / 2);
+  for (const z of [-0.3, 0.3]) {
+    const w = stage.shade(new THREE.Mesh(tyre, wood));
+    w.position.set(0, 0.28, z);
+    cart.add(w);
+    wheels.push(w);
+  }
+  scene.add(cart);
+
+  // The harness: a rope from the donkey's chest to the cart, cut at the top
+  const rope = stage.shade(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 6), new THREE.MeshStandardMaterial({ color: "#3b2a1a", roughness: 1 })));
+  scene.add(rope);
+  const A = V(), B = V(), up = V(0, 1, 0);
+
+  stage.frame((t) => {
+    const x = px(t), cx = cartX(t);
+    const dusk = span(t, 11.5, 16.5);
+    cart.position.set(cx, gh(cx), 0);
+    cart.rotation.z = 0;
+    const roll = (cx - cartX(START)) / 0.28;
+    wheels.forEach((w) => { w.rotation.z = -roll; });
+
+    // The rope: chest to cart front, until the donkey steps out of it
+    const attached = t < TOP + 0.05;
+    rope.visible = attached;
+    {
+      A.set(x + 0.38, 0.5, 0);
+      B.set(cx + 0.5, gh(cx) + 0.4, 0);
+      rope.position.copy(A).add(B).multiplyScalar(0.5);
+      rope.quaternion.setFromUnitVectors(up, B.clone().sub(A).normalize());
+      rope.scale.set(1, A.distanceTo(B), 1);
+    }
+
+    // Night to dawn
+    sun.key.intensity = lerp(1.6, 1.0, dusk);
+    sun.key.color.copy(tint.lerpColors(cold, warm, dusk));
+    dawn.intensity = 4.4 * dusk;
+    glowMat.opacity = 0.9 * dusk;
+    dawnSky.material.opacity = 0.9 * dusk;
+    glow.scale.setScalar(4.5 + 1.5 * dusk);
+    scene.environmentIntensity = lerp(0.5, 1.1, dusk);
+  });
+
+  stage.shots([
+    // The whole climb: a donkey, a cart, a hill
+    { at: 0, from: [-1.4, 0.75, 6.4], look: [-1.2, 0.45, 0], lens: 28 },
+    // Following, close, up the slope
+    { at: 4.2, from: (t) => [px(t) + 0.5, 0.75, 6.4], look: (t) => [px(t) + 0.5, 0.45, 0], lens: 40, blur: 0.2 },
+    // At the top: close, the harness
+    { at: 9.2, from: [0.9, 0.8, 5.6], look: [0.1, 0.6, 0], lens: 45, blur: 0.2 },
+    // It looks back at what it left
+    { at: 10.6, from: [0.9, 0.7, 5.4], look: [-0.5, 0.5, 0], to: { from: [0.7, 0.68, 5.0] }, lens: 30 },
+    // Down the far side, into the light
+    { at: 12.6, from: (t) => [px(t) - 0.6, 0.8, 6.4], look: (t) => [px(t) + 0.6, 0.45, 0], lens: 40, blur: 0.2 },
+    // The wide end, the donkey small in the light
+    { at: 16.4, from: [1.2, 0.8, 7.2], look: [2.4, 0.5, 0], lens: 32 },
+  ]);
+
+  stage.look((t) => ({
+    exposure: lerp(0.1, 0.5, span(t, 11, 17)),
+    contrast: 1.05,
+    tint: lerp(0.15, 0.4, span(t, 11, 17)),
+    warm: "#ffb36e", cool: "#7f96d6",
+    bloom: lerp(0.05, 0.22, span(t, 11, 17)),
+    vignette: 0.35, grain: 0.08,
+  }));
+</script>
+  </div>
+
+  <div id="title" class="clip" data-start="16.3" data-duration="3.7" data-track-index="1">
+    <h1>Light load</h1>
+    <p>A donkey, one hill, one morning.</p>
+  </div>
+
+  <audio data-src="light-load.music.yaml" data-start="0" data-gain="0.9"></audio>
+  <audio data-sfx="wind" data-start="0" data-duration="20" data-gain="0.22"></audio>
+  <audio data-sfx="creak" data-start="1.6" data-duration="8.4" data-gain="0.25"></audio>
+  <audio data-sfx="steps" data-material="stone" data-start="1.8" data-repeat="13" data-every="0.66" data-gain="0.3" data-pitch="200" data-vary="0.4"></audio>
+  <audio data-sfx="impact" data-material="wood" data-start="10.0" data-gain="0.55" data-pitch="150"></audio>
+  <audio data-sfx="breath" data-start="10.1" data-duration="1.2" data-rate="200" data-pitch="1200" data-gain="0.35"></audio>
+  <audio data-sfx="steps" data-material="stone" data-start="11.9" data-repeat="10" data-every="0.7" data-gain="0.26" data-pitch="200" data-vary="0.4"></audio>
+  <audio data-sfx="chirp" data-start="14.2" data-gain="0.2"></audio>
+  <audio data-sfx="chirp" data-start="15.1" data-gain="0.18" data-pitch="A5"></audio>
+  <audio data-sfx="chime" data-start="16.3" data-gain="0.3" data-pitch="A4"></audio>
+</div>
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add("#title", { opacity: [0, 1], duration: 900, ease: "outExpo" }, 16300);
+  tl.add("#title h1", { y: [40, 0], duration: 900, ease: "outExpo" }, 16300);
+  tl.add("#title p", { opacity: [0, 1], y: [20, 0], duration: 800, ease: "outExpo" }, 17000);
+  (window.__hfAnime = window.__hfAnime || []).push(tl);
+</script>
+</body>
+</html>

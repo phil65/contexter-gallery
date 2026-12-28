@@ -1,0 +1,52 @@
+title: First Light
+bpm: 60
+key: Dm
+beatsPerBar: 4
+bars: 6
+reverb: 0.45
+tracks:
+  # 0-8 s: alone. 8-12: the wolf. 12-16: the stag. 16-24: dawn, D minor turns to D major.
+  pad:
+    instrument: pad
+    chords: "Dm - - - | Bb/D - - - | Dm - - - | Bb - - - | F/A - - - | D - - -"
+    gain: [0.18, 0.2, 0.16, 0.26, 0.3, 0.3]
+    highpass: 180
+    cutoff: {from: 900, to: 3600, curve: exponential}
+  oboe:
+    instrument: oboe
+    pattern: ". . A4 - - - F4 E4 | D4 - - - - - . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . ."
+    gain: 0.36
+    reverb: 0.5
+  pulse:
+    instrument: contrabass
+    bowing: pizzicato
+    pattern: ". . . . . . . . | . . . . . . D2 . | D2 . . D2 D2 . . D2 | D2 . D2 D2 D2! . . . | . . . . . . . . | . . . . . . . ."
+    gain: 0.6
+  tremolo:
+    instrument: strings
+    bowing: tremolo
+    pattern: "D3+A3+Eb4 - - - - - - ."
+    fromBar: 3
+    toBar: 3
+    gain: {from: 0.1, to: 0.42, curve: exponential}
+    highpass: 150
+  horn:
+    instrument: horn
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | D3~ F3 - A3 - - D4 - | C4 - - - A3 - - - | A3 - - - - - - ." 
+    gain: 0.5
+    reverb: 0.55
+  low:
+    instrument: strings
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | Bb1+F2 - - - - - - - | F1+C2 - - - - - - - | D2+A2 - - - - - - -"
+    gain: 0.3
+  flute:
+    instrument: flute
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | F5 - E5 D5 C5 - D5 E5 | F#5 - - - - - . ."
+    gain: 0.38
+    reverb: 0.5
+  bells:
+    instrument: keys
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | D5 . A5 . F#5 . D6 ."
+    gain: 0.3
+    delay: 0.35
+    highpass: 300

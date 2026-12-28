@@ -1,0 +1,57 @@
+title: Light load
+bpm: 96
+key: Am
+beatsPerBar: 4
+bars: 8
+reverb: 0.3
+tracks:
+  drone:
+    instrument: pad
+    chords: "Am - - - | Am - - - | F - - - | E - - - | F - - - | C - - - | G - - - | C - - -"
+    gain: {from: 0.18, to: 0.32}
+    highpass: 150
+    reverb: 0.5
+  heart:
+    instrument: sub
+    steps: 1
+    pattern: "A1 - . - | A1 - . - | F1 - . - | E1 - . - | F1 - . - | C2 - . - | G1 - . - | C2 - . -"
+    gain: {from: 0.3, to: 0.5}
+  climb:
+    instrument: cello
+    bowing: arco
+    steps: 1
+    pattern: "A3 - C4 - | A3 - G3 - | F3 - A3 - | E3 - G#3 - | . . . . | . . . . | . . . . | . . . ."
+    gain: 0.42
+    reverb: 0.4
+  answer:
+    instrument: keys
+    steps: 2
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | C5 E5 G5 E5 C5 G4 E4 G4 | G4 B4 D5 B4 G4 D4 B3 D4 | F4 A4 C5 A4 F4 C4 F4 A4 | C5 - - - - - - -"
+    gain: 0.4
+    delay: 0.25
+  bass:
+    instrument: ebass
+    steps: 1
+    pattern: ". . . . | . . . . | . . . . | . . . . | F2 - A2 - | C2 - E2 - | G2 - B2 - | C3 - E3 -"
+    gain: 0.5
+  kick:
+    instrument: kick
+    euclidean: [16, 4]
+    fromBar: 5
+    gain: 0.5
+  hat:
+    instrument: hat
+    steps: 2
+    pattern: "x x x x x x x x | x x x x x x x x | x x x x x x x x | x x x x x x x x"
+    fromBar: 5
+    gain: 0.22
+  crash:
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | X . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . ."
+    gain: 0.3
+  riser:
+    instrument: noise
+    pattern: "x - - - - - - - | - - - - - - - -"
+    fromBar: 3
+    toBar: 4
+    highpass: {from: 200, to: 8000, curve: exponential}
+    gain: {from: 0.02, to: 0.2, curve: exponential}

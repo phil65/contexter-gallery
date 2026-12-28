@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "Before Dawn",
+  "source": "before-dawn.anim.html",
+  "files": {
+    "before-dawn.anim.html": "before-dawn.anim.html",
+    "before-dawn.music.yaml": "before-dawn.music.yaml"
+  },
+  "facts": {
+    "seconds": 24,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 24,
+        "uses": [
+          "creatures/deer",
+          "creatures/wolf",
+          "creatures/stag",
+          "before-dawn.music.yaml"
+        ]
+      }
+    ],
+    "scenes": [],
+    "clips": 2,
+    "songs": [
+      {
+        "file": "before-dawn.music.yaml",
+        "title": "Before Dawn",
+        "bpm": 80
+      }
+    ],
+    "musicHeard": 1,
+    "sounds": 9,
+    "lines": 703
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "before-dawn.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "24 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": false,
+      "detail": "another picture when jumped to: 20.25 s (1 % of it), 9.75 s (2 % of it)"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "before-dawn.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 100 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 9 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 47,
+    "minutes": 15.79,
+    "costUsd": null
+  },
+  "report": "I made **`Before Dawn`** — a 24-second, 1920 × 1080 3D short film in `/files/before-dawn.anim.html` with its own 4-section orchestral score in `/files/before-dawn.music.yaml` (80 BPM, 8 bars = 24.0 s, `-16.5 LUFS`, plus layered winter wind, snow footsteps, breath, and dawn birdsong).\n\n### What happens in it\nIn a freezing blue-hour pine hollow beside a fallen frosted birch log, a tiny lost fawn stands hunched alone in the drifting snow. A large dark timber wolf stalks out of the snowy pines straight toward it; the fawn pins its ears back, crouches, and startles away as the predator closes in. Instead of striking, the wolf halts just short of the fawn, gently lowers its head to sniff, then turns toward a warm glow on the eastern slope and pauses to look back over its shoulder. The fawn's fear melts—it trots up beside the wolf, and together they climb out of the indigo shadow into breaking rose-gold dawn where a tall stag waits in the sunlit mist; the fawn runs ahead to nuzzle the stag while the wolf stops at the threshold of the light and sits calmly in the snow watching them reunite.\n\n### What I changed after inspecting it\n- **Fixed broken snowflake rotations (`NaN` in `stage.many`)**: The first render caught a `NaN` on the 420 instanced snowflakes because `one.turn` is a `THREE.Quaternion` and needed `setFromEuler` rather than a 3-argument `.set(...)`.\n- **Re-timed and chained the second half so the ending could breathe**: On the first pass, turn-and-walk acceleration pushed the climb late (`fawnHome` didn't land until `23.77 s`, after fade-out). Tightening the ridge slope, merging the fawn's climb into one continuous `go` with waypoints, and strictly chaining all beats to returned arrival times moved the reunion to `17.6–18.4 s`, giving the final sunrise tableau over five seconds to settle—and all snow-step/breath/birdsong foley cues were re-synced to match.\n- **Customized all three creature coats**: Replaced default materials with warm golden-chestnut on the fawn, dark charcoal with a silver ruff on the wolf, and deep russet with pale gleaming antlers on the stag so their silhouettes read clearly from cold twilight into warm sunrise.\n- **Re-staged Shots 1, 2, 3, 4, 5, and 7 for clean separation and framing**:\n  - Kept the wolf off-screen in Shot 1 so its emergence in Shot 2 lands as a reveal, and pulled Shot 2 slightly back so the foreground fawn wasn't clipped at the left edge.\n  - Moved Shot 3's close-up camera to the fawn's front-left so the approaching wolf didn't step straight across the lens.\n  - Widened the face-to-face stop gap in Shot 4 and the finale body spacing between fawn and stag in Shot 7 so their noses meet cleanly in open air without overlapping.\n  - Swung Shot 7 broadside to the ridge trail so the seated wolf sits in the left third, the fawn and stag reunite in the right third with generous sky headroom above the antlers, and `before dawn` fades into clear upper-left sky.\n- **Cleared pine trees blocking Shots 6 and 7**: Raycast checks against the sculpted pines caught trees intruding into the sightline to the stag in Shot 6 and right in front of the drifting Shot 7 camera; relocating those right-side pines opened a completely unobstructed meadow corridor across every shot."
+}

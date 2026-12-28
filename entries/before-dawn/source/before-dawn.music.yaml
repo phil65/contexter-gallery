@@ -1,0 +1,202 @@
+title: Before Dawn
+bpm: 80
+key: Dm
+beatsPerBar: 4
+reverb: 0.36
+delay: 0.12
+delayTime: "1/4"
+delayFeedback: 0.28
+
+tracks:
+  strings:
+    instrument: strings
+    bowing: arco
+    chords: "Dm - - - | Gm - - -"
+    voices: 4
+    voiceLeading: true
+    highpass: 180
+    cutoff: 4200
+    reverb: 0.45
+    pan: -0.18
+    gain: 0.24
+
+  cello:
+    instrument: cello
+    bowing: arco
+    steps: 2
+    pattern: "D3 - - - F3 - E3 - | D3 - - - . . . ."
+    highpass: 100
+    reverb: 0.34
+    pan: 0.16
+    gain: 0.38
+
+  contrabass:
+    instrument: contrabass
+    bowing: pizzicato
+    steps: 1
+    pattern: "D2 . . . | G1 . . ."
+    cutoff: 1600
+    reverb: 0.22
+    pan: 0
+    gain: 0.44
+
+  keys:
+    instrument: keys
+    steps: 2
+    pattern: "A4 . D5 . F5 - E5 . | D5 . Bb4 . A4 - . ."
+    highpass: 240
+    cutoff: 3600
+    delay: 0.26
+    reverb: 0.4
+    pan: 0.22
+    gain: 0.32
+
+sections:
+  # Bars 1-2 (0.0 - 6.0 s): Alone in the cold pine hollow
+  hollow:
+    bars: 2
+    key: Dm
+    include:
+      - strings: {gain: [0.16, 0.22], cutoff: 2800}
+      - contrabass: {gain: 0.36}
+      - keys: {gain: [0.24, 0.28]}
+    tracks:
+      oboe:
+        instrument: oboe
+        steps: 2
+        pattern: ". . A4 - F4~ E4 D4 - | . . G4 - F4~ E4 D4 ."
+        highpass: 260
+        reverb: 0.42
+        pan: -0.12
+        gain: 0.30
+
+  # Bars 3-4 (6.0 - 12.0 s): The dark wolf stalks out of the trees; tension peaks then hushes
+  shadow:
+    bars: 2
+    key: Dm
+    include:
+      - strings:
+          bowing: tremolo
+          chords: "Dm - Eb - | Bb - A7sus4 ."
+          cutoff: {from: 2200, to: 4800, curve: exponential}
+          gain: [0.24, 0.32]
+      - cello:
+          pattern: "D3 - D3 C3 Bb2 - A2 - | G2 - Bb2 - A2 - . ."
+          gain: [0.40, 0.44]
+      - contrabass:
+          bowing: arco
+          steps: 2
+          pattern: "D2 - - - Eb2 - - - | Bb1 - - - A1 - . ."
+          gain: [0.46, 0.50]
+    tracks:
+      pulse:
+        instrument: tom
+        steps: 2
+        pattern: "D2 . . D2? G1 . . . | D2 . . D2? A1 . . ."
+        cutoff: 520
+        reverb: 0.38
+        pan: 0
+        gain: [0.36, 0.44]
+      viola:
+        instrument: viola
+        bowing: tremolo
+        steps: 2
+        pattern: "F3 - - - G3 - - - | D4 - C#4 - E4 - . ."
+        highpass: 200
+        reverb: 0.4
+        pan: -0.22
+        gain: [0.20, 0.30]
+
+  # Bars 5-6 (12.0 - 18.0 s): The wolf stops, sniffs, looks back; the fawn trusts and follows
+  turn:
+    bars: 2
+    key: F
+    include:
+      - strings:
+          bowing: arco
+          chords: "BbMaj7 - F - | Gm7 - C -"
+          cutoff: {from: 2800, to: 7200, curve: exponential}
+          gain: [0.22, 0.28]
+      - cello:
+          pattern: "Bb2 - D3 F3 A3~ G3 F3 - | G3 - Bb3 - C4 - - ."
+          gain: 0.42
+      - keys:
+          pattern: "F4 A4 D5 C5 A4 F4 C5 A4 | G4 Bb4 D5 C5 E5 G5 C5 ."
+          cutoff: 6800
+          gain: [0.26, 0.34]
+    tracks:
+      violin:
+        instrument: violin
+        steps: 2
+        pattern: ". . F5 - E5~ D5 C5 - | D5 - F5 - G5~ A5 G5 ."
+        highpass: 280
+        reverb: 0.4
+        pan: -0.18
+        gain: [0.34, 0.40]
+      steps_pizz:
+        instrument: strings
+        bowing: pizzicato
+        steps: 2
+        pattern: ". . . . . . . . | G4 . Bb4 . C5 . E5 ."
+        highpass: 240
+        reverb: 0.32
+        pan: 0.24
+        gain: 0.36
+
+  # Bars 7-8 (18.0 - 24.0 s): Golden sunrise ridge, reunion with the stag, wolf sits in peace
+  dawn:
+    bars: 2
+    key: F
+    include:
+      - strings:
+          bowing: arco
+          chords: "F - C - | BbMaj7 - F -"
+          cutoff: 9500
+          gain: [0.30, 0.24]
+      - cello:
+          pattern: "F3 - A3 C4 G3 - E3 - | D3 - F3 Bb3 A3 - - -"
+          gain: [0.42, 0.36]
+      - contrabass:
+          bowing: arco
+          steps: 1
+          pattern: "F1 - C2 - | Bb1 - F1 -"
+          gain: [0.46, 0.38]
+      - keys:
+          pattern: "A5 C6 F5 C6 G5 C6 E5 C6 | F5 Bb5 D6 C6 A5 - - ."
+          cutoff: 9500
+          gain: [0.28, 0.22]
+    tracks:
+      horn:
+        instrument: horn
+        steps: 2
+        pattern: "C4~ F4 - A4 G4 - E4 - | F4 - D4 - C4 - - ."
+        highpass: 160
+        reverb: 0.44
+        pan: 0.14
+        gain: [0.42, 0.36]
+      violin:
+        instrument: violin
+        steps: 2
+        pattern: "A5! - - G5 G5~ F5 E5 - | D5 - F5~ A5 A5 - - -"
+        highpass: 300
+        reverb: 0.45
+        pan: -0.2
+        gain: [0.40, 0.32]
+      flute:
+        instrument: flute
+        steps: 2
+        pattern: ". . C6 - B5~ A5 G5 - | F5 - - - F5 - . ."
+        highpass: 360
+        reverb: 0.48
+        pan: 0.24
+        gain: [0.30, 0.24]
+      shimmer:
+        instrument: shaker
+        steps: 2
+        pattern: "x? . x? . x? . x? . | x? . . . . . . ."
+        highpass: 4500
+        reverb: 0.5
+        pan: -0.28
+        gain: [0.16, 0.08]
+
+arrangement: [hollow, shadow, turn, dawn]

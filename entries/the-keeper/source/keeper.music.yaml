@@ -1,0 +1,97 @@
+title: The Keeper (storm, dark, one small flame, dawn)
+bpm: 96
+key: D
+beatsPerBar: 4
+bars: 9
+reverb: 0.35
+delay: 0.1
+delayTime: "1/4."
+delayFeedback: 0.3
+
+tracks:
+  # bars 1-3 (0-7.5 s): the storm, the beam still sweeping
+  drone:
+    instrument: contrabass
+    steps: 1
+    pattern: "D1 - - - | D1 - - - | G1 - - - | A1 - - - | D1 - - - | . . . . | . . . . | . . . . | D1 - - -"
+    gain: 0.5
+    fromBar: 1
+  storm:
+    instrument: strings
+    bowing: tremolo
+    chords: "Dm - - - | Bb - - - | Gm - - - "
+    toBar: 3
+    gain: {from: 0.12, to: 0.4}
+    reverb: 0.4
+  timp:
+    instrument: tom
+    steps: 2
+    pattern: "D2 . . . D2 . D2 . | D2 . . . D2 . D2 D2 | D2 D2 . D2 D2 . D2 D2"
+    toBar: 3
+    gain: {from: 0.3, to: 0.6}
+  riser:
+    instrument: noise
+    pattern: "x - - - - - - - | - - - - - - - - | - - - - - - - -"
+    toBar: 3
+    highpass: {from: 300, to: 6000, curve: exponential}
+    gain: {from: 0.02, to: 0.2, curve: exponential}
+  # bar 4 (7.5-10 s): the light is gone; almost nothing
+  dark:
+    instrument: pad
+    chords: "Dm - - -"
+    fromBar: 4
+    toBar: 5
+    cutoff: 700
+    highpass: 90
+    gain: 0.3
+    reverb: 0.6
+  heart:
+    instrument: sub
+    steps: 2
+    pattern: "D1 . . . D1 . . . | D1 D1 . . . . . . "
+    fromBar: 4
+    toBar: 4
+    gain: 0.5
+  # bars 5-6 (10-15 s): one flame; a small tune
+  tune:
+    instrument: keys
+    steps: 2
+    pattern: ". . . . . . . . | A4 - D5 - F5 - E5 - | D5 - - - A4 - - - | A4 - C5 - F5 - G5 - | A5 - G5 - F5 - E5 - | F#5 - A5 - D6 - - -"
+    fromBar: 4
+    gain: 0.42
+    delay: 0.3
+    reverb: 0.45
+  warm:
+    instrument: strings
+    chords: "Dm - - - | Bb - - - | F - - - | G - - - | D - - -"
+    fromBar: 5
+    gain: {from: 0.1, to: 0.34, bars: 5}
+    highpass: 160
+  # the beam: a steady pulse under bar 6
+  beat:
+    instrument: tom
+    steps: 1
+    pattern: "D2 . . . | D2 . A2 ."
+    fromBar: 6
+    toBar: 6
+    gain: 0.45
+  # bars 7-9 (15-22.5 s): dawn
+  horn:
+    instrument: horn
+    pattern: "D4 - - - A3 - - - | F4 - - - D4 - - - | G3 - - - A3 - - - | D4 - - - - - - -"
+    fromBar: 6
+    gain: 0.42
+    reverb: 0.45
+  pluck:
+    instrument: viola
+    bowing: pizzicato
+    steps: 2
+    pattern: "D4 A4 F5 A4 D4 A4 F5 A4 | C4 F4 A4 F4 C4 F4 A4 F4 | B3 D4 G4 D4 C#4 E4 A4 E4 | D4 A4 F#5 A4 . . . ."
+    fromBar: 6
+    gain: 0.35
+  gull:
+    instrument: flute
+    pattern: ". . . . . . . . | . . . . . . . . | A5 - D6 - . . . . | . . . . . . . . | A5 - - - - - - -"
+    fromBar: 5
+    gain: 0.3
+    reverb: 0.5

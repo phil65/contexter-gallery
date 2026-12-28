@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "Room",
+  "source": "Room.anim.html",
+  "files": {
+    "Room.anim.html": "Room.anim.html",
+    "Room.music.yaml": "Room.music.yaml"
+  },
+  "facts": {
+    "seconds": 20,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 20,
+        "uses": []
+      }
+    ],
+    "scenes": [
+      {
+        "name": "The bridge",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "name": "Cold",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "A glance",
+        "start": 6,
+        "end": 8
+      },
+      {
+        "name": "The offer",
+        "start": 8,
+        "end": 11
+      },
+      {
+        "name": "Soaked",
+        "start": 11,
+        "end": 13
+      },
+      {
+        "name": "Two hops",
+        "start": 13,
+        "end": 16
+      },
+      {
+        "name": "Room for two",
+        "start": 16,
+        "end": 20
+      }
+    ],
+    "clips": 8,
+    "songs": [
+      {
+        "file": "Room.music.yaml",
+        "title": "Room for Two",
+        "bpm": 120
+      }
+    ],
+    "musicHeard": 0.99,
+    "sounds": 6,
+    "lines": 178
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "Room.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "20 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": true,
+      "detail": "the same when jumped to: 16.88 s, 3.13 s, 13.13 s, 8.13 s"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "Room.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 99 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 5 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 22,
+    "minutes": 5.51,
+    "costUsd": null
+  },
+  "report": "I’ll read the film and music guides first, then build an original short and review each shot with `render`.I’m making a 20-second short about two birds in a downpour. One offers the other its umbrella and gets soaked. The smaller bird has a better idea. I’ll give each bird a musical phrase so the ending can bring them together.The score is written and passed the mix check. The clarinet leads, the flute answers, and they share the last phrase. I’ll time the smaller bird’s hops to the plucked cello and check whether the umbrella trade reads clearly without dialogue.The birds, umbrella, and canal are built. I’m now working on the acting and rain. The shelter needs to move with the canopy so you can see exactly when the bigger bird starts getting wet.The first render showed the umbrella handle crossing the bigger bird’s face in close-up and hiding part of the smaller bird at the end. I’ll move the grip behind them, give the last wide shot more headroom, and add contact shadows beneath their feet.The new close-ups keep both faces clear, and the wide shot shows who’s out in the rain. I’ll check the two hops frame by frame next, especially the space above the little bird’s head and where it lands.**Room for Two** — a 20-second, fully coded 3D short at 1920 × 1080.\n\n- [Watch the film](Room.anim.html)\n- [Open the original score](Room.music.yaml)\n\nOn a rainy bridge, a bird offers its umbrella to a shivering stranger, leaving itself exposed to the downpour. The smaller bird takes two little hops closer. Suddenly, there's room for both.\n\nAfter reviewing all seven shots, I moved the umbrella handle away from their faces, improved the framing of the hops, added contact shadows, and refined their final huddle. The finished film passed the render and audio checks."
+}

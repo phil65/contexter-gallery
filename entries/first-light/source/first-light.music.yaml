@@ -1,0 +1,135 @@
+title: First Light
+bpm: 80
+timeSignature: "4/4"
+key: Dm
+reverb: 0.38
+delay: 0.14
+delayTime: "1/4"
+delayFeedback: 0.28
+
+sections:
+  dusk:
+    bars: 2
+    key: Dm
+    tracks:
+      strings:
+        chords: "Dm - - - | Bb - - -"
+        cutoff: 2100
+        highpass: 180
+        reverb: 0.45
+        gain: 0.24
+      cello:
+        pattern: "D2 - - - A2 - - - | Bb1 - - - F2 - G2 -"
+        reverb: 0.35
+        gain: 0.44
+      keys:
+        pattern: ". A5 . . F5 . E5 . | . D5 . . C5 . A4 ."
+        highpass: 350
+        pan: 0.26
+        delay: 0.38
+        reverb: 0.42
+        gain: 0.28
+      flute:
+        pattern: ". . . . . . . . | A4 - D5~ F5 E5 - D5 ."
+        pan: -0.22
+        reverb: 0.45
+        gain: 0.36
+
+  crossing:
+    bars: 3
+    key: Dm
+    tracks:
+      strings:
+        chords: "Gm - - - | Bb - C - | Dm - C - "
+        cutoff: { from: 2200, to: 9000, curve: exponential }
+        highpass: 180
+        reverb: 0.42
+        gain: { from: 0.24, to: 0.34 }
+      plucks:
+        instrument: strings
+        bowing: pizzicato
+        pattern: "G3 . D4 . Bb3 . D4 . | Bb3 . F4 . C4 . G4 . | D4 . A4 . C4 . G4 ."
+        pan: -0.24
+        reverb: 0.32
+        gain: [0.34, 0.42, 0.48]
+      pulse:
+        instrument: cello
+        bowing: spiccato
+        steps: 4
+        pattern: ". . . . . . . . . . . . . . . . | Bb2 . Bb2? . Bb2 . F2 . C3 . C3? . C3 . G2 . | D3 . D3? . D3 . A2 . C3 . C3? . E3 . G3 ."
+        gain: [0.0, 0.38, 0.48]
+      cello:
+        pattern: "G2 - - - D2 - - - | Bb1 - - - C2 - - - | D2 - A2 - C2 - G2 -"
+        reverb: 0.3
+        gain: 0.48
+      horn:
+        pattern: "G3~ D4 - C4 Bb3 - A3 - | F3~ Bb3 - C4 D4 - E4 - | F4 - E4 D4 E4! - G4 -"
+        pan: 0.16
+        reverb: 0.42
+        gain: [0.38, 0.42, 0.48]
+      violin:
+        pattern: ". . . . . . . . | . . . . G4 - A4 C5 | D5 - F5 A5 G5! - E5 G5"
+        pan: -0.18
+        reverb: 0.38
+        gain: [0.0, 0.36, 0.46]
+      keys:
+        pattern: ". Bb5 . . G5 . D5 . | . F5 . . G5 . E5 . | . A5 . F5 G5 . E5 ."
+        highpass: 350
+        pan: 0.28
+        delay: 0.32
+        reverb: 0.4
+        gain: 0.26
+      riser:
+        instrument: noise
+        color: pink
+        pattern: ". . . . . . . . | . . . . . . . . | x - - - - - - -"
+        highpass: { from: 300, to: 5000, curve: exponential }
+        cutoff: 7000
+        reverb: 0.5
+        gain: [0.0, 0.0, 0.22]
+
+  dawn:
+    bars: 3
+    key: F
+    tracks:
+      crash:
+        pattern: "x . . . . . . . | . . . . . . . . | . . . . . . . ."
+        reverb: 0.55
+        gain: 0.22
+      strings:
+        chords: "F - - - | C - Dm - | Bb - F -"
+        highpass: 180
+        reverb: 0.48
+        gain: [0.32, 0.3, 0.2]
+      cello:
+        pattern: "F2 - C3 - A2 - - - | C2 - G2 - D2 - A2 - | Bb1 - F2 - F2 - - ."
+        reverb: 0.35
+        gain: [0.5, 0.46, 0.32]
+      contrabass:
+        steps: 1
+        pattern: "F1 - - - | C2 - D2 - | Bb1 - F1 ."
+        gain: [0.42, 0.38, 0.24]
+      horn:
+        pattern: "C4 - - - A3 - C4 - | G3 - C4 - D4 - - - | D4 - C4 - C4 - - ."
+        pan: 0.18
+        reverb: 0.46
+        gain: [0.42, 0.38, 0.22]
+      violin:
+        pattern: "A5! - - G5 F5~ E5 D5 C5 | E5 - G5 A5 F5 - - - | D5 - F5 G5 A5 - - ."
+        pan: -0.2
+        reverb: 0.44
+        gain: [0.46, 0.42, 0.28]
+      flute:
+        pattern: "F5 - - E5 D5 - C5 - | G5 - E5 - A5 - - - | F5 - D5 E5 F5 - - ."
+        pan: 0.22
+        reverb: 0.48
+        gain: [0.36, 0.34, 0.22]
+      keys:
+        pattern: "A4 C5 F5 A5 G5 E5 C5 . | G4 C5 E5 G5 A4 D5 F5 . | F4 Bb4 D5 F5 C5 A4 F4 ."
+        highpass: 300
+        pan: 0.25
+        delay: 0.35
+        reverb: 0.45
+        gain: [0.28, 0.24, 0.15]
+
+arrangement: [dusk, crossing, dawn]

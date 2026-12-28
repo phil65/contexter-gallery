@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#142639}#root{position:relative;width:1920px;height:1080px;overflow:hidden}#world{position:absolute;inset:0}
+</style><script src="vendor/anime.min.js"></script></head>
+<body><div id="root" data-composition-id="main" data-no-timeline data-width="1920" data-height="1080" data-duration="20">
+<div id="world" class="clip" data-stage data-start="0" data-duration="20" data-track-index="0">
+<script type="module">
+// Room for Two. A canal railing at blue hour. Wet enamel, ink, butter yellow and burnt orange.
+const T=THREE,S=stage.scene,dice=stage.dice("delft"),pi=Math.PI,{sin,cos}=Math
+stage.light("overcast",{around:5,center:[0,1,0],from:[-4,6,4],behind:"#7795aa"})
+S.fog=new T.FogExp2(0x688aa5,.064)
+function put(p,o,x=0,y=0,z=0){p.add(o);o.position.set(x,y,z);return o}
+const group=(p,...v)=>put(p,new T.Group(),...v)
+function mat(color,roughness=.54,metalness=0){return new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide})}
+function mesh(p,g,m,...v){let o=put(p,new T.Mesh(g,m),...v);o.castShadow=o.receiveShadow=true;return o}
+const ball=new T.SphereGeometry(1,36,24)
+function oval(p,m,x,y,z,a,b,c){let o=mesh(p,ball,m,x,y,z);o.scale.set(a,b,c);return o}
+function box(p,m,x,y,z,a,b,c,r=.02){return mesh(p,stage.block(a,b,c,r,3),m,x,y,z)}
+function line(p,m,r,...pts){return mesh(p,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q))),24,r,8,false),m)}
+put(S,new T.DirectionalLight(0xffdfaa,2.1),3,4,-4)
+put(S,new T.PointLight(0xffc689,8,7),-2,2.4,2.6)
+const iron=mat(0x174051,.23,.38),gold=mat(0xe4a245,.26,.48),ink=mat(0x142739),cream=mat(0xffefd0),black=mat(0x080e19,.15),orange=mat(0xf57721),white=new T.MeshBasicMaterial({color:0xffffff})
+// Bridge and glints in the water
+box(S,iron,0,-.125,0,23,.25,1.04,.07)
+box(S,gold,0,-.195,.514,23,.027,.02,.008)
+for(let i=-9;i<=9;i++){
+ box(S,iron,i*.84,-1,0,.12,1.6,.15)
+ box(S,iron,i*.84,-.35,0,.21,.21,.2)
+ if(Math.abs(i)==4){
+ box(S,iron,i*.84,-.53,0,.51,1.22,1.22,.05)
+ oval(S,gold,i*.84,.18,0,.19,.19,.19)
+ }}
+const water=mat(0x284a62,.28)
+box(S,water,0,-1.7,-8,50,.2,28)
+const light=new T.MeshBasicMaterial({color:0xffce81}),shade=mat(0x263953)
+let reflections=[]
+for(let i=-9;i<=9;i++){
+ let x=i*2.35,z=-10-dice()*4,h=3+dice()*5,m=mat(dice.pick([0x516071,0x36536a,0x644d51,0x405669]))
+ box(S,m,x,h/2-1.6,z,2.3,h,3)
+ let roof=mesh(S,new T.ConeGeometry(1.7,1.85,4),shade,x,h-.68,z);roof.rotation.y=pi/4
+ box(S,shade,x+.73,h-.72,z,.27,2.6,.45)
+ for(let j=0;j<3;j++)for(let y=-.65;y<h-2;y+=1.29){
+ let xx=x+.64*(j-1),lit=dice()<.42
+ box(S,lit?light:shade,xx,y,z+1.51,.34,.69,.05)
+ if(lit)box(S,shade,xx,y+.1,z+1.55,.37,.045,.04,.008)
+ }
+ for(let k=0;k<8;k++)reflections.push(oval(S,k%3?shade:light,x+dice()-.5,-1.59,-8+dice()*8,.2,.009,.05))
+}
+function bird(x,size,coat,wing){
+ let root=group(S,x,0,0);root.scale.setScalar(size)
+ let torso=group(root,0,.12),head=group(torso,0,1.18,0),eyes=[],arms=[],locks=[]
+ oval(torso,coat,0,.58,0,.595,.68,.49)
+ oval(torso,cream,0,.52,.174,.50,.55,.37)
+ oval(head,coat,0,0,0,.632,.58,.555)
+ for(let s of [-1,1]){
+ oval(root,orange,s*.245,.088,.12,.17,.092,.28)
+ oval(head,cream,s*.214,-.054,.302,.348,.398,.262)
+ let eye=group(head,s*.25,.022,.554);eyes.push(eye)
+ oval(eye,black,0,0,0,.063,.092,.037)
+ oval(eye,white,-.016,.031,.034,.016,.018,.009)
+ oval(head,mat(0xf69a76),s*.36,-.113,.533,.086,.036,.023)
+ let arm=group(torso,s*.465,.85,0);arms.push(arm)
+ oval(arm,wing,s*.051,-.274,0,.155,.409,.247)
+ }
+ for(let i=0;i<3;i++){let f=group(head,(i-1)*.08,.498,0);locks.push(f)
+ oval(f,wing,0,.096,0,.057,.154-i*.022,.075)}
+ oval(head,orange,0,-.09,.575,.15,.076,.157)
+ let beak=oval(head,mat(0xce5025),0,-.149,.57,.119,.047,.122)
+ return {root,head,torso,eyes,arms,locks,beak}
+}
+const big=bird(-.64,1,ink,mat(0x264965)),small=bird(1.66,.594,mat(0xaa4928),mat(0x803828))
+big.arms[1].rotation.set(1.76,0,.48)
+const umbrella=group(S,.02,1.1,-.38)
+line(umbrella,gold,.027,[0,-.19,0],[0,.4,0],[0,2.44,0])
+line(umbrella,ink,.055,[0,.09,0],[0,-.22,0],[-.096,-.32,0],[-.19,-.29,0],[-.218,-.2,0])
+oval(umbrella,gold,0,2.45,0,.054,.096,.054)
+const fabrics=[mat(0xffad08),mat(0xffce32)],trim=mat(0xffe887)
+for(let i=0;i<10;i++){
+ function point(u,v){let a=(i+u)*pi/5,r=1.48*v*(1-.042*sin(pi*u)*v)
+ return [r*cos(a),2.37-.65*v*v-.087*sin(pi*u)*v**5,r*sin(a)]}
+ let pos=[],idx=[]
+ for(let j=0;j<=16;j++)for(let k=0;k<=10;k++){
+ pos.push(...point(k/10,j/16));let n=j*11+k
+ if(j*k)idx.push(n-12,n-11,n,n-12,n,n-1)}
+ let g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals()
+ mesh(umbrella,g,fabrics[i%2])
+ line(umbrella,trim,.014,...Array.from({length:11},(_,k)=>point(k/10,1)))
+ line(umbrella,gold,.012,...Array.from({length:9},(_,k)=>point(0,k/8)))
+ oval(umbrella,gold,...point(0,1),.038,.052,.038)
+}
+const canvas=document.createElement("canvas")
+canvas.width=canvas.height=128
+const ctx=canvas.getContext("2d"),grad=ctx.createRadialGradient(64,64,0,64,64,64)
+grad.addColorStop(0,"#000511dc");grad.addColorStop(1,"#00051100")
+ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
+const smudge=new T.CanvasTexture(canvas)
+function shadow(size){
+ const o=put(S,new T.Mesh(new T.PlaneGeometry(size*1.39,size*.79),new T.MeshBasicMaterial({transparent:true,map:smudge,depthWrite:false})),0,.005,.12)
+ o.rotation.x=-pi/2;return o
+}
+shadow(1).position.x=-.64
+const foot=shadow(.62)
+const drops=Array.from({length:2350},()=>[dice()*16-8,dice()*9,dice()*12-9,dice()*2+6])
+const streaks=new T.BufferGeometry(),coords=new T.BufferAttribute(new Float32Array(drops.length*6),3)
+streaks.setAttribute('position',coords)
+const shower=put(S,new T.LineSegments(streaks,new T.LineBasicMaterial({color:0xc2ecff,transparent:true,opacity:.39,depthWrite:false})))
+shower.frustumCulled=false
+let beads=[]
+for(let i=0;i<10;i++){
+ let a=i*2*pi/10
+ beads.push(oval(S,mat(0xbde5f4,.12),0,0,0,.022,.04,.022))
+}
+const give=8,wet=10,hop=14,share=15.5
+stage.shots([
+ {at:0,from:[-2.2,1.58,8.6],look:[.25,1.46,0],lens:40,to:{from:[-1.3,1.5,8]}},
+ {at:4,from:[.86,.86,3.52],look:[1.58,.59,0],lens:49,blur:.74},
+ {at:6,from:[.84,1.37,3.86],look:[-.55,1.26,.15],lens:57,blur:.62},
+ {at:give,from:[.36,1.66,8.6],look:[.55,1.59,0],lens:42,to:{from:[.62,1.46,8.14]}},
+ {at:11,from:[.56,1.61,4.22],look:[-.53,1.26,.18],lens:54,blur:.55},
+ {at:13,from:[1.23,.69,4.56],look:t=>[1.54-.62*stage.span(t,14,14.57)-.74*stage.span(t,14.75,15.32),.715,.1],lens:54,blur:.56},
+ {at:16,from:[.2,1.15,7.63],look:[0,1.66,0],lens:37,to:{from:[-1.55,1.66,9.5],look:[0,1.39,0]}}
+])
+stage.look(t=>({tone:"film",contrast:1.07,saturation:1.13,bloom:.18,grain:.035,vignette:.24,fade:stage.span(t,19.34,20)}))
+stage.frame(t=>{
+ const e=(a,b)=>stage.span(t,a,b),p=(a,b)=>sin(pi*e(a,b))
+ const shiver=e(3,3.8)-e(9,9.6),cold=e(9.7,10.5)-e(15.65,16.3),snug=e(16.45,17.6)
+ const angle=.39+.09*p(7.5,8.2)-1.26*e(give,9.66)+.87*e(share,16.68)
+ umbrella.rotation.z=angle
+ let leap=p(14,14.5)+p(14.75,15.25)
+ small.root.position.x=1.66-.62*e(hop,14.5)-.74*e(14.75,15.25)
+ small.root.position.y=.292*leap
+ foot.position.x=small.root.position.x;foot.material.opacity=1-.76*leap
+ for(let b of [big,small]){
+ let kid=b===small,c=kid?shiver:cold,shake=c*sin(t*49)*(.55+.45*sin(t*6))
+ b.torso.position.x=.022*shake+(kid?-.155:.084)*snug
+ b.torso.scale.y=1+.013*sin(4*t+(kid?1:0))-.089*c-(kid?.135*(p(13.71,14)+p(14.48,14.75)+p(15.23,15.56)):.04*p(7.64,8.32))
+ b.head.rotation.y=kid?-.43-.38*e(5,6)+.52*e(8.7,9.55)-.48*e(11.9,13.55)+.75*snug:.06+.73*e(2.42,3.41)-.44*e(9.6,10.1)+.27*e(13.7,14.4)-.45*snug
+ b.head.rotation.x=kid?.21*shiver-.43*e(8.72,9.68)+.23*e(12.54,13.46)+.11*snug:.3*e(2.9,3.76)-.45*e(7.12,8.22)+.39*e(9.78,10.42)-.31*snug
+ b.head.rotation.z=.035*shake+(kid?.19:-.16)*snug+(kid?-.23*p(12.71,14):-.21*p(6.32,7.53))
+ let shut=Math.max(snug,p(1.11,1.34),p(6.63,6.87),p(13.45,13.68),kid?p(4.06,5.14):e(10.82,11.06)-e(12.07,12.58))
+ b.eyes.forEach(o=>o.scale.y=1-.91*shut)
+ b.beak.position.y=-.149-.055*(kid?p(4.09,4.58):p(11.18,11.68))
+ b.locks.forEach((f,i)=>f.rotation.z=(i-1)*.52+.32+c*.77+.09*sin(t*5+i))
+ b.arms[0].rotation.z=-.18-.075*shake-(kid?.96*leap:.38*p(11.1,11.8))
+ if(kid)b.arms[1].rotation.z=.18+.96*leap+.075*shake
+ }
+ const ax=.02-1.72*sin(angle),ay=1.1+1.72*cos(angle)
+ drops.forEach(([x,h,z,v],i)=>{
+ let y=(h+900-v*t)%9-2
+ let u=(x-ax)/cos(angle),r=(u*u+(z+.38)**2)/2.19
+ if((r<1&&y<ay+u*sin(angle)+.65*(1-r))||(Math.abs(z)<.53&&y<0))y=-10
+ coords.setXYZ(2*i,x,y,z);coords.setXYZ(2*i+1,x,y+.017*v,z)
+ })
+ coords.needsUpdate=true
+ beads.forEach((o,i)=>{
+ let a=i*pi/5,q=(t*1.95+i*.36)%1,dx=1.48*cos(a)
+ o.position.set(ax+dx*cos(angle),ay+dx*sin(angle)-q*q*3.4,-.38+1.48*sin(a))
+ o.visible=o.position.y>0
+ })
+ reflections.forEach((o,i)=>o.scale.x=.22+.17*sin(3*t+i))
+})
+</script></div>
+<div id="cut0" class="clip" data-scene="The bridge" data-start="0" data-duration="4" data-track-index="1"></div>
+<div id="cut1" class="clip" data-scene="Cold" data-start="4" data-duration="2" data-track-index="1"></div>
+<div id="cut2" class="clip" data-scene="A glance" data-start="6" data-duration="2" data-track-index="1"></div>
+<div id="cut3" class="clip" data-scene="The offer" data-start="8" data-duration="3" data-track-index="1"></div>
+<div id="cut4" class="clip" data-scene="Soaked" data-start="11" data-duration="2" data-track-index="1"></div>
+<div id="cut5" class="clip" data-scene="Two hops" data-start="13" data-duration="3" data-track-index="1"></div>
+<div id="cut6" class="clip" data-scene="Room for two" data-start="16" data-duration="4" data-track-index="1"></div>
+<audio data-src="Room.music.yaml" data-start="0" data-gain=".92"></audio>
+<audio data-sfx="rain" data-start="0" data-gain=".32" data-fade-out=".8"></audio>
+<audio data-sfx="chirp" data-start="4.08" data-duration=".49" data-gain=".13" data-pan=".4"></audio>
+<audio data-sfx="rustle" data-material="cloth" data-start="8" data-duration="1.45" data-gain=".37"></audio>
+<audio data-sfx="drip" data-start="10.93" data-gain=".46" data-pan="-.25"></audio>
+<audio data-sfx="splash" data-start="14.5" data-repeat="2" data-every=".75" data-density=".12" data-duration=".34" data-gain=".24"></audio>
+<audio data-sfx="rustle" data-material="cloth" data-start="15.5" data-duration="1.2" data-gain=".34"></audio>
+</div><script>window.__hfAnime=[anime.createTimeline({autoplay:false})]</script></body></html>

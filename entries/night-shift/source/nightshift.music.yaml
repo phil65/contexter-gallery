@@ -1,0 +1,58 @@
+title: Night Shift
+bpm: 72
+key: Dm
+beatsPerBar: 4
+bars: 6
+reverb: 0.4
+delay: 0.12
+delayTime: "1/4"
+tracks:
+  drone:
+    instrument: pad
+    chords: "Dm - - - | Bb - - - | Gm - - - | Dm - - - | . . . . | . . . ."
+    gain: [0.14, 0.18, 0.22, 0.12]
+    highpass: 120
+    cutoff: 2200
+  keys:
+    instrument: keys
+    steps: 2
+    pattern: ". . . . D4 . . . | F4 . . . A4 . . . | G4 . . . F4 . . . | D4 . . . . . . . | . . . . . . . . | . . . . . . . ."
+    gain: 0.38
+    pan: 0.2
+    delay: 0.3
+    highpass: 150
+  tick:
+    instrument: rim
+    steps: 1
+    pattern: "x . x . | x . x . | x . x . | x . . . "
+    toBar: 4
+    gain: [0.12, 0.12, 0.1, 0.05]
+  cello:
+    instrument: cello
+    steps: 1
+    glide: 0.04
+    pattern: ". . . . | . . . . | G2 - - - | A2 - - - | . . . . | . . . ."
+    gain: 0.42
+  lampsong:
+    instrument: violin
+    steps: 1
+    pattern: ". . . . | . . . . | . . D5 - | C5 - A4 - | . . . . | . . . ."
+    gain: 0.3
+    reverb: 0.5
+  strings:
+    instrument: strings
+    chords: ". . . . | . . . . | . . . . | . . . . | . Bb - - | D - - -"
+    gain: 0.3
+    highpass: 150
+  bloom:
+    instrument: keys
+    steps: 2
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . F4 . A4 . | D5 . F#5 . A5 - - -"
+    gain: 0.34
+    pan: -0.15
+    delay: 0.35
+  bass:
+    instrument: upright
+    steps: 1
+    pattern: ". . . . | . . . . | . . . . | . . . . | . . . . | D2 - - -"
+    gain: 0.45

@@ -1,0 +1,88 @@
+title: Over the fence
+# 8 bars at 80 bpm = 24 s. A bar is 3 s.
+# 1 evening  2 the herd  3 the gate  4 the one who waits, doubt on beat 3
+# 5 decision, the run  6 the leap on the downbeat (15 s), the climb  7 together  8 far away
+bpm: 80
+key: D
+beatsPerBar: 4
+bars: 8
+reverb: 0.35
+tracks:
+  pad:
+    instrument: strings
+    chords: "D - - - | Bm - - - | G - A - | Em - C - | Em - A - | D - G - | G - A - | D - - -"
+    gain: [0.16, 0.2, 0.22, 0.14, 0.18, 0.3, 0.3, 0.22]
+    highpass: 180
+    reverb: 0.45
+  guitar:
+    instrument: guitar
+    tone: nylon
+    pick: 0.6
+    steps: 2
+    pattern: "D3 A3 D4 F#4 A4 F#4 D4 A3 | B2 F#3 B3 D4 F#4 D4 B3 F#3 | G2 D3 G3 B3 A2 E3 A3 C#4 | E3 B3 E4 G4 C3 G3 . . | . . . . . . . . | . . . . . . . . | G2 D3 G3 B3 A2 E3 A3 C#4 | D3 A3 D4 F#4 A4 - - ."
+    gain: 0.62
+    pan: -0.15
+  low:
+    instrument: cello
+    steps: 1
+    pattern: "D2 - - - | B1 - - - | G2 - A2 - | E2 - C2 - | E2 - A1 - | D2 - G2 - | G2 - A2 - | D2 - - -"
+    gain: 0.3
+    reverb: 0.4
+  violin:
+    instrument: violin
+    steps: 2
+    pattern: ". . . . . . . . | . . F#4 A4 B4 - A4 F#4 | G4 - B4 D5 C#5 - A4 - | B4 - - - G4 - - . | . . . . . . . . | A5 - - F#5 A5 - B5 A5 | B5 - - D6 C#6 - - E6 | D6 - - - - - - ."
+    gain: [0, 0.42, 0.44, 0.34, 0, 0.3, 0.34, 0.28]
+    reverb: 0.45
+    pan: 0.15
+  horn:
+    instrument: horn
+    steps: 2
+    pattern: ". . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | D4 - - F#4 A4 - B4 A4 | B4 - - D5 C#5 - - E5 | D5 - - - - - - ."
+    gain: 0.44
+    reverb: 0.5
+  herd:
+    instrument: tom
+    steps: 4
+    pattern: "D2 D2 D2 . D2 D2 D2 . D2 D2 D2 . D2 D2 D2 ."
+    fromBar: 2
+    toBar: 3
+    gain: [0.3, 0.14]
+    reverb: 0.3
+  run:
+    instrument: tom
+    steps: 4
+    pattern: ". . . . . . . . A1 A1 A1 . A1 A1 A1 . | A1 A1 A1 . A1 A1 A1 . A1 A1 A1 . A1 A1 A1 . | A1 A1 A1 . A1 A1 A1 . . . . . . . . ."
+    fromBar: 5
+    toBar: 7
+    gain: [0.32, 0.4, 0.22]
+  tremolo:
+    instrument: strings
+    bowing: tremolo
+    steps: 1
+    pattern: "E3+B3+E4 - A3+E4+A4 -"
+    fromBar: 5
+    toBar: 5
+    gain: {from: 0.06, to: 0.42}
+    highpass: 200
+  riser:
+    instrument: noise
+    steps: 1
+    pattern: ". . x -"
+    fromBar: 5
+    toBar: 5
+    highpass: {from: 300, to: 8000, curve: exponential}
+    gain: {from: 0.02, to: 0.25, curve: exponential}
+  boom:
+    instrument: kick
+    steps: 1
+    pattern: "x . . . | x . . ."
+    fromBar: 6
+    toBar: 7
+    gain: 0.6
+  crash:
+    steps: 1
+    pattern: "X . . ."
+    fromBar: 6
+    toBar: 6
+    gain: 0.28

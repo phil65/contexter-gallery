@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "One More Turn",
+  "source": "one-more-turn.anim.html",
+  "files": {
+    "one-more-turn.anim.html": "one-more-turn.anim.html",
+    "one-more-turn.music.yaml": "one-more-turn.music.yaml"
+  },
+  "facts": {
+    "seconds": 22,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 22,
+        "uses": [
+          "creatures/shiba",
+          "one-more-turn.music.yaml"
+        ]
+      }
+    ],
+    "scenes": [],
+    "clips": 2,
+    "songs": [
+      {
+        "file": "one-more-turn.music.yaml",
+        "title": "One More Turn",
+        "bpm": 90
+      }
+    ],
+    "musicHeard": 1,
+    "sounds": 10,
+    "lines": 784
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "one-more-turn.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "22 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": true,
+      "detail": "the same when jumped to: 18.56 s, 3.44 s, 14.44 s, 8.94 s"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "one-more-turn.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 100 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 14 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 27,
+    "minutes": 7.78,
+    "costUsd": null
+  },
+  "report": "I created a 22-second, 1920 × 1080 3D stage film ([one-more-turn.anim.html](file:///files/one-more-turn.anim.html)) paired with a custom 3/4 waltz score ([one-more-turn.music.yaml](file:///files/one-more-turn.music.yaml)).\n\n### What happens in it\nOn a cold twilight seaside boardwalk with autumn leaves blowing across weathered planks, a lone stray shiba walks up to a dark, silent four-horse carousel. Spotting a tiny glowing amber pilot jewel on the cast-iron starter pedestal, the dog trots over and leaps onto the heavy throw-lever—it dips halfway, half the canopy bulbs flicker weakly, and then the lever springs back dark. Instead of leaving, the dog backs up, crouches low, and charges into a full leap onto the paddle at 14.0 s: the lever latches down, warm amber bulbs chase around the crimson-and-ivory canopy, the horses rise and fall to a 3/4 waltz, and the dog sits proudly at the rim watching the spinning light as the camera pulls wide.\n\n### Checks and changes made\nNote on visual inspection: the `render` tool offloaded its PNG frames to disk in this environment (`[Resource offloaded to file:///.../media_0.png]`), so I could not inspect the rendered pixels directly and instead verified the film through `render`'s runtime/audio checks and a geometry/camera audit across all six shots:\n- **Audio mix (`audio_hot` fix)**: The first `render` pass flagged `audio_hot` (`peak 0.4 dBFS`, `-1.3 dB` pulled down by the limiter) from the music cue (`data-gain=\"1.15\"`) stacking with the 14.0 s impact/chime foley; lowering the music cue to `0.82` and scaling back overlapping SFX gains brought the final mix to `peak -2.6 dBFS`, `RMS -22.1 dBFS` with zero warnings.\n- **Collision & prop alignment**: Moved the shiba's boardwalk waypoints (`atCarousel`, `via`, `backed`, `atFront`) outside the carousel's `1.94` m boarding step radius, lowered the starter pedestal and lever tilt (`-0.68` rad) so the paddle sits at jumping paw height, fixed the carved horse saddle rotation (`rotation.x = -PI / 2`) so saddles drape over the top back rather than the belly, and cleared `castShadow` on the inner canopy/column shell so `canopyGlow` casts horse and pole shadows outward.\n- **Camera framing**: Pulled Shots 2 and 4 slightly back and wider (`45`–`48` mm) so the crouching dog and pedestal stay cleanly framed without clipping behind-camera.\n- **Final `render` status**: Both [one-more-turn.music.yaml](file:///files/one-more-turn.music.yaml) (`90 BPM`, `11` bars / `22.0 s`, `15` tracks) and [one-more-turn.anim.html](file:///files/one-more-turn.anim.html) (contact sheet plus full-size renders at `1.8,5.2,9.9,14.0` and `16.2,19.8`) completed with `0 page/console errors` and `no problems` on the audio check."
+}

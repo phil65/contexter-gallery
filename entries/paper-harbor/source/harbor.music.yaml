@@ -1,0 +1,199 @@
+title: Paper Harbor
+bpm: 90
+key: Dm
+beatsPerBar: 3
+reverb: 0.32
+delay: 0.08
+delayTime: "1/4."
+delayFeedback: 0.28
+
+sections:
+  alley:
+    bars: 3
+    key: Dm
+    tracks:
+      pad:
+        instrument: strings
+        chords: "i - - | VI - - | V7 - -"
+        voices: 3
+        cutoff: 1600
+        gain: 0.22
+        reverb: 0.48
+        pan: -0.15
+      plucks:
+        instrument: cello
+        bowing: pizzicato
+        steps: 1
+        pattern: "D2 . A2? | Bb1 . F2? | A1 . E2?"
+        gain: 0.44
+        pan: 0.1
+      clarinet:
+        instrument: clarinet
+        steps: 2
+        pattern: ". . D4 - E4 F4 | E4 - D4 . . . | . . A3~ D4 - C#4"
+        gain: 0.36
+        pan: -0.18
+        reverb: 0.4
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: ". A4 . F5 . . | . Bb4 . D5 . . | . A4 . E5 . ."
+        cutoff: 2200
+        gain: 0.26
+        pan: 0.25
+        delay: 0.22
+
+  nudge:
+    bars: 2
+    key: Dm
+    tracks:
+      pad:
+        instrument: strings
+        chords: "iv7 - - | V7sus4 - ."
+        voices: 4
+        cutoff: {from: 1600, to: 3400, curve: exponential}
+        gain: [0.24, 0.28]
+        reverb: 0.48
+        pan: -0.15
+      cello:
+        instrument: cello
+        bowing: arco
+        steps: 2
+        pattern: "G2 - Bb2 D3 - . | A2 - E3 A3 . ."
+        gain: 0.42
+        pan: 0.05
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: ". G4 Bb4 D5 . . | . A4 D5 E5 . [A5! E5]"
+        cutoff: 3200
+        gain: [0.28, 0.36]
+        pan: 0.22
+        delay: 0.22
+
+  run:
+    bars: 3
+    key: F
+    tracks:
+      pad:
+        instrument: strings
+        chords: "I - - | V6 - - | IVmaj7 - V"
+        voices: 4
+        cutoff: 4500
+        gain: [0.25, 0.28, 0.32]
+        reverb: 0.45
+        pan: -0.18
+      guitar:
+        instrument: guitar
+        tone: nylon
+        steps: 2
+        pattern: "F3 C4 A4 C5 A4 C4 | E3 C4 G4 C5 G4 C4 | Bb2 F3 D4 G4 C4 E4"
+        gain: 0.42
+        pan: -0.22
+        reverb: 0.32
+      cello:
+        instrument: cello
+        bowing: arco
+        steps: 2
+        pattern: "F2 - C3 A3 - G3 | E2 - C3 G3 - F3 | D3 - Bb2 C3 - G2"
+        gain: 0.42
+        pan: 0.12
+      violin:
+        instrument: violin
+        steps: 2
+        pattern: "C5 - A5! - G5 F5 | G5 - E5 - D5 C5 | D5~ F5 - G5 - E5"
+        gain: 0.34
+        pan: 0.2
+        reverb: 0.4
+      shaker:
+        instrument: shaker
+        steps: 2
+        pattern: "x? x x? x x? x"
+        gain: [0.14, 0.18, 0.2]
+        pan: 0.15
+
+  harbor:
+    bars: 2
+    key: F
+    tracks:
+      pad:
+        instrument: strings
+        chords: "I - - | IVmaj7 - -"
+        voices: 4
+        cutoff: 4200
+        gain: [0.3, 0.28]
+        reverb: 0.55
+        pan: -0.15
+      horn:
+        instrument: horn
+        steps: 2
+        pattern: "C4~ F4 - - E4 D4 | D4 - C4 - - ."
+        gain: [0.38, 0.34]
+        reverb: 0.5
+        pan: -0.08
+      guitar:
+        instrument: guitar
+        tone: nylon
+        steps: 2
+        pattern: "F3 C4 A4 C5 A4 C4 | Bb2 F3 D4 A4 D4 F3"
+        gain: [0.38, 0.34]
+        pan: -0.22
+        reverb: 0.38
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: "A5 . . F5 . . | D5 . . A4 . ."
+        cutoff: 2600
+        gain: [0.3, 0.26]
+        pan: 0.24
+        delay: 0.3
+      upright:
+        instrument: upright
+        steps: 1
+        pattern: "F2 - . | Bb1 - ."
+        gain: [0.44, 0.4]
+        pan: 0
+
+  outro:
+    bars: 1
+    key: F
+    tracks:
+      pad:
+        instrument: strings
+        chords: "I - -"
+        voices: 4
+        cutoff: {from: 3600, to: 1000, curve: exponential}
+        gain: {from: 0.26, to: 0}
+        reverb: 0.6
+        pan: -0.15
+      horn:
+        instrument: horn
+        steps: 2
+        pattern: "A3 - C4 - - ."
+        gain: {from: 0.32, to: 0}
+        reverb: 0.55
+        pan: -0.08
+      guitar:
+        instrument: guitar
+        tone: nylon
+        steps: 2
+        pattern: "F3 C4 A4 C5 - ."
+        gain: {from: 0.3, to: 0}
+        pan: -0.22
+        reverb: 0.4
+      keys:
+        instrument: keys
+        steps: 2
+        pattern: "C5 . . F5 - ."
+        cutoff: 2400
+        gain: {from: 0.24, to: 0}
+        pan: 0.24
+        delay: 0.35
+      upright:
+        instrument: upright
+        steps: 1
+        pattern: "F2 - -"
+        gain: {from: 0.36, to: 0}
+        pan: 0
+
+arrangement: [alley, nudge, run, harbor, outro]

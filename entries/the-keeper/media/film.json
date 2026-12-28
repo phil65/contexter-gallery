@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "The Keeper",
+  "source": "keeper.anim.html",
+  "files": {
+    "keeper.anim.html": "keeper.anim.html",
+    "keeper.music.yaml": "keeper.music.yaml"
+  },
+  "facts": {
+    "seconds": 22.5,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 22.5,
+        "uses": []
+      }
+    ],
+    "scenes": [
+      {
+        "name": "The Keeper",
+        "start": 0,
+        "end": 22.5
+      }
+    ],
+    "clips": 2,
+    "songs": [
+      {
+        "file": "keeper.music.yaml",
+        "title": "The Keeper (storm, dark, one small flame, dawn)",
+        "bpm": 96
+      }
+    ],
+    "musicHeard": 1,
+    "sounds": 12,
+    "lines": 413
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "keeper.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "22.5 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": true,
+      "detail": "the same when jumped to: 18.98 s, 3.52 s, 14.77 s, 9.14 s"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "keeper.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 100 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 13 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 44,
+    "minutes": 15.42,
+    "costUsd": 1.53
+  },
+  "report": "I made **The Keeper**, a 22.5-second film in 1920×1080 with its own score. It's a stylised low-poly 3D storm and dawn, built in three.js. I checked it shot by shot in `render`; the render check reports no errors and no audio problems. I haven't played the audio or exported the MP4.\n\n**What happens:** In a night storm, a small fishing boat runs for home, steering by a lighthouse whose white beam sweeps over it. Lightning flashes and the great lamp dies. The boat drifts in the dark toward a reef. In the tower, the keeper strikes one match, carries the flame to the lens and lights the lamp by hand. The weak amber beam finds the boat and it turns away from the rocks. The rain stops and dawn comes up behind the tower. The boat slips past the reef toward the harbour hills, and the small lamp is still burning in the last shot.\n\n**What I changed after looking at it:**\n- **Opening and boat shots:** The first camera was too close and looked up at the tower. I pulled it back so the boat sits small under the beam, and moved the boat shots farther out so the boat no longer fills the frame.\n- **The beam:**\n  - It passed high over the boat, so I tilted it down.\n  - The relit beam is now steep and short so it reaches the boat.\n  - I made its edges softer so it no longer reads as a flat white wedge.\n  - I toned down the white glow around the lamp.\n- **The sea:**\n  - The water and the lightning-flash pools were too pale, so I toned down the foam and the lamp's spill.\n  - I raised the boat so its hull sits above the water, and cut its roll.\n- **Keeper shot:** Railing posts and window frames hid the keeper, so I lowered the railing and moved the frames out of the way. I also shrank the flame glow so you can see the match and the hand.\n- **Boat turn:** I rebuilt that camera from the side so the beam visibly crosses the boat. I also slowed the sky's change to dawn so the storm doesn't jump straight to sunrise.\n- **Audio:** The first mix clipped, so I lowered the music and thunder gains.\n\n**Files are in `/files/`:**\n- `keeper.anim.html`\n- `keeper.music.yaml`"
+}

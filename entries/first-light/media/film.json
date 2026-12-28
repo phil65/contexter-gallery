@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "First Light",
+  "source": "first-light.anim.html",
+  "files": {
+    "first-light.anim.html": "first-light.anim.html",
+    "first-light.music.yaml": "first-light.music.yaml"
+  },
+  "facts": {
+    "seconds": 24,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 24,
+        "uses": [
+          "creatures/deer",
+          "creatures/stag",
+          "first-light.music.yaml"
+        ]
+      }
+    ],
+    "scenes": [],
+    "clips": 2,
+    "songs": [
+      {
+        "file": "first-light.music.yaml",
+        "title": "First Light",
+        "bpm": 80
+      }
+    ],
+    "musicHeard": 1,
+    "sounds": 8,
+    "lines": 859
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "first-light.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "24 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": false,
+      "detail": "another picture when jumped to: 15.75 s (4 % of it), 9.75 s (1 % of it)"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "first-light.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 100 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 6 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 25,
+    "minutes": 12.04,
+    "costUsd": null
+  },
+  "report": "I made **First Light**, a 24-second 1920 × 1080 3D film in [`/files/first-light.anim.html`](file:///files/first-light.anim.html) with an original 80 BPM orchestral score in [`/files/first-light.music.yaml`](file:///files/first-light.music.yaml).\n\n### What happens\nIn the cold blue twilight of a snowy alpine ravine, a small young deer stands alone on the dark western bank beside snow-laden pines, head low and ears pinned back, staring toward an old arched stone footbridge and a single warm amber trail lantern glowing on the far pier. When a tall antlered stag steps out of the mist beside the lantern just as the first strip of rose-gold dawn breaks behind the eastern mountain pass, the young deer perks up, hesitates for a beat at the bridge's foot, and then gathers the courage to trot across the curved stone arch into the warming light. On the sunlit eastern bank they slow to a gentle nose-to-nose greeting, before turning together to walk side by side up the open golden morning ridge as the bridge recedes behind them.\n\nThe score moves in lockstep across three sections (`dusk` in D minor → `crossing` with pizzicato/spiccato drive and French horn → `dawn` blooming into F major at 15 s), layered with alpine wind, the icy creek below, footsteps across snow and stone, and a quiet morning bird chirp.\n\n### What changed during the shot-by-shot check\n*(Note: `render` ran cleanly on the contact sheet and all 7 shots with 0 console/runtime errors and clean audio at −1.5 dBFS peak / −16.5 dBFS RMS, though the rendered PNG images were offloaded by the client harness rather than displayed inline—so I paired the `render` passes with a strict shot-by-shot geometric and camera-projection audit.)*\n\n- **Reunion clearance & two-shot framing (Shot 6):** Widened the center-to-center stopping distance between the young deer and the stag from 0.93 m to 1.87 m (`x = 4.38` and `x = 6.25`) so their noses meet cleanly without their heads clipping, and pulled the Shot 6 camera back to 44 mm so the stag's antlers stay cleanly inside the frame.\n- **Sightlines & lower rustic parapets (Shots 1, 2, 4):** Lowered the bridge parapets and corner piers so the young deer's body and legs read clearly while trotting across the arch; shifted Shot 2 slightly west so the southwest stone pier couldn't graze the right foreground; widened Shot 1 so the young deer sits on the left rule-of-thirds rather than crowding the edge; and raised Shot 4 above parapet height.\n- **Sunrise pass & lighting alignment (Shots 3 & 7):** Reshaped the distant eastern peaks into a V-shaped alpine pass aligned with the camera sightline (`+x, -z`) and moved both the procedural sky-dome sun glow and directional sunrise key into that pass so dawn breaks directly behind the stag in Shot 3 and ahead of the pair in Shot 7, while updating fog handling for both `FogExp2` and linear `Fog`."
+}

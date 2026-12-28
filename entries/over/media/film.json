@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "Over",
+  "source": "over.anim.html",
+  "files": {
+    "over.anim.html": "over.anim.html",
+    "over.music.yaml": "over.music.yaml"
+  },
+  "facts": {
+    "seconds": 24,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 24,
+        "uses": [
+          "over.music.yaml",
+          "creatures/donkey",
+          "creatures/horse",
+          "creatures/white-horse"
+        ]
+      }
+    ],
+    "scenes": [],
+    "clips": 2,
+    "songs": [
+      {
+        "file": "over.music.yaml",
+        "title": "Over the fence",
+        "bpm": 80
+      }
+    ],
+    "musicHeard": 1,
+    "sounds": 16,
+    "lines": 345
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "over.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "24 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": false,
+      "detail": "another picture when jumped to: 20.25 s (1 % of it)"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "over.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 100 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 11 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 50,
+    "minutes": 20.2,
+    "costUsd": 4.64
+  },
+  "report": "Let me look at one finished example to learn the stage API in practice.The leap clip works beautifully. Now the music — 7 bars at 75 bpm (bar = 3.2 s, the leap on bar 5 beat 3 = 14.4 s).Music fits. Now the full rewrite of the film with the new timing.The write was over the size limit, so that render showed the old file. I'll write it in two parts.The single gallop crosses the fence about 2.4 s after it starts. Starting it at 12.6 puts the leap right on the 15.0 downbeat.The leap lands on the beat. Now a full contact sheet of the film to review every shot.Nose to nose on the ridge now, and the last shot holds. Next I'm fixing the ear in the herd shot and checking the first half shot by shot.I've made **Over**, a 24-second, 1920×1080 film in `/files/over.anim.html` with its own score in `/files/over.music.yaml`. After the last changes I rendered it shot by shot: the renderer reports no page or console errors and the audio check found no problems.\n\n**What happens:** a late-summer evening and a donkey grazing alone in its paddock. Three wild horses gallop along the ridge against the low sun. The donkey goes to the gate and pushes it, but the chain holds. The white horse stops on the ridge, turns and waits for it. The donkey turns toward the barn and its warm window, then looks back over its shoulder at the horse on the ridge. It wheels round, gallops at the fence and jumps it on the downbeat (15.0 s), with the barn behind it. It runs up the gold slope and meets the white horse nose to nose. The last shot uses the same framing as the first: the paddock is empty and two small silhouettes go over the ridge into the sun.\n\nThe music is a nylon guitar and violin theme. Low toms play the hoofbeats, tremolo strings build under the decision, and a crash and horn melody come in on the jump. Wind, crickets, hooves, the gate's rattle and the landing sit on the same seconds as the picture.\n\n**What I changed after looking:**\n- **Timing:** in the first cut the donkey reached the fence about a second after the jump animation had played. The animals do their moves one after another, and a slow trot-and-turn was holding up the gallop. I replaced it with one gallop that curves away from the gate and loops back to the fence. I measured where the donkey was frame by frame, then re-timed the whole piece and the music (now 80 bpm, 8 bars) so the jump lands on a bar line.\n- **The doubt beat:** the donkey couldn't turn its head far enough back to look at the barn, so it seemed to stare at nothing. It now turns its whole body toward home first, which is what makes the choice readable.\n- **The meeting:** on the ridge the donkey's head was hidden behind the horse's neck. I moved where it stops so they face each other in profile, lined the camera up with the sun, and raised the sun so it glows between them.\n- **Framing:** the donkey's ear was blocking the herd shot, and the climb shot had the camera stuck in the grass with a horse's legs filling the frame. I moved the first and replaced the second with a wide shot up the slope. The horses were also standing on the ridge before they were meant to appear; they now start out of view.\n- **Look:** single grass spikes read as orange traffic cones, so I rebuilt them as gold clumps and cleared them from in front of the jump and ridge cameras. The paddock floor was too dark, so I lightened it and added a warm light from the camera's side.\n\nThe other two ideas I considered were a fawn lost in fog and a dog waiting on a snowy porch. I dropped the fawn because it was too close to the reference film with the fish and the whale.\n\nThe render previews are 960 px wide with coarser edges; the final MP4 comes from Export in the editor, which runs in your browser and takes a few minutes."
+}

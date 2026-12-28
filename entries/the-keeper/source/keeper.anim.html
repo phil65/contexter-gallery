@@ -1,0 +1,412 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Keeper</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #05070b; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, sans-serif; color: #fff1dc; }
+  #world { position: absolute; inset: 0; }
+  #title { position: absolute; left: 150px; top: 120px; }
+  #title h1 { margin: 0; font-size: 84px; font-weight: 300; letter-spacing: 0.34em; text-transform: uppercase; text-shadow: 0 2px 30px rgba(60,20,10,0.5); }
+  #title p { margin: 22px 0 0 6px; font-size: 32px; font-weight: 400; letter-spacing: 0.08em; color: #ffd9a8; text-shadow: 0 2px 20px rgba(60,20,10,0.6); }
+</style>
+</head>
+<body>
+<!--
+  THE KEEPER. One night, one sea, two colours: cold storm blue against one small amber flame.
+  A fishing boat runs for home in a storm, steering by a lighthouse. A flash of lightning, the great lamp
+  dies, and the boat drifts towards a reef in the dark. The keeper, alone in the tower, lights the lamp
+  by hand with a single match. The weak amber beam finds the boat; it turns away. Dawn: calm water,
+  the boat sails on to the harbour, the small lamp still burning.
+-->
+<div id="root" data-composition-id="main" data-no-timeline data-duration="22.5" data-width="1920" data-height="1080" data-fps="30" data-bpm="96">
+  <div id="world" class="clip" data-stage data-scene="The Keeper" data-start="0" data-duration="22.5" data-track-index="0">
+<script type="module">
+  const { scene, camera, ease } = stage;
+  const clamp = stage.clamp, lerp = stage.lerp;
+  camera.near = 0.1; camera.far = 2500; camera.updateProjectionMatrix();
+
+  // ---------- the clock of the story (seconds)
+  const DIE = 7.5, MATCH = 9.7, TOLENS = 11.0, LIT = 11.8, SEE = 14.2;
+
+  const sm = (a, b, t) => { const x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  const K = (list) => (t) => {
+    if (t <= list[0][0]) return list[0][1];
+    for (let i = 0; i < list.length - 1; i++) if (t < list[i + 1][0]) return lerp(list[i][1], list[i + 1][1], sm(list[i][0], list[i + 1][0], t));
+    return list[list.length - 1][1];
+  };
+  const KC = (list) => {
+    const cs = list.map(([t, c]) => [t, new THREE.Color(c)]); const out = new THREE.Color();
+    return (t) => {
+      if (t <= cs[0][0]) return out.copy(cs[0][1]);
+      for (let i = 0; i < cs.length - 1; i++) if (t < cs[i + 1][0]) return out.lerpColors(cs[i][1], cs[i + 1][1], sm(cs[i][0], cs[i + 1][0], t));
+      return out.copy(cs[cs.length - 1][1]);
+    };
+  };
+  const flashAt = [[2.1, 0.35], [7.5, 1], [7.66, 0.6], [9.0, 1], [9.12, 0.5], [9.3, 0.7]];
+  const flash = (t) => { let f = 0; for (const [t0, a] of flashAt) if (t >= t0) f += a * Math.exp(-(t - t0) * 11); return Math.min(f, 1.3); };
+
+  // ---------- sea: one function of place and time, used by the water and by the boat
+  const A = K([[0, 1.0], [9, 1.15], [13, 0.95], [16.5, 0.45], [20, 0.2], [22.5, 0.14]]);
+  const wave = (x, z, t, a) => a * (0.7 * Math.sin(0.33 * x + 0.21 * z - 1.5 * t) + 0.4 * Math.sin(0.12 * x + 0.58 * z - 1.9 * t + 1) + 0.2 * Math.sin(0.8 * x + 0.6 * z - 3.0 * t + 2) + 0.12 * Math.sin(1.1 * x - 0.7 * z - 2.4 * t));
+
+  // ---------- light
+  const L = stage.light("dark", { from: [-14, 16, -40], color: "#8fa8d8", strength: 0.9, fill: 0.35, around: 40, center: [0, 0, 8], haze: 0, behind: false });
+  const keyBase = L.key.intensity;
+  const hemi = new THREE.HemisphereLight("#bcd0ff", "#20304a", 0);
+  scene.add(hemi);
+  const keyCol = KC([[0, "#8aa4d6"], [13, "#8aa4d6"], [17, "#ffb98a"], [22, "#ffcf9c"]]);
+  const keyAmt = K([[0, 0.7], [7.2, 0.7], [7.8, 0.3], [13, 0.3], [16, 1.0], [22, 2.0]]);
+
+  // ---------- sky
+  const sunDir = new THREE.Vector3(-0.52, 0.07, -1).normalize();
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {
+      uTop: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uGlow: { value: new THREE.Color("#ffcf94") },
+      uCloud: { value: new THREE.Color() }, uAmt: { value: 1 }, uTime: { value: 0 }, uFlash: { value: 0 }, uSun: { value: 0 }, uSunDir: { value: sunDir },
+    },
+    vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `
+      uniform vec3 uTop, uHor, uGlow, uCloud, uSunDir; uniform float uAmt, uTime, uFlash, uSun; varying vec3 vP;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1.,0.)), f.x), mix(h(i+vec2(0.,1.)), h(i+vec2(1.,1.)), f.x), f.y); }
+      float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * n(p); p *= 2.03; a *= 0.5; } return s; }
+      void main(){
+        vec3 d = normalize(vP); float y = max(d.y, 0.0);
+        vec3 col = mix(uHor, uTop, pow(y, 0.45));
+        vec2 cp = d.xz / (abs(d.y) + 0.28) * 1.1 + vec2(uTime * 0.025, 0.0);
+        float c = smoothstep(0.38, 0.78, fbm(cp * 1.6)) * uAmt * smoothstep(-0.05, 0.25, d.y);
+        float sd = max(dot(d, uSunDir), 0.0);
+        vec3 glow = uGlow * (pow(sd, 5.0) * 0.55 + pow(sd, 50.0) * 1.3 + pow(sd, 900.0) * 6.0) * uSun;
+        col = mix(col, uCloud, c * 0.85);
+        col += glow * (0.7 + 0.5 * c);
+        col += vec3(0.62, 0.72, 1.0) * uFlash * (0.25 + 0.7 * c) * smoothstep(-0.1, 0.4, d.y + 0.15);
+        gl_FragColor = vec4(col, 1.0);
+      }`,
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), skyMat);
+  sky.renderOrder = -10; sky.frustumCulled = false;
+  scene.add(sky);
+  const skyTop = KC([[0, "#04101e"], [13, "#05101c"], [17, "#2a4468"], [22, "#4e75a0"]]);
+  const skyHor = KC([[0, "#1d3045"], [13, "#1c2c40"], [16.5, "#4a5568"], [19, "#c88a78"], [22, "#f2b684"]]);
+  const skyCloud = KC([[0, "#0c1622"], [13, "#0c1622"], [18, "#6a5a68"], [22, "#e19a86"]]);
+  const cloudAmt = K([[0, 1.0], [13, 0.95], [22, 0.55]]);
+  const sunAmt = K([[0, 0], [16, 0], [19, 0.5], [22, 1.0]]);
+  const fogDen = K([[0, 0.016], [12, 0.015], [16, 0.01], [22, 0.0055]]);
+  const fog = new THREE.FogExp2("#1c2c40", 0.016);
+  scene.fog = fog;
+
+  // ---------- water
+  const SEG = 240, SIZE = 260;
+  const waterGeo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG); waterGeo.rotateX(-Math.PI / 2);
+  const wp = waterGeo.attributes.position; const WN = wp.count;
+  const bx = new Float32Array(WN), bz = new Float32Array(WN);
+  for (let i = 0; i < WN; i++) { bx[i] = wp.getX(i); bz[i] = wp.getZ(i); }
+  const wcol = new Float32Array(WN * 3); waterGeo.setAttribute("color", new THREE.BufferAttribute(wcol, 3));
+  const waterMat = new THREE.MeshStandardMaterial({ color: "#ffffff", vertexColors: true, roughness: 0.28, metalness: 0.15 });
+  const water = new THREE.Mesh(waterGeo, waterMat); water.receiveShadow = true; water.position.set(0, 0, 0);
+  scene.add(water);
+  const farSea = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#0b1d2b", roughness: 0.4 }));
+  farSea.position.y = -0.5; scene.add(farSea);
+  const seaDeep = KC([[0, "#0a1b29"], [12, "#0b1d2b"], [17, "#16384e"], [22, "#2a5d78"]]);
+  const seaFoam = KC([[0, "#5d7284"], [14, "#5d7284"], [22, "#ffe3c8"]]);
+
+  // ---------- rocks: the island and the reef
+  const rockMat = new THREE.MeshStandardMaterial({ color: "#34363c", roughness: 0.92, flatShading: true });
+  const rocks = stage.group(); const dice = stage.dice("keeper");
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2, r = dice.between(2.6, 3.8);
+    const m = new THREE.Mesh(new THREE.DodecahedronGeometry(dice.between(2.0, 3.1), 1), rockMat);
+    m.position.set(Math.sin(a) * r, dice.between(-0.2, 0.5), Math.cos(a) * r); m.scale.y = 0.85; m.rotation.set(dice(), dice(), dice());
+    rocks.add(m);
+  }
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.6, 2.2, 14), rockMat); base.position.y = 0.6; rocks.add(base);
+  const reef = [];
+  for (let i = 0; i < 16; i++) {
+    const x = dice.between(-9, -0.8), z = dice.between(3.5, 10.5), s = dice.between(0.6, 1.7);
+    const m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 1), rockMat);
+    m.position.set(x, dice.between(-0.1, 0.5), z); m.scale.set(1, dice.between(0.5, 0.9), 1); m.rotation.set(dice(), dice(), dice());
+    rocks.add(m); reef.push({ x, z, s });
+  }
+  stage.shade(rocks); scene.add(rocks);
+  const foamMat = new THREE.MeshBasicMaterial({ color: "#d6e4ee", transparent: true, opacity: 0.3, depthWrite: false });
+  const foamRings = reef.map((r) => { const m = new THREE.Mesh(new THREE.RingGeometry(r.s * 0.8, r.s * 1.7, 20).rotateX(-Math.PI / 2), foamMat); scene.add(m); return m; });
+
+  // ---------- the lighthouse
+  const house = stage.group();
+  const white = new THREE.MeshStandardMaterial({ color: "#e9e4da", roughness: 0.7 });
+  const red = new THREE.MeshStandardMaterial({ color: "#b5382b", roughness: 0.7 });
+  const dark = new THREE.MeshStandardMaterial({ color: "#1d2128", roughness: 0.6, metalness: 0.4 });
+  const rad = (y) => 2.4 - (y - 1.6) / 9.4 * 0.95;
+  for (let i = 0; i < 4; i++) {
+    const y0 = 1.6 + i * 2.35, y1 = y0 + 2.35;
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(rad(y1), rad(y0), 2.35, 32), i % 2 ? red : white);
+    seg.position.y = (y0 + y1) / 2; house.add(seg);
+  }
+  const gallery = new THREE.Mesh(new THREE.CylinderGeometry(2.45, 2.2, 0.3, 32), dark); gallery.position.y = 11.1; house.add(gallery);
+  const rail = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.035, 6, 48), dark); rail.rotation.x = Math.PI / 2; rail.position.y = 11.8; house.add(rail);
+  for (let i = 0; i < 20; i++) {
+    const a = i / 20 * Math.PI * 2;
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.55, 5), dark);
+    post.position.set(Math.sin(a) * 2.35, 11.52, Math.cos(a) * 2.35); house.add(post);
+  }
+  const glassMat = new THREE.MeshStandardMaterial({ color: "#9fb4c8", roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.1, depthWrite: false });
+  const glassRoom = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 2.3, 32, 1, true), glassMat); glassRoom.position.y = 12.3; house.add(glassRoom);
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2 + 0.3927;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.3, 0.07), dark);
+    b.position.set(Math.sin(a) * 1.5, 12.3, Math.cos(a) * 1.5); house.add(b);
+  }
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(1.85, 1.2, 32), red); roof.position.y = 14.05; house.add(roof);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), dark); knob.position.y = 14.75; house.add(knob);
+  const floor = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.1, 32), dark); floor.position.y = 11.2; house.add(floor);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.5, 0.15), new THREE.MeshStandardMaterial({ color: "#3a2418", roughness: 0.8 })); door.position.set(0, 2.4, rad(2.4) - 0.02); house.add(door);
+  const winMat = new THREE.MeshStandardMaterial({ color: "#2a2018", emissive: new THREE.Color("#ffb060"), emissiveIntensity: 1.6 });
+  const wins = [4.0, 6.4, 8.8].map((y) => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.6, 0.12), winMat); w.position.set(0, y, rad(y) - 0.02); house.add(w); return w; });
+  stage.shade(house); scene.add(house);
+  glassRoom.castShadow = false;
+
+  // the lamp: a bright lens, the pedestal under it
+  const lampY = 12.3;
+  const lens = new THREE.Group(); lens.position.set(0, lampY, 0);
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 1.1, 16), dark); ped.position.y = -1.15 + 0.05; lens.add(ped);
+  const lensMat = new THREE.MeshStandardMaterial({ color: "#f3e4bd", roughness: 0.3, emissive: new THREE.Color("#fff0cc"), emissiveIntensity: 0 });
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.4, 24, 16), lensMat); lens.add(core);
+  const brass = new THREE.MeshStandardMaterial({ color: "#c9964f", metalness: 1, roughness: 0.3 });
+  for (const y of [-0.22, 0, 0.22]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.5 - Math.abs(y) * 0.5, 0.03, 8, 32), brass); r.rotation.x = Math.PI / 2; r.position.y = y; lens.add(r); }
+  scene.add(lens);
+
+  const disc = document.createElement("canvas"); disc.width = disc.height = 128;
+  { const d = disc.getContext("2d"); const g = d.createRadialGradient(64, 64, 0, 64, 64, 62);
+    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.12, "rgba(255,255,255,0.5)"); g.addColorStop(0.4, "rgba(255,255,255,0.12)"); g.addColorStop(1, "rgba(255,255,255,0)"); d.fillStyle = g; d.fillRect(0, 0, 128, 128); }
+  const discTex = new THREE.CanvasTexture(disc);
+  const glow = (color) => new THREE.Sprite(new THREE.SpriteMaterial({ map: discTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  const lensGlow = glow("#ffe2a8"); lensGlow.position.set(0, lampY, 0); scene.add(lensGlow);
+  const lampLight = new THREE.PointLight("#ffd9a0", 0, 14, 1.6); lampLight.position.set(0, lampY, 0); scene.add(lampLight);
+
+  // the beam
+  const bGeo = new THREE.ConeGeometry(9, 70, 40, 1, true); bGeo.translate(0, -35, 0); bGeo.rotateX(-Math.PI / 2);
+  const beamMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+    uniforms: { uColor: { value: new THREE.Color("#dfeaff") }, uI: { value: 0 } },
+    vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uI; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+      void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); float a = pow(vUv.y, 1.7) * f * uI; gl_FragColor = vec4(uColor, a); }`,
+  });
+  const TILT = 0.33; const tilt = (t) => t >= LIT ? lerp(0.88, 0.28, sm(15.2, 18.8, t)) : 0.33;
+  const beamHold = new THREE.Group(); beamHold.position.set(0, lampY, 0); scene.add(beamHold);
+  const beam = new THREE.Mesh(bGeo, beamMat); beam.rotation.x = TILT; beam.frustumCulled = false; beamHold.add(beam);
+  const spot = new THREE.SpotLight("#dfeaff", 0, 90, 0.13, 0.7, 1.6); spot.position.set(0, lampY, 0); scene.add(spot, spot.target);
+
+  // ---------- the boat
+  const boat = new THREE.Group(); boat.rotation.order = "YXZ";
+  {
+    const sh = new THREE.Shape(); sh.moveTo(-1.1, -3); sh.lineTo(1.1, -3); sh.lineTo(1.2, 0.6); sh.quadraticCurveTo(0.8, 2.3, 0, 3.3); sh.quadraticCurveTo(-0.8, 2.3, -1.2, 0.6); sh.lineTo(-1.1, -3);
+    const hg = new THREE.ExtrudeGeometry(sh, { depth: 0.95, bevelEnabled: false }); hg.rotateX(Math.PI / 2); hg.translate(0, 0.4, 0);
+    const hull = new THREE.Mesh(hg, new THREE.MeshStandardMaterial({ color: "#b0402e", roughness: 0.6 })); boat.add(hull);
+    const deck = new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(Math.PI / 2 * -1).translate(0, 0.41, 0), new THREE.MeshStandardMaterial({ color: "#6b5640", roughness: 0.9, side: THREE.DoubleSide })); boat.add(deck);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.15, 1.5), new THREE.MeshStandardMaterial({ color: "#e6dfd0", roughness: 0.7 })); cabin.position.set(0, 1.0, -1.0); boat.add(cabin);
+    const croof = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.12, 1.7), dark); croof.position.set(0, 1.62, -1.0); boat.add(croof);
+    const bw = new THREE.MeshStandardMaterial({ color: "#2a2018", emissive: new THREE.Color("#ffb060"), emissiveIntensity: 1.4 });
+    for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.4, 0.6), bw); w.position.set(sx * 0.81, 1.1, -1.0); boat.add(w); }
+    const wf = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.4, 0.05), bw); wf.position.set(0, 1.1, -0.24); boat.add(wf);
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 3.4, 8), dark); mast.position.set(0, 2.1, 0.9); boat.add(mast);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 6), dark); bar.rotation.z = Math.PI / 2; bar.position.set(0, 2.8, 0.9); boat.add(bar);
+  }
+  stage.shade(boat); scene.add(boat);
+  const boatLamp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffdca0" })); boatLamp.position.set(0, 3.9, 0.9); boat.add(boatLamp);
+  const boatGlow = glow("#ffb868"); boatGlow.position.copy(boatLamp.position); boatGlow.scale.setScalar(1.6); boat.add(boatGlow);
+  const boatLight = new THREE.PointLight("#ffb868", 3, 16, 1.6); boatLight.position.set(0, 3.7, 0.9); boat.add(boatLight);
+
+  // its way: smooth through waypoints
+  const WT = [0, 7.5, 12.5, 14.2, 15.5, 18, 21, 22.5];
+  const WX = [27, 13, 5, 2.8, 0.5, -9, -22, -29];
+  const WZ = [7, 7.2, 7.8, 8.2, 12.5, 16, 15, 13.5];
+  const herm = (arr, t) => {
+    let i = 0; while (i < WT.length - 2 && t >= WT[i + 1]) i++;
+    const t0 = WT[i], t1 = WT[i + 1], h = t1 - t0, u = clamp((t - t0) / h, 0, 1);
+    const tan = (k) => { const a = Math.max(k - 1, 0), b = Math.min(k + 1, WT.length - 1); return (arr[b] - arr[a]) / (WT[b] - WT[a]) * h; };
+    const m0 = tan(i), m1 = tan(i + 1), p0 = arr[i], p1 = arr[i + 1];
+    const u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * p0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * p1 + (u3 - u2) * m1;
+  };
+  const boatXZ = (t) => [herm(WX, t), herm(WZ, t)];
+  const tmp = new THREE.Vector3();
+  const boatPos = (t) => { const [x, z] = boatXZ(t); return new THREE.Vector3(x, wave(x, z, t, A(t)), z); };
+
+  // ---------- the keeper
+  const keeper = new THREE.Group();
+  const coat = new THREE.MeshStandardMaterial({ color: "#2b3a52", roughness: 0.85 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.75, 4, 12), coat); body.position.set(-0.95, 11.75, 0.45); keeper.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), new THREE.MeshStandardMaterial({ color: "#d9a98a", roughness: 0.7 })); head.position.set(-0.9, 12.5, 0.45); keeper.add(head);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#1a2230", roughness: 0.9 })); cap.position.set(-0.9, 12.54, 0.45); keeper.add(cap);
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1, 8), coat); keeper.add(arm);
+  const handBall = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshStandardMaterial({ color: "#d9a98a" })); keeper.add(handBall);
+  scene.add(keeper);
+  const flame = new THREE.Group();
+  const flameGlow = glow("#ffb050"); flame.add(flameGlow);
+  const flameCore = glow("#fff2c8"); flame.add(flameCore);
+  const flameLight = new THREE.PointLight("#ff9f4a", 0, 7, 1.7); flame.add(flameLight);
+  scene.add(flame);
+  const handRest = new THREE.Vector3(-0.8, 11.5, 0.65), flameHand = new THREE.Vector3(-0.58, 12.0, 0.32), flameLens = new THREE.Vector3(-0.08, 12.3, 0.1);
+  const shoulder = new THREE.Vector3(-0.8, 12.08, 0.52);
+
+  // ---------- rain
+  const N = 3500; const rbx = new Float32Array(N), rby = new Float32Array(N), rbz = new Float32Array(N);
+  const rd = stage.dice("rain");
+  for (let i = 0; i < N; i++) { rbx[i] = rd.between(-35, 50); rby[i] = rd.between(0, 28); rbz[i] = rd.between(-25, 50); }
+  const rpos = new Float32Array(N * 6);
+  const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute("position", new THREE.BufferAttribute(rpos, 3));
+  const rainMat = new THREE.LineBasicMaterial({ color: "#9fb4d0", transparent: true, opacity: 0.4 });
+  const rain = new THREE.LineSegments(rainGeo, rainMat); rain.frustumCulled = false; scene.add(rain);
+  const rainAmt = K([[0, 1], [11, 1], [15.5, 0]]);
+
+  // ---------- far shore: the harbour, hidden by the storm
+  const shore = new THREE.Mesh(new THREE.SphereGeometry(34, 24, 12), new THREE.MeshStandardMaterial({ color: "#10161d", roughness: 1 }));
+  shore.scale.set(1.6, 0.16, 1); shore.position.set(-96, -2, -34); scene.add(shore);
+  const hl = stage.dice("harbour");
+  for (let i = 0; i < 16; i++) {
+    const s = glow(hl.pick(["#ffb060", "#ffc880", "#ffa050", "#ffe0a8"])); s.position.set(-74 - hl.between(0, 14), hl.between(0.5, 2.6), -34 + hl.between(-14, 14)); s.scale.setScalar(hl.between(0.9, 1.8));
+    scene.add(s);
+  }
+
+  // ---------- the frame
+  const beamI = (t) => {
+    if (t < 7.0) return 1;
+    if (t < DIE) return Math.sin(t * 55) > -0.2 ? 0.9 : 0.15;
+    if (t < LIT) return 0;
+    return 0.62 * sm(LIT, LIT + 1.4, t) * (1 - 0.25 * sm(17, 21, t));
+  };
+  const hit = boatXZ(SEE), phiHit = Math.atan2(hit[0], hit[1]);
+  const first = boatXZ(5.5), phiFirst = Math.atan2(first[0], first[1]);
+  const phi = (t) => t <= 10 ? phiFirst + 1.6 * (t - 5.5) : phiHit + 1.05 * (t - SEE);
+  const beamCol1 = new THREE.Color("#dfeaff"), beamCol2 = new THREE.Color("#ffcc88");
+  const lensLeft = new THREE.Color("#fff3d4"), lensRight = new THREE.Color("#ffc680");
+  const nrm = new THREE.Vector3(), c3 = new THREE.Color();
+  const rightV = new THREE.Vector3();
+
+  stage.frame((t) => {
+    const a = A(t), f = flash(t);
+    // sky, fog, light
+    skyMat.uniforms.uTop.value.copy(skyTop(t)); skyMat.uniforms.uHor.value.copy(skyHor(t)); skyMat.uniforms.uCloud.value.copy(skyCloud(t));
+    skyMat.uniforms.uAmt.value = cloudAmt(t); skyMat.uniforms.uTime.value = t; skyMat.uniforms.uFlash.value = f; skyMat.uniforms.uSun.value = sunAmt(t);
+    fog.color.copy(skyHor(t)).lerp(c3.set("#a9bcdc"), clamp(f * 0.5, 0, 0.6)); fog.density = fogDen(t);
+    L.key.intensity = keyBase * keyAmt(t) * (1 + f * 2.5); L.key.color.copy(keyCol(t));
+    hemi.intensity = f * 3.2;
+
+    // water
+    const col = seaDeep(t), foam = seaFoam(t), pa = wp.array;
+    const ca = waterGeo.attributes.color.array; const crest = 1.3 * Math.max(a, 0.05);
+    for (let i = 0; i < WN; i++) {
+      const x = bx[i], z = bz[i];
+      const h = wave(x, z, t, a);
+      pa[i * 3 + 1] = h;
+      const n = clamp((h / crest - 0.62) * 2.4, 0, 1) * Math.min(1, a * 1.3);
+      ca[i * 3] = col.r + (foam.r - col.r) * n; ca[i * 3 + 1] = col.g + (foam.g - col.g) * n; ca[i * 3 + 2] = col.b + (foam.b - col.b) * n;
+    }
+    wp.needsUpdate = true; waterGeo.attributes.color.needsUpdate = true; waterGeo.computeVertexNormals();
+    farSea.material.color.copy(col);
+    foamMat.opacity = 0.08 + 0.22 * Math.min(1, a);
+    foamRings.forEach((m, i) => { const r = reef[i]; m.position.set(r.x, wave(r.x, r.z, t, a) + 0.06, r.z); m.scale.setScalar(1 + 0.18 * Math.sin(t * 1.7 + i * 1.3)); });
+
+    // boat
+    const [x, z] = boatXZ(t); const [x2, z2] = boatXZ(t + 0.2), [x1, z1] = boatXZ(t - 0.2);
+    const yaw = Math.atan2(x2 - x1, z2 - z1); const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    const hB = wave(x + fx * 3, z + fz * 3, t, a), hS = wave(x - fx * 3, z - fz * 3, t, a);
+    const hR = wave(x + fz * 1.1, z - fx * 1.1, t, a), hLf = wave(x - fz * 1.1, z + fx * 1.1, t, a);
+    boat.position.set(x, (hB + hS + hR + hLf) / 4 + 0.4, z);
+    boat.rotation.set(-Math.atan2(hB - hS, 6) * 0.6, yaw, Math.atan2(hR - hLf, 2.2) * 0.6);
+    const flick = 0.85 + 0.15 * Math.sin(t * 13) * Math.sin(t * 5.3);
+    boatLight.intensity = 3.2 * flick; boatGlow.material.opacity = 0.9 * flick;
+
+    // lamp and beam
+    const bi = beamI(t); const relit = t >= LIT;
+    lensMat.emissiveIntensity = bi * (relit ? 3 : 5);
+    lensMat.emissive.copy(relit ? lensRight : lensLeft);
+    lensGlow.material.color.copy(relit ? lensRight : lensLeft); lensGlow.material.opacity = Math.min(1, bi * 1.2); lensGlow.scale.setScalar(bi * (relit ? 4 : 7) + 0.01);
+    lampLight.intensity = bi * (relit ? 3 : 5); lampLight.color.copy(relit ? lensRight : lensLeft);
+    winMat.emissiveIntensity = t < DIE ? 1.6 : 0.02; 
+    const TL = tilt(t); beam.rotation.x = TL;
+    const lenS = relit ? lerp(0.1, 0.42, sm(LIT + 0.2, LIT + 2.2, t)) + 0.5 * sm(15.5, 19, t) : 1;
+    beamHold.rotation.y = phi(t); beam.scale.z = lenS;
+    beamMat.uniforms.uI.value = bi * (relit ? 0.42 : 0.5); beamMat.uniforms.uColor.value.copy(relit ? beamCol2 : beamCol1);
+    spot.intensity = bi * (relit ? 3000 : 6500) * (lenS > 0.5 ? 1 : 0.2); spot.color.copy(relit ? beamCol2 : beamCol1);
+    const p = phi(t); spot.target.position.set(Math.sin(p) * 30 * Math.cos(TL), lampY - 30 * Math.sin(TL), Math.cos(p) * 30 * Math.cos(TL));
+
+    // keeper and flame
+    const fs = (t < MATCH ? 0 : sm(MATCH, MATCH + 0.3, t)) * (1 - sm(LIT + 0.1, LIT + 0.7, t));
+    const fl = 0.8 + 0.2 * Math.sin(t * 17) * Math.sin(t * 7.3 + 1);
+    const fp = new THREE.Vector3().lerpVectors(flameHand, flameLens, sm(TOLENS, TOLENS + 0.7, t));
+    fp.x += 0.01 * Math.sin(t * 9); flame.position.copy(fp);
+    flameGlow.scale.setScalar(0.4 * fs * fl + 0.001); flameCore.scale.setScalar(0.12 * fs * fl + 0.001); flameLight.intensity = 12 * fs * fl;
+    const hand = new THREE.Vector3().lerpVectors(handRest, fp.clone().add(new THREE.Vector3(0, -0.07, 0)), sm(MATCH - 0.5, MATCH - 0.05, t));
+    handBall.position.copy(hand);
+    const dir = tmp.copy(hand).sub(shoulder); const len = dir.length();
+    arm.position.copy(shoulder).addScaledVector(dir, 0.5); arm.scale.set(1, len, 1);
+    arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    head.rotation.y = 0; const lean = sm(MATCH - 0.3, MATCH + 0.4, t) * 0.04; head.position.x = -0.9 + lean; cap.position.x = -0.9 + lean;
+
+    // rain
+    const ra = rainAmt(t); rainMat.opacity = 0.3 * ra; rain.visible = ra > 0.01;
+    if (rain.visible) for (let i = 0; i < N; i++) {
+      const py = (((rby[i] - 26 * t) % 28) + 28) % 28; const rx = rbx[i] + (28 - py) * 0.22;
+      rpos[i * 6] = rx; rpos[i * 6 + 1] = py; rpos[i * 6 + 2] = rbz[i];
+      rpos[i * 6 + 3] = rx - 0.2; rpos[i * 6 + 4] = py + 0.9; rpos[i * 6 + 5] = rbz[i];
+    }
+    rainGeo.attributes.position.needsUpdate = true;
+  });
+
+  // ---------- the camera
+  const behind = (t, dx, dy, dz) => { const p = boatPos(t); return new THREE.Vector3(p.x + dx, dy, p.z + dz); };
+  stage.shots([
+    // 1 the sea, the boat in front of us, the beam far ahead
+    { at: 0, from: [46, 4.8, 15], look: [6, 7.5, 2], lens: 30, to: { from: [43, 5.0, 14] } },
+    // 2 the boat, the beam comes for it, and dies
+    { at: 3.5, from: [6, 3.0, 15.5], look: (t) => { const p = boatPos(t); p.y += 1.2; return p; }, lens: 38, to: { from: [7.5, 3.2, 15.0] } },
+    // 3 dark: behind the boat, the dead tower ahead
+    { at: 7.9, from: (t) => behind(t, 19, 3.4, 6), look: [4, 6.2, 4], lens: 28 },
+    // 4 the keeper
+    { at: 9.4, from: [-1.2, 13.0, 6.4], look: [-0.45, 11.95, 0.25], lens: 50, to: { from: [-0.6, 12.6, 5.6] } },
+    // 5 the beam finds the boat
+    { at: 12.9, from: [25, 4.6, 9], look: (t) => { const p = boatPos(t); return new THREE.Vector3(p.x * 0.5, 4.2, p.z * 0.55); }, lens: 24, to: { from: [22, 4.2, 9.5] } },
+    // 6 it slips past the reef
+    { at: 16.0, from: [-2, 3.2, 36], look: (t) => { const p = boatPos(t); p.y += 1.5; return p; }, lens: 38 },
+    // 7 dawn, the light still on
+    { at: 19.2, from: [22, 3.3, 40], look: [-12, 5.5, 4], lens: 28, to: { from: [18.5, 3.1, 38.5] } },
+  ]);
+
+  stage.look((t) => ({
+    exposure: 0.1 + 0.6 * sm(14, 22, t), contrast: 1.08, saturation: 0.95 + 0.15 * sm(15, 22, t), bloom: 0.55 + 0.1 * Math.sin(t * 0), vignette: 0.35,
+    grain: 0.12, fade: Math.max(1 - sm(0, 0.6, t), sm(21.9, 22.5, t) * 0.9),
+  }));
+</script>
+  </div>
+  <div id="title" class="clip" data-start="19.6" data-duration="2.9" data-track-index="5">
+    <h1>The Keeper</h1>
+  </div>
+
+  <audio data-src="keeper.music.yaml" data-start="0" data-gain="0.6"></audio>
+  <audio data-sfx="wind" data-start="0" data-duration="14" data-gain="0.55" data-fade-out="3"></audio>
+  <audio data-sfx="rain" data-start="0" data-duration="15" data-gain="0.45" data-fade-out="4"></audio>
+  <audio data-sfx="ocean" data-start="0" data-duration="22.5" data-gain="0.4" data-fade-out="1.5"></audio>
+  <audio data-sfx="creak" data-start="4.2" data-gain="0.3" data-pan="0.2"></audio>
+  <audio data-sfx="thunder" data-start="7.45" data-gain="0.6"></audio>
+  <audio data-sfx="impact" data-start="7.5" data-gain="0.5"></audio>
+  <audio data-sfx="thunder" data-start="8.95" data-gain="0.7" data-distance="30"></audio>
+  <audio data-sfx="heartbeat" data-start="8.1" data-duration="1.6" data-gain="0.35"></audio>
+  <audio data-sfx="crackle" data-start="9.65" data-duration="0.6" data-gain="0.45"></audio>
+  <audio data-sfx="fire" data-start="9.8" data-duration="2.2" data-gain="0.2"></audio>
+  <audio data-sfx="whoosh" data-start="11.8" data-gain="0.3"></audio>
+  <audio data-sfx="chirp" data-start="18" data-duration="4" data-gain="0.22" data-reverb="0.3"></audio>
+</div>
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add("#title h1", { opacity: [0, 1], duration: 1400, ease: "outQuad" }, 19700);
+  window.__hfAnime = window.__hfAnime || [];
+  window.__hfAnime.push(tl);
+</script>
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Before Dawn</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #070d18; }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    font-family: Inter, sans-serif; color: #fff5e8;
+  }
+  #world { position: absolute; inset: 0; }
+  #title {
+    position: absolute; left: 120px; top: 120px; pointer-events: none;
+    text-shadow: 0 4px 28px rgba(8, 14, 26, 0.55);
+  }
+  #title h1 {
+    margin: 0; font-size: 92px; font-weight: 300;
+    letter-spacing: 0.14em; text-transform: lowercase; line-height: 1.05;
+    color: #fff3e2;
+  }
+  #title .rule {
+    width: 72px; height: 2px; margin-top: 20px;
+    background: linear-gradient(90deg, rgba(255, 198, 132, 0.9), rgba(255, 198, 132, 0));
+    transform-origin: left center;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="24" data-width="1920" data-height="1080" data-fps="30" data-bpm="80" data-room="outdoor" data-reverb="0.18">
+  <div id="world" class="clip" data-stage data-start="0" data-duration="24" data-track-index="0"
+       data-use="fawn: creatures/deer; wolf: creatures/wolf; stag: creatures/stag; song: before-dawn.music.yaml">
+<script type="module">
+  // Before Dawn: A tiny lost fawn shivers alone in a freezing blue-hour pine hollow.
+  // A large dark wolf stalks out of the trees — then stops, lowers its head, and guides
+  // the fawn up the snowy trail into breaking golden dawn where a stag waits.
+  // World: Alpine snow valley transitioning from cold indigo pre-dawn (left hollow)
+  // to warm rose-amber sunrise (eastern ridge crest).
+  // Palette: deep slate-indigo, moonlit-to-golden snow, dark charcoal-silver wolf, warm chestnut deer.
+
+  const { scene, ease, span, clamp, lerp, noise, layered } = stage;
+  const { PI, sin, cos, max, min, hypot } = Math;
+  const dice = stage.dice("before-dawn-v1");
+  const song = stage.song("song");
+  stage.camera.near = 0.05;
+  stage.camera.far = 140;
+
+  // ---- Terrain: flat-ish cold hollow around (0, 0), climbing smoothly to eastern dawn ridge at (6.9, -2.55)
+  const ridge = (x) => 1.15 * span(x, 1.5, 6.6, ease.inOut);
+  const undulate = (x, z) => {
+    const hollowMask = span(hypot(x, z), 1.4, 3.8);
+    const gentle = 0.14 * layered(x * 0.16 + 2.3, z * 0.16 - 1.1) * hollowMask;
+    const bankBack = 0.45 * span(-z, 5.0, 13.0, ease.in);
+    const bankLeft = 0.35 * span(-x, 3.8, 11.5, ease.in);
+    return gentle + bankBack + bankLeft;
+  };
+  const ground = (x, z) => ridge(x) + undulate(x, z);
+
+  // ---- Lighting: cold twilight moon key + breaking eastern sunrise + warm ridge bounce
+  const moon = stage.light("night", {
+    from: [-7, 9, 6],
+    color: "#8fb6eb",
+    strength: 1.5,
+    fill: 0.58,
+    around: 14,
+    center: [2.8, 0.6, -1.0],
+    haze: 34,
+    behind: { top: "#091325", horizon: "#233654", ground: "#0d1828" },
+  });
+
+  // Low eastern sunrise key — starts dim, swells golden across the valley as they climb
+  const dawnSun = new THREE.DirectionalLight("#ffa454", 0.55);
+  dawnSun.position.set(19, 4.2, -9.2);
+  dawnSun.target.position.set(4.5, 0.9, -1.6);
+  scene.add(dawnSun, dawnSun.target);
+
+  // Local warm sunrise glow on the eastern ridge crest (no shadow map — cheap and lush)
+  const ridgeGlow = new THREE.PointLight("#ff9e4a", 3.6, 17, 1.38);
+  ridgeGlow.position.set(9.2, 2.9, -3.9);
+  scene.add(ridgeGlow);
+
+  // Soft cool front fill so dark fur and faces always read cleanly
+  const frontFill = new THREE.DirectionalLight("#a8c7ea", 0.55);
+  frontFill.position.set(-2.5, 2.8, 9.0);
+  scene.add(frontFill);
+
+  // ---- Snow texture: subtle wind-drifted micro grain
+  const snowTexCanvas = document.createElement("canvas");
+  snowTexCanvas.width = 512; snowTexCanvas.height = 512;
+  const sg = snowTexCanvas.getContext("2d");
+  sg.fillStyle = "#e6eef6";
+  sg.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 600; i++) {
+    const y = dice() * 512;
+    sg.strokeStyle = dice() < 0.5 ? "rgba(155,180,210,0.12)" : "rgba(255,255,255,0.22)";
+    sg.lineWidth = 1 + dice() * 3;
+    sg.beginPath();
+    sg.moveTo(0, y);
+    sg.bezierCurveTo(170, y + dice.between(-12, 12), 340, y + dice.between(-12, 12), 512, y + dice.between(-8, 8));
+    sg.stroke();
+  }
+  const snowTex = new THREE.CanvasTexture(snowTexCanvas);
+  snowTex.wrapS = snowTex.wrapT = THREE.RepeatWrapping;
+  snowTex.repeat.set(10, 10);
+  snowTex.colorSpace = THREE.SRGBColorSpace;
+
+  // ---- Sculpted snow terrain mesh with vertex colors (cold blue hollow -> warm blush crest)
+  const terrainGeo = new THREE.PlaneGeometry(76, 62, 120, 96);
+  terrainGeo.rotateX(-PI / 2);
+  const pos = terrainGeo.attributes.position;
+  const cols = new Float32Array(pos.count * 3);
+  const cCold = new THREE.Color("#9ab3d1");
+  const cMid = new THREE.Color("#c9d9ea");
+  const cWarm = new THREE.Color("#f0dcc9");
+  const tmpCol = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + 4;
+    const z = pos.getZ(i) - 3;
+    const y = ground(x, z);
+    pos.setXYZ(i, x, y, z);
+    const w = span(x, 1.5, 9.5, ease.inOut);
+    const dip = clamp((y - ridge(x)) * 1.4 + 0.5, 0, 1);
+    tmpCol.copy(cCold).lerp(cMid, dip * 0.7).lerp(cWarm, w * 0.82);
+    cols[i * 3] = tmpCol.r;
+    cols[i * 3 + 1] = tmpCol.g;
+    cols[i * 3 + 2] = tmpCol.b;
+  }
+  terrainGeo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+  terrainGeo.computeVertexNormals();
+  const terrain = new THREE.Mesh(
+    terrainGeo,
+    new THREE.MeshStandardMaterial({
+      vertexColors: true, map: snowTex, roughness: 0.88, metalness: 0.02,
+    }),
+  );
+  terrain.receiveShadow = true;
+  scene.add(terrain);
+
+  // ---- Distant layered mountain silhouettes + glowing sunrise horizon halo
+  const addRidgeBand = (zCenter, xOffset, spanX, baseH, amp, color, rough = 0.95) => {
+    const geo = new THREE.PlaneGeometry(spanX, 14, 72, 6);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const vx = p.getX(i);
+      const vy = p.getY(i);
+      if (vy > 0) {
+        const peak = amp * (0.45 + 0.55 * absNoise(vx * 0.055 + xOffset, zCenter * 0.1));
+        const saddle = 1 - 0.38 * Math.exp(-(((vx - 11) / 8) ** 2)); // dip behind eastern ridge for sunrise
+        p.setY(i, baseH + peak * saddle * (vy / 7));
+      } else {
+        p.setY(i, -4);
+      }
+    }
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: rough, flatShading: true }));
+    mesh.position.set(xOffset, 0, zCenter);
+    scene.add(mesh);
+    return mesh;
+  };
+  const absNoise = (a, b) => Math.abs(layered(a, b, 3)) * 1.35 + 0.2 * sin(a * 1.7);
+  addRidgeBand(-22, 6, 90, 2.2, 5.2, "#1c2b43");
+  addRidgeBand(-34, 10, 120, 3.8, 8.6, "#2c3852");
+  addRidgeBand(-48, 14, 150, 5.8, 12.0, "#474661");
+
+  // Soft radial glow sprite helper
+  const makeGlowTex = (stops) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d");
+    const r = g.createRadialGradient(128, 128, 4, 128, 128, 126);
+    for (const [at, col] of stops) r.addColorStop(at, col);
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+
+  // Rising sun glow peeking over the eastern mountain saddle behind the stag
+  const sunTex = makeGlowTex([
+    [0, "rgba(255,244,218,1)"],
+    [0.18, "rgba(255,204,132,0.85)"],
+    [0.48, "rgba(255,142,82,0.32)"],
+    [1, "rgba(255,110,60,0)"],
+  ]);
+  const sunHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: sunTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.42,
+  }));
+  sunHalo.position.set(11.8, 3.9, -9.8);
+  sunHalo.scale.set(14, 10, 1);
+  scene.add(sunHalo);
+
+  // Subtle golden dawn mist puffs drifting low along the eastern ridge
+  const mistTex = makeGlowTex([
+    [0, "rgba(255,206,154,0.42)"],
+    [0.45, "rgba(244,174,126,0.18)"],
+    [1, "rgba(180,130,115,0)"],
+  ]);
+  const mists = [];
+  for (let i = 0; i < 12; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: mistTex, transparent: true, depthWrite: false, opacity: 0.22,
+    }));
+    const bx = dice.between(5.4, 11.8), bz = dice.between(-6.2, -1.5);
+    const by = ground(bx, bz) + dice.between(0.45, 1.7);
+    sp.position.set(bx, by, bz);
+    sp.scale.set(dice.between(4.2, 7.8), dice.between(1.5, 2.8), 1);
+    scene.add(sp);
+    mists.push({ sp, bx, by, bz, speed: dice.between(0.08, 0.18), phase: dice() * 6.28 });
+  }
+
+  // ---- Sculpted snow-laden pine trees (carefully keeping sightlines & trail open!)
+  const barkMat = new THREE.MeshStandardMaterial({ color: "#2c2019", roughness: 0.94 });
+  const needleDark = new THREE.MeshStandardMaterial({ color: "#132632", roughness: 0.88, flatShading: true });
+  const needleMid = new THREE.MeshStandardMaterial({ color: "#1c3642", roughness: 0.86, flatShading: true });
+  const snowCapMat = new THREE.MeshStandardMaterial({ color: "#d5e4f2", roughness: 0.84, flatShading: true });
+
+  const makePine = (x, z, h, seedLean = 0) => {
+    const tree = new THREE.Group();
+    const y = ground(x, z);
+    tree.position.set(x, y - 0.15, z);
+    tree.rotation.z = seedLean;
+    tree.rotation.y = dice() * PI * 2;
+
+    const trunkH = h * 0.34;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.028, h * 0.052, trunkH, 7), barkMat);
+    trunk.position.y = trunkH * 0.5;
+    trunk.castShadow = true;
+    tree.add(trunk);
+
+    const tiers = 5;
+    for (let i = 0; i < tiers; i++) {
+      const f = i / (tiers - 1);
+      const radius = h * (0.29 - f * 0.18);
+      const coneH = h * (0.30 - f * 0.09);
+      const ty = trunkH * 0.72 + i * (h * 0.145);
+
+      const bough = new THREE.Mesh(
+        new THREE.ConeGeometry(radius, coneH, 8),
+        i % 2 === 0 ? needleDark : needleMid,
+      );
+      bough.position.y = ty + coneH * 0.5;
+      bough.rotation.y = i * 0.7;
+      bough.castShadow = true;
+      bough.receiveShadow = true;
+      tree.add(bough);
+
+      // Thick snow cap sitting over upper half of each bough tier
+      const cap = new THREE.Mesh(
+        new THREE.ConeGeometry(radius * 0.78, coneH * 0.56, 8),
+        snowCapMat,
+      );
+      cap.position.y = ty + coneH * 0.75;
+      cap.rotation.y = i * 0.7 + 0.18;
+      cap.receiveShadow = true;
+      tree.add(cap);
+    }
+    scene.add(tree);
+    return tree;
+  };
+
+  // Curated forest placement: wraps the left hollow, right wolf-shadow grove, and frames the ridge pass
+  const pineSpots = [
+    // Left hollow backdrop & framing
+    [-4.8, 1.8, 5.4], [-5.6, -1.2, 6.4], [-3.8, -3.2, 5.8], [-2.2, -5.2, 6.6],
+    [-6.8, -4.5, 7.2], [-0.4, -6.2, 5.9], [1.6, -6.6, 5.2], [-4.5, 4.5, 4.8],
+    // Dark thicket on the right-front behind the wolf's entrance (strictly clear of Shot 6 & 7 cameras!)
+    [4.8, 5.2, 5.6], [9.8, 2.6, 5.8], [3.8, 5.0, 5.2], [7.8, 5.8, 6.0],
+    [2.4, 5.5, 4.8], [6.0, 6.2, 5.4],
+    // Framing the trail corridor up to the golden ridge (leaving [6.5..10, -4..-2] open to sunrise!)
+    [2.8, -5.6, 5.6], [5.0, -6.5, 6.2], [7.2, -7.8, 5.8], [9.8, -8.2, 5.2],
+    [10.4, 0.6, 5.8], [11.6, -0.8, 6.0], [12.8, -2.4, 5.2], [12.0, -6.8, 5.8],
+    // Far perimeter silhouettes
+    [-8.5, -8.0, 7.8], [-3.2, -9.5, 7.4], [2.4, -10.5, 6.8], [6.8, -11.5, 6.6],
+  ];
+  for (const [px, pz, ph] of pineSpots) {
+    makePine(px, pz, ph * dice.between(0.92, 1.08), dice.between(-0.04, 0.04));
+  }
+
+  // ---- Foreground tactile props: fallen frosted birch log, boulders, winter reeds, trail marker
+  const birchCanvas = document.createElement("canvas");
+  birchCanvas.width = 512; birchCanvas.height = 256;
+  const bg = birchCanvas.getContext("2d");
+  bg.fillStyle = "#d8d3cb";
+  bg.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 160; i++) {
+    bg.fillStyle = dice() < 0.72 ? "rgba(42,36,34,0.55)" : "rgba(115,98,84,0.35)";
+    bg.fillRect(dice() * 512, dice() * 256, dice.between(8, 34), dice.between(1.5, 5));
+  }
+  const birchTex = new THREE.CanvasTexture(birchCanvas);
+  birchTex.colorSpace = THREE.SRGBColorSpace;
+
+  const logGroup = stage.group();
+  const logBody = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.11, 0.145, 2.1, 12),
+    new THREE.MeshStandardMaterial({ map: birchTex, roughness: 0.88 }),
+  );
+  logBody.rotation.z = PI / 2;
+  logBody.position.y = 0.1;
+  const logSnow = new THREE.Mesh(
+    new THREE.CapsuleGeometry(0.085, 1.72, 6, 10),
+    snowCapMat,
+  );
+  logSnow.rotation.z = PI / 2;
+  logSnow.scale.set(0.55, 1, 0.92);
+  logSnow.position.set(0.02, 0.185, -0.01);
+  const stub = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.028, 0.045, 0.42, 7),
+    new THREE.MeshStandardMaterial({ map: birchTex, roughness: 0.9 }),
+  );
+  stub.position.set(-0.45, 0.22, -0.08);
+  stub.rotation.set(-0.35, 0.2, 0.55);
+  logGroup.add(logBody, logSnow, stub);
+  logGroup.position.set(-1.35, ground(-1.35, 0.95) - 0.02, 0.95);
+  logGroup.rotation.y = 0.42;
+  stage.shade(logGroup);
+
+  // Snow-dusted granite boulders
+  const rockMat = new THREE.MeshStandardMaterial({ color: "#3b4656", roughness: 0.92, flatShading: true });
+  const addRock = (x, z, sx, sy, sz) => {
+    const g = new THREE.Group();
+    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 1), rockMat);
+    rock.scale.set(sx, sy, sz);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.85, 9, 6, 0, PI * 2, 0, PI * 0.48), snowCapMat);
+    cap.scale.set(sx * 0.95, sy * 0.82, sz * 0.95);
+    cap.position.y = sy * 0.24;
+    g.add(rock, cap);
+    g.position.set(x, ground(x, z) + sy * 0.28, z);
+    g.rotation.y = dice() * PI * 2;
+    stage.shade(g);
+    scene.add(g);
+  };
+  addRock(-2.4, -0.5, 0.55, 0.34, 0.45);
+  addRock(-0.4, -1.7, 0.42, 0.26, 0.38);
+  addRock(2.4, -2.5, 0.58, 0.36, 0.48);
+  addRock(5.5, -0.4, 0.65, 0.38, 0.52);
+  addRock(7.4, -4.8, 0.72, 0.45, 0.58);
+  addRock(9.8, -2.1, 0.55, 0.32, 0.45);
+
+  // Weathered wooden trail post marking the climb from dark pine hollow into open dawn ridge
+  const postMat = new THREE.MeshStandardMaterial({ color: "#4d3c30", roughness: 0.94 });
+  const trailPost = stage.group();
+  const postShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.058, 1.35, 7), postMat);
+  postShaft.position.y = 0.62;
+  const postArm = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.09, 0.045), postMat);
+  postArm.position.set(0.14, 1.06, 0);
+  postArm.rotation.z = 0.08;
+  const postSnow = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.045, 0.06), snowCapMat);
+  postSnow.position.set(0.14, 1.12, 0);
+  postSnow.rotation.z = 0.08;
+  trailPost.add(postShaft, postArm, postSnow);
+  trailPost.position.set(3.55, ground(3.55, -2.35) - 0.05, -2.35);
+  trailPost.rotation.set(0.06, -0.45, -0.05);
+  stage.shade(trailPost);
+
+  // Dry winter reeds poking through the snow near foreground props
+  const reedMat = new THREE.MeshStandardMaterial({ color: "#705c49", roughness: 0.95 });
+  const reedGeo = new THREE.CylinderGeometry(0.004, 0.009, 0.42, 4);
+  const addReedClump = (cx, cz, n = 9) => {
+    const g = new THREE.Group();
+    const y = ground(cx, cz);
+    for (let i = 0; i < n; i++) {
+      const m = new THREE.Mesh(reedGeo, reedMat);
+      m.position.set(dice.between(-0.18, 0.18), 0.18 * dice.between(0.7, 1.2), dice.between(-0.18, 0.18));
+      m.rotation.set(dice.between(-0.28, 0.28), 0, dice.between(-0.28, 0.28));
+      m.scale.y = dice.between(0.65, 1.35);
+      g.add(m);
+    }
+    g.position.set(cx, y - 0.03, cz);
+    scene.add(g);
+  };
+  addReedClump(-1.95, 0.72, 11);
+  addReedClump(-0.85, 1.18, 8);
+  addReedClump(-0.25, -1.35, 9);
+  addReedClump(3.85, -2.35, 10);
+  addReedClump(7.1, -4.3, 9);
+
+  // ---- Drifting wind-blown snowflakes (stage.many)
+  const SNOW_COUNT = 420;
+  const flakeGeo = new THREE.OctahedronGeometry(0.017, 0);
+  const flakeMat = new THREE.MeshBasicMaterial({ color: "#eef5ff", transparent: true, opacity: 0.75 });
+  const flakes = Array.from({ length: SNOW_COUNT }, () => ({
+    x: dice.between(-5, 14),
+    y: dice.between(0, 6.2),
+    z: dice.between(-8, 6),
+    vy: dice.between(0.35, 0.78),
+    vx: dice.between(-0.55, -0.22),
+    phase: dice() * 6.28,
+    s: dice.between(0.55, 1.45),
+  }));
+  const flakeEuler = new THREE.Euler();
+  stage.many(SNOW_COUNT, flakeGeo, flakeMat, (one, i, t) => {
+    const f = flakes[i];
+    const calm = 1 - 0.55 * span(t, 13.5, 21.0);
+    const px = ((f.x + t * f.vx * calm + 5) % 19 + 19) % 19 - 5;
+    const py = ((f.y - t * f.vy * (0.65 + 0.35 * calm)) % 6.2 + 6.2) % 6.2;
+    const pz = f.z + 0.28 * sin(t * 1.1 + f.phase);
+    one.at.set(px, py + ground(px, pz) * 0.55, pz);
+    flakeEuler.set(t * 1.2 + f.phase, t * 0.9, f.phase);
+    one.turn.setFromEuler(flakeEuler);
+    one.size.setScalar(f.s * (1 - 0.25 * span(t, 17, 23)));
+  });
+
+  // =========================================================================
+  // ---- CREATURES & CHOREOGRAPHY (chained strictly by returned timestamps)
+  // =========================================================================
+
+  // 1. The Fawn (small lost deer in the cold hollow — warm golden-chestnut coat)
+  const fawn = stage.creature("fawn", {
+    size: 0.44,
+    at: [-0.65, ground(-0.65, 0.25), 0.25],
+    facing: 78,
+    colors: { Main: "#b57444", Main_Light: "#ebd4b7", Main_Dark: "#7d4b2b", Hooves: "#3a312e" },
+  });
+  fawn.ground = ground;
+
+  // 2. The Wolf (large dark charcoal-silver timber wolf stalking from right pine shadows)
+  const wolf = stage.creature("wolf", {
+    size: 0.86,
+    at: [3.35, ground(3.35, 2.15), 2.15],
+    facing: [-0.65, 0, 0.25],
+    colors: { Main: "#2f3540", Main_Light: "#828e9e", Nose: "#1b1d22" },
+  });
+  wolf.ground = ground;
+
+  // 3. The Stag (tall noble guardian on the sunlit eastern ridge crest, gleaming pale antlers)
+  const stag = stage.creature("stag", {
+    size: 1.06,
+    at: [7.85, ground(7.85, -2.92), -2.92],
+    facing: [4.6, 0, -1.6],
+    colors: { Material: "#8b5b38", "Material.003": "#dfd0ba", "Material.010": "#553822" },
+  });
+  stag.ground = ground;
+
+  // --- Wolf blocking (chained) ---
+  const WOLF_EMERGE = 3.2;
+  // Stalks purposefully out of the dark pines straight toward the fawn
+  const wolfNear = wolf.go({
+    at: WOLF_EMERGE,
+    via: [[1.95, 0, 1.32]],
+    to: [0.85, 0, 0.65],
+    speed: 1.05,
+    facing: [-0.65, 0, 0.25],
+  });
+  // Slow, deliberate final steps stopping cleanly in front of the trembling fawn (clear nose-to-nose gap)
+  const wolfStop = wolf.go({
+    at: wolfNear + 0.08,
+    to: [0.52, 0, 0.56],
+    speed: 0.48,
+    facing: [-0.85, 0, 0.18],
+  });
+  const WOLF_SNIFF = wolfStop + 0.15;
+  const WOLF_LEAD = wolfStop + 1.65;
+
+  wolf.look(fawn.head, { at: WOLF_EMERGE, until: WOLF_LEAD });
+  wolf.feel("ears", 0.55, { at: WOLF_EMERGE, until: WOLF_SNIFF });
+  wolf.feel("tail", -0.45, { at: WOLF_EMERGE, until: WOLF_SNIFF });
+
+  // THE TURN: Instead of attacking, the wolf gently leans in and sniffs the fawn
+  wolf.sniff(fawn.head, { at: WOLF_SNIFF, until: WOLF_LEAD - 0.1 });
+  wolf.feel("tail", 0.48, { at: WOLF_SNIFF + 0.4, until: 19.5 });
+  wolf.feel("ears", 0.3, { at: WOLF_SNIFF, until: WOLF_LEAD });
+
+  // Turns toward the warm sunrise ridge, trots a few paces up the slope, pauses and looks BACK
+  const wolfWait = wolf.go({
+    at: WOLF_LEAD,
+    to: [2.05, 0, -0.42],
+    gait: "trot",
+    speed: 1.55,
+    facing: [6.8, 0, -2.5],
+  });
+  const FAWN_TRUST = WOLF_LEAD + 1.45;
+
+  // --- Fawn blocking (chained to wolf timings) ---
+  fawn.play("headlow", { at: 0, until: 4.0 });
+  fawn.feel("ears", -0.85, { at: 0, until: FAWN_TRUST - 0.4 });
+  fawn.feel("tail", -0.85, { at: 0, until: FAWN_TRUST });
+
+  // Hears the wolf coming; lifts head and stares in dread
+  fawn.look(wolf.head, { at: 4.1, until: 16.5 });
+  fawn.feel("crouch", 0.72, { at: wolfNear - 0.35, until: FAWN_TRUST - 0.5 });
+  fawn.feel("ears", -1.0, { at: wolfNear - 0.25, until: FAWN_TRUST - 0.4 });
+
+  // Startles backward right inside Shot 3 close-up as the wolf looms close
+  const fawnBacked = fawn.startle({ at: wolfNear + 0.42, from: wolf, back: 0.38 });
+  fawn.look(wolf.head, { at: fawnBacked, until: 16.5 });
+
+  // Fear melts right as the wolf turns away and looks back warmly
+  fawn.feel("crouch", 0, { at: FAWN_TRUST - 0.45 });
+  fawn.feel("ears", 0.95, { at: FAWN_TRUST - 0.15 });
+  fawn.feel("tail", 0.55, { at: FAWN_TRUST + 0.1 });
+
+  // Fawn trots forward across the snow to join beside the wolf
+  const fawnJoined = fawn.go({
+    at: FAWN_TRUST + 0.15,
+    to: [1.75, 0, -0.76],
+    gait: "trot",
+    speed: 1.85,
+    facing: [6.8, 0, -2.5],
+  });
+  const CLIMB_AT = max(wolfWait + 0.75, fawnJoined - 0.15);
+
+  // Wolf looks back at fawn while waiting, then climbs briskly with it up to the golden threshold
+  wolf.look(fawn.head, { at: wolfWait - 0.15, until: CLIMB_AT + 0.15 });
+  wolf.feel("ears", 0.9, { at: wolfWait - 0.2, until: 19.0 });
+  const wolfThreshold = wolf.go({
+    at: CLIMB_AT,
+    via: [[3.25, 0, -1.02]],
+    to: [4.45, 0, -1.52],
+    gait: "trot",
+    speed: 1.65,
+    facing: [7.2, 0, -2.7],
+  });
+  // Stops on the threshold of the morning gold, watches them reunite, and sits calmly
+  wolf.look(stag.head, { at: wolfThreshold - 0.2 });
+  wolf.sit({ at: wolfThreshold + 0.2 });
+  wolf.feel("ears", 0.42, { at: wolfThreshold + 0.25 });
+
+  // Fawn runs continuously beside the wolf up the trail, then pulls ahead into the gold to meet the stag!
+  fawn.look(stag.head, { at: CLIMB_AT + 1.4 });
+  const fawnHome = fawn.go({
+    at: CLIMB_AT + 0.05,
+    via: [[3.25, 0, -1.32], [4.55, 0, -1.82]],
+    to: [5.85, 0, -2.22],
+    gait: "trot",
+    speed: 1.72,
+    facing: [7.4, 0, -2.75],
+  });
+  fawn.sniff(stag.head, { at: fawnHome + 0.05, until: 24 });
+
+  // --- Stag blocking (clean nose-to-nose gap with fawn at [5.85, -2.22]) ---
+  stag.look(fawn.head, { at: 15.0 });
+  stag.feel("ears", 0.95, { at: 15.8 });
+  const stagMet = stag.go({
+    at: 16.4,
+    to: [7.35, 0, -2.75],
+    speed: 0.52,
+    facing: [5.85, 0, -2.22],
+  });
+  stag.sniff(fawn.head, { at: max(stagMet + 0.1, fawnHome + 0.08), until: 24 });
+
+  // =========================================================================
+  // ---- PER-FRAME LIGHT, ATMOSPHERE & MUSIC REACTIVITY
+  // =========================================================================
+  const fogCold = new THREE.Color("#132238");
+  const fogWarm = new THREE.Color("#524554");
+
+  stage.frame((t) => {
+    const dawn = span(t, 11.5, 19.8, ease.inOut);
+    const pulse = song.level("horn", t, 0.6) * 0.25 + song.level("strings", t, 0.8) * 0.15;
+
+    // Spatial & temporal warming from freezing pre-dawn into golden sunrise
+    moon.key.intensity = lerp(1.55, 0.92, dawn);
+    dawnSun.intensity = lerp(0.55, 3.5, dawn) + pulse * dawn * 0.4;
+    ridgeGlow.intensity = lerp(3.0, 7.8, dawn) + pulse * 0.5;
+    frontFill.intensity = lerp(0.55, 0.74, dawn);
+    sunHalo.material.opacity = lerp(0.28, 0.9, dawn);
+    sunHalo.scale.set(lerp(13, 19, dawn), lerp(9, 13.5, dawn), 1);
+
+    if (scene.fog) {
+      scene.fog.color.copy(fogCold).lerp(fogWarm, dawn * 0.85);
+    }
+
+    // Gentle drift on eastern dawn mist
+    for (const m of mists) {
+      m.sp.position.x = m.bx + sin(t * m.speed + m.phase) * 0.9;
+      m.sp.position.y = m.by + cos(t * m.speed * 0.7 + m.phase) * 0.14;
+      m.sp.material.opacity = lerp(0.14, 0.36, dawn);
+    }
+  });
+
+  // =========================================================================
+  // ---- CINEMATOGRAPHY: 7 purposeful shots, clear scale changes, one axis
+  // =========================================================================
+  const shotList = [
+    // Shot 1 (0.0 - 3.4 s): Wide establishing — freezing blue pine hollow, tiny hunched fawn alone (wolf hidden)
+    {
+      at: 0,
+      from: [-2.55, 0.92, 3.05],
+      to: { from: [-2.25, 0.82, 2.65], look: [-0.72, 0.62, 0.25] },
+      look: [-0.62, 0.65, 0.22],
+      lens: 36,
+      blur: 0.22,
+    },
+    // Shot 2 (3.4 - 6.8 s): Medium-wide past the fawn toward the dark pines as the wolf emerges
+    {
+      at: 3.4,
+      from: [-2.95, 0.80, 2.08],
+      to: { from: [-2.55, 0.74, 1.78], look: [0.75, 0.65, 0.85] },
+      look: [1.05, 0.66, 1.05],
+      lens: 34,
+      blur: 0.28,
+      focus: wolf.head,
+    },
+    // Shot 3 (6.8 - 9.2 s): Tight close-up from fawn's front-left — breathing room + wolf looming right
+    {
+      at: 6.8,
+      from: [-1.48, 0.66, 2.05],
+      to: { from: [-1.62, 0.62, 1.88] },
+      look: fawn.head,
+      lens: 50,
+      blur: 0.62,
+      shake: 0.16,
+      focus: fawn.head,
+    },
+    // Shot 4 (9.2 - 12.2 s): Medium two-shot — THE TURN: clear separation left/right, wolf gently sniffs then turns
+    {
+      at: 9.2,
+      from: [-0.05, 0.84, 3.45],
+      to: { from: [0.35, 0.84, 3.35], look: [0.22, 0.56, 0.22] },
+      look: [-0.18, 0.54, 0.35],
+      lens: 42,
+      blur: 0.38,
+      focus: wolf.head,
+    },
+    // Shot 5 (12.2 - 15.0 s): Wolf pauses on snowy slope looking back; fawn lifts ears and trots across to join it
+    {
+      at: 12.2,
+      from: [0.45, 1.08, 3.72],
+      to: { from: [1.35, 1.12, 3.22], look: [1.85, 0.70, -0.58] },
+      look: [1.10, 0.58, -0.22],
+      lens: 35,
+      blur: 0.3,
+      focus: fawn.head,
+    },
+    // Shot 6 (15.0 - 18.6 s): Wide sweeping climb out of blue shadow into golden dawn — separating wolf, fawn & stag
+    {
+      at: 15.0,
+      from: [2.25, 1.56, 3.15],
+      to: { from: [4.95, 1.92, 2.88], look: [5.95, 1.55, -2.18] },
+      look: [4.15, 1.15, -1.35],
+      lens: 34,
+      blur: 0.22,
+    },
+    // Shot 7 (18.6 - 24.0 s): Broadside serene golden tableau — wolf sits left-third, fawn & stag reunite right-third
+    {
+      at: 18.6,
+      from: [6.85, 2.12, 2.95],
+      to: { from: [7.35, 2.22, 3.55], look: [5.92, 1.68, -2.22] },
+      look: [5.85, 1.64, -2.18],
+      lens: 36,
+      blur: 0.25,
+      focus: stag.head,
+    },
+  ];
+  stage.shots(shotList);
+
+  // Cinematic grade: cold crisp shadow -> warm glowing golden sunrise + fade in/out
+  stage.look((t) => {
+    const dawn = span(t, 12.5, 21.5, ease.inOut);
+    return {
+      exposure: lerp(0.18, 0.34, dawn),
+      contrast: 1.07,
+      saturation: lerp(0.92, 1.08, dawn),
+      tint: lerp(0.28, 0.38, dawn),
+      warm: "#ffc484",
+      cool: "#7da8e8",
+      bloom: lerp(0.16, 0.34, dawn),
+      vignette: lerp(0.46, 0.32, dawn),
+      grain: 0.10,
+      fade: max(1 - span(t, 0, 0.55), span(t, 23.2, 24.0)),
+    };
+  });
+</script>
+  </div>
+
+  <div id="title" class="clip" data-start="20.4" data-duration="3.6" data-track-index="1">
+    <h1>before dawn</h1>
+    <div class="rule"></div>
+  </div>
+
+  <!-- Original orchestral score -->
+  <audio data-src="before-dawn.music.yaml" data-start="0" data-gain="1.15"></audio>
+
+  <!-- World ambience & foley timed to the action -->
+  <audio data-sfx="wind" data-start="0" data-duration="17.8" data-pitch="340" data-gain="0.26" data-fade-out="4.5"></audio>
+  <!-- Wolf stalking through snow -->
+  <audio data-sfx="steps" data-material="snow" data-start="3.4" data-repeat="9" data-every="0.44" data-gain="0.34" data-pitch="115" data-pan="0.5 0.05" data-vary="0.45"></audio>
+  <audio data-sfx="steps" data-material="snow" data-start="7.5" data-repeat="4" data-every="0.48" data-gain="0.28" data-pitch="110" data-pan="0.1 0.0" data-vary="0.35"></audio>
+  <!-- Fawn startled shuffle -->
+  <audio data-sfx="steps" data-material="snow" data-start="7.75" data-repeat="3" data-every="0.13" data-gain="0.44" data-pitch="155" data-pan="-0.25" data-vary="0.4"></audio>
+  <!-- Gentle wolf sniff -->
+  <audio data-sfx="breath" data-start="9.6" data-duration="1.35" data-rate="95" data-pitch="640" data-gain="0.34" data-pan="0.05"></audio>
+  <!-- Wolf trots toward ridge -->
+  <audio data-sfx="steps" data-material="snow" data-start="11.2" data-repeat="6" data-every="0.36" data-gain="0.26" data-pitch="118" data-pan="0.0 0.28" data-vary="0.4"></audio>
+  <!-- Fawn trots across to join the wolf -->
+  <audio data-sfx="steps" data-material="snow" data-start="12.8" data-repeat="6" data-every="0.30" data-gain="0.26" data-pitch="150" data-pan="-0.22 0.15" data-vary="0.4"></audio>
+  <!-- Climbing side by side into the breaking dawn -->
+  <audio data-sfx="steps" data-material="snow" data-start="15.0" data-repeat="9" data-every="0.38" data-gain="0.22" data-pitch="125" data-pan="-0.1 0.22" data-vary="0.5"></audio>
+  <!-- Distant dawn birdsong as they reach the sunlit crest -->
+  <audio data-sfx="chirp" data-start="18.2" data-duration="4.8" data-pitch="3200" data-gain="0.15" data-pan="0.32"></audio>
+</div>
+
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add("#title h1", { opacity: [0, 1], y: [22, 0], duration: 1100, ease: "outExpo" }, 20450);
+  tl.add("#title .rule", { opacity: [0, 1], scaleX: [0, 1], duration: 900, ease: "outExpo" }, 20900);
+  tl.add("#title", { opacity: [1, 0], duration: 750, ease: "inQuad" }, 23200);
+  (window.__hfAnime = window.__hfAnime || []).push(tl);
+</script>
+</body>
+</html>

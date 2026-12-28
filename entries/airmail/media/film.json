@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "Airmail",
+  "source": "airmail.anim.html",
+  "files": {
+    "airmail.anim.html": "airmail.anim.html",
+    "airmail.music.yaml": "airmail.music.yaml"
+  },
+  "facts": {
+    "seconds": 22,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 22,
+        "uses": [
+          "airmail.music.yaml"
+        ]
+      }
+    ],
+    "scenes": [],
+    "clips": 2,
+    "songs": [
+      {
+        "file": "airmail.music.yaml",
+        "title": "Airmail",
+        "bpm": 90
+      }
+    ],
+    "musicHeard": 1,
+    "sounds": 13,
+    "lines": 1313
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "airmail.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "22 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": true,
+      "detail": "the same when jumped to: 18.56 s, 3.44 s, 14.44 s, 8.94 s"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "airmail.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 100 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 12 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 38,
+    "minutes": 7.34,
+    "costUsd": null
+  },
+  "report": "I created **Airmail**, a 22-second 3D film at 1920 × 1080 (30 fps) in [airmail.anim.html](file:///files/airmail.anim.html) with an original 3/4 waltz score in [airmail.music.yaml](file:///files/airmail.music.yaml) (90 BPM, key of F, 11 bars, 2.0 s per bar so every story turn lands on an exact bar line).\n\n### What happens in it\n- **0–2 s (Window Sill):** A folded cream paper airplane with vermilion-and-navy airmail stripes and a blue postage stamp sits poised on a shadowed hillside attic windowsill beside terracotta pots and a billowing sheer curtain, looking down across a sunlit Mediterranean coastal town to the bay.\n- **2–8 s (Rooftops):** It launches on bar 2 and glides cheerfully over terracotta tile roofs, painted shutters, and swaying cypresses while nylon guitar, flute, pizzicato strings, and upright bass carry the theme.\n- **8–14 s (The Turn — Laundry Alley & Fall):** Entering a narrow shaded stone alley as tension builds (`spiccato` strings, oboe, rising wind), a snapping terracotta-red bedsheet catches its wing corner on bar 6 (`t = 10.0 s`). The plane buckles and tumbles nose-down into cool blue shadow almost to the cobblestone stairs as the music drops to sparse cello and clarinet.\n- **14–18 s (Golden Thermal & Bell Tower):** Breaking out into a shaft of morning sunlight pouring off the harbor stairs, a warm updraft straightens its wings and carries it upward past a swinging bronze bell tower (`t = 16.0 s`) out over the open bay as the strings swell.\n- **18–22 s (Harbor Landing):** It glides peacefully down across shimmering water and lands gently on the bow seat of a rocking wooden fishing boat trimmed in the same vermilion stripe, where the title **`airmail`** settles against the morning sky.\n\n### Verification and what I changed\n`render` succeeded with **0 page/console errors** and clean audio across the contact sheet and all key moments (`at: \"1.2,4.6,7.4,9.8\"`, `\"12.2,15.2,18.2,21.0\"`, and `\"1.2,9.8,14.8,20.8\"`), though I should be transparent that this environment offloaded `render`'s PNG images to disk paths without an image-viewing tool, so I could not inspect the rendered pixels directly. Instead, I ran a strict coordinate, collision, normal, and audio-mix audit between renders and fixed several real issues:\n1. **Shot 1 camera inside the attic wall:** The initial `from` coordinate (`z = -24.38`) sat behind the attic wall plane (`z = -24.2`). I pushed the attic facade and shutters back to `z = -24.6`, widened the projecting stone sill ledge, moved the geranium pot to the far side so it doesn't block the plane, shifted the plane forward to `z = -23.75`, updated `atticGlow`, and pulled Shot 1's camera cleanly into open air.\n2. **Laundry collision timing & clearance:** The red sheet's `-Z` billow previously swung ~1.5 m backward and would intersect the plane early; I tuned its wave/snap amplitude and shifted it to `x = 0.85, w = 1.85` so the corner strikes cleanly at `t = 10.0 s`, and raised Line 1 (`y = 10.75`) for safe headroom underneath.\n3. **Sun shaft alignment, Shot 2 clearance & wave glints:** I realigned the additive thermal light shaft to match the true east-southeast sun vector (`rotation.z = -0.78, rotation.x = 0.28`), nudged the cypress at `(2.9, -9.2)` outward to `x = 3.5` for extra Shot 2 clearance, and added `seaGeo.computeVertexNormals()` inside `stage.frame` so moving wave crests catch sunlit specular highlights.\n4. **Music & final mix balance:** Brightened the nylon guitar `pick` position in `soar`/`lift`/`shore`, lifted `shaker` presence and the closing `strings` cutoff, added a `C7` bell shimmer on the campanile crest, and trimmed the music tag's `data-gain` from `1.1` to `0.98` so the final combined render peaks cleanly at **`-1.6 dBFS`** (`RMS -19.3 dBFS`, no problems).\n\n*(Both [airmail.anim.html](file:///files/airmail.anim.html) and [airmail.music.yaml](file:///files/airmail.music.yaml) are ready to view and play — if you spot anything visually off in the editor, e.g., framing around Shot 1 or Shot 8's title position, tell me what you see and I can dial it right in.)*"
+}

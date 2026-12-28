@@ -1,0 +1,783 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- SPEC
+GOAL:    The viewer feels a cold, abandoned twilight boardwalk come alive through one stubborn small dog's second leap.
+TIME:    22 s at 30 fps; 90 BPM in 3/4 waltz time (2.0 s/bar; Bar 6 Try 1 at 10.0 s, Bar 8 Ignition at 14.0 s).
+LOOK:    Cold slate-indigo twilight (#0b1324 sky, #1d3152 horizon, #2a3442 timber planks) vs warm carnival amber (#ffae4a), crimson (#8c1f21), ivory (#e8dcc4), and brass (#c89b3c); weathered grain and scalloped wood, 1920x1080; Inter 600 title at 68 px (-0.025 em tracking) + 26 px subtitle in warm ivory.
+OBJECTS: Weathered boardwalk with rope sea-railing and distant harbor bokeh; silent 4-horse octagonal carousel with crimson/cream canopy, brass poles, 24 festoon bulbs, glowing center panels; cast-iron starter pedestal with glowing amber pilot jewel and red weighted throw-lever; 220 autumn leaves; russet shiba.
+MOTION:  Slow boardwalk push-in, hesitant sniff, tentative jump (springs back), low crouch and gallop-leap onto lever at 14.0 s, smooth carousel spin + bobbing horses + swirling leaf vortex, wide crane pull-back.
+SHOTS:   0-4.0s wide establishing boardwalk; 4.0-7.4s medium-close dog & horse then pilot spot; 7.4-11.6s Try 1 at lever & flicker fail; 11.6-14.3s crouch, charge & impact at 14.0s; 14.3-18.0s low hero angle on waking carousel; 18.0-22.0s wide crane pull-back + title at 18.6s.
+BANNED:  Static empty void, floating text over subject, unlit unreadable night, unmotivated fades.
+-->
+<title>One More Turn</title>
+<script src="vendor/anime.min.js"></script>
+<style>
+  html, body { margin: 0; background: #0b1324; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, sans-serif; color: #f6ebd8; }
+  #world { position: absolute; inset: 0; }
+  #title {
+    position: absolute; left: 112px; bottom: 118px;
+    padding: 18px 26px;
+    border-left: 3px solid #f5b35c;
+    background: linear-gradient(90deg, rgba(11, 19, 36, 0.56), rgba(11, 19, 36, 0));
+  }
+  #title h1 {
+    margin: 0; font-size: 68px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.05;
+    color: #fff3df; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+  }
+  #title p {
+    margin: 10px 0 0; font-size: 26px; font-weight: 400; letter-spacing: 0.01em;
+    color: #d9c8ae; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-no-timeline data-duration="22" data-width="1920" data-height="1080" data-fps="30" data-bpm="90" data-room="outdoor">
+  <div id="world" class="clip" data-stage data-start="0" data-duration="22" data-track-index="0"
+       data-use="shiba: creatures/shiba; song: one-more-turn.music.yaml">
+<script type="module">
+  // One More Turn — A lone stray shiba on a cold autumn boardwalk tries twice to throw a jammed starter lever,
+  // waking a silent carousel into a spinning golden waltz.
+  // Palette: slate twilight (#0b1324 / #2a3442), tarnished brass (#c89b3c), carnival crimson (#8c1f21), warm ivory (#e8dcc4), amber (#ffae4a).
+  const { scene, ease, span, clamp, lerp, noise, layered } = stage;
+  const { PI, sin, cos, exp, abs, min, max } = Math;
+  const TAU = 2 * PI;
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+
+  // Beat constants aligned to 90 BPM 3/4 (2.0 s per bar)
+  const TRY1_HIT = 10.0;   // Bar 6 beat 1
+  const TRY1_FAIL = 10.55; // Springs back dark
+  const TURN_HIT = 14.0;   // Bar 8 beat 1 (carousel ignites!)
+
+  const dice = stage.dice("turn-01");
+  const song = stage.song("song");
+
+  // ---- Twilight coastal lighting
+  const moon = stage.light("night", {
+    from: [-4.5, 5.5, 4.0],
+    center: [0, 0.9, 0.2],
+    around: 7.5,
+    color: "#8ab3eb",
+    strength: 1.55,
+    fill: 0.45,
+    soft: 0.28,
+    behind: { top: "#091120", horizon: "#1d3152", ground: "#0a1322" },
+    haze: 34,
+  });
+
+  // ---- Procedural weathered timber plank texture
+  const makePlankTexture = (w = 2048, h = 1024, rows = 18) => {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const g = c.getContext("2d");
+    g.fillStyle = "#26303d";
+    g.fillRect(0, 0, w, h);
+    const rowH = h / rows;
+    for (let r = 0; r < rows; r++) {
+      const y0 = r * rowH;
+      const shade = Math.floor(noise(r * 1.7, 3.1) * 14);
+      g.fillStyle = `rgb(${36 + shade}, ${46 + shade}, ${58 + shade})`;
+      g.fillRect(0, y0 + 2, w, rowH - 3);
+      // Plank grain lines
+      for (let i = 0; i < 40; i++) {
+        const py = y0 + 4 + dice() * (rowH - 8);
+        g.strokeStyle = dice() < 0.5 ? "rgba(12,18,28,0.22)" : "rgba(130,150,175,0.10)";
+        g.lineWidth = 0.7 + dice() * 1.8;
+        g.beginPath();
+        for (let x = 0; x <= w; x += 64) {
+          g.lineTo(x, py + 4 * noise(x * 0.003, py * 0.02, r));
+        }
+        g.stroke();
+      }
+      // Seam gap + cross-joints
+      g.fillStyle = "rgba(8, 12, 20, 0.75)";
+      g.fillRect(0, y0, w, 2.5);
+      const jointX = ((r * 417) % (w - 300)) + 150;
+      g.fillRect(jointX, y0, 2.5, rowH);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 1.2);
+    tex.anisotropy = 8;
+    return tex;
+  };
+
+  // ---- Radial wooden deck texture for carousel floor
+  const makeDeckTexture = () => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 1024;
+    const g = c.getContext("2d");
+    g.fillStyle = "#5a3925";
+    g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 36; i++) {
+      const a0 = (i / 36) * TAU;
+      const a1 = ((i + 1) / 36) * TAU;
+      const v = Math.floor(noise(i * 0.9, 2.2) * 18);
+      g.fillStyle = `rgb(${92 + v}, ${58 + v}, ${36 + Math.floor(v * 0.6)})`;
+      g.beginPath();
+      g.moveTo(512, 512);
+      g.arc(512, 512, 512, a0, a1);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = "rgba(25, 14, 8, 0.5)";
+      g.lineWidth = 2;
+      g.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    return tex;
+  };
+
+  // ---- Striped crimson & ivory canopy texture
+  const makeCanopyTexture = () => {
+    const c = document.createElement("canvas");
+    c.width = 1024; c.height = 256;
+    const g = c.getContext("2d");
+    const stripes = 16;
+    const sw = c.width / stripes;
+    for (let i = 0; i < stripes; i++) {
+      g.fillStyle = i % 2 === 0 ? "#8e2022" : "#e8dcc4";
+      g.fillRect(i * sw, 0, sw + 1, c.height);
+      // subtle weathered shading near eaves
+      const grad = g.createLinearGradient(0, 0, 0, c.height);
+      grad.addColorStop(0, "rgba(0,0,0,0.22)");
+      grad.addColorStop(0.5, "rgba(0,0,0,0)");
+      grad.addColorStop(1, "rgba(20,10,8,0.28)");
+      g.fillStyle = grad;
+      g.fillRect(i * sw, 0, sw + 1, c.height);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    return tex;
+  };
+
+  // ---- Water & Harbor horizon
+  const makeWaveBump = () => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 512;
+    const g = c.getContext("2d");
+    g.fillStyle = "#808080";
+    g.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 6) {
+      for (let x = 0; x < 512; x += 16) {
+        const v = Math.floor(128 + 65 * noise(x * 0.03, y * 0.08));
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(x, y, 16, 6);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(14, 10);
+    return tex;
+  };
+  const waveBump = makeWaveBump();
+  const seaMat = new THREE.MeshStandardMaterial({
+    color: "#091828",
+    roughness: 0.22,
+    metalness: 0.22,
+    bumpMap: waveBump,
+    bumpScale: 0.03,
+  });
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(80, 50), seaMat);
+  sea.rotation.x = -PI / 2;
+  sea.position.set(0, -1.15, -24);
+  scene.add(sea);
+
+  // Soft distant harbor bokeh lights on the far shore
+  const disc = document.createElement("canvas");
+  disc.width = disc.height = 128;
+  const dg = disc.getContext("2d");
+  const grad = dg.createRadialGradient(64, 64, 24, 64, 64, 62);
+  grad.addColorStop(0, "rgba(255,255,255,0.85)");
+  grad.addColorStop(0.6, "rgba(255,255,255,0.45)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  dg.fillStyle = grad; dg.fillRect(0, 0, 128, 128);
+  const bokehTex = new THREE.CanvasTexture(disc);
+
+  for (let i = 0; i < 42; i++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: bokehTex,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      color: new THREE.Color(dice.pick(["#ffad5c", "#ffd699", "#6ea8d6", "#ff844b"])).multiplyScalar(dice.between(0.16, 0.45)),
+    }));
+    sp.position.set(dice.between(-22, 22), dice.between(-0.65, 0.15), dice.between(-34, -24));
+    sp.scale.setScalar(dice.between(0.28, 0.65));
+    scene.add(sp);
+  }
+
+  // ---- Boardwalk Deck & Pilings
+  const plankTex = makePlankTexture();
+  const boardwalkMat = new THREE.MeshStandardMaterial({ map: plankTex, roughness: 0.86, metalness: 0.02 });
+  const boardwalk = stage.shade(new THREE.Mesh(new THREE.BoxGeometry(24, 0.18, 7.6), boardwalkMat));
+  boardwalk.position.set(0, -0.09, 1.55);
+  scene.add(boardwalk);
+
+  // Dark weathered railing posts & draped mooring rope along sea edge (z = -2.05)
+  const postMat = new THREE.MeshStandardMaterial({ color: "#272e38", roughness: 0.9 });
+  const ropeMat = new THREE.MeshStandardMaterial({ color: "#76654f", roughness: 0.95 });
+  const railGroup = stage.group();
+  const postXs = [-9, -7.2, -5.4, -3.6, -1.8, 0, 1.8, 3.6, 5.4, 7.2, 9];
+  for (let i = 0; i < postXs.length; i++) {
+    const px = postXs[i];
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.86, 0.11), postMat);
+    post.position.set(px, 0.43, -2.05);
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.14), postMat);
+    cap.position.set(px, 0.87, -2.05);
+    railGroup.add(post, cap);
+    if (i < postXs.length - 1) {
+      const nx = postXs[i + 1];
+      const mid = (px + nx) * 0.5;
+      const curve = new THREE.CatmullRomCurve3([
+        V(px, 0.72, -2.05),
+        V(mid, 0.58, -2.05),
+        V(nx, 0.72, -2.05),
+      ]);
+      railGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.018, 8, false), ropeMat));
+    }
+  }
+  stage.shade(railGroup);
+  scene.add(railGroup);
+
+  // ---- Boardwalk Props (lampposts, bollard + coiled rope, bench, wooden crate) for scale & depth
+  const ironMat = new THREE.MeshStandardMaterial({ color: "#1c222a", roughness: 0.58, metalness: 0.6 });
+  const makeLamppost = (x, z, lit = false) => {
+    const g = stage.group();
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 0.42, 12), ironMat);
+    base.position.y = 0.21;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.055, 2.25, 12), ironMat);
+    pole.position.y = 1.5;
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.09, 0.26, 6), new THREE.MeshStandardMaterial({
+      color: lit ? "#ffe3b3" : "#3a4659",
+      emissive: lit ? "#ff9d3b" : "#000000",
+      emissiveIntensity: lit ? 1.1 : 0,
+      roughness: 0.35,
+    }));
+    head.position.y = 2.74;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.12, 6), ironMat);
+    roof.position.y = 2.93;
+    g.add(base, pole, head, roof);
+    if (lit) {
+      const pl = new THREE.PointLight("#ff9e42", 0.75, 4.5, 1.8);
+      pl.position.set(0, 2.68, 0);
+      g.add(pl);
+    }
+    g.position.set(x, 0, z);
+    stage.shade(g);
+    scene.add(g);
+  };
+  makeLamppost(-4.1, -1.85, false); // dark broken lamp on left
+  makeLamppost(4.5, -1.85, true);   // distant faint warm lamp on far right for depth
+
+  // Cast-iron mooring bollard + coiled rope on left boardwalk
+  const bollard = stage.group();
+  const bStem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 0.34, 14), ironMat);
+  bStem.position.y = 0.17;
+  const bCap = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.08, 14), ironMat);
+  bCap.position.y = 0.36;
+  bollard.add(bStem, bCap);
+  for (let i = 0; i < 3; i++) {
+    const coil = new THREE.Mesh(new THREE.TorusGeometry(0.18 + i * 0.032, 0.017, 8, 28), ropeMat);
+    coil.rotation.x = PI / 2;
+    coil.position.set(0.04, 0.017, 0.02);
+    bollard.add(coil);
+  }
+  bollard.position.set(-2.55, 0, 1.05);
+  stage.shade(bollard);
+  scene.add(bollard);
+
+  // Weathered wooden crate & barrel on right back edge
+  const crateMat = new THREE.MeshStandardMaterial({ color: "#4e3929", roughness: 0.9 });
+  const crate = stage.shade(new THREE.Mesh(stage.block(0.46, 0.42, 0.46, 0.015, 2), crateMat));
+  crate.position.set(3.15, 0.21, -1.15);
+  crate.rotation.y = 0.32;
+  scene.add(crate);
+
+  // ---- Shared Materials for Carousel
+  const brassMat = new THREE.MeshStandardMaterial({ color: "#d6a449", metalness: 0.92, roughness: 0.24 });
+  const crimsonMat = new THREE.MeshStandardMaterial({ color: "#8c1f21", roughness: 0.55, metalness: 0.08 });
+  const creamMat = new THREE.MeshStandardMaterial({ color: "#eadec8", roughness: 0.55 });
+  const darkWoodMat = new THREE.MeshStandardMaterial({ color: "#3d2518", roughness: 0.78 });
+
+  // ---- Stationary Carousel Boarding Step
+  const carouselOrigin = V(0, 0, -0.2);
+  const stepRing = stage.shade(new THREE.Mesh(new THREE.CylinderGeometry(1.88, 1.94, 0.06, 48), darkWoodMat));
+  stepRing.position.set(0, 0.03, -0.2);
+  scene.add(stepRing);
+
+  // ---- Carousel Turntable (rotates on TURN_HIT)
+  const turntable = stage.group();
+  turntable.position.set(0, 0.06, -0.2);
+  scene.add(turntable);
+
+  // Rotating wooden platform + brass edge band
+  const deckMat = new THREE.MeshStandardMaterial({ map: makeDeckTexture(), roughness: 0.75 });
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(1.70, 1.72, 0.08, 48), deckMat);
+  deck.position.y = 0.04;
+  const deckTrim = new THREE.Mesh(new THREE.TorusGeometry(1.71, 0.02, 10, 64), brassMat);
+  deckTrim.rotation.x = PI / 2;
+  deckTrim.position.y = 0.075;
+  turntable.add(deck, deckTrim);
+
+  // Center ornate column + glowing frosted lantern core
+  const colPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.28, 16), crimsonMat);
+  colPlinth.position.y = 0.22;
+  const colRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.024, 10, 32), brassMat);
+  colRing1.rotation.x = PI / 2; colRing1.position.y = 0.36;
+  const colCoreMat = new THREE.MeshStandardMaterial({
+    color: "#f7dfb6",
+    emissive: "#ff9b38",
+    emissiveIntensity: 0.0,
+    roughness: 0.35,
+  });
+  const colCore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.05, 8), colCoreMat);
+  colCore.position.y = 0.90;
+  turntable.add(colPlinth, colRing1, colCore);
+
+  // 8 vertical brass mullions around center core
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU;
+    const mullion = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.12, 8), brassMat);
+    mullion.position.set(Math.sin(a) * 0.33, 0.90, Math.cos(a) * 0.33);
+    turntable.add(mullion);
+  }
+  const colCap = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.34, 0.52, 16), crimsonMat);
+  colCap.position.y = 1.68;
+  const colRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.022, 10, 32), brassMat);
+  colRing2.rotation.x = PI / 2; colRing2.position.y = 1.43;
+  turntable.add(colCap, colRing2);
+
+  // Octagonal / 16-segment striped canopy + scalloped valance + finial
+  const canopyMat = new THREE.MeshStandardMaterial({ map: makeCanopyTexture(), roughness: 0.62 });
+  const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.94, 0.96, 16), canopyMat);
+  canopy.position.y = 2.42;
+  const valance = new THREE.Mesh(new THREE.CylinderGeometry(1.93, 1.93, 0.17, 16, 1, true), new THREE.MeshStandardMaterial({
+    color: "#7a1b1d", roughness: 0.6, side: THREE.DoubleSide,
+  }));
+  valance.position.y = 1.87;
+  const eaveTrim = new THREE.Mesh(new THREE.TorusGeometry(1.93, 0.024, 10, 64), brassMat);
+  eaveTrim.rotation.x = PI / 2; eaveTrim.position.y = 1.95;
+  const lowerTrim = new THREE.Mesh(new THREE.TorusGeometry(1.93, 0.016, 8, 64), brassMat);
+  lowerTrim.rotation.x = PI / 2; lowerTrim.position.y = 1.79;
+  const finialBase = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), brassMat);
+  finialBase.position.y = 2.93;
+  const finialSpire = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.34, 12), brassMat);
+  finialSpire.position.y = 3.16;
+  turntable.add(canopy, valance, eaveTrim, lowerTrim, finialBase, finialSpire);
+
+  // 24 Warm Festoon Bulbs around the canopy fascia
+  const bulbGeo = new THREE.SphereGeometry(0.034, 10, 8);
+  const bulbs = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * TAU;
+    const mat = new THREE.MeshStandardMaterial({
+      color: "#fff3d6",
+      emissive: "#ff9f38",
+      emissiveIntensity: 0,
+      roughness: 0.25,
+    });
+    const m = new THREE.Mesh(bulbGeo, mat);
+    m.position.set(Math.sin(a) * 1.94, 1.87, Math.cos(a) * 1.94);
+    turntable.add(m);
+    bulbs.push({ mesh: m, mat, idx: i });
+  }
+
+  // ---- Carved Carousel Horse Builder
+  const makeHorse = (bodyHex, saddleHex, maneHex) => {
+    const h = new THREE.Group();
+    const bodyMat = new THREE.MeshPhysicalMaterial({ color: bodyHex, roughness: 0.36, clearcoat: 0.45, clearcoatRoughness: 0.25 });
+    const saddleMat = new THREE.MeshStandardMaterial({ color: saddleHex, roughness: 0.52 });
+    const maneMat = new THREE.MeshStandardMaterial({ color: maneHex, roughness: 0.6 });
+
+    // Torso
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.32, 8, 16), bodyMat);
+    torso.rotation.x = PI / 2;
+    torso.position.set(0, 0, 0);
+    h.add(torso);
+
+    // Saddle pad draped over the top back (+Y)
+    const saddle = new THREE.Mesh(new THREE.CylinderGeometry(0.123, 0.123, 0.20, 14, 1, false, -1.2, 2.4), saddleMat);
+    saddle.rotation.x = -PI / 2;
+    saddle.position.set(0, 0.008, -0.01);
+    h.add(saddle);
+
+    // Arched Neck
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.092, 0.28, 12), bodyMat);
+    neck.position.set(0, 0.16, 0.20);
+    neck.rotation.x = 0.42;
+    h.add(neck);
+
+    // Head & Muzzle
+    const head = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.13, 6, 12), bodyMat);
+    head.position.set(0, 0.27, 0.31);
+    head.rotation.x = 1.95;
+    h.add(head);
+
+    // Ears
+    for (const s of [-1, 1]) {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.05, 6), bodyMat);
+      ear.position.set(s * 0.028, 0.34, 0.26);
+      ear.rotation.x = -0.25; ear.rotation.z = -s * 0.22;
+      h.add(ear);
+    }
+
+    // Flowing Mane crest
+    for (let i = 0; i < 4; i++) {
+      const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.038 - i * 0.005, 8, 8), maneMat);
+      tuft.scale.set(0.55, 1.1, 1.35);
+      tuft.position.set(0, 0.29 - i * 0.052, 0.22 - i * 0.035);
+      h.add(tuft);
+    }
+
+    // Flowing Tail
+    const tailCurve = new THREE.CatmullRomCurve3([
+      V(0, 0.04, -0.24),
+      V(0, -0.02, -0.36),
+      V(0, -0.18, -0.41),
+    ]);
+    const tail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 10, 0.026, 8, false), maneMat);
+    h.add(tail);
+
+    // 4 Prancing Legs
+    const legGeo = new THREE.CylinderGeometry(0.024, 0.016, 0.28, 8);
+    for (const [sx, rx, py, pz] of [
+      [-0.065, -0.58, -0.14, 0.19], // front left raised
+      [0.065, -0.32, -0.16, 0.17],  // front right
+      [-0.065, 0.38, -0.16, -0.19], // back left
+      [0.065, 0.50, -0.15, -0.20],  // back right
+    ]) {
+      const leg = new THREE.Mesh(legGeo, bodyMat);
+      leg.position.set(sx, py, pz);
+      leg.rotation.x = rx;
+      h.add(leg);
+    }
+
+    return h;
+  };
+
+  // Place 4 horses on brass poles at R = 1.14
+  const horseSpecs = [
+    { angle: -0.52, body: "#efe5d2", saddle: "#8c1f21", mane: "#c89b3c", phase: 0 },     // Front-left hero horse!
+    { angle: -0.52 + PI * 0.5, body: "#b85c38", saddle: "#214e63", mane: "#f0e3ca", phase: PI * 0.5 },
+    { angle: -0.52 + PI, body: "#35495e", saddle: "#d49b35", mane: "#e5d7be", phase: PI },
+    { angle: -0.52 + PI * 1.5, body: "#e6d8be", saddle: "#2e5945", mane: "#7d2922", phase: PI * 1.5 },
+  ];
+
+  const horses = horseSpecs.map((spec) => {
+    const r = 1.14;
+    const x = Math.sin(spec.angle) * r;
+    const z = Math.cos(spec.angle) * r;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 1.84, 10), brassMat);
+    pole.position.set(x, 1.00, z);
+    turntable.add(pole);
+
+    const horse = makeHorse(spec.body, spec.saddle, spec.mane);
+    // Tangent forward around CCW rotation (+Y rotation moves +Z toward +X? Wait: +Y rotation moves +X toward -Z, +Z toward +X!)
+    // So at angle a (x = sin a, z = cos a), CCW tangent is (+cos a, -sin a), which matches rotation.y = a + PI/2!
+    horse.position.set(x, 0.68, z);
+    horse.rotation.y = spec.angle + PI * 0.5;
+    turntable.add(horse);
+    return { horse, baseY: 0.68, phase: spec.phase };
+  });
+
+  stage.shade(turntable);
+  // Prevent inner core & valance from swallowing the internal canopy PointLight shadows
+  colCore.castShadow = false;
+  colCap.castShadow = false;
+  canopy.castShadow = false;
+  valance.castShadow = false;
+
+  // ---- Carousel Warm Lighting (turns on at TURN_HIT!)
+  const canopyGlow = new THREE.PointLight("#ffab48", 0, 13, 1.3);
+  canopyGlow.position.set(0, 1.72, -0.2);
+  canopyGlow.castShadow = true;
+  canopyGlow.shadow.mapSize.set(1024, 1024);
+  canopyGlow.shadow.camera.near = 0.25;
+  canopyGlow.shadow.bias = -0.002;
+  canopyGlow.shadow.radius = 4;
+  scene.add(canopyGlow);
+
+  const warmBounce = new THREE.PointLight("#ff8c38", 0, 8.5, 1.5);
+  warmBounce.position.set(0.35, 0.58, 1.05);
+  scene.add(warmBounce);
+
+  // ---- Starter Lever Pedestal (Hero Action Prop at [1.92, 0, 1.05])
+  const pedestal = stage.group();
+  pedestal.position.set(1.92, 0, 1.05);
+  pedestal.rotation.y = -0.58; // faces front-left toward approaching dog
+
+  const pedBox = new THREE.Mesh(stage.block(0.28, 0.34, 0.26, 0.024, 3), ironMat);
+  pedBox.position.y = 0.17;
+  const pedPlate = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.02), brassMat);
+  pedPlate.position.set(0, 0.20, 0.13);
+
+  // Tiny warm amber pilot jewel lamp on pedestal front (inviting beacon in cold dusk!)
+  const pilotMat = new THREE.MeshStandardMaterial({
+    color: "#ffc066",
+    emissive: "#ff9024",
+    emissiveIntensity: 1.8,
+    roughness: 0.2,
+  });
+  const pilotJewel = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), pilotMat);
+  pilotJewel.position.set(0, 0.29, 0.138);
+  const pilotLight = new THREE.PointLight("#ff9830", 0.42, 1.6, 2.0);
+  pilotLight.position.set(0, 0.32, 0.22);
+
+  // Pivoting Heavy Throw Lever
+  const leverPivot = new THREE.Group();
+  leverPivot.position.set(0, 0.31, 0.02);
+  const leverArm = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.46, 10), brassMat);
+  leverArm.rotation.x = PI / 2;
+  leverArm.position.set(0, 0, 0.23);
+  const leverPaddle = new THREE.Mesh(stage.block(0.18, 0.055, 0.16, 0.014, 2), new THREE.MeshStandardMaterial({
+    color: "#b82d25", roughness: 0.48,
+  }));
+  leverPaddle.position.set(0, 0.015, 0.44);
+  leverPivot.add(leverArm, leverPaddle);
+
+  pedestal.add(pedBox, pedPlate, pilotJewel, pilotLight, leverPivot);
+  stage.shade(pedestal);
+  scene.add(pedestal);
+
+  // Invisible look target on lever paddle
+  const leverLook = new THREE.Object3D();
+  leverLook.position.set(1.70, 0.48, 1.38);
+  scene.add(leverLook);
+
+  // ---- Protagonist: Russet Shiba (all waypoints safely outside stepRing R=1.94 around [0, -0.2])
+  const dog = stage.creature("shiba", {
+    size: 0.42,
+    at: [-3.25, 0, 1.72],
+    facing: 88,
+  });
+
+  // 1. Walk up the boardwalk to the silent carousel
+  const atCarousel = dog.go({ at: 0.2, to: [-0.68, 0, 1.76], speed: 0.72 });
+  dog.look([-0.62, 0.78, 0.75], { at: 2.6, until: 5.75 });
+  dog.sniff([-0.65, 0.22, 1.25], { at: atCarousel + 0.1, until: 5.45 });
+  dog.feel("ears", -0.55, { at: 4.8, until: 5.75, rise: 0.25 });
+
+  // 2. Spot the glowing amber pilot jewel & trot to pedestal
+  dog.look([1.92, 0.34, 1.05], { at: 5.8, until: 9.4 });
+  dog.feel("ears", 0.65, { at: 5.85, until: 6.5, rise: 0.15 });
+  const atPedestal = dog.go({
+    at: 6.35,
+    via: [[0.65, 0, 1.96]],
+    to: [1.34, 0, 1.38],
+    speed: 1.02,
+    gait: "trot",
+    facing: [1.92, 0, 1.05],
+  });
+
+  // 3. Try 1: sniff pilot light, quick jump onto lever -> fails & springs back!
+  dog.sniff([1.84, 0.30, 1.12], { at: atPedestal, until: 9.25 });
+  dog.feel("crouch", 0.45, { at: 9.25, until: 9.55, rise: 0.15 });
+  dog.play("jump", { at: 9.55, until: 10.45 });
+  dog.feel("ears", -0.9, { at: 10.6, until: 11.75, rise: 0.2 });
+
+  // 4. The Turn: back up, crouch low, charge & leap onto lever right on 14.0 s!
+  const backed = dog.go({
+    at: 11.45,
+    to: [0.82, 0, 1.92],
+    speed: 0.85,
+    facing: [1.92, 0, 1.05],
+  });
+  dog.look([1.72, 0.48, 1.28], { at: 11.5, until: 14.4 });
+  dog.feel("crouch", 0.88, { at: backed + 0.05, until: 13.32, rise: 0.25 });
+  dog.feel("ears", 0.85, { at: backed + 0.05, until: 16.5, rise: 0.15 });
+
+  const charged = dog.go({
+    at: 13.32,
+    to: [1.44, 0, 1.32],
+    speed: 1.95,
+    gait: "gallop",
+    facing: [1.92, 0, 1.05],
+  });
+  dog.play("jump", { at: charged - 0.1, until: 14.48 });
+
+  // 5. After ignition: turn to watch horses, trot to front boarding rim, sit & wag tail!
+  dog.look([0, 0.95, -0.2], { at: 14.55, until: 17.0 });
+  const atFront = dog.go({
+    at: 15.15,
+    via: [[1.05, 0, 1.96]],
+    to: [0.35, 0, 1.96],
+    speed: 0.92,
+    gait: "trot",
+    facing: [0, 0.7, -0.2],
+  });
+  dog.sit({ at: atFront + 0.15 });
+  dog.feel("tail", 0.92, { at: atFront + 0.25, until: 22.0, rise: 0.35 });
+
+  // ---- Autumn Leaves (stage.many, 220 curved paper-like leaves)
+  const leafShape = new THREE.Shape();
+  leafShape.moveTo(0, -0.055);
+  leafShape.quadraticCurveTo(0.032, -0.01, 0.018, 0.045);
+  leafShape.quadraticCurveTo(0, 0.068, 0, 0.068);
+  leafShape.quadraticCurveTo(0, 0.068, -0.018, 0.045);
+  leafShape.quadraticCurveTo(-0.032, -0.01, 0, -0.055);
+  const leafGeo = new THREE.ShapeGeometry(leafShape, 4);
+  const lp = leafGeo.attributes.position;
+  for (let i = 0; i < lp.count; i++) {
+    const y = lp.getY(i);
+    lp.setZ(i, 0.014 * Math.sin((y + 0.055) * 26));
+  }
+  leafGeo.computeVertexNormals();
+
+  const leafColors = ["#c45b28", "#d68d2c", "#963420", "#dfb44a", "#783d22"];
+  const leaves = Array.from({ length: 220 }, () => ({
+    x0: dice.between(-5.5, 4.5),
+    y0: dice.between(0.02, 0.35),
+    z0: dice.between(-1.6, 3.2),
+    vx: dice.between(0.38, 0.88),
+    r0: dice.between(1.85, 3.2),
+    ang0: dice() * TAU,
+    spd: dice.between(0.35, 0.75),
+    h0: dice.between(0.12, 1.9),
+    size: dice.between(0.75, 1.4),
+    col: new THREE.Color(dice.pick(leafColors)),
+  }));
+
+  stage.many(leaves.length, leafGeo, null, (one, i, t) => {
+    const d = leaves[i];
+    const swirl = span(t, TURN_HIT + 0.2, TURN_HIT + 2.5, ease.inOut);
+    // Cold boardwalk drift along +X
+    const dx = ((d.x0 + t * d.vx + 6) % 11) - 5.5;
+    const dy = max(0.02, d.y0 + 0.14 * abs(sin(t * 1.4 + i)));
+    const dz = d.z0 + 0.28 * noise(i * 0.5, t * 0.4);
+    // Warm vortex around carousel
+    const a = d.ang0 + (t - TURN_HIT) * d.spd;
+    const vr = d.r0 + 0.22 * sin(t * 1.2 + i);
+    const vx = sin(a) * vr;
+    const vz = -0.2 + cos(a) * vr;
+    const vy = d.h0 + 0.25 * sin(t * 1.7 + i * 0.7);
+
+    one.at.set(lerp(dx, vx, swirl), lerp(dy, vy, swirl), lerp(dz, vz, swirl));
+    one.turn.setFromEuler(new THREE.Euler(t * 1.9 + i, t * 2.4 + i * 0.5, sin(t * 2 + i) * 0.9));
+    one.size.setScalar(d.size);
+  }, { color: (i) => leaves[i].col });
+
+  // ---- Frame-by-frame animation (pure function of t)
+  stage.frame((t) => {
+    waveBump.offset.x = t * 0.018;
+    waveBump.offset.y = t * 0.007;
+
+    // Lever angle: tilted up (-0.68 rad local X), Try 1 dips to -0.22 then springs back, Try 2 latches at +0.20!
+    const tryDip = stage.pulse(t, TRY1_HIT - 0.12, TRY1_FAIL + 0.15, 0.16, 0.22);
+    const springBounce = t > TRY1_FAIL && t < TRY1_FAIL + 0.55
+      ? 0.08 * Math.exp(-(t - TRY1_FAIL) * 7) * Math.sin((t - TRY1_FAIL) * 28)
+      : 0;
+    const latched = span(t, TURN_HIT - 0.08, TURN_HIT + 0.12, ease.in);
+    const leverAngle = lerp(-0.68, -0.22, tryDip) + springBounce + latched * 0.88;
+    leverPivot.rotation.x = leverAngle;
+
+    // Pilot jewel blinks softly until turned on
+    const on = span(t, TURN_HIT, TURN_HIT + 0.5);
+    pilotMat.emissiveIntensity = lerp(1.6 + 0.5 * sin(t * 4.2), 2.4, on);
+    pilotLight.intensity = lerp(0.35 + 0.12 * sin(t * 4.2), 0.7, on);
+
+    // Carousel rotation (starts at TURN_HIT, eases up smoothly to steady waltz spin)
+    const afterOn = max(0, t - TURN_HIT);
+    const spinSpeed = 0.62 * span(t, TURN_HIT, TURN_HIT + 2.2, ease.out);
+    const spinAngle = t < TURN_HIT ? 0 : 0.62 * max(0, afterOn - 1.1 + 1.1 * exp(-afterOn / 1.1));
+    turntable.rotation.y = spinAngle;
+
+    // Bobbing horses synchronized to rotation
+    for (const h of horses) {
+      h.horse.position.y = h.baseY + 0.095 * sin(spinAngle * 2.0 + h.phase) * min(1, spinSpeed / 0.35);
+    }
+
+    // Try 1 weak flicker on half the bulbs (10.0 - 10.55s)
+    const tryFlicker = stage.pulse(t, TRY1_HIT, TRY1_FAIL, 0.08, 0.14);
+
+    // Canopy lights & center panels ignite on TURN_HIT
+    const glowRamp = span(t, TURN_HIT, TURN_HIT + 0.85, ease.out);
+    const waltzPulse = 0.08 * song.level("waltzStrings", t, 0.35);
+    canopyGlow.intensity = (2.6 + waltzPulse * 3.0) * glowRamp + 0.45 * tryFlicker;
+    warmBounce.intensity = 1.35 * glowRamp + 0.25 * tryFlicker;
+    colCoreMat.emissiveIntensity = 1.45 * glowRamp + 0.25 * tryFlicker;
+    moon.key.intensity = lerp(1.55, 1.05, glowRamp);
+
+    for (const b of bulbs) {
+      if (t < TURN_HIT) {
+        const half = b.idx % 2 === 0 ? tryFlicker * (0.4 + 0.4 * sin(t * 42 + b.idx)) : 0;
+        b.mat.emissiveIntensity = max(0, half);
+      } else {
+        const chaseAt = TURN_HIT + (b.idx / 24) * 0.65;
+        const lit = span(t, chaseAt, chaseAt + 0.14, ease.out);
+        const shimmer = 0.9 + 0.15 * sin(t * 5 + b.idx * 0.9);
+        b.mat.emissiveIntensity = 2.2 * lit * shimmer;
+      }
+    }
+  });
+
+  // ---- Camera Shots (distinct sizes & motivated cuts)
+  stage.shots([
+    // 1. Wide establishing along the cold twilight boardwalk
+    { at: 0, from: [-4.2, 0.88, 3.65], look: [0.05, 0.95, -0.2], to: { from: [-3.2, 0.80, 3.25], look: [-0.1, 0.82, -0.15] }, lens: 32, blur: 0.3 },
+    // 2. Medium-close on dog sniffing frozen horse, then spotting the pilot jewel
+    { at: 4.0, from: [-1.75, 0.52, 3.15], look: [-0.55, 0.48, 1.15], to: { from: [-0.45, 0.54, 3.20], look: [0.85, 0.46, 1.25] }, lens: 45, blur: 0.5, focus: dog.head },
+    // 3. Close on starter pedestal — Try 1 fails & bulbs die
+    { at: 7.4, from: [2.85, 0.56, 2.48], look: [1.62, 0.42, 1.20], to: { from: [2.62, 0.54, 2.28], look: [1.68, 0.46, 1.18] }, lens: 48, blur: 0.55, focus: leverLook },
+    // 4. Tight crouch, charge & impact at 14.0s (The Turn!)
+    { at: 11.6, from: [0.42, 0.42, 2.95], look: [1.22, 0.36, 1.48], to: { from: [0.82, 0.46, 2.75], look: [1.58, 0.46, 1.25] }, lens: 48, blur: 0.55, focus: dog.head, shake: 0.22 },
+    // 5. Low hero shot across the waking carousel & spinning horses
+    { at: 14.3, from: [1.75, 0.48, 3.05], look: [0.15, 1.02, -0.2], to: { from: [0.55, 0.68, 3.25], look: [0.0, 1.05, -0.2] }, lens: 40, blur: 0.42 },
+    // 6. Wide crane pull-back: dog sitting proudly in warm spinning light + title
+    { at: 18.0, from: [0.25, 0.78, 3.65], look: [-0.15, 0.96, -0.2], to: { from: [-2.65, 1.48, 5.45], look: [-0.35, 0.98, -0.2] }, lens: 34, blur: 0.28 },
+  ]);
+
+  // ---- Color & Film Finish
+  stage.look((t) => {
+    const warmUp = span(t, TURN_HIT, TURN_HIT + 1.5);
+    return {
+      exposure: lerp(0.15, 0.32, warmUp),
+      contrast: 1.08,
+      saturation: lerp(0.88, 1.12, warmUp),
+      tint: lerp(0.25, 0.42, warmUp),
+      warm: "#ffc478",
+      cool: "#7ca2e0",
+      bloom: lerp(0.16, 0.36, warmUp),
+      vignette: 0.38,
+      grain: 0.08,
+      fade: max(1 - span(t, 0, 0.45), span(t, 21.35, 22)),
+    };
+  });
+</script>
+  </div>
+
+  <!-- Closing Title over calm left boardwalk area -->
+  <div id="title" class="clip" data-start="18.6" data-duration="3.2" data-track-index="1" data-beat="title">
+    <h1>One More Turn</h1>
+    <p>Some things only need a second leap.</p>
+  </div>
+
+  <!-- Score & Foley -->
+  <audio data-src="one-more-turn.music.yaml" data-start="0" data-gain="0.82"></audio>
+  <audio data-sfx="wind" data-start="0" data-duration="15" data-pitch="340" data-gain="0.18" data-fade-out="2"></audio>
+  <audio data-sfx="ocean" data-start="0" data-rate="6" data-pitch="280" data-gain="0.14"></audio>
+  <audio data-sfx="steps" data-material="wood" data-start="0.4" data-repeat="8" data-every="0.42" data-vary="0.6" data-gain="0.22"></audio>
+  <audio data-sfx="steps" data-material="wood" data-start="6.4" data-repeat="6" data-every="0.32" data-vary="0.5" data-gain="0.24"></audio>
+  <audio data-sfx="creak" data-start="9.95" data-pitch="240" data-gain="0.30"></audio>
+  <audio data-sfx="click" data-start="10.55" data-pitch="900" data-gain="0.26"></audio>
+  <audio data-sfx="steps" data-material="wood" data-start="13.32" data-repeat="3" data-every="0.16" data-vary="0.4" data-gain="0.30"></audio>
+  <audio data-sfx="impact" data-material="metal" data-start="14.0" data-pitch="220" data-gain="0.45"></audio>
+  <audio data-sfx="chime" data-start="14.12" data-pitch="C5" data-gain="0.32"></audio>
+  <audio data-sfx="creak" data-start="14.2" data-pitch="180" data-gain="0.22"></audio>
+</div>
+
+<script>
+  const tl = anime.createTimeline({ autoplay: false });
+  tl.add("#title", { opacity: [0, 1], x: [-24, 0], duration: 750, ease: "outExpo" }, 18600)
+    .add("#title h1", { filter: ["blur(8px)", "blur(0px)"], duration: 500, ease: "outQuart" }, 18650)
+    .add("#title p", { opacity: [0, 1], y: [10, 0], duration: 600, ease: "outExpo" }, 19050)
+    .add("#title", { opacity: [1, 0], duration: 450, ease: "inQuad" }, 21350);
+  (window.__hfAnime = window.__hfAnime || []).push(tl);
+</script>
+</body>
+</html>

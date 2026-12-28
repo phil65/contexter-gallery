@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "task": "freestyle",
+  "title": "First Light",
+  "source": "first-light.anim.html",
+  "files": {
+    "first-light.anim.html": "first-light.anim.html",
+    "first-light.music.yaml": "first-light.music.yaml"
+  },
+  "facts": {
+    "seconds": 23,
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "stages": [
+      {
+        "id": "world",
+        "start": 0,
+        "duration": 23,
+        "uses": [
+          "creatures/deer",
+          "creatures/stag",
+          "creatures/wolf"
+        ]
+      }
+    ],
+    "scenes": [],
+    "clips": 2,
+    "songs": [
+      {
+        "file": "first-light.music.yaml",
+        "title": "First Light",
+        "bpm": 60
+      }
+    ],
+    "musicHeard": 1,
+    "sounds": 11,
+    "lines": 266
+  },
+  "video": "film.mp4",
+  "preview": "preview.mp4",
+  "still": "still.jpg",
+  "thumbnail": "thumb.webp",
+  "sheet": "contact-sheet.jpg",
+  "checks": [
+    {
+      "name": "film_exists",
+      "pass": true,
+      "detail": "first-light.anim.html"
+    },
+    {
+      "name": "film_valid",
+      "pass": true,
+      "detail": "its files are all there"
+    },
+    {
+      "name": "film_size",
+      "pass": true,
+      "detail": "1920 × 1080 (asked for 1920 × 1080)"
+    },
+    {
+      "name": "film_length",
+      "pass": true,
+      "detail": "23 s (asked for 15 to 25 s)"
+    },
+    {
+      "name": "stage_draws",
+      "pass": true,
+      "detail": "16 of 16 pictures show something on a stage"
+    },
+    {
+      "name": "no_errors",
+      "pass": true,
+      "detail": "none while it was looked at"
+    },
+    {
+      "name": "picture_never_empty",
+      "pass": true,
+      "detail": "something to see in 16 pictures, but for fades"
+    },
+    {
+      "name": "picture_changes",
+      "pass": true,
+      "detail": "15 of 15 pictures differ from the one before"
+    },
+    {
+      "name": "same_second_same_picture",
+      "pass": true,
+      "detail": "the same when jumped to: 19.41 s, 3.59 s, 15.09 s, 9.34 s"
+    },
+    {
+      "name": "music",
+      "pass": true,
+      "detail": "first-light.music.yaml"
+    },
+    {
+      "name": "music_heard",
+      "pass": true,
+      "detail": "heard for 100 % of the film"
+    },
+    {
+      "name": "own_work",
+      "pass": true,
+      "detail": "at most 15 % of its lines are an example's"
+    }
+  ],
+  "run": {
+    "calls": 35,
+    "minutes": 8.91,
+    "costUsd": 2.57
+  },
+  "report": "Score's done. Next, the film itself.Shots up to the stag's arrival read now. The \"together\" shot is broken, though: the camera is buried in legs. I'll look at that stretch from a wide debug camera to see where the animals actually are.The fawn never runs to the stag: `go` with a creature as target doesn't move it. I'll send it to a point beside the stag instead, and bring the wolf in from the left, outside the first frame.I made **First Light**, a 23-second film at 1920 × 1080: `/files/first-light.anim.html` with its own score in `/files/first-light.music.yaml`.\n\n**What happens:** It's a snowy clearing before dawn. A small fawn walks in alone, with a line of its own footprints behind it, and looks around for someone. A wolf comes out of the trees. The camera drops low as the wolf creeps closer, and the fawn backs away. Then a stag trots over the rise behind them and lowers its antlers. The wolf jumps back and runs. The fawn trots to the stag and stands under its lowered head. Then the two walk off together into the gap in the trees, where the sky has turned warm, and the title comes up. It starts dark, blue and alone, and ends warm, at first light, with the fawn no longer alone.\n\nThe music follows the same path. A lonely oboe in D minor plays at the start. Plucked double bass and a building string tremolo come in under the wolf. A horn enters as the stag arrives, a flute plays over the reunion, and the last chord turns to D major as the title appears. Footsteps in the snow, the fawn's breathing (calm, then panicked), the stag's stamp and the wolf running off are each placed on the second they happen on screen. The film and the score both render cleanly, with no clipping.\n\n**What I changed after looking at it:**\n- **Spoiled reveals:** in the first version, both the wolf and the stag stood visible at the treeline in the opening shot. I moved them off-screen, and cut paths through the trees so they emerge only when the story needs them.\n- **Fawn reaction shot:** the stag could be seen walking in behind the fawn, which gave away the turn. I moved that camera over the wolf's shoulder.\n- **Light:** the animals were near-black shapes, so I added a cool light from the front.\n- **The run to the stag:** the fawn never moved, because telling it to go to the stag itself doesn't work. It now trots to a spot at the stag's side.\n- **Late arrival:** the stag arrived about two seconds late. It now comes on the horn's entrance.\n- **Reunion shot:** it first cropped off the stag's head, so I reframed it wider so its lowered head stays in frame.\n- **Last shot:** the fawn was hidden behind the stag. It now walks beside it.\n- **Title:** I moved it so it appears after the last cut instead of across it.\n\nI could only check stills, not motion. The finished video, with smoother edges and motion blur, has to be exported from the editor in your browser."
+}
