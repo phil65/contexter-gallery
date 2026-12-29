@@ -19,9 +19,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "astro": "^7.5.3",
-    "formhouse": "^0.2.1",
-    "marked": "^18.4.4",
+    "astro": "^7.5.4",
+    "formhouse": "^0.25.2",
+    "marked": "^18.4.5",
     "parse5": "^8.1.1",
     "three": "^0.188.0",
     "yaml": "^2.9.1"
